@@ -10,7 +10,7 @@ You need a calibrated USB measurement microphone, [REW](https://www.roomeqwizard
    ![Impedance](../analysis/acoustic_tl_v2/a3_impedance.png)
 
    Your curve should look like the blue one. [What the other lines mean](../README.md#chart-3-the-woofers-impedance).
-2. **Load program 1** and set both [limiters](electronics.md#limiters), woofer and tweeter.
+2. **Load program 1** and set the [level](electronics.md#level-no-limiter-needed) once. There is no limiter to set.
 3. **Connect the tweeter** through its capacitor.
 4. **Microphone at 1 m, height of the driver.** Woofer alone, then tweeter alone, at 10°, 15° and 20° to one side, the angle you will [sit at](placement.md#angle-turn-and-tilt); average the three. Also at 0°, 30°, 45° and 60°. Repeat with program 2.
    - **250–450 Hz:** move the microphone close to the cone and then to the mouth as well, because the room disturbs this range at 1 m. If a peak is left near 270 Hz, adjust the 300 Hz filter (frequency first, then depth).
@@ -27,7 +27,7 @@ You need a calibrated USB measurement microphone, [REW](https://www.roomeqwizard
 |---|---|---|
 | Bass weak, whistle or hiss | an air leak | [sealing](sealing.md#test-it) |
 | Bass too strong, boomy | the room | lower the 220 Hz shelf; more distance to the walls |
-| Hard, distorted bass when loud | the cone is past 4.5 mm | check the [woofer limiter](electronics.md#limiters) and set it lower, or move the high-pass up to 40 Hz |
+| Hard, distorted bass when loud | the cone is past 4.5 mm, or the amplifier clips | check the [level](electronics.md#level-no-limiter-needed) and that the 35 Hz high-pass is on; then take 1–2 dB off the level, or move the high-pass up to 40 Hz |
 | Hole or hump between 1.5 and 3.5 kHz that stays at 15° | delay or polarity | repeat step 5 |
 | Ripple between 1 and 3 kHz that still shows at 15–20° beside the axis | the waveguide's rim | as a trial, stick 15–20 mm of felt on the outer 50–60 mm of the flare and measure again |
 | Boxy or hollow lower midrange | a peak left near 270 Hz, or a dip near 400 Hz | the 300 Hz filter; check the [dense filling](padding.md#1-where) at the start of the cap |

@@ -30,7 +30,7 @@
 - The voice coil follows SICA's measured impedance (the traced ZMA). The single value on the sheet, 0.44 mH, gives 5.5 Ω at 1 kHz where SICA measured 7.6 Ω.
 - **Check:** put into SICA's 18-litre test box, these data give SICA's measured response (the traced FRD) within about 1 dB from 60 to 1250 Hz.
 - The cage counts as the small resistance found [below](#air-past-the-cage), the filling as 500 Pa·s/m² from 0.27 to 0.32 m along the line (neck of the bulb), 4 000 from there to 0.41 m (start of the rear cap) and 500 from there to 0.65 m (rest of the cap and start of run 3). It is computed two ways (rigid frame; Miki 1990). The truth probably lies between them.
-- Full power is 15.5 V, about 30 W into 8 Ω; with the woofer limiter 14.5 V, about 26 W.
+- Full power is 15.5 V, about 30 W into 8 Ω: what the board's amplifier gives cleanly from a 24 V supply.
 - Free-standing. What the narrow front and the waveguide do to the level at each frequency comes from the [simulation of the head](#the-waveguide).
 - Above 600 Hz the woofer is SICA's published curve plus the waveguide's share; below 350 Hz it is the model; blended in between. The tweeter is SICA's curve plus the waveguide's share.
 
@@ -51,12 +51,12 @@ The line with no light filling has its lowest impedance, and the cone its least 
 
 A plain straight pipe closed at one end and 1.5 m long would sit higher: 343 ÷ (4 × 1.5) = 57 Hz. This one is lower because it starts wide (the bulb) and ends narrower (the mouth), as with a bottle and its neck. Nothing of this has been measured; the impedance test will show the real figure.
 
-**What the gentler taper changed.** Version 2 narrowed to 79 cm² and was tuned to 38 Hz. The loudest level at 1 m, each version with its own program and limiter:
+**What the gentler taper changed.** Version 2 narrowed to 79 cm² and was tuned to 38 Hz. The loudest level at 1 m, each version with its own program. (Version 2 needed a limiter, this one does not.)
 
 | | 30 Hz | 35 | 40 | 45 | 50 | 60 | 80 | 100 |
 |---|---|---|---|---|---|---|---|---|
 | Version 2, mouth 79 cm², 38 Hz | 79.9 dB | 87.2 | 91.9 | 94.7 | 95.9 | 96.5 | 96.5 | 96.5 |
-| **This one, mouth 155 cm², 43 Hz** | **74.4 dB** | **83.4** | **90.2** | **94.8** | **97.0** | **98.4** | **98.1** | **98.0** |
+| **This one, mouth 155 cm², 43 Hz** | **75.0 dB** | **83.9** | **90.8** | **95.3** | **97.6** | **98.9** | **98.7** | **98.6** |
 
 More where music has most of its bass, less in the lowest half octave. The air in the mouth also moves a third slower.
 
@@ -70,29 +70,29 @@ More where music has most of its bass, less in the lowest half octave. The air i
 - **Blue, solid, and orange, dotted:** this project with the same filling, worked out the two ways used in all charts.
 - **Grey, dashed:** Hornresp with an empty pipe. The spikes are what the filling is there to remove.
 
-| Filling | Difference in sound level, 30–250 Hz, on average (largest) | Largest cone travel with program 1 and limiter: Hornresp | this project |
+| Filling | Difference in sound level, 30–250 Hz, on average (largest) | Largest cone travel with program 1 at full power: Hornresp | this project |
 |---|---|---|---|
-| none | 0.2 dB (0.3 dB), up to 120 Hz | 5.4 mm | 5.4 mm |
-| half as planned | blue 0.9 dB (3.1 dB), orange 0.4 dB (1.3 dB) | 4.3 mm | 4.2–4.3 mm |
-| **as planned** | **blue 0.8 dB (2.3 dB), orange 0.4 dB (0.8 dB)** | **4.4 mm** | **4.1–4.3 mm** |
-| twice as planned | blue 0.7 dB (1.6 dB), orange 0.3 dB (0.6 dB) | 4.9 mm | 4.6–4.8 mm |
+| none | 0.2 dB (0.3 dB), up to 120 Hz | 5.8 mm | 5.8 mm |
+| half as planned | blue 0.9 dB (3.1 dB), orange 0.4 dB (1.3 dB) | 4.6 mm | 4.5–4.6 mm |
+| **as planned** | **blue 0.8 dB (2.3 dB), orange 0.4 dB (0.8 dB)** | **4.7 mm** | **4.4–4.6 mm** |
+| twice as planned | blue 0.7 dB (1.6 dB), orange 0.3 dB (0.6 dB) | 5.2 mm | 5.0–5.1 mm |
 
-**Where the filling moves the cone more, and where less** (Hornresp, program 1 with limiter, mm):
+**Where the filling moves the cone more, and where less** (Hornresp, program 1 at full power, mm):
 
 | Filling | 30 Hz | 36 Hz | 43 Hz, the tuning | 50 Hz | 60 Hz |
 |---|---|---|---|---|---|
-| none | 4.0 | 5.4 | 0.7 | 4.0 | 4.1 |
-| half as planned | 2.9 | 3.3 | 3.3 | 4.2 | 4.0 |
-| **as planned** | 2.5 | 3.5 | 4.2 | 4.4 | 4.0 |
-| twice as planned | 2.4 | 3.8 | 4.9 | 4.6 | 4.0 |
+| none | 4.3 | 5.8 | 0.7 | 4.3 | 4.4 |
+| half as planned | 3.1 | 3.6 | 3.6 | 4.5 | 4.3 |
+| **as planned** | 2.7 | 3.7 | 4.5 | 4.7 | 4.3 |
+| twice as planned | 2.6 | 4.1 | 5.2 | 5.0 | 4.3 |
 
 At the tuning an empty pipe holds the cone almost still; the more filling, the weaker that grip. Below the tuning it is the other way round: the empty pipe lets the cone swing, and any filling calms it. From about 55 Hz up the filling makes no difference. The planned amount is the compromise between the two.
 
-Hornresp comes out close to the orange line. Where blue and orange part, below 50 Hz and at 220–300 Hz, the orange one is therefore the better guess. With the filling as planned the cone stays inside its 4.5 mm in all three. The empty pipe is tuned to about 43 Hz in both programs.
+Hornresp comes out close to the orange line. Where blue and orange part, below 50 Hz and at 220–300 Hz, the orange one is therefore the better guess. With the filling as planned all three put the cone close to SICA's 4.5 mm at full power. The empty pipe is tuned to about 43 Hz in both programs.
 
-**[os-lem](https://github.com/vladimir42000/os-lem)**, an independent open-source simulator, gives 43.6 Hz for the empty line, this one 43.7 Hz; the other peaks and dips of the ohms up to 400 Hz agree within 2 %. It knows only a fixed loss, not a fibre filling, so for the filled line its solver was given the two formulas used here, section by section. Level then agrees within about 0.5 dB, cone travel within 0.04 mm (4.15 and 4.36 mm there, 4.12 and 4.32 mm here).
+**[os-lem](https://github.com/vladimir42000/os-lem)**, an independent open-source simulator, gives 43.6 Hz for the empty line, this one 43.7 Hz; the other peaks and dips of the ohms up to 400 Hz agree within 2 %. It knows only a fixed loss, not a fibre filling, so for the filled line its solver was given the two formulas used here, section by section. Level then agrees within about 0.5 dB, cone travel within 0.05 mm (4.43 and 4.67 mm there, 4.40 and 4.62 mm here).
 
-All these comparisons use the coil as a plain 0.44 mH, which is what both programs were given. With SICA's measured coil the cone travel is the 4.0–4.2 mm given [below](#what-to-expect).
+All these comparisons use the coil as a plain 0.44 mH, which is what both programs were given. With SICA's measured coil the cone travels a little less, the 4.3–4.5 mm given [below](#what-to-expect).
 
 **What this proves and what it does not.** The pipe's arithmetic is right, and the treatment of the filling is in line with the usual program. It does not prove that the planned amount of filling has the planned resistance: that number was the same in all three. Only the [impedance measurement](first-test.md) shows it. The waveguide, the tweeter and the crossover are in neither check.
 
@@ -106,7 +106,7 @@ The rockwool sits in the middle of the bulb and the air goes round it. The free 
 | For comparison: cage packed up to its rim | about 2 300 Pa·s/m³ | about 4.2 mm |
 | For comparison: cage and the space round the magnet packed full | about 12 500 Pa·s/m³ | about 3.9 mm |
 
-(Travel by the first of the two filling models; the second gives 4.5 mm as designed.) So the wool does not brake the cone. What keeps the travel near its limit is the line, and the woofer limiter takes care of the rest.
+(Travel by the first of the two filling models; the second gives 4.5 mm as designed.) So the wool does not brake the cone. What keeps the travel in bounds is the line around its tuning, the 35 Hz high-pass below it, and the amplifier's own power ([no limiter needed](electronics.md#level-no-limiter-needed)).
 
 *An earlier version of this page assumed 29 000 Pa·s/m³ and drew the wrong conclusion from it.*
 
@@ -146,8 +146,8 @@ With the planned filling, program 1, and a seat 10–20° beside the axis:
 | Bass without any program | 9–12 dB below the midrange from 50 to 200 Hz |
 | 200 Hz to 5 kHz | within about ± 2 dB |
 | Treble, 5–16 kHz | within about −2 and +3 dB; the teeth are the tweeter's own |
-| Loudest clean level | about 97 dB at 1 m from 50 Hz up, 95 dB at 45 Hz, 90 dB at 40 Hz, with the woofer limited to 14.5 V |
-| Cone travel | 4.0–4.2 mm near 55 Hz with the limiter; 4.3–4.5 mm at 15.5 V without it |
+| Loudest clean level | about 97 dB at 1 m from 50 Hz up, 95 dB at 45 Hz, 91 dB at 40 Hz, at the amplifier's full 15.5 V |
+| Cone travel | 4.3–4.5 mm near 55 Hz at full power; SICA's marks are 4.5 mm (10 % distortion) and 8 mm |
 | Air speed in the mouth | 2.2–2.4 m/s; noise starts near 10 m/s |
 | Delay of the bass | 24–27 ms at 35–45 Hz, 22 ms at 50 Hz, 14 ms at 60 Hz, 4 ms at 100 Hz |
 | Woofer impedance | lowest 6.1 Ω near 310 Hz; dip at 43–46 Hz between a low hump near 30 Hz and a tall peak near 68 Hz |
@@ -173,7 +173,7 @@ Where the 5 dB go:
 
 Also worth knowing: SICA's "1 W" means 2.83 V, which is 1 W into 8 Ω. The coil has 5.1 Ω, so it really draws about 1.6 W. At exactly 1 W the woofer gives 89 dB.
 
-**The loudest level** follows from this: 86 dB, plus 14 dB for the limiter's 14.5 V, less 2.4 dB of headroom for the bass boost, makes about 97 dB. SICA's 120 W would be about 6.5 dB more. The amplifier board does not have them, and below 60 Hz the cone is close to its limit already.
+**The loudest level** follows from this: 86 dB, plus 15 dB for the amplifier's 15.5 V, less 2.4 dB of headroom for the bass boost, makes about 98 dB. SICA's 120 W would be about 6 dB more. The amplifier board does not have them, and below 60 Hz the cone is close to its limit already.
 
 ## The waveguide
 

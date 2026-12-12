@@ -107,11 +107,10 @@
     },
     "flattest_low_shelf_db": -1.5,
     "bass_50_150_above_600_1200_db": 2.5,
-    "cone_travel_at_15_5_v_without_limiter_mm": 5.83,
+    "cone_travel_at_15_5_v_mm": 5.83,
     "at_hz": 36.0,
-    "woofer_limiter_v_for_4_5_mm": 12.0,
-    "loudest_45_300_db_1m_with_limiter": 84.5,
-    "mouth_air_speed_full_output_m_s": 5.0
+    "loudest_45_300_db_1m": 86.8,
+    "mouth_air_speed_full_output_m_s": 6.5
    }
   },
   "rigid_30_percent": {
@@ -218,10 +217,9 @@
     },
     "flattest_low_shelf_db": -0.5,
     "bass_50_150_above_600_1200_db": 1.6,
-    "cone_travel_at_15_5_v_without_limiter_mm": 4.39,
+    "cone_travel_at_15_5_v_mm": 4.39,
     "at_hz": 35.4,
-    "woofer_limiter_v_for_4_5_mm": 15.5,
-    "loudest_45_300_db_1m_with_limiter": 91.0,
+    "loudest_45_300_db_1m": 91.0,
     "mouth_air_speed_full_output_m_s": 4.5
    }
   },
@@ -317,10 +315,9 @@
     },
     "flattest_low_shelf_db": -0.5,
     "bass_50_150_above_600_1200_db": 1.2,
-    "cone_travel_at_15_5_v_without_limiter_mm": 4.32,
+    "cone_travel_at_15_5_v_mm": 4.32,
     "at_hz": 56.8,
-    "woofer_limiter_v_for_4_5_mm": 15.5,
-    "loudest_45_300_db_1m_with_limiter": 94.2,
+    "loudest_45_300_db_1m": 94.2,
     "mouth_air_speed_full_output_m_s": 3.7
    }
   },
@@ -396,10 +393,9 @@
     },
     "flattest_low_shelf_db": 0.0,
     "bass_50_150_above_600_1200_db": 0.4,
-    "cone_travel_at_15_5_v_without_limiter_mm": 4.27,
+    "cone_travel_at_15_5_v_mm": 4.27,
     "at_hz": 57.0,
-    "woofer_limiter_v_for_4_5_mm": 15.5,
-    "loudest_45_300_db_1m_with_limiter": 95.4,
+    "loudest_45_300_db_1m": 95.4,
     "mouth_air_speed_full_output_m_s": 2.6
    }
   },
@@ -455,11 +451,10 @@
     },
     "flattest_low_shelf_db": 0.0,
     "bass_50_150_above_600_1200_db": -0.5,
-    "cone_travel_at_15_5_v_without_limiter_mm": 4.79,
+    "cone_travel_at_15_5_v_mm": 4.79,
     "at_hz": 43.7,
-    "woofer_limiter_v_for_4_5_mm": 14.6,
-    "loudest_45_300_db_1m_with_limiter": 92.2,
-    "mouth_air_speed_full_output_m_s": 1.6
+    "loudest_45_300_db_1m": 92.7,
+    "mouth_air_speed_full_output_m_s": 1.7
    }
   },
   "miki_0_percent": {
@@ -566,11 +561,10 @@
     },
     "flattest_low_shelf_db": -1.5,
     "bass_50_150_above_600_1200_db": 2.5,
-    "cone_travel_at_15_5_v_without_limiter_mm": 5.83,
+    "cone_travel_at_15_5_v_mm": 5.83,
     "at_hz": 36.0,
-    "woofer_limiter_v_for_4_5_mm": 12.0,
-    "loudest_45_300_db_1m_with_limiter": 84.5,
-    "mouth_air_speed_full_output_m_s": 5.0
+    "loudest_45_300_db_1m": 86.8,
+    "mouth_air_speed_full_output_m_s": 6.5
    }
   },
   "miki_30_percent": {
@@ -649,10 +643,9 @@
     },
     "flattest_low_shelf_db": -0.5,
     "bass_50_150_above_600_1200_db": 1.0,
-    "cone_travel_at_15_5_v_without_limiter_mm": 4.4,
+    "cone_travel_at_15_5_v_mm": 4.4,
     "at_hz": 54.6,
-    "woofer_limiter_v_for_4_5_mm": 15.5,
-    "loudest_45_300_db_1m_with_limiter": 93.4,
+    "loudest_45_300_db_1m": 93.4,
     "mouth_air_speed_full_output_m_s": 3.8
    }
   },
@@ -724,10 +717,9 @@
     },
     "flattest_low_shelf_db": 0.0,
     "bass_50_150_above_600_1200_db": 0.6,
-    "cone_travel_at_15_5_v_without_limiter_mm": 4.41,
+    "cone_travel_at_15_5_v_mm": 4.41,
     "at_hz": 54.1,
-    "woofer_limiter_v_for_4_5_mm": 15.5,
-    "loudest_45_300_db_1m_with_limiter": 94.9,
+    "loudest_45_300_db_1m": 94.9,
     "mouth_air_speed_full_output_m_s": 3.2
    }
   },
@@ -791,10 +783,9 @@
     },
     "flattest_low_shelf_db": 0.0,
     "bass_50_150_above_600_1200_db": -0.1,
-    "cone_travel_at_15_5_v_without_limiter_mm": 4.46,
+    "cone_travel_at_15_5_v_mm": 4.46,
     "at_hz": 52.4,
-    "woofer_limiter_v_for_4_5_mm": 15.5,
-    "loudest_45_300_db_1m_with_limiter": 95.8,
+    "loudest_45_300_db_1m": 95.8,
     "mouth_air_speed_full_output_m_s": 2.4
    }
   },
@@ -850,11 +841,10 @@
     },
     "flattest_low_shelf_db": 0.5,
     "bass_50_150_above_600_1200_db": -0.9,
-    "cone_travel_at_15_5_v_without_limiter_mm": 4.9,
+    "cone_travel_at_15_5_v_mm": 4.9,
     "at_hz": 44.5,
-    "woofer_limiter_v_for_4_5_mm": 14.2,
-    "loudest_45_300_db_1m_with_limiter": 92.8,
-    "mouth_air_speed_full_output_m_s": 1.5
+    "loudest_45_300_db_1m": 93.6,
+    "mouth_air_speed_full_output_m_s": 1.7
    }
   }
  },
@@ -964,17 +954,42 @@
    }
   }
  },
- "cone_travel_mm_with_limiter": {
-  "rigid_0_percent": 5.45,
-  "rigid_30_percent": 4.11,
-  "rigid_50_percent": 4.04,
-  "rigid_100_percent": 3.99,
-  "rigid_200_percent": 4.48,
-  "miki_0_percent": 5.45,
-  "miki_30_percent": 4.12,
-  "miki_50_percent": 4.13,
-  "miki_100_percent": 4.17,
-  "miki_200_percent": 4.58
+ "cone_travel_mm": {
+  "sica_xmax": 4.5,
+  "sica_xvar": 8.0,
+  "full_power_v": 15.5,
+  "program_1": {
+   "rigid_0_percent": 5.83,
+   "rigid_30_percent": 4.39,
+   "rigid_50_percent": 4.32,
+   "rigid_100_percent": 4.27,
+   "rigid_200_percent": 4.79,
+   "miki_0_percent": 5.83,
+   "miki_30_percent": 4.4,
+   "miki_50_percent": 4.41,
+   "miki_100_percent": 4.46,
+   "miki_200_percent": 4.9
+  },
+  "program_1_amplifier_clipping": {
+   "rigid_0_percent": 7.42,
+   "rigid_30_percent": 5.59,
+   "rigid_50_percent": 5.5,
+   "rigid_100_percent": 5.44,
+   "rigid_200_percent": 6.1,
+   "miki_0_percent": 7.42,
+   "miki_30_percent": 5.6,
+   "miki_50_percent": 5.61,
+   "miki_100_percent": 5.68,
+   "miki_200_percent": 6.24
+  },
+  "no_program_no_high_pass": {
+   "15": 11.9,
+   "20": 10.0,
+   "25": 8.3,
+   "30": 6.8,
+   "40": 4.4,
+   "50": 4.2
+  }
  },
  "sensitivity_2_83v_1m_db": {
   "bass_60_200_hz": {
@@ -1007,7 +1022,6 @@
   "1000": 0.7,
   "1250": 0.4
  },
- "woofer_limiter_v": 14.5,
  "empty_line_plain_inductance_hz": {
   "peaks": [
    30.7,
@@ -1251,29 +1265,29 @@
   "hf_level_note": "relative to the LF channel; both channels also get the common headroom cut"
  },
  "loudest_level_db_1m": {
-  "program_1_with_limiter_rigid": {
-   "30": 74.4,
-   "35": 83.4,
-   "40": 90.2,
-   "45": 94.8,
-   "50": 97.0,
-   "60": 98.4,
-   "80": 98.1,
-   "100": 98.0,
-   "150": 96.8,
-   "200": 96.1
-  },
-  "program_1_with_limiter_miki": {
-   "30": 75.7,
-   "35": 84.6,
-   "40": 91.2,
-   "45": 95.1,
-   "50": 96.7,
-   "60": 97.6,
-   "80": 97.9,
-   "100": 97.8,
-   "150": 95.7,
+  "program_1_rigid": {
+   "30": 75.0,
+   "35": 83.9,
+   "40": 90.8,
+   "45": 95.3,
+   "50": 97.6,
+   "60": 98.9,
+   "80": 98.7,
+   "100": 98.6,
+   "150": 97.3,
    "200": 96.6
+  },
+  "program_1_miki": {
+   "30": 76.3,
+   "35": 85.2,
+   "40": 91.8,
+   "45": 95.7,
+   "50": 97.3,
+   "60": 98.2,
+   "80": 98.4,
+   "100": 98.4,
+   "150": 96.2,
+   "200": 97.2
   },
   "limit_of_driver_and_amplifier_rigid": {
    "30": 79.3,
@@ -1348,6 +1362,28 @@
    "cone": -2.8,
    "mouth": -14.3,
    "both": -0.9
+  }
+ },
+ "tweeter_v_at_full_power": {
+  "sica_crossover_at_120_w": {
+   "3000": 10.8,
+   "5000": 14.9,
+   "10000": 21.5,
+   "20000": 30.2
+  },
+  "program_1": {
+   "3000": 2.6,
+   "5000": 4.8,
+   "10000": 6.9,
+   "20000": 9.0,
+   "least_margin_to_sica_db": 8.7
+  },
+  "program_2": {
+   "3000": 3.6,
+   "5000": 5.0,
+   "10000": 7.3,
+   "20000": 10.2,
+   "least_margin_to_sica_db": 5.8
   }
  },
  "whole_range": {

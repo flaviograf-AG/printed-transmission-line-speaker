@@ -55,7 +55,7 @@ Guides: [assembly](docs/assembly.md) · [padding](docs/padding.md) · [sealing](
 | Line | 1.50 m long, 40.1 L of air, mouth 280 × 65 mm (155 cm² between the fins) |
 | Bass (estimate) | within about 2 dB of the midrange from 48 Hz; 2–3 dB down at 45 Hz, about 7 dB down at 40 Hz, with the crossover program loaded |
 | Sensitivity (estimate) | 86 dB at 2.83 V and 1 m for the finished speaker. The bare woofer has 91 dB, as SICA says ([where the 5 dB go](docs/calculations.md#sensitivity-why-86-db-when-sica-says-91)) |
-| Loudness (estimate) | about 97 dB at 1 m from 50 Hz up, 95 dB at 45 Hz, with the [woofer limiter](docs/electronics.md#limiters) that keeps the cone inside its ±4.5 mm |
+| Loudness (estimate) | about 97 dB at 1 m from 50 Hz up, 95 dB at 45 Hz, at the amplifier's full power. The cone then just reaches its ±4.5 mm |
 | Placement | free-standing, at least 0.5 m from any wall; top of the furniture or stand at **50–65 cm** |
 
 ## 3D files
@@ -227,7 +227,7 @@ A transmission line with a leak loses bass and hisses. Full guide: **[docs/seali
 | Supply | 12–24 V DC; this design assumes 24 V |
 | Size | 135 × 92 mm, holes 125 × 82 mm: the bay is made for it |
 
-**The crossover must be programmed before the tweeter is connected.** As delivered, the board sends full bass to every output, which destroys a tweeter. The two ready-made programs, the wiring and the limiter settings are in **[docs/electronics.md](docs/electronics.md)**.
+**The crossover must be programmed before the tweeter is connected.** As delivered, the board sends full bass to every output, which destroys a tweeter. The two ready-made programs, the wiring and the level setting are in **[docs/electronics.md](docs/electronics.md)**.
 
 ### Playing from an Android phone
 
@@ -273,7 +273,7 @@ Eight charts show what the simulation expects. **All of them are estimates; noth
 - **From left to right: low notes to high notes.** 40 Hz is about the lowest string of a bass guitar, 100 Hz a deep male voice, 1 kHz the middle of speech, 10 kHz the shine of cymbals.
 - **From bottom to top: more.** In the sound charts the unit is the decibel: 1 dB is hardly audible, 3 dB is clearly audible, 10 dB sounds about twice as loud.
 - **The line at 0 dB** (charts 1, 5 and 7) is the speaker's own midrange, the average from 600 to 1200 Hz. A perfectly even speaker would be a flat line there. +2 means "2 dB louder than the midrange", −10 means "10 dB quieter".
-- **Blue, solid** is always the speaker as planned: this shape, this filling, crossover program 1, the limiter set. (Two charts differ. In chart 4 blue is the woofer and orange the tweeter. In chart 8 blue is your seat.)
+- **Blue, solid** is always the speaker as planned: this shape, this filling, crossover program 1. (Two charts differ. In chart 4 blue is the woofer and orange the tweeter. In chart 8 blue is your seat.)
 - **Orange, dotted** is the same speaker with the effect of the filling worked out by a second method. Read the gap between blue and orange as the uncertainty. The blue one treats the fibres as rigid; the orange one uses Miki's formula of 1990. [Hornresp](docs/calculations.md#checked-with-two-other-programs), the usual program for such pipes, comes out close to the orange one.
 - **Grey, dashed** is for comparison: no filters, no filling, the limit of what is possible, or an older calculation.
 - **Program 1** is this project's own set of crossover filters, the one to start with. **Program 2** copies the crossover that SICA, the driver's maker, designed for it. Both run in the amplifier board's signal processor ([values](docs/electronics.md#two-crossover-programs)).
@@ -296,17 +296,17 @@ This is the woofer and the mouth of the pipe together, up to 1500 Hz, without th
 
 ![Chart 2: cone travel](analysis/acoustic_tl_v2/a2_cone_travel.png)
 
-How many millimetres the woofer's cone swings out and in from its middle position when the amplifier plays as loud as it can. Too far means distortion, and in the end damage.
+How many millimetres the woofer's cone swings out and in from its middle position when the amplifier plays as loud as it can. Too far means distortion, and much too far means damage. SICA gives two marks: at 4.5 mm distortion reaches 10 %, at 8 mm the motor or the suspension has lost half its strength.
 
 | Line | What it is |
 |---|---|
-| **Blue, solid:** program 1, limiter set to 14.5 V | as planned |
+| **Blue, solid:** program 1 | as planned, at the amplifier's full power (15.5 V) |
 | **Orange, dotted:** filling worked out a second way | the same, other method |
-| **Yellow, dash-dot:** program 1, limiter forgotten | the amplifier's full 15.5 V |
-| **Grey, dashed:** no program, only a 35 Hz high-pass | full power on every note, with nothing but the deepest bass taken away |
-| **Thin dark dashes, level, at 4.5 mm** | SICA's limit for this cone. Everything should stay below it |
+| **Grey, dashed:** only a 35 Hz high-pass | full power on every note, with nothing but the deepest bass taken away |
+| **Yellow, dash-dot:** no filters at all | the board without its program: never play loud like this |
+| **Thin dark dashes, level** | SICA's two marks, 4.5 mm and 8 mm |
 
-**What it says:** with the limiter the cone stays at 4.0–4.2 mm, a little inside its limit. Without it the cone reaches 4.3–4.5 mm near 55 Hz: just at the limit, with nothing left for mistakes. With too much filling it would go past it **at the tuning, 43–45 Hz**, because wool there robs the pipe of its grip on the cone; with an empty pipe far past it **below the tuning, near 36 Hz**. The dip near 43 Hz, easiest to see in grey, is the pipe at work: there it holds the cone back, and the mouth makes the sound instead (chart 7). That is why the bass boost of program 1 sits exactly there.
+**What it says:** with program 1 the cone travels 4.3–4.5 mm at most, near 55 Hz, with the amplifier at full power. So the amplifier runs out just where the cone has had enough, and **no limiter is needed**. What protects the cone is the high-pass at 35 Hz: without it the deepest notes swing the cone past 8 mm (yellow). Twice the filling gives 4.8–4.9 mm **at the tuning, 43–45 Hz**, because wool there robs the pipe of its grip on the cone; an empty pipe gives 5.8 mm **below the tuning, near 36 Hz**. Both sound bad before they do harm. The dip near 43 Hz, easiest to see in grey, is the pipe at work: there it holds the cone back, and the mouth makes the sound instead (chart 7). That is why the bass boost of program 1 sits exactly there.
 
 ### Chart 3: the woofer's impedance
 
@@ -363,11 +363,11 @@ The loudest steady note one speaker can play without driving cone or amplifier t
 
 | Line | What it is |
 |---|---|
-| **Blue, solid:** program 1, limiter at 14.5 V | as planned |
+| **Blue, solid:** program 1 | as planned, at the amplifier's full power |
 | **Orange, dotted:** filling worked out a second way | the same, other method |
 | **Grey, dashed:** the most possible | each note alone, pushed until the cone reaches 4.5 mm or the amplifier 15.5 V. No filter can get more out of this driver in this pipe |
 
-**What it says:** about 97–98 dB from 50 to 120 Hz, 95 dB at 45 Hz, 90 dB at 40 Hz, 75 dB at 30 Hz. Between 45 and 60 Hz blue and grey are only about 1 dB apart: there the speaker already gives nearly all it has, so more bass boost would not make it play louder. A second speaker adds 3 to 6 dB, and sitting further away than 1 m takes away about as much or a little more. (SICA's 91 dB and 120 W look like more: [why this is less](docs/calculations.md#sensitivity-why-86-db-when-sica-says-91).)
+**What it says:** about 97–99 dB from 50 to 120 Hz, 95 dB at 45 Hz, 91 dB at 40 Hz, 75 dB at 30 Hz. Between 40 and 60 Hz blue and grey are less than 1 dB apart: there the speaker already gives nearly all it has, so more bass boost would not make it play louder. A second speaker adds 3 to 6 dB, and sitting further away than 1 m takes away about as much or a little more. (SICA's 91 dB and 120 W look like more: [why this is less](docs/calculations.md#sensitivity-why-86-db-when-sica-says-91).)
 
 ### Chart 7: who makes the bass, cone or pipe
 

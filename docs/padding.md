@@ -110,4 +110,4 @@ Measure the woofer's impedance before you close anything for good ([first test](
 ## What the rockwool does, and what it does not
 
 - It soaks up sound that would otherwise come back through the cone from the bulb. How much has not been calculated.
-- It does **not** hold the cone back at low notes: the air goes round it ([calculated](calculations.md#air-past-the-cage)). The cone's travel is kept inside its limit by the [woofer limiter](electronics.md#limiters), so set that before you play loud, and never play loud with the pipe empty.
+- It does **not** hold the cone back at low notes: the air goes round it ([calculated](calculations.md#air-past-the-cage)). The pipe, the 35 Hz high-pass and the amplifier's own power do that ([level](electronics.md#level-no-limiter-needed)). With the pipe empty the cone travels a good deal further, so fill it before you play loud.

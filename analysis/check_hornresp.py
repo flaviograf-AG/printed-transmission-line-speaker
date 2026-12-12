@@ -16,7 +16,7 @@ import json, os
 import numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 HERE = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(HERE, 'hornresp')
 C = json.load(open(os.path.join(HERE, 'acoustic_tl_v2', 'line_curves.json'), encoding='utf-8')); f = np.array(C['freq_hz']); MINE = C['mouth_at_the_cone']
-drive = 10 ** (np.array(C['program_1_db']) / 20) * C['limiter_v'] / 2.83                             # program 1 at the limiter
+drive = 10 ** (np.array(C['program_1_db']) / 20) * C['full_power_v'] / 2.83                          # program 1 at the amplifier's full power
 
 def table(name):
     return np.array([[float(v) for v in l.split('\t') if v.strip()] for l in open(os.path.join(D, name), encoding='cp1252') if l[:1].isdigit()])
@@ -26,7 +26,7 @@ def hornresp(case):
     else: cols = [(t[:, 0], t[:, 1]) for t in (table('result_%s_%s.txt' % (case, k)) for k in ('spl', 'ze', 'xd'))]
     lev, ohm, trav = [np.interp(np.log10(f), np.log10(a), b) for a, b in cols]; return lev, ohm, trav / np.sqrt(2)
 
-res = dict(what='Hornresp 60.00 against this repository, 30-250 Hz (empty pipe: 30-120 Hz, below its narrow spikes), plain 0.44 mH coil; travel: program 1 at the limiter\'s %.1f V' % C['limiter_v'], cases={})
+res = dict(what='Hornresp 60.00 against this repository, 30-250 Hz (empty pipe: 30-120 Hz, below its narrow spikes), plain 0.44 mH coil; travel: program 1 at the amplifier\'s full %.1f V' % C['full_power_v'], cases={})
 for case in ('empty', 'half', 'filled', 'double'):
     lev, ohm, trav = hornresp(case); res['cases'][case] = {}
     for model in (('rigid',) if case == 'empty' else ('rigid', 'miki')):

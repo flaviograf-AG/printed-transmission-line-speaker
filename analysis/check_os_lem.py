@@ -63,8 +63,8 @@ res = dict(what='empty line: frequencies of the impedance peaks and dips, Hz', s
 res['largest_difference_percent'] = round(max(abs(a / b - 1) * 100 for k in ('peaks', 'dips') for a, b in zip(res[k]['os_lem'], res[k]['this_repo'])), 1)
 # 2 the filled line
 C = load('analysis', 'acoustic_tl_v2', 'line_curves.json'); f = np.array(C['freq_hz']); m = (f >= 30) & (f <= 250)
-drive = 10 ** (np.array(C['program_1_db']) / 20) * C['limiter_v'] / 2.83                             # program 1 at the limiter
-res['filled_line'] = dict(what='os-lem\'s solver with the fibre formulas against this repository, 30-250 Hz; cone travel with program 1 at the limiter\'s %.1f V' % C['limiter_v'])
+drive = 10 ** (np.array(C['program_1_db']) / 20) * C['full_power_v'] / 2.83                          # program 1 at the amplifier's full power
+res['filled_line'] = dict(what='os-lem\'s solver with the fibre formulas against this repository, 30-250 Hz; cone travel with program 1 at the amplifier\'s full %.1f V' % C['full_power_v'])
 plain = os_lem.solve.uniform_segment_admittance
 for model in ('rigid', 'miki'):
     os_lem.solve.uniform_segment_admittance = fibre(model); _, z, x, lev = run(f, True); os_lem.solve.uniform_segment_admittance = plain

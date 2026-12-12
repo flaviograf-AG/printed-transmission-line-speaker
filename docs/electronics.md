@@ -39,7 +39,7 @@ Enter the values in SigmaStudio's own filter blocks. Program 1 is the starting p
 
 | Stage | Filter | Frequency | Gain | Q | What it is for |
 |---|---|---|---|---|---|
-| 1–2 | high-pass, Butterworth 24 dB/oct (two sections) | 35 Hz | – | 0.541 and 1.307 | protects the cone |
+| 1–2 | high-pass, Butterworth 24 dB/oct (two sections) | 35 Hz | – | 0.541 and 1.307 | **protects the cone: never leave it out** |
 | 3 | peaking | 43 Hz | +3 dB | 2.0 | deep bass, exactly where the line is tuned |
 | 4 | low shelf | 220 Hz | **0 dB** | 0.9 | your knob for the room: −3 to +2 dB |
 | 5 | peaking | 300 Hz | **−7 dB** | 3.0 | the line's peak near 270 Hz |
@@ -55,7 +55,6 @@ Enter the values in SigmaStudio's own filter blocks. Program 1 is the starting p
 | 3 | high shelf | 10 kHz | +5 dB | 0.7 |
 | 4 | level | – | −7.0 dB against the woofer | – |
 | 5 | delay | – | 0 to start, then by measurement | – |
-| 6 | limiter | – | about 4 V at the tweeter | – |
 
 ### Program 2 (SICA's crossover), what is different
 
@@ -119,7 +118,7 @@ The board takes SBC, AAC, aptX and aptX Low Latency. Bluetooth always compresses
 
 **With a volume knob on the board:** set the phone to 90–100 % and use the knob. If the phone turns the signal down itself, some of the 16 bits are lost on the way.
 
-- **Start with the knob at its lowest.** With the phone at 100 % the speaker can play at full power at once. Set the [limiters](#limiters) first.
+- **Start with the knob at its lowest.** With the phone at 100 % the speaker can play at full power at once. Set the [level](#level-no-limiter-needed) first.
 - The knob is a 10 kΩ potentiometer on the board's POT port.
 - **The knob needs a place in your crossover program.** On TinySine's sister board the port leads to an input of the DSP chip (ADC1), and the program does the rest ([TSA7800B manual, 6.5](https://www.tinyosshop.com/datasheet/tsa7800bdatasheet.pdf)). Expect the same here. So add a volume control that reads this input to programs 1 and 2. Without it the knob does nothing.
 - Each speaker has its own knob: set both alike, or the stereo image moves to one side.
@@ -140,12 +139,28 @@ The speaker is plastic and the bay is open, so the version with the antenna **on
 
 Connect a USB-C audio adapter (a small DAC) to the phone and run a 3.5 mm to 2 × RCA cable from it: the left plug to the left speaker's board, the right plug to the right one's. Check on the bench which RCA input your DSP program listens to. The board turns this signal into 48 kHz digital again, but does not compress it.
 
-## Limiters
+## Level: no limiter needed
 
-1. Bypass all filters, woofer connected. Play a 100 Hz sine at −20 dBFS and measure the AC voltage **between the two woofer terminals** with a true-RMS meter. Times ten is the board's full-scale voltage, *V*.
-2. Tweeter limiter: 20 · log10(4 ÷ *V*) dBFS, about 4 V at the tweeter.
-3. **Woofer limiter: 20 · log10(14.5 ÷ *V*) dBFS**, 14.5 V at the woofer. **Do not skip it.** SICA's limit for the cone is 4.5 mm. With the planned filling the cone travels 4.0–4.2 mm with this limiter, and 4.3–4.5 mm at the amplifier's full 15.5 V. With twice the filling it would be 4.8–4.9 mm at 15.5 V, at the tuning (about 45 Hz). **With an empty pipe it is too much even with the limiter (about 5.5 mm): never play loud before the filling is in.**
-4. Switch the filters back on. Only now connect the tweeter.
+**The amplifier runs out of power before driver and tweeter are in danger.** So neither program has a limiter.
+
+| At the amplifier's full clean power, 15.5 V | This speaker | What SICA allows |
+|---|---|---|
+| Cone travel, program 1 | 4.3–4.5 mm | 4.5 mm: distortion reaches 10 % (*X max*). 8 mm: motor or suspension has lost half its strength (*X var*) |
+| The same with the amplifier badly overdriven (clipping) | 5.4–5.7 mm | 8 mm, as above |
+| Woofer power | about 30 W | 120 W |
+| Voltage at the tweeter, at 5 kHz (at 10 kHz) | 5 V (7 V) | 15 V (21.5 V) from SICA's own crossover at the rated 120 W |
+
+**What protects the drivers instead:**
+
+1. **The high-pass filters.** Woofer 35 Hz, tweeter 3 kHz. Without the first one, full power at 25 Hz swings the cone past 8 mm. So never play loud before the program is loaded, and connect the tweeter last.
+2. **The level, set once:**
+   - Bypass all filters, woofer connected, tweeter **not** connected. Play a 100 Hz sine at −20 dBFS and measure the AC voltage **between the two woofer terminals** with a true-RMS meter. Times ten is the board's full-scale voltage, *V*.
+   - Is *V* above 15.5? Then add a fixed level of **20 · log10(15.5 ÷ *V*) dB** to both channels. For 20 V that is −2.2 dB. The loudest signal then just fills the amplifier and does not clip.
+   - Is *V* 15.5 or less? Nothing to do.
+   - Switch the filters back on. Only now connect the tweeter.
+3. **The filling.** With an empty pipe the cone travels 5.8 mm, with twice the filling 4.8–4.9 mm, at the tuning (about 45 Hz). Neither breaks anything, but the bass gets dirty. Play loud only when the filling is in.
+
+15.5 V belongs to a 24 V supply. If you prefer cleaner bass at full volume, take 1 or 2 dB off the level: every decibel less takes about 0.5 mm off the cone's travel.
 
 ## Why these values
 
@@ -156,5 +171,5 @@ Connect a USB-C audio adapter (a small DAC) to the phone and run a 3.5 mm to 2 �
 - **High-pass at 35 Hz, +3 dB at 43 Hz:** the boost sits exactly where the line carries the cone, so it costs little travel. It is narrow on purpose: a wider one also lifts 60 Hz, where the bass is strong anyway and the cone travels most. Below that the line no longer helps and the cone would only swing, so the high-pass starts early. More boost would lower the maximum loudness.
 - **Tweeter −7.0 dB, +5 dB above 10 kHz:** this puts the treble half way between SICA's own crossover, which is bright here, and a darker first version of this program. From 5 to 12 kHz the estimate is then centred on the midrange. It is also the easiest thing to set by taste: ± 1 dB at the tweeter's level is clearly audible.
 - **They are made for a seat 15–20° beside the axis** ([placement](placement.md#angle-turn-and-tilt)). Straight on the axis a narrow dip of about 6 dB near 2.2 kHz remains. Do not try to fill it.
-- The woofer limiter costs about 0.6 dB of the loudest bass. About 97 dB at 1 m remain from 50 Hz up, 95 dB at 45 Hz.
+- The loudest steady bass is about 97 dB at 1 m from 50 Hz up, 95 dB at 45 Hz.
 - More in [calculations](calculations.md).
