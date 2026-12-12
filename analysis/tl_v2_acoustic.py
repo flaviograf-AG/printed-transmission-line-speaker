@@ -147,17 +147,18 @@ BOXES = np.interp(np.log10(f), np.log10([40.0] + WG['woofer']['freq_hz'][:_nb]),
 BS = BOXES + WG_GAIN                                   # the same for this front, for the line model
 # ---------- the first-test DSP presets (woofer channel = LF, tweeter channel = HF); free-standing, 0.5 m or more from any wall
 # Program 1. Values fitted to the estimate at 10 to 25 degrees, with both stuffing models and both estimates of the tweeter, then
-# rounded. The waveguide lifts the woofer by 2-5 dB from 450 Hz up, on top of the front's own step, so the high shelf is deep.
+# rounded. Second voicing (2026-12-12): the bass peak sits on the line's tuning and is narrower (45 Hz, Q 1.4 before: it lifted 60 Hz as
+# well and swung the cone), the tweeter goes half way to program 2's treble (-7.5 dB and +3 dB at 9 kHz before). The waveguide lifts the woofer by 2-5 dB from 450 Hz up, on top of the front's own step, so the high shelf is deep.
 SHELF = 0.0; OVERTONE = 300.0
 LF = [('high-pass Butterworth 24 dB/oct (two sections)', 'hp', 35.0, 0.0, 0.5412), ('', 'hp', 35.0, 0.0, 1.3066),
-      ('bass peak, where the line is tuned', 'peq', 45.0, 3.0, 1.4), ('low shelf: 0 dB, for adjusting the bass to the room', 'ls', 220.0, SHELF, 0.9),
+      ('bass peak, where the line is tuned', 'peq', 43.0, 3.0, 2.0), ('low shelf: 0 dB, for adjusting the bass to the room', 'ls', 220.0, SHELF, 0.9),
       ('cut for the line\'s overtone (mouth in step with the cone near 270 Hz, and the shelf\'s own rise beside it)', 'peq', OVERTONE, -7.0, 3.0),
       ('high shelf: the front, the waveguide and SICA\'s tilt together', 'hs', 410.0, -9.0, 1.2),
       ('lift for the trough that the shelf, the rim and the low-pass leave at 1.3-2.5 kHz', 'peq', 2800.0, 5.0, 0.7),
       ('low-pass Linkwitz-Riley 24 dB/oct (two sections)', 'lp', 3000.0, 0.0, 0.7071), ('', 'lp', 3000.0, 0.0, 0.7071)]
 HF = [('high-pass Linkwitz-Riley 24 dB/oct (two sections)', 'hp', 3000.0, 0.0, 0.7071), ('', 'hp', 3000.0, 0.0, 0.7071),
-      ('top lift (SICA\'s tweeter falls 5-6 dB from 4 to 10 kHz on its axis)', 'hs', 9000.0, 3.0, 0.7)]
-HF_LEVEL = -7.5
+      ('top lift (SICA\'s tweeter falls 5-6 dB from 4 to 10 kHz on its axis)', 'hs', 10000.0, 5.0, 0.7)]
+HF_LEVEL = -7.0
 # Program 2 is SICA's network in DSP form. SICA made it for a plain box, so it needs the waveguide's share taken off as well.
 P2_FRONT = [('high shelf: what this front and the waveguide add', 'hs', 410.0, -5.0, 1.2)]
 P2_TWEETER_CUT = 1.0
@@ -278,7 +279,14 @@ def g_per_l(sigma, denier): d = 10.13e-6 * np.sqrt(denier); return np.sqrt(sigma
 summary['stuffing'] = dict(cage_resistance_pa_s_m3=R_CAGE, cage='rockwool on the cage hooks, air passes at its sides (analysis/padding/airflow.json)',
                            light_fill=FILL,
                            light_fill_g_per_l={'%d denier' % dn: {str(int(s_)): round(float(g_per_l(s_, dn)), 1) for s_ in (500, 1000, 4000)} for dn in (4, 6, 7, 15)})
-V_LIM = np.floor(2 * min(summary['cases'][k]['preset']['woofer_limiter_v_for_4_5_mm'] for k in ('rigid_100_percent', 'miki_100_percent'))) / 2      # rounded down
+# 5 % below the voltage that keeps the cone inside Xmax with the planned filling, rounded down: room for too much filling and for the driver's tolerance
+V_LIM = np.floor(2 * 0.95 * min(summary['cases'][k]['preset']['woofer_limiter_v_for_4_5_mm'] for k in ('rigid_100_percent', 'miki_100_percent'))) / 2
+summary['cone_travel_mm_with_limiter'] = {k: round(v['preset']['cone_travel_at_15_5_v_without_limiter_mm'] * V_LIM / V_MAX, 2) for k, v in summary['cases'].items()}
+# where SICA's 91 dB go: levels at 2.83 V, 1 m, averaged over the band (docs/calculations.md)
+_m = lambda y, a, b: round(float(np.mean(band(y, a, b))), 1); _raw = whole(simulate(**kw))
+summary['sensitivity_2_83v_1m_db'] = {n: dict(sica_woofer_curve=_m(W_PUB, a, b), this_speaker_no_filters=_m(_raw, a, b), program_1_filters=_m(GAIN, a, b), this_speaker_program_1=_m(_raw + GAIN, a, b),
+                                             sica_crossover_in_sica_box=_m(np.interp(np.log10(f), np.log10(SICA['sys_sum'][0]), SICA['sys_sum'][1]), a, b))
+                                      for n, a, b in (('bass_60_200_hz', 60, 200), ('midrange_600_1200_hz', 600, 1200))}
 summary['sica_curve_minus_driver_data_db'] = {q: round(at(DEV, q), 1) for q in (60, 80, 100, 160, 200, 250, 300, 400, 500, 600, 800, 1000, 1250)}
 summary['woofer_limiter_v'] = V_LIM
 # for check_os_lem.py, which knows only a plain inductance: the empty line once more with SICA's 0.44 mH
@@ -388,6 +396,7 @@ label(ax, 34, at(rel(_r['cone']), 34) - 2.5, 'cone', C4); label(ax, 75, at(rel(_
 ax.set_xlabel('frequency (Hz)'); ax.set_ylabel('level against the midrange, 600-1200 Hz (dB)')
 ax.set_title('7  Who makes the bass: the cone and the mouth of the pipe (program 1)', loc='left', fontsize=11, color=INK)
 ax.legend(loc='lower right', frameon=False, fontsize=9); fig.tight_layout(); fig.savefig(os.path.join(OUT, 'a7_cone_and_mouth.png'), dpi=110); plt.close(fig)
+print('sensitivity:', summary['sensitivity_2_83v_1m_db']); print('travel with limiter:', V_LIM, summary['cone_travel_mm_with_limiter'])
 print('cone and mouth:', summary['cone_and_mouth_program_1_db']); print('loudest:', summary['loudest_level_db_1m'])
 print('mouth against cone, degrees:', {q: round(at(_r['ph_rel'], q)) for q in (35, 40, 45, 50, 60, 80, 100, 120, 150, 200, 250, 270, 300)})
 

@@ -57,7 +57,7 @@ A plain straight pipe closed at one end and 1.5 m long would sit higher: 343 ÷ 
 | | 30 Hz | 35 | 40 | 45 | 50 | 60 | 80 | 100 |
 |---|---|---|---|---|---|---|---|---|
 | Version 2, mouth 79 cm², 38 Hz | 79.9 dB | 87.2 | 91.9 | 94.7 | 95.9 | 96.5 | 96.5 | 96.5 |
-| **This one, mouth 155 cm², 43 Hz** | **74.5 dB** | **83.4** | **89.9** | **94.6** | **97.4** | **98.9** | **98.3** | **98.0** |
+| **This one, mouth 155 cm², 43 Hz** | **74.4 dB** | **83.4** | **90.2** | **94.8** | **97.0** | **98.4** | **98.1** | **98.0** |
 
 More where music has most of its bass, less in the lowest half octave. The air in the mouth also moves a third slower.
 
@@ -67,13 +67,13 @@ The rockwool sits in the middle of the bulb and the air goes round it. The free 
 
 | Arrangement | Added resistance at 50 Hz | Cone travel at 15.5 V |
 |---|---|---|
-| **As designed: wool on the hooks, sides open** | **118 Pa·s/m³, very little** | **4.5 mm** |
-| For comparison: cage packed up to its rim | about 2 300 Pa·s/m³ | about 4.5 mm |
-| For comparison: cage and the space round the magnet packed full | about 12 500 Pa·s/m³ | about 4.1 mm |
+| **As designed: wool on the hooks, sides open** | **118 Pa·s/m³, very little** | **4.3 mm** |
+| For comparison: cage packed up to its rim | about 2 300 Pa·s/m³ | about 4.2 mm |
+| For comparison: cage and the space round the magnet packed full | about 12 500 Pa·s/m³ | about 3.9 mm |
 
-(Travel by the first of the two filling models; the second gives 4.7 mm as designed.) So the wool does not brake the cone. What keeps the travel near its limit is the line, and the woofer limiter takes care of the rest.
+(Travel by the first of the two filling models; the second gives 4.5 mm as designed.) So the wool does not brake the cone. What keeps the travel near its limit is the line, and the woofer limiter takes care of the rest.
 
-*An earlier version of this page assumed 29 000 Pa·s/m³ and gave 4.4–4.5 mm. That was wrong.*
+*An earlier version of this page assumed 29 000 Pa·s/m³ and drew the wrong conclusion from it.*
 
 **Where filling helps in the bass.** A test amount of filling was moved along the empty line. Between 0.32 and 0.65 m (the rear cap and the start of run 3) it takes about 12 dB off the mouth's output between 150 and 250 Hz, where it works against the cone, and 7 dB at 40 Hz. Between 0.95 and 1.2 m it costs 9 dB at 40 Hz and takes off only 2 dB higher up. That is why the lower half stays empty.
 
@@ -91,13 +91,13 @@ The line has an overtone near 270 Hz. There the mouth plays in step with the con
 | filling spread evenly, no 300 Hz filter | +6.4 to +7.3 dB | −0.4 to −2.2 dB |
 | dense start, no filter | +5.8 to +6.1 dB | −0.1 to −0.8 dB |
 | filling spread evenly, with filter | +1.5 to +1.9 dB | −2.0 to −3.6 dB |
-| **as designed: dense start and filter** | **+0.5 to +1.5 dB** | **−1.8 to −2.2 dB** |
+| **as designed: dense start and filter** | **+0.4 to +1.5 dB** | **−1.8 to −2.2 dB** |
 
 The two figures are the two models of the filling. The filter does most of the work on the peak; the dense start takes off about 1 dB and keeps the dip near 400 Hz shallow. A filter mends a dip badly, because cone and mouth cancel each other there.
 
 ## The trough at 1.3–2.5 kHz
 
-It has three causes: SICA's woofer itself is 1–2 dB weaker around 1.5 kHz, the crossover's low-pass already takes some level away, and the waveguide's rim cancels part of the sound near 2.2 kHz. The wide +5 dB filter at 2.8 kHz fills it as far as it can be filled. At 15° beside the axis the estimate then stays between −2.4 and +2.0 dB from 45 Hz to 5 kHz, at 20° between −2.4 and +1.9 dB. On the axis the rim's cancellation remains: more level there would only make a louder echo.
+It has three causes: SICA's woofer itself is 1–2 dB weaker around 1.5 kHz, the crossover's low-pass already takes some level away, and the waveguide's rim cancels part of the sound near 2.2 kHz. The wide +5 dB filter at 2.8 kHz fills it as far as it can be filled. At 15° beside the axis the estimate then stays between −2.5 and +2.3 dB from 45 Hz to 5 kHz, at 20° between −2.5 and +2.2 dB. On the axis the rim's cancellation remains: more level there would only make a louder echo.
 
 ## What to expect
 
@@ -105,18 +105,40 @@ With the planned filling, program 1, and a seat 10–20° beside the axis:
 
 | | Estimate |
 |---|---|
-| Woofer sensitivity, midrange | 91 dB at 2.83 V, 1 m |
-| Whole speaker after the crossover | about 85–86 dB at 2.83 V, 1 m |
-| Bass with program 1, free-standing | within about 2 dB of the midrange from 48 to 200 Hz; −2 to −3 dB at 45 Hz; −6 to −7 dB at 40 Hz; −13 to −14 dB at 35 Hz; −22 dB at 30 Hz |
+| Bare woofer, sensitivity | 91 dB at 2.83 V, 1 m, the same as SICA's figure |
+| Whole speaker with program 1 | about 86 dB at 2.83 V, 1 m ([why](#sensitivity-why-86-db-when-sica-says-91)) |
+| Bass with program 1, free-standing | within about 2 dB of the midrange from 48 to 200 Hz; −2 to −3 dB at 45 Hz; −6 to −7 dB at 40 Hz; −13 to −14 dB at 35 Hz; −22 to −23 dB at 30 Hz |
 | Bass without any program | 9–12 dB below the midrange from 50 to 200 Hz |
 | 200 Hz to 5 kHz | within about ± 2 dB |
-| Treble, 5–12 kHz | within about ± 2.5 dB; about −3 dB at 15 kHz |
+| Treble, 5–16 kHz | within about −2 and +3 dB; the teeth are the tweeter's own |
 | Loudest clean level | about 97 dB at 1 m from 50 Hz up, 95 dB at 45 Hz, 90 dB at 40 Hz, with the woofer limited to 14.5 V |
-| Cone travel | 4.2–4.4 mm near 55 Hz with the limiter; 4.5–4.7 mm at 15.5 V without it, too much |
-| Air speed in the mouth | 2.3–2.5 m/s; noise starts near 10 m/s |
-| Delay of the bass | 24–25 ms at 35–40 Hz, 23 ms at 50 Hz, 14 ms at 60 Hz, 4 ms at 100 Hz |
+| Cone travel | 4.0–4.2 mm near 55 Hz with the limiter; 4.3–4.5 mm at 15.5 V without it |
+| Air speed in the mouth | 2.2–2.4 m/s; noise starts near 10 m/s |
+| Delay of the bass | 24–27 ms at 35–45 Hz, 22 ms at 50 Hz, 14 ms at 60 Hz, 4 ms at 100 Hz |
 | Woofer impedance | lowest 6.1 Ω near 310 Hz; dip at 43–46 Hz between a low hump near 30 Hz and a tall peak near 68 Hz |
 | Crossover, equally loud | near 2.8 kHz (program 2: 2.1 kHz) |
+
+## Sensitivity: why 86 dB when SICA says 91
+
+**The bare woofer is the same in both: 91 dB.** SICA calculates its figure from the driver's data (footnote 3 on the data sheet), and so does this page. The 86 dB are the finished speaker, after the crossover. SICA's own crossover in SICA's own box costs about the same: the curve they measured sits at 86–87 dB.
+
+| At 2.83 V and 1 m | Bass, 60–200 Hz | Midrange, 600–1200 Hz |
+|---|---|---|
+| SICA's woofer in SICA's test box, no crossover (measured by SICA) | 87.3 dB | 92.1 dB |
+| This speaker, no filters | 85.3 dB | 95.0 dB |
+| What program 1 adds or takes away | +0.5 dB | −9.3 dB |
+| **This speaker with program 1** | **85.8 dB** | **85.7 dB** |
+| SICA's crossover in SICA's test box (measured by SICA) | 87.0 dB | 86.5 dB |
+
+Where the 5 dB go:
+
+1. **A box is not a wall.** The 91 dB hold for a driver in an endless wall. Around a free-standing box the low notes also run off to the back, and 4 to 5 dB of bass are lost in front. SICA's own curve shows the same: 87 dB in the bass.
+2. **The front lifts the midrange,** and the waveguide lifts it further, to 95 dB.
+3. **The two must be made equal.** The bass cannot be raised by 10 dB, because the cone would leave its limit. So the filters turn the midrange down to the bass.
+
+Also worth knowing: SICA's "1 W" means 2.83 V, which is 1 W into 8 Ω. The coil has 5.1 Ω, so it really draws about 1.6 W. At exactly 1 W the woofer gives 89 dB.
+
+**The loudest level** follows from this: 86 dB, plus 14 dB for the limiter's 14.5 V, less 2.4 dB of headroom for the bass boost, makes about 97 dB. SICA's 120 W would be about 6.5 dB more. The amplifier board does not have them, and below 60 Hz the cone is close to its limit already.
 
 ## The waveguide
 

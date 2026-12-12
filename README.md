@@ -54,6 +54,7 @@ Guides: [assembly](docs/assembly.md) · [padding](docs/padding.md) · [sealing](
 | Weight | about 10 kg as sliced, with driver and filling |
 | Line | 1.50 m long, 40.1 L of air, mouth 280 × 65 mm (155 cm² between the fins) |
 | Bass (estimate) | within about 2 dB of the midrange from 48 Hz; 2–3 dB down at 45 Hz, about 7 dB down at 40 Hz, with the crossover program loaded |
+| Sensitivity (estimate) | 86 dB at 2.83 V and 1 m for the finished speaker. The bare woofer has 91 dB, as SICA says ([where the 5 dB go](docs/calculations.md#sensitivity-why-86-db-when-sica-says-91)) |
 | Loudness (estimate) | about 97 dB at 1 m from 50 Hz up, 95 dB at 45 Hz, with the [woofer limiter](docs/electronics.md#limiters) that keeps the cone inside its ±4.5 mm |
 | Placement | free-standing, at least 0.5 m from any wall; top of the furniture or stand at **50–65 cm** |
 
@@ -305,7 +306,7 @@ How many millimetres the woofer's cone swings out and in from its middle positio
 | **Grey, dashed:** no program, only a 35 Hz high-pass | full power on every note, with nothing but the deepest bass taken away |
 | **Thin dark dashes, level, at 4.5 mm** | SICA's limit for this cone. Everything should stay below it |
 
-**What it says:** with the limiter the cone stays at 4.2–4.4 mm, just inside its limit. Without it the cone reaches 4.5–4.7 mm near 55 Hz: at the limit or past it. The dip near 43 Hz, easiest to see in grey, is the pipe at work: there it holds the cone back, and the mouth makes the sound instead (chart 7). That is why the bass boost of program 1 sits there, at 45 Hz.
+**What it says:** with the limiter the cone stays at 4.0–4.2 mm, a little inside its limit. Without it the cone reaches 4.3–4.5 mm near 55 Hz: just at the limit, with nothing left for mistakes. With too much filling it would go past it, and with an empty pipe far past it. The dip near 43 Hz, easiest to see in grey, is the pipe at work: there it holds the cone back, and the mouth makes the sound instead (chart 7). That is why the bass boost of program 1 sits exactly there.
 
 ### Chart 3: the woofer's impedance
 
@@ -337,7 +338,7 @@ This is not sound. It is what the signal processor does to the music before it r
 | **Orange, dashed** | program 2, signal for the tweeter |
 | **Thin dark dots** (two lines) | SICA's own crossover made of coils and capacitors, for woofer and tweeter: the pattern for program 2 |
 
-**What it says,** from left to right along the blue line: steeply down below 35 Hz, to protect the cone; a small boost at 45 Hz, where the pipe helps; a notch at 300 Hz against the pipe's own overtone; then about 5–10 dB down, because the midrange is too loud by nature; and out above 3 kHz, where the tweeter takes over. The two lines cross near 3.3 kHz: there both drivers get the same share of the signal. Program 2 sends less to the woofer between about 800 Hz and 4 kHz and more to the tweeter.
+**What it says,** from left to right along the blue line: steeply down below 35 Hz, to protect the cone; a small boost at 43 Hz, where the pipe helps; a notch at 300 Hz against the pipe's own overtone; then about 5–10 dB down, because the midrange is too loud by nature; and out above 3 kHz, where the tweeter takes over. The two lines cross near 3.2 kHz: there both drivers get the same share of the signal. Program 2 sends less to the woofer between about 800 Hz and 4 kHz and a little more to the tweeter.
 
 ### Chart 5: the whole speaker
 
@@ -352,7 +353,7 @@ Woofer and tweeter together over the whole range of hearing, waveguide included.
 | **Green, dash-dot:** program 2, 10–20° beside the axis | the second program at the same seat |
 | **Thin dark dots:** SICA's crossover in SICA's test box | measured by SICA: the only line here that is not a simulation. It shows how even the maker's own version is |
 
-**What it says:** at your seat the blue line stays within about 2 dB of the midrange from 48 Hz to 5 kHz. The thin yellow line falls into a hole of 6 dB near 2.2 kHz: that is the echo from the waveguide's round rim, and the reason for not pointing the speakers straight at you. Program 2 is about 1 dB stronger in the bass and 2 to 3.5 dB stronger in the treble. The small teeth above 5 kHz come from SICA's own curve of the tweeter.
+**What it says:** at your seat the blue line stays within about 2 dB of the midrange from 48 Hz to 5 kHz. The thin yellow line falls into a hole of 6 dB near 2.2 kHz: that is the echo from the waveguide's round rim, and the reason for not pointing the speakers straight at you. Program 2 is about 1 dB stronger in the bass and 1 to 2 dB stronger in the treble. The small teeth above 5 kHz come from SICA's own curve of the tweeter.
 
 ### Chart 6: how loud it can play
 
@@ -366,7 +367,7 @@ The loudest steady note one speaker can play without driving cone or amplifier t
 | **Orange, dotted:** filling worked out a second way | the same, other method |
 | **Grey, dashed:** the most possible | each note alone, pushed until the cone reaches 4.5 mm or the amplifier 15.5 V. No filter can get more out of this driver in this pipe |
 
-**What it says:** about 97–99 dB from 50 to 120 Hz, 95 dB at 45 Hz, 90 dB at 40 Hz, 75 dB at 30 Hz. Between 45 and 60 Hz blue and grey are less than 1 dB apart: there the speaker already gives nearly all it has, so more bass boost would not make it play louder. A second speaker adds 3 to 6 dB, and sitting further away than 1 m takes away about as much or a little more.
+**What it says:** about 97–98 dB from 50 to 120 Hz, 95 dB at 45 Hz, 90 dB at 40 Hz, 75 dB at 30 Hz. Between 45 and 60 Hz blue and grey are only about 1 dB apart: there the speaker already gives nearly all it has, so more bass boost would not make it play louder. A second speaker adds 3 to 6 dB, and sitting further away than 1 m takes away about as much or a little more. (SICA's 91 dB and 120 W look like more: [why this is less](docs/calculations.md#sensitivity-why-86-db-when-sica-says-91).)
 
 ### Chart 7: who makes the bass, cone or pipe
 

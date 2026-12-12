@@ -40,7 +40,7 @@ Enter the values in SigmaStudio's own filter blocks. Program 1 is the starting p
 | Stage | Filter | Frequency | Gain | Q | What it is for |
 |---|---|---|---|---|---|
 | 1–2 | high-pass, Butterworth 24 dB/oct (two sections) | 35 Hz | – | 0.541 and 1.307 | protects the cone |
-| 3 | peaking | 45 Hz | +3 dB | 1.4 | deep bass, where the line is tuned |
+| 3 | peaking | 43 Hz | +3 dB | 2.0 | deep bass, exactly where the line is tuned |
 | 4 | low shelf | 220 Hz | **0 dB** | 0.9 | your knob for the room: −3 to +2 dB |
 | 5 | peaking | 300 Hz | **−7 dB** | 3.0 | the line's peak near 270 Hz |
 | 6 | high shelf | 410 Hz | −9 dB | 1.2 | the midrange, which this front and the waveguide lift |
@@ -52,8 +52,8 @@ Enter the values in SigmaStudio's own filter blocks. Program 1 is the starting p
 | Stage | Filter | Frequency | Gain | Q |
 |---|---|---|---|---|
 | 1–2 | high-pass, Linkwitz–Riley 24 dB/oct (two sections) | 3.0 kHz | – | 0.707 each |
-| 3 | high shelf | 9.0 kHz | +3 dB | 0.7 |
-| 4 | level | – | −7.5 dB against the woofer | – |
+| 3 | high shelf | 10 kHz | +5 dB | 0.7 |
+| 4 | level | – | −7.0 dB against the woofer | – |
 | 5 | delay | – | 0 to start, then by measurement | – |
 | 6 | limiter | – | about 4 V at the tweeter | – |
 
@@ -74,7 +74,7 @@ Woofer stages 1–5 are the same.
 
 The −16.7 dB level and the +16.6 dB shelf belong together: enter both or neither.
 
-**On both channels of both programs:** a common gain of **−2.6 dB**, so that the bass boost does not clip.
+**On both channels of both programs:** a common gain of **−2.4 dB**, so that the bass boost does not clip.
 
 Coefficients for 48 kHz, if you prefer to type them in, are in [`acoustic_summary.json`](../analysis/acoustic_tl_v2/acoustic_summary.json) under `dsp` and `dsp_preset_2_sica_copy` (a0 = 1; check whether your block wants a1 and a2 with the opposite sign).
 
@@ -144,7 +144,7 @@ Connect a USB-C audio adapter (a small DAC) to the phone and run a 3.5 mm to 2 �
 
 1. Bypass all filters, woofer connected. Play a 100 Hz sine at −20 dBFS and measure the AC voltage **between the two woofer terminals** with a true-RMS meter. Times ten is the board's full-scale voltage, *V*.
 2. Tweeter limiter: 20 · log10(4 ÷ *V*) dBFS, about 4 V at the tweeter.
-3. **Woofer limiter: 20 · log10(14.5 ÷ *V*) dBFS**, 14.5 V at the woofer. **Do not skip it:** at the amplifier's full 15.5 V the cone would travel up to 4.7 mm near 55 Hz, and SICA's limit is 4.5 mm. With less filling than planned it would be more.
+3. **Woofer limiter: 20 · log10(14.5 ÷ *V*) dBFS**, 14.5 V at the woofer. **Do not skip it.** SICA's limit for the cone is 4.5 mm. With the planned filling the cone travels 4.0–4.2 mm with this limiter, and 4.3–4.5 mm at the amplifier's full 15.5 V. With twice the filling it would be 4.8–4.9 mm at 15.5 V. **With an empty pipe it is too much even with the limiter (about 5.5 mm): never play loud before the filling is in.**
 4. Switch the filters back on. Only now connect the tweeter.
 
 ## Why these values
@@ -153,7 +153,8 @@ Connect a USB-C audio adapter (a small DAC) to the phone and run a 3.5 mm to 2 �
 - **−7 dB at 300 Hz:** the mouth of the line plays in step with the cone there, and the shelf below adds a little of its own. The [dense filling at the start of the rear cap](padding.md#1-where) takes off part of that peak, this filter the rest.
 - **−9 dB above 410 Hz:** without any filter the midrange is about 10 dB louder than the bass. SICA's driver, the narrow front and the waveguide each add their share.
 - **+5 dB at 2.8 kHz:** it looks like a lot, but it fills what the shelf, the low-pass and the waveguide's rim take away between 1.3 and 2.5 kHz. The woofer's own low-pass cancels most of it above 3 kHz.
-- **High-pass at 35 Hz, +3 dB at 45 Hz:** the boost sits exactly where the line carries the cone, so it costs little travel. Below that the line no longer helps and the cone would only swing, so the high-pass starts early. More boost would lower the maximum loudness.
+- **High-pass at 35 Hz, +3 dB at 43 Hz:** the boost sits exactly where the line carries the cone, so it costs little travel. It is narrow on purpose: a wider one also lifts 60 Hz, where the bass is strong anyway and the cone travels most. Below that the line no longer helps and the cone would only swing, so the high-pass starts early. More boost would lower the maximum loudness.
+- **Tweeter −7.0 dB, +5 dB above 10 kHz:** this puts the treble half way between SICA's own crossover, which is bright here, and a darker first version of this program. From 5 to 12 kHz the estimate is then centred on the midrange. It is also the easiest thing to set by taste: ± 1 dB at the tweeter's level is clearly audible.
 - **They are made for a seat 15–20° beside the axis** ([placement](placement.md#angle-turn-and-tilt)). Straight on the axis a narrow dip of about 6 dB near 2.2 kHz remains. Do not try to fill it.
 - The woofer limiter costs about 0.6 dB of the loudest bass. About 97 dB at 1 m remain from 50 Hz up, 95 dB at 45 Hz.
 - More in [calculations](calculations.md).

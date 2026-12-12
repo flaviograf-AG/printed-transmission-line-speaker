@@ -40,7 +40,7 @@ Why: the waveguide is round, so its rim sends back an echo that arrives all at o
 
 | Beside the axis | 0° | 5° | 10° | **15°** | **20°** | 25° | 30° |
 |---|---|---|---|---|---|---|---|
-| Worst dip with program 1, 45 Hz–5 kHz | −6.1 dB | −7.2 | −4.0 | **−2.4** | **−2.4** | −3.5 | −4.7 |
+| Worst dip with program 1, 45 Hz–5 kHz | −5.9 dB | −7.2 | −3.9 | **−2.5** | **−2.5** | −3.6 | −4.8 |
 
 Beyond 25° a different loss sets in: the woofer sends less and less to the side from 1.2 kHz up. The treble hardly suffers from sitting at 15–20°: by SICA's own measurement it is at most 1–2 dB weaker up to 10 kHz.
 

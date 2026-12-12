@@ -16,7 +16,7 @@ You need a calibrated USB measurement microphone, [REW](https://www.roomeqwizard
    - **250–450 Hz:** move the microphone close to the cone and then to the mouth as well, because the room disturbs this range at 1 m. If a peak is left near 270 Hz, adjust the 300 Hz filter (frequency first, then depth).
    - **1.3–3 kHz:** set the 2.8 kHz filter from the averaged curve.
    - A dip near 2.1–2.5 kHz that shows **only within about 10° of the axis** comes from the waveguide's round rim. Do not equalise it.
-   - Set the tweeter's level and its 9 kHz shelf from the averaged curve.
+   - Set the tweeter's level and its 10 kHz shelf from the averaged curve.
 5. **Delay**, measured at 15° to the side. Turn the tweeter's polarity round. Step its delay by 0.021 ms (one sample) until the notch at the crossover is deepest, near 2.8 kHz with program 1 (2.1 kHz with program 2). If delaying the woofer deepens it instead, put the delay there. Turn the polarity back.
 6. **Bass, at the listening seat.** Set the 220 Hz shelf between −3 and +2 dB by ear and by measurement. It starts at 0.
 7. **With and without the protector:** expect a small ripple above 8 kHz with it on.
