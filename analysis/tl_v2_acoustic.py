@@ -1,22 +1,22 @@
 """As-built acoustic estimate of the tl_v2 line and the first-test DSP settings (SICA 6.5 C 1.5 CP, Z004102), 1-D transfer-matrix model.
 
 Reuses analysis/tl_model.py (driver data, same model class as Hornresp) and feeds it the line as built:
-the 74 measured air cross-sections in tl_v2_report.json (audit stations), the driver magnet, the cage's
-wool as a lumped flow resistance just behind the driver, light fill in s = 0.08-0.65 m, the finned mouth.
+the 74 measured air cross-sections in tl_v2_report.json (audit stations), the driver magnet, the small resistance of
+the wool in the cage (air passes at its sides; from bulb_airflow.py), light fill where the line has wool holders (rear cap and the start of run 3; zones from padding.py), the finned mouth.
 Stuffing: rigid-frame flow-resistivity model (as before) and, as a cross-check, Miki (1990).
 ESTIMATE: bends treated as straight; fill values are assumptions until measured.
 
 Above 300 Hz the line model knows nothing of the driver, so the whole-range part uses SICA's own published curves
 (analysis/sica_z004102/curves.json, read from the data sheet's vector plots by sica_trace.py): woofer and tweeter
-without filter, both impedances, and SICA's passive crossover ZC04102 measured in SICA's box. The waveguide is in
-none of these: its effect on the woofer above about 600 Hz is left to the measurement.
-Placement (2026-12-10): free-standing, at least 0.5 m from any wall. No near-wall variant.
+without filter, both impedances, and SICA's passive crossover ZC04102 measured in SICA's box. What the waveguide and the
+printed head change against such a box comes from waveguide_bem.py and waveguide_gain.py, for both drivers.
+Placement: free-standing, at least 0.5 m from any wall, heard 10-20 degrees beside the axis (docs/placement.md).
 
 Run: python analysis/tl_v2_acoustic.py   (writes analysis/acoustic_tl_v2/: acoustic_summary.json and charts a1-a5)
 Prior art used: tl_model.py (textbook transfer matrix, the class of model Hornresp uses; Hornresp itself has no scripting),
 Miki (1990) porous-material model, Pelegrinis, Horoshenkov & Burnett (2015) Kozeny-Carman flow resistivity of polyester fibre
 (Garai & Pompoli 2005 rejected: that paper shows it does not fit), SICA ZC04102 passive crossover (preset 2 is its copy in DSP form),
-RBJ Audio-EQ-Cookbook biquads, Linkwitz-Riley crossover, baffle step at 115/W (Olson; Linkwitz), minimum phase from a
+RBJ Audio-EQ-Cookbook biquads, Linkwitz-Riley crossover, minimum phase from a
 published magnitude by the cepstrum method (what VituixCAD and REW do with traced curves; VituixCAD itself has no scripting).
 Needs numpy, matplotlib and scipy (least-squares fits of the impedance model and of the DSP copy).
 See docs/calculations.md."""
@@ -27,6 +27,13 @@ sys.path.insert(0, os.path.join(REPO, 'analysis'))
 from scipy.optimize import least_squares
 from tl_model import rho, c, DRV            # SICA Z004102 Thiele-Small values, air
 SICA = {k: (np.array(v[0]), np.array(v[1])) for k, v in json.load(open(os.path.join(REPO, 'analysis', 'sica_z004102', 'curves.json')))['curves'].items()}
+# The voice coil: SICA gives one inductance, 0.44 mH, but its measured impedance (the traced ZMA) rises sooner and more gently, as iron
+# losses make it do: 7.6 ohm at 1 kHz instead of 5.5. So Re + K (jw)^n is fitted to the measured curve; the rest of the driver is SICA's data.
+def _coil():
+    q, z = SICA['woofer_z']; m = (q > 150) & (q < 6000); s = 2j * np.pi * q[m]; motion = DRV['Bl'] ** 2 / (s * DRV['Mms'] + DRV['Rms'] + 1 / (s * DRV['Cms']))
+    return least_squares(lambda p: np.log(np.abs(DRV['Re'] + p[0] * (s / 6283) ** p[1] + motion) / z[m]), [3.0, 0.6]).x
+COIL_K, COIL_N = _coil()
+def coil(w): return DRV['Re'] + COIL_K * (1j * w / 6283) ** COIL_N
 REP = json.load(open(os.path.join(REPO, 'tl_v2_report.json')))
 ST = REP['audit']['stations']
 L_LINE = REP['audit']['line_length_mm'] / 1000.0
@@ -35,8 +42,12 @@ w = 2 * np.pi * f
 V_MAX = 15.5                                 # V rms: about 30 W into 8 ohm, TPA3116D2 at a 24 V supply
 XMAX = 4.5e-3
 MAG = (0.039, 0.073, np.pi * 0.051 ** 2)      # magnet Ø102 x 34 mm, 45.5-79.5 mm behind the driver's front = s 39-73 mm
-S_DENSE = 0.08                               # the cage's wool: lumped resistance where the air leaves the driver's back
-S_FILL_END = 0.65                            # light fill ends at the run-3 wool holders (s = 650 mm)
+S_DENSE = 0.08                               # where the cage's wool acts: just behind the driver
+FLOW = json.load(open(os.path.join(REPO, 'analysis', 'padding', 'airflow.json')))
+R_CAGE = float(next(v for k, v in FLOW['added_impedance'].items() if k.startswith('chosen'))['50 Hz'][0])
+# light fill, only where the line has wool holders: (from s, to s, flow resistivity in Pa s/m2). Denser in the first third of the
+# rear cap, from its joint face to the dome's first pair of hooks (55 degrees round the bend), lighter from there to run 3's net.
+FILL = json.load(open(os.path.join(REPO, 'analysis', 'padding', 'fill.json')))['zones']
 DELTA_MOUTH = 0.09                           # extra path from the mouth (floor) to a listener on the driver axis at 1 m
 
 s_st = np.array([x['s'] for x in ST]) / 1000.0
@@ -69,22 +80,25 @@ def seg_matrix(S, l, sigma, model):
     k = w / c * g; Zc = rho * c / S * zr
     return np.cos(k * l), 1j * Zc * np.sin(k * l), 1j * np.sin(k * l) / Zc, np.cos(k * l)
 
-def simulate(R_dense=29000.0, fill=1000.0, model='rigid', fill_end=S_FILL_END, filt=1.0, V=2.83, fill_map=None):
-    """fill_map: optional function s -> sigma replacing the uniform light fill."""
+def fill_at(s, part=1.0):
+    return next((part * z['pa_s_m2'] for z in FILL if z['s_from_m'] < s <= z['s_to_m']), 0.0)
+
+def simulate(R_dense=R_CAGE, fill=1.0, model='rigid', filt=1.0, V=2.83, fill_map=None, Ze=None):
+    """fill: share of the planned flow resistivity (1 = as planned); fill_map: optional function s -> sigma instead."""
     A = np.ones_like(w, dtype=complex); B = np.zeros_like(A); C = np.zeros_like(A); D = np.ones_like(A)
     dense_done = False
     for sm, l, S in PIECES:
         if not dense_done and sm > S_DENSE:
             A, B, C, D = A, A * R_dense + B, C, C * R_dense + D       # series resistance [[1, R], [0, 1]]
             dense_done = True
-        sig = fill_map(sm) if fill_map else (fill if S_DENSE < sm <= fill_end else 0.0)
+        sig = fill_map(sm) if fill_map else fill_at(sm, fill)
         a, b, cc, d = seg_matrix(S, l, sig, model)
         A, B, C, D = A * a + B * cc, A * b + B * d, C * a + D * cc, C * b + D * d
     S_end = PIECES[-1][2]
     ka = w / c * np.sqrt(S_end / np.pi)
     Zr = rho * c / S_end * (ka ** 2 / 2 + 1j * 0.85 * ka)            # flanged piston
     Zin = (A * Zr + B) / (C * Zr + D); H = 1 / (C * Zr + D)            # U_mouth / U_cone_back
-    Ze = DRV['Re'] + 1j * w * DRV['Le']
+    Ze = coil(w) if Ze is None else Ze
     Zm = DRV['Rms'] + 1j * w * DRV['Mms'] + 1 / (1j * w * DRV['Cms']) + DRV['Sd'] ** 2 * Zin
     u = filt * DRV['Bl'] * V / Ze / (Zm + DRV['Bl'] ** 2 / Ze)
     Ud = DRV['Sd'] * u
@@ -110,11 +124,6 @@ def high_shelf(f0, gain_db, Q=0.7071):
 def peq(f0, gain_db, Q):
     Aa = 10 ** (gain_db / 40); s = s_(f0)
     return (s * s + s * Aa / Q + 1) / (s * s + s / (Aa * Q) + 1)
-def baffle_step(width_m):                    # first-order 6 dB step, -3 dB at 115/W (Olson; Linkwitz)
-    fb = 115.0 / width_m / np.sqrt(2)
-    x = 1j * f / fb
-    return (1 + x) / (2 + x)
-
 def band(y, lo, hi): m = (f >= lo) & (f <= hi); return y[m]
 def at(y, fq): return float(np.interp(fq, f, y))
 
@@ -122,20 +131,35 @@ import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(REPO, 'analysis', 'acoustic_tl_v2')
 os.makedirs(OUT, exist_ok=True)
 FS = 48000.0
-BS = 20 * np.log10(np.abs(baffle_step(0.42)))          # front about 0.42 m wide (waveguide Ø435, 417 mm wide)
+# The front, from waveguide_gain.py: what the printed head (flare, lip, bulb) adds to SICA's curves, which were measured in a plain box,
+# for woofer and tweeter with the beam SICA measured. The seat is 10-20 degrees beside the axis (docs/placement.md).
+WG = json.load(open(os.path.join(REPO, 'analysis', 'waveguide', 'gain.json')))
+LISTEN = ('10', '15', '20')
+def gain(src, ang, grid):
+    """complex; below 150 Hz it runs out to nothing"""
+    g = np.log10(np.maximum(grid, 1.0)); x = np.log10([40.0] + WG[src]['freq_hz'])
+    return 10 ** (np.interp(g, x, [0.0] + WG[src]['gain_db'][ang]) / 20) * np.exp(-1j * np.radians(np.interp(g, x, [0.0] + WG[src]['later_deg'][ang])))
+power_mean_db = lambda hs: 10 * np.log10(np.mean([np.abs(h) ** 2 for h in hs], axis=0))
+WG_GAIN = power_mean_db([gain('woofer', a, f) for a in LISTEN])
+_nb = len(WG['woofer']['box_level_db'])                # a plain box against a small source in an endless wall: -6 dB at the bottom, where the sound goes all round
+BOXES = np.interp(np.log10(f), np.log10([40.0] + WG['woofer']['freq_hz'][:_nb]), [-6.0] + WG['woofer']['box_level_db'])
+BS = BOXES + WG_GAIN                                   # the same for this front, for the line model
 # ---------- the first-test DSP presets (woofer channel = LF, tweeter channel = HF); free-standing, 0.5 m or more from any wall
-# Preset 1. The tilt (stage 5) is SICA's network, and that network already takes out the baffle step: SICA's woofer rises
-# only 3.7 dB from 100-300 Hz to 0.8-2 kHz in its test box, and that rise IS the box's step. So the low shelf adds only what
-# this line and this front still lack (+2 dB; +6 with the tilt put the bass 3-5 dB above the midrange: review of 2026-12-10).
-SHELF = 2.0
+# Program 1. Values fitted to the estimate at 10 to 25 degrees, with both stuffing models and both estimates of the tweeter, then
+# rounded. The waveguide lifts the woofer by 2-5 dB from 450 Hz up, on top of the front's own step, so the high shelf is deep.
+SHELF = 0.0
 LF = [('high-pass Butterworth 24 dB/oct (two sections)', 'hp', 30.0, 0.0, 0.5412), ('', 'hp', 30.0, 0.0, 1.3066),
-      ('bass peak', 'peq', 50.0, 3.0, 0.7), ('low shelf (what the line and the front still lack; free-standing)', 'ls', 220.0, SHELF, 0.9),
-      ('SICA-equivalent tilt (the maker\'s 1.6 mH / 4.7 uF / 3.3 ohm network; it contains the baffle-step correction)', 'hs', 550.0, -8.0, 0.55),
+      ('bass peak', 'peq', 50.0, 2.5, 0.7), ('low shelf: 0 dB, for adjusting the bass to the room', 'ls', 220.0, SHELF, 0.9),
+      ('cut for the line\'s overtone (mouth in step with the cone near 280 Hz)', 'peq', 290.0, -5.0, 3.0),
+      ('high shelf: the front, the waveguide and SICA\'s tilt together', 'hs', 400.0, -10.0, 1.0),
+      ('lift for the trough that the shelf, the rim and the low-pass leave at 1.3-2.5 kHz', 'peq', 2600.0, 6.0, 0.7),
       ('low-pass Linkwitz-Riley 24 dB/oct (two sections)', 'lp', 3000.0, 0.0, 0.7071), ('', 'lp', 3000.0, 0.0, 0.7071)]
 HF = [('high-pass Linkwitz-Riley 24 dB/oct (two sections)', 'hp', 3000.0, 0.0, 0.7071), ('', 'hp', 3000.0, 0.0, 0.7071),
-      ('top lift (the tweeter falls 5-6 dB from 4 to 10 kHz; SICA\'s network lifts it the same way)', 'hs', 9000.0, 5.0, 0.7)]
-HF_LEVEL = -6.5                                        # SICA's network: -6.2 dB at 4-6 kHz, rising to -3 at 10 kHz and -1 at 15 kHz
-OLD_SHELF, OLD_HF_LEVEL = 6.0, -5.5                    # the settings of 2026-12-08, kept only to show what the review changed
+      ('top lift (SICA\'s tweeter falls 5-6 dB from 4 to 10 kHz on its axis)', 'hs', 9000.0, 3.0, 0.7)]
+HF_LEVEL = -7.0
+# Program 2 is SICA's network in DSP form. SICA made it for a plain box, so it needs the waveguide's share taken off as well.
+P2_FRONT = [('high shelf: what this front and the waveguide add', 'hs', 380.0, -5.0, 1.0)]
+P2_TWEETER_CUT = 1.0
 def analog(sec, shelf=None):
     _, t, f0, g, q = sec
     if t == 'ls' and shelf is not None: g = shelf
@@ -171,49 +195,61 @@ def shelf_S(g, q):                                     # RBJ shelf slope S equiv
 
 summary = dict(driver='SICA 6.5 C 1.5 CP 8+8 ohm (Z004102)', amplifier_v_rms_max=V_MAX, xmax_mm=XMAX * 1e3, cases={})
 EQ = chain(LF)
-BASS = LF[:4]                                          # high-pass, bass peak, low shelf
+BASS = LF[:5]                                          # high-pass, bass peak, low shelf, cut at 290 Hz: the same in both programs
 check = float(np.max(np.abs(20 * np.log10(np.abs(digital(LF)[f < 2500])) - 20 * np.log10(np.abs(EQ[f < 2500])))))
 print('digital vs analog filters below 2.5 kHz: max difference %.2f dB' % check)
 MIDBAND = 20 * np.log10(rho * DRV['Bl'] * 2.83 * DRV['Sd'] / (2 * np.pi * DRV['Re'] * DRV['Mms']) / 20e-6)
 W_PUB = np.interp(np.log10(f), np.log10(SICA['woofer_spl'][0]), SICA['woofer_spl'][1])    # SICA's published woofer, no filter
 A_PUB = np.clip(np.log10(f / 350.0) / np.log10(600.0 / 350.0), 0, 1)
-M8 = (f >= 800) & (f <= 2000)
+def sica_box():
+    """The driver by its Thiele-Small values in SICA's test box (18 litres, vented, 55 Hz), half space, 2.83 V, dB at 1 m."""
+    s = 1j * w; Cab = 0.018 / (rho * c ** 2); Map = 1 / ((2 * np.pi * 55) ** 2 * Cab); Zb = 1 / (s * Cab + 1 / (s * Map) + 2 * np.pi * 55 * Cab / 7)
+    Ze = coil(w); Zm = s * DRV['Mms'] + DRV['Rms'] + 1 / (s * DRV['Cms']) + DRV['Sd'] ** 2 * Zb
+    U = 2.83 * DRV['Bl'] / Ze / (Zm + DRV['Bl'] ** 2 / Ze) * DRV['Sd'] * (1 - Zb / (s * Map))
+    return 20 * np.log10(np.abs(rho * s * U / (2 * np.pi)) / 20e-6)
+# SICA's measured curve minus that prediction (with the box's own step): it confirms the levels. What is left above 250 Hz is the real
+# cone and is carried over to this speaker, coming in between 120 and 250 Hz.
+DEV = W_PUB - (sica_box() + BOXES); REAL_CONE = DEV * np.clip(np.log10(f / 120.0) / np.log10(250.0 / 120.0), 0, 1)
 def whole(r):
-    """The woofer without DSP on the whole f grid: this model (line, 0.42 m front) below 350 Hz, SICA's published curve
-    above 600 Hz, cross-faded between. The model's level is set to the published level at 800-2000 Hz, where the
-    baffle step is complete on SICA's box and on this front alike. No waveguide."""
-    mod = r['spl'] + BS + (np.mean(W_PUB[M8]) - MIDBAND - np.mean(BS[M8]))
-    return (1 - A_PUB) * mod + A_PUB * W_PUB
+    """The woofer without DSP on the whole f grid, 2.83 V, 1 m: this model (line and front, absolute level) below 350 Hz; above
+    600 Hz SICA's published curve plus what the waveguide adds; cross-faded between."""
+    return (1 - A_PUB) * (r['spl'] + BS + REAL_CONE) + A_PUB * (W_PUB + WG_GAIN)
 GAIN = 20 * np.log10(np.abs(EQ)); HEAD = float(GAIN.max())
 for model in ('rigid', 'miki'):
-    for fill in (0.0, 300.0, 600.0, 1000.0, 1500.0):
-        kw = dict(R_dense=29000.0, fill=fill, model=model)
+    for fill in (0.0, 0.3, 0.5, 1.0, 2.0):
+        kw = dict(R_dense=R_CAGE, fill=fill, model=model)
         r = simulate(**kw); rv = simulate(V=V_MAX, **kw)
-        z = np.abs(r['Z']); ref = np.mean(band(r['spl'] + BS, 400, 700))
-        case = dict(model=model, fill_pa_s_m2=fill,
+        z = np.abs(r['Z']); y0 = whole(r); y0 = y0 - np.mean(band(y0, 600, 1200))
+        case = dict(model=model, share_of_planned_resistivity=fill,
                     z_peaks=[(round(float(f[i]), 1), round(float(z[i]), 1)) for i in range(1, len(f) - 1) if z[i] > z[i - 1] and z[i] > z[i + 1] and f[i] < 400],
                     z_dips=[(round(float(f[i]), 1), round(float(z[i]), 1)) for i in range(1, len(f) - 1) if z[i] < z[i - 1] and z[i] < z[i + 1] and f[i] < 1000],
                     z_max_140_170=round(float(band(z, 140, 170).max()), 1),
-                    raw_free_standing_re_midband={q: round(at(r['spl'] + BS, q) - ref, 1) for q in (30, 35, 40, 45, 50, 60, 80, 100, 150, 200, 250, 300)},
+                    no_dsp_re_600_1200_hz={q: round(at(y0, q), 1) for q in (30, 35, 40, 45, 50, 60, 80, 100, 150, 200, 250, 300)},
                     spread_60_250_db_half_space=round(float(np.ptp(band(r['spl'], 60, 250))), 1))
         raw = whole(r); y = raw + GAIN; mid = np.mean(band(y, 600, 1200))
         flat = min((float(np.std(band(raw + 20 * np.log10(np.abs(chain(LF, sh))), 60, 1500))), float(sh)) for sh in np.arange(-4, 10.01, 0.5))
-        old = raw + 20 * np.log10(np.abs(chain(LF, OLD_SHELF)))
         xf = rv['x'] * np.abs(EQ) * 10 ** (-HEAD / 20)
-        lim = np.maximum(0, 20 * np.log10(np.maximum(xf, 1e-12) / XMAX))
-        lvl = r['spl'] + BS + GAIN + 20 * np.log10(V_MAX / 2.83) - HEAD - lim
+        v_lim = V_MAX * min(1.0, XMAX / float(band(xf, 20, 300).max()))                 # woofer limiter that keeps the cone inside Xmax
+        lvl = r['spl'] + BS + GAIN + 20 * np.log10(v_lim / 2.83) - HEAD
         case['preset'] = dict(headroom_db=round(HEAD, 1),
                               response_re_600_1200_hz={q: round(float(at(y, q) - mid), 1) for q in (30, 35, 40, 45, 50, 60, 80, 100, 150, 200, 300, 500, 800, 1000, 1500)},
                               flattest_low_shelf_db=flat[1],
                               bass_50_150_above_600_1200_db=round(float(np.mean(band(y, 50, 150)) - mid), 1),
-                              same_with_the_old_plus_6_shelf_db=round(float(np.mean(band(old, 50, 150)) - np.mean(band(old, 600, 1200))), 1),
-                              cone_travel_full_output_mm=round(float(band(xf, 10, 300).max() * 1e3), 2),
+                              cone_travel_at_15_5_v_without_limiter_mm=round(float(band(xf, 10, 300).max() * 1e3), 2),
                               at_hz=round(float(f[(f >= 10) & (f <= 300)][band(xf, 10, 300).argmax()]), 1),
-                              loudest_flat_45_300_db_1m=round(float(band(lvl, 45, 300).min()), 1),
-                              mouth_air_speed_full_output_m_s=round(float(band(rv['v_mouth'] * np.abs(EQ) * 10 ** (-HEAD / 20), 15, 300).max()), 1))
-        summary['cases']['%s_fill%d' % (model, fill)] = case
-# group delay of cone + mouth (complex sum), rigid, fill 1000, preset
-kw = dict(R_dense=29000.0, fill=1000.0, model='rigid')
+                              woofer_limiter_v_for_4_5_mm=round(v_lim, 1),
+                              loudest_45_300_db_1m_with_limiter=round(float(band(lvl, 45, 300).min()), 1),
+                              mouth_air_speed_full_output_m_s=round(float(band(rv['v_mouth'] * np.abs(EQ) * 10 ** (-HEAD / 20) * v_lim / V_MAX, 15, 300).max()), 1))
+        summary['cases']['%s_%d_percent' % (model, round(100 * fill))] = case
+# group delay of cone + mouth (complex sum), rigid, filling as planned, preset
+kw = dict(R_dense=R_CAGE, fill=1.0, model='rigid')
+# the line's overtone near 280 Hz: what the dense filling does and what the filter does (docs/calculations.md)
+_even = lambda s: 1000.0 if FILL[0]['s_from_m'] < s <= FILL[-1]['s_to_m'] else 0.0
+_bare = [x for x in LF if not (x[1] == 'peq' and x[2] == 290.0)]; summary['overtone_280_hz'] = {}
+for _m in ('rigid', 'miki'):
+    for _n, _fill, _sec in (('even_fill_1000_no_filter', _even, _bare), ('planned_fill_no_filter', None, _bare), ('even_fill_1000_with_filter', _even, LF), ('planned_fill_with_filter', None, LF)):
+        _y = whole(simulate(model=_m, fill_map=_fill)) + 20 * np.log10(np.abs(chain(_sec))); _y = _y - np.mean(band(_y, 600, 1200))
+        summary['overtone_280_hz'][_m + '_' + _n] = dict(highest_230_330_hz_db=round(float(band(_y, 230, 330).max()), 1), lowest_340_470_hz_db=round(float(band(_y, 340, 470).min()), 1))
 # complex pressure of cone + mouth (simulate() returns levels only)
 def pressure(E, **kw):
     A, B, C, D = np.ones_like(w, dtype=complex), np.zeros_like(w, dtype=complex), np.zeros_like(w, dtype=complex), np.ones_like(w, dtype=complex)
@@ -221,7 +257,7 @@ def pressure(E, **kw):
     for sm, l, S in PIECES:
         if not done and sm > S_DENSE:
             A, B, C, D = A, A * kw['R_dense'] + B, C, C * kw['R_dense'] + D; done = True
-        sig = kw['fill'] if S_DENSE < sm <= S_FILL_END else 0.0
+        sig = fill_at(sm, kw['fill'])
         a, b, cc, d = seg_matrix(S, l, sig, kw['model']); A, B, C, D = A * a + B * cc, A * b + B * d, C * a + D * cc, C * b + D * d
     S_end = PIECES[-1][2]; ka = w / c * np.sqrt(S_end / np.pi); Zr = rho * c / S_end * (ka ** 2 / 2 + 1j * 0.85 * ka)
     Zin = (A * Zr + B) / (C * Zr + D); H = 1 / (C * Zr + D); Ze = DRV['Re'] + 1j * w * DRV['Le']
@@ -229,22 +265,25 @@ def pressure(E, **kw):
     u = E * DRV['Bl'] * 2.83 / Ze / (Zm + DRV['Bl'] ** 2 / Ze); Ud = DRV['Sd'] * u; pref = 1j * w * rho / (2 * np.pi)
     return pref * Ud * (1 - H * np.exp(-1j * w / c * DELTA_MOUTH) / (1 + DELTA_MOUTH))
 pc = pressure(EQ, **kw); gd = -np.gradient(np.unwrap(np.angle(pc)), w) * 1e3
-summary['group_delay_ms_rigid_fill1000_preset'] = {q: round(at(gd, q), 1) for q in (35, 40, 50, 60, 80, 100, 150, 200)}
+summary['group_delay_ms_rigid_program_1'] = {q: round(at(gd, q), 1) for q in (35, 40, 50, 60, 80, 100, 150, 200)}
 # what the woofer channel presents to the amplifier
 r = simulate(**kw); z = np.abs(r['Z'])
 summary['woofer_impedance_ohm'] = {q: round(at(z, q), 1) for q in (20, 26, 30, 39, 50, 67, 100, 200, 500, 1000, 2000, 3000)}
 summary['woofer_impedance_min'] = (round(float(f[(f > 100) & (f < 3000)][band(z, 100, 3000).argmin()]), 0), round(float(band(z, 100, 3000).min()), 2))
 summary['midband_sensitivity_2_83V_1m_half_space_db'] = round(float(MIDBAND), 1)
-# stuffing amounts
-vol = lambda a, b: sum(l * S for sm, l, S in PIECES if a < sm <= b) * 1e3
-V_CAGE = 3.1
-zones = dict(bulb_around_and_behind_cage=vol(S_DENSE, 0.3214) - V_CAGE, rear_cap=vol(0.3214, 0.6167), run3_to_holders=vol(0.6167, S_FILL_END))
+# stuffing: the amounts by zone are in analysis/padding/padding.json
 K2 = 1.736e-9                                          # Pelegrinis, Horoshenkov & Burnett (2015): sigma = K2 rho^2 / d^2
 def g_per_l(sigma, denier): d = 10.13e-6 * np.sqrt(denier); return np.sqrt(sigma * d * d / K2)
-summary['stuffing'] = dict(cage_sonorock_035_l=V_CAGE, cage_resistance_pa_s_m3=29000,
-                           zones_l={k: round(v, 2) for k, v in zones.items()},
-                           light_fill_g_per_l={'%d denier' % dn: {str(int(s_)): round(float(g_per_l(s_, dn)), 1) for s_ in (600, 1000, 1500)} for dn in (4, 6, 7, 15)},
-                           light_fill_grams_6_denier={k: round(float(v * g_per_l(1000, 6))) for k, v in zones.items()})
+summary['stuffing'] = dict(cage_resistance_pa_s_m3=R_CAGE, cage='rockwool on the cage hooks, air passes at its sides (analysis/padding/airflow.json)',
+                           light_fill=FILL,
+                           light_fill_g_per_l={'%d denier' % dn: {str(int(s_)): round(float(g_per_l(s_, dn)), 1) for s_ in (500, 1000, 4000)} for dn in (4, 6, 7, 15)})
+V_LIM = np.floor(2 * min(summary['cases'][k]['preset']['woofer_limiter_v_for_4_5_mm'] for k in ('rigid_100_percent', 'miki_100_percent'))) / 2      # rounded down
+summary['sica_curve_minus_driver_data_db'] = {q: round(at(DEV, q), 1) for q in (60, 80, 100, 160, 200, 250, 300, 400, 500, 600, 800, 1000, 1250)}
+summary['woofer_limiter_v'] = V_LIM
+# for check_os_lem.py, which knows only a plain inductance: the empty line once more with SICA's 0.44 mH
+_z = np.abs(simulate(fill=0.0, Ze=DRV['Re'] + 1j * w * DRV['Le'])['Z']); _i = range(1, len(f) - 1)
+summary['empty_line_plain_inductance_hz'] = dict(peaks=[round(float(f[i]), 1) for i in _i if _z[i] > max(_z[i - 1], _z[i + 1]) and f[i] < 420],
+                                                 dips=[round(float(f[i]), 1) for i in _i if _z[i] < min(_z[i - 1], _z[i + 1]) and f[i] < 420])
 # DSP preset table, with biquad coefficients (a0 = 1, standard sign; SigmaStudio's custom biquad may want a1, a2 negated)
 def table(secs, shelf=None):
     rows = []
@@ -259,7 +298,7 @@ summary['placement'] = 'free-standing, at least 0.5 m from any wall'
 summary['dsp'] = dict(sample_rate_hz=FS, lf=table(LF), lf_headroom_db=round(HEAD, 1), hf=table(HF), hf_level_db=HF_LEVEL,
                       hf_level_note='relative to the LF channel; both channels also get the common headroom cut')
 print(json.dumps({k: v for k, v in summary.items() if k not in ('cases', 'dsp')}, indent=1))
-for k in ('rigid_fill1000', 'miki_fill1000', 'rigid_fill0', 'rigid_fill600', 'rigid_fill1500', 'miki_fill600'):
+for k in ('rigid_100_percent', 'miki_100_percent', 'rigid_0_percent', 'rigid_50_percent', 'rigid_200_percent'):
     cs_ = summary['cases'][k]
     print(k, 'Zpk', cs_['z_peaks'][:4], 'Zdip', cs_['z_dips'][:3], 'Z140-170 max', cs_['z_max_140_170'], 'spread', cs_['spread_60_250_db_half_space'])
     print('   preset 1:', cs_['preset'])
@@ -284,15 +323,13 @@ RAW_R, RAW_M = whole(simulate(**kw)), whole(simulate(**km))            # woofer 
 fig, ax = plt.subplots(figsize=(9, 4.8))
 y0 = RAW_R - np.mean(band(RAW_R, 600, 1200))
 y1 = RAW_R + GAIN - np.mean(band(RAW_R + GAIN, 600, 1200)); y2 = RAW_M + GAIN - np.mean(band(RAW_M + GAIN, 600, 1200))
-yo = RAW_R + 20 * np.log10(np.abs(chain(LF, OLD_SHELF))); yo = yo - np.mean(band(yo, 600, 1200))
 ax.plot(f, y0, color=GREY, lw=2, ls=(0, (4, 2)), label='line as built, no DSP')
-ax.plot(f, yo, color=C4, lw=2, ls=(0, (6, 2, 1, 2)), label='settings of 8 Dec (low shelf +6 dB): bass too high')
-ax.plot(f, y1, color=C1, lw=2, label='preset 1 (low shelf +2 dB)')
+ax.plot(f, y1, color=C1, lw=2, label='program 1')
 ax.plot(f, y2, color=C2, lw=2, ls=(0, (1, 1.5)), label='same, other stuffing model (Miki)')
 axlog(ax, 20, 1500); ax.set_ylim(-24, 9); ax.axhline(0, color='#bbbbbb', lw=1)
-label(ax, 70, at(y0, 70), 'no DSP', GREY); label(ax, 105, at(yo, 105) + 1.2, '8 Dec settings', C4); label(ax, 120, at(y1, 120) - 1.6, 'preset 1', C1)
+label(ax, 70, at(y0, 70), 'no DSP', GREY); label(ax, 120, at(y1, 120) + 1.6, 'program 1', C1)
 ax.set_xlabel('frequency (Hz)'); ax.set_ylabel('level relative to 600-1200 Hz (dB)')
-ax.set_title('Woofer channel, free-standing (estimate; line model up to 350 Hz, SICA\'s curve from 600 Hz; no waveguide)', loc='left', fontsize=10, color=INK)
+ax.set_title('Woofer channel, free-standing (estimate; line model up to 350 Hz, SICA\'s curve and the waveguide from 600 Hz)', loc='left', fontsize=10, color=INK)
 ax.legend(loc='lower right', frameon=False, fontsize=9); fig.tight_layout(); fig.savefig(os.path.join(OUT, 'a1_bass_response.png'), dpi=110); plt.close(fig)
 # 2 cone travel at full output
 fig, ax = plt.subplots(figsize=(9, 4.2))
@@ -300,27 +337,28 @@ xr = simulate(V=V_MAX, **kw)['x'] * np.abs(EQ) * 10 ** (-HEAD / 20) * 1e3
 xm_ = simulate(V=V_MAX, **km)['x'] * np.abs(EQ) * 10 ** (-HEAD / 20) * 1e3
 xn = simulate(V=V_MAX, filt=hp2(30), **kw)['x'] * 1e3
 ax.plot(f, xn, color=GREY, lw=2, ls=(0, (4, 2)), label='full power, only a 30 Hz high-pass')
-ax.plot(f, xr, color=C1, lw=2, label='full power with preset 1')
-ax.plot(f, xm_, color=C2, lw=2, ls=(0, (1, 1.5)), label='same, Miki stuffing model')
-ax.axhline(4.5, color=INK2, lw=1, ls='--'); ax.text(21, 4.62, 'Xmax 4.5 mm (SICA)', color=INK2, fontsize=9)
-axlog(ax, 20, 500); ax.set_ylim(0, 6.5)
-label(ax, 120, at(xr, 120), 'preset 1', C1)
+ax.plot(f, xr, color=C4, lw=2, ls=(0, (6, 2, 1, 2)), label='program 1, NO limiter: past the limit')
+ax.plot(f, xr * V_LIM / V_MAX, color=C1, lw=2, label='program 1, woofer limited to %.1f V' % V_LIM)
+ax.plot(f, xm_ * V_LIM / V_MAX, color=C2, lw=2, ls=(0, (1, 1.5)), label='same, other stuffing model (Miki)')
+ax.axhline(4.5, color=INK2, lw=1, ls='--'); ax.text(130, 4.62, 'Xmax 4.5 mm (SICA)', color=INK2, fontsize=9)
+axlog(ax, 20, 500); ax.set_ylim(0, 8)
+label(ax, 130, at(xr, 130) * V_LIM / V_MAX - 0.15, 'with limiter', C1)
 ax.set_xlabel('frequency (Hz)'); ax.set_ylabel('cone travel, peak (mm)')
-ax.set_title('Cone travel at the loudest clean output (amplifier at 15.5 V rms on the most boosted note)', loc='left', fontsize=11, color=INK)
+ax.set_title('Cone travel at full output (15.5 V rms on the most boosted note, and with the limiter)', loc='left', fontsize=11, color=INK)
 ax.legend(loc='upper right', frameon=False, fontsize=9); fig.tight_layout(); fig.savefig(os.path.join(OUT, 'a2_cone_travel.png'), dpi=110); plt.close(fig)
 # 3 impedance: what the measurement should show, empty line vs filled
 fig, ax = plt.subplots(figsize=(9, 4.4))
-for fill, col, ls, nm in ((0.0, GREY, (0, (4, 2)), 'cage only, rest of the line empty'), (600.0, C4, (0, (6, 2, 1, 2)), 'light fill 600 Pa·s/m²'),
-                           (1000.0, C1, '-', 'light fill 1000 Pa·s/m² (target)'), (1500.0, C3, (0, (1, 1.5)), 'light fill 1500 Pa·s/m²')):
-    zz = np.abs(simulate(R_dense=29000.0, fill=fill, model='rigid')['Z'])
+for fill, col, ls, nm in ((0.0, GREY, (0, (4, 2)), 'wool in the cage only, rest of the line empty'), (0.5, C4, (0, (6, 2, 1, 2)), 'filling with half the planned resistance'),
+                           (1.0, C1, '-', 'filling as planned'), (2.0, C3, (0, (1, 1.5)), 'filling with twice the planned resistance')):
+    zz = np.abs(simulate(R_dense=R_CAGE, fill=fill, model='rigid')['Z'])
     ax.plot(f, zz, color=col, lw=2, ls=ls, label=nm)
 ax.axhline(DRV['Re'], color=INK2, lw=1, ls='--'); ax.text(21, DRV['Re'] + 0.4, 'Re 5.1 Ω', color=INK2, fontsize=9)
-axlog(ax, 15, 1000); ax.set_ylim(0, 40)
+axlog(ax, 15, 1000); ax.set_ylim(0, 85)
 label(ax, 165, 33, 'empty line: sharp peak near 155 Hz', GREY)
-z1 = np.abs(simulate(R_dense=29000.0, fill=1000.0)['Z']); label(ax, 67, at(z1, 67), 'target', C1)
+z1 = np.abs(simulate(R_dense=R_CAGE, fill=1.0)['Z']); label(ax, 68, at(z1, 68), 'as planned', C1)
 ax.set_xlabel('frequency (Hz)'); ax.set_ylabel('woofer impedance |Z| (Ω)')
 ax.set_title('Woofer impedance in the line: what a measurement should show', loc='left', fontsize=11, color=INK)
-ax.legend(loc='upper left', frameon=False, fontsize=9); fig.tight_layout(); fig.savefig(os.path.join(OUT, 'a3_impedance.png'), dpi=110); plt.close(fig)
+ax.legend(loc='upper right', frameon=False, fontsize=9); fig.tight_layout(); fig.savefig(os.path.join(OUT, 'a3_impedance.png'), dpi=110); plt.close(fig)
 
 # ---------- whole range on SICA's published curves: the crossover region, SICA's own network, the two presets
 # From here on f is a linear grid to 96 kHz (needed for the minimum-phase step); the filter functions read the global f.
@@ -372,24 +410,27 @@ copy_t = lambda p: [('SICA tweeter network, section 1 (high-pass 12 dB/oct)', 'h
 pw, ew, phw = fit(lambda p: chain(copy_w(p)), NET_W, [440, -4, .7, 4700, -4, 1.0, 5300, .35], [150, -14, .2, 1500, -12, .2, 2500, .3], [1500, 0, 1.2, 9000, 6, 1.5, 20000, 1.5], 150, 6000)
 pt, et, pht = fit(lambda p: chain(copy_t(p[:6])) * 10 ** (p[6] / 20), NET_T, [3400, 2.0, 1500, 8000, 12, .6, -12], [1500, .4, 500, 3000, 0, .2, -24], [6000, 3, 9000, 20000, 20, 1.2, 0], 1800, 16000)
 rnd = lambda p: [float('%.3g' % v) for v in p]                          # what gets typed into SigmaStudio
-COPY_W, COPY_T, COPY_T_LEVEL = copy_w(rnd(pw)), copy_t(rnd(pt[:6])), round(float(pt[6]), 1)
+COPY_W, COPY_T, COPY_T_LEVEL = P2_FRONT + copy_w(rnd(pw)), copy_t(rnd(pt[:6])), round(float(pt[6]) - P2_TWEETER_CUT, 1)
 P1 = (chain(LF), chain(HF) * 10 ** (HF_LEVEL / 20))
 P2 = (chain(BASS + COPY_W), chain(COPY_T) * 10 ** (COPY_T_LEVEL / 20))
-P_OLD = (chain(LF, OLD_SHELF), chain(HF[:2]) * 10 ** (OLD_HF_LEVEL / 20))
 # the woofer without DSP on this grid: level from whole() below 2.5 kHz and from the published curve above; phase from the published curve
-WX = 10 ** (np.where(f <= 2500, np.interp(f, f_main, RAW_R), dBx(W_pub)) / 20) * np.exp(1j * np.angle(W_pub))
+WX = 10 ** (np.where(f <= 2500, np.interp(f, f_main, RAW_R), dBx(W_pub) + np.interp(f, f_main, WG_GAIN)) / 20) * np.exp(1j * np.angle(W_pub))
+WX_DB = np.interp(f, f_main, WG_GAIN)                                   # WX holds the mean of the LISTEN angles; system() turns it to each angle
+G_ANG = {a: (gain('woofer', a, f) / 10 ** (WX_DB / 20), gain('tweeter', a, f)) for a in ('0', '5', '10', '15', '20', '25', '30')}
 QX = (40, 50, 60, 80, 100, 150, 200, 300, 500, 700, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 5000, 6000, 8000, 10000, 12000, 15000)
-def system(preset, T=None, dsp_delay=0.0):
-    """Sum of both channels in front of the speaker, relative to its own 600-1200 Hz level. dsp_delay: tweeter delay set in the DSP."""
-    Wc = WX * preset[0]; Tc = (T_pub if T is None else T) * preset[1] * CAP47 * OFF_POL * np.exp(-jwx * (OFF_D + dsp_delay)); S = dBx(Wc + Tc)
-    mid = float(np.mean(S[(f >= 600) & (f <= 1200)]))
+def system(preset, T=None, dsp_delay=0.0, angles=LISTEN):
+    """Sum of both channels in front of the speaker (power mean of the angles), relative to its own 600-1200 Hz level at the LISTEN angles.
+    dsp_delay: tweeter delay set in the DSP."""
+    Wc = WX * preset[0]; Tc = (T_pub if T is None else T) * preset[1] * CAP47 * OFF_POL * np.exp(-jwx * (OFF_D + dsp_delay))
+    S = power_mean_db([Wc * G_ANG[a][0] + Tc * G_ANG[a][1] for a in angles])
+    mid = float(np.mean(power_mean_db([Wc * G_ANG[a][0] + Tc * G_ANG[a][1] for a in LISTEN])[(f >= 600) & (f <= 1200)]))
+    a = LISTEN[0]; Wc, Tc = Wc * G_ANG[a][0], Tc * G_ANG[a][1]
     i = np.argmin(np.abs(dBx(Wc) - dBx(Tc)) + 1e3 * ((f < 1200) | (f > 5000)))
     return dict(level_600_1200_hz_db_2_83v=round(mid, 1), response_re_600_1200_hz={q: round(atx(S, q) - mid, 1) for q in QX},
-                woofer_equals_tweeter_at_hz=int(round(float(f[i]), -1)), each_below_the_sum_db=round(float(S[i] - dBx(Wc)[i]), 1),
-                phase_apart_deg=int(round(float(np.degrees(np.angle((Tc / Wc)[i])))))), S - mid
+                woofer_equals_tweeter_at_hz=int(round(float(f[i]), -1)), phase_apart_deg=int(round(float(np.degrees(np.angle((Tc / Wc)[i])))))), S - mid
 sica_mid = float(np.mean(SUM_pub[(f >= 600) & (f <= 1200)]))
 summary['whole_range'] = dict(
-    note='Estimate on SICA\'s published curves; the woofer below 350 Hz from the line model (rigid, fill 1000). The waveguide is NOT included. '
+    note='Estimate on SICA\'s published curves; the woofer below 350 Hz from the line model (rigid, filling as planned). The waveguide\'s effect on the woofer and the tweeter is included (waveguide_gain.py), heard 10-20 degrees beside the axis. '
          'Levels are relative to each system\'s own 600-1200 Hz level.',
     sica_published_woofer_rise_db=dict(level_100_300_hz=round(float(np.mean(pub_db('woofer_spl', 24, 24)[(f >= 100) & (f <= 300)])), 1),
                                        level_800_2000_hz=round(float(np.mean(pub_db('woofer_spl', 24, 24)[(f >= 800) & (f <= 2000)])), 1)),
@@ -402,9 +443,10 @@ summary['whole_range'] = dict(
         tweeter={q: round(atx(dBx(T_fil) - dBx(T_pub) - dBx(NET_T), q), 1) for q in (1500, 2000, 2500, 3000, 3500, 4000, 5000, 8000, 10000, 15000)}),
     sica_published_system_re_600_1200_hz={q: round(atx(SUM_pub, q) - sica_mid, 1) for q in QX if q >= 60},
     acoustic_offset_from_sica_sum=dict(tweeter_later_than_woofer_ms=round(OFF_D * 1e3, 3), tweeter_polarity=OFF_POL, fit_rms_db_1500_5000_hz=round(OFF_ERR, 2)),
-    settings_of_2026_12_08=system(P_OLD)[0],
     preset_1=system(P1)[0], preset_1_other_tweeter_estimate=system(P1, T=T_alt)[0],
     preset_1_tweeter_delay_minus_0_05_ms=system(P1, dsp_delay=-0.05e-3)[0], preset_1_tweeter_delay_plus_0_05_ms=system(P1, dsp_delay=0.05e-3)[0],
+    preset_1_by_angle_re_600_1200_hz={a: system(P1, angles=(a,))[0]['response_re_600_1200_hz'] for a in G_ANG},
+    worst_45_5000_hz_db={n: {a: [round(float(v), 1) for v in (lambda y: (y.min(), y.max()))(system(P, angles=(a,))[1][(f >= 45) & (f <= 5000)])] for a in G_ANG} for n, P in (('preset_1', P1), ('preset_2', P2))},
     preset_2=system(P2)[0], preset_2_other_tweeter_estimate=system(P2, T=T_alt)[0],
     tweeter_drive_db_at_1000_1500_2000_hz=dict(sica_network=[round(atx(dBx(NET_T), q), 1) for q in (1000, 1500, 2000)],
                                                preset_1=[round(atx(dBx(P1[1]), q), 1) for q in (1000, 1500, 2000)],
@@ -421,37 +463,38 @@ summary['dsp_preset_2_sica_copy'] = dict(lf=table(BASS + COPY_W), hf=table(COPY_
 f = f_x
 json.dump(summary, open(os.path.join(OUT, 'acoustic_summary.json'), 'w'), indent=1)
 wr = summary['whole_range']
-print('\nwhole range (no waveguide):')
+print('\nwhole range:')
 for k in ('sica_published_woofer_rise_db', 'acoustic_offset_from_sica_sum', 'sica_published_minus_computed_db', 'tweeter_drive_db_at_1000_1500_2000_hz'): print('  ', k, wr[k])
-for k in ('settings_of_2026_12_08', 'preset_1', 'preset_1_other_tweeter_estimate', 'preset_1_tweeter_delay_minus_0_05_ms', 'preset_1_tweeter_delay_plus_0_05_ms', 'preset_2', 'preset_2_other_tweeter_estimate'):
+for k in ('preset_1', 'preset_1_other_tweeter_estimate', 'preset_1_tweeter_delay_minus_0_05_ms', 'preset_1_tweeter_delay_plus_0_05_ms', 'preset_2', 'preset_2_other_tweeter_estimate'):
     v = wr[k]; print('  %-38s' % k, ' '.join('%5.1f' % v['response_re_600_1200_hz'][q] for q in QX), '| equal at', v['woofer_equals_tweeter_at_hz'], 'Hz,', v['phase_apart_deg'], 'deg apart')
 print('  %-38s' % 'sica published (its own box)', ' ' * 12 + ' '.join('%5.1f' % wr['sica_published_system_re_600_1200_hz'][q] for q in QX if q >= 60))
+print('worst 45-5000 Hz by angle:', wr['worst_45_5000_hz_db'])
 print('preset 2 fit:', summary['dsp_preset_2_sica_copy']['fit_to_sica_network'], 'tweeter level', COPY_T_LEVEL, '| digital vs analog:', summary['digital_vs_analog_1_to_16_khz_max_db'])
-for row in summary['dsp_preset_2_sica_copy']['lf'][4:] + summary['dsp_preset_2_sica_copy']['hf']: print('  ', row['stage'], row['type'], row['f_hz'], row['gain_db'], row['q'])
+for row in summary['dsp_preset_2_sica_copy']['lf'][5:] + summary['dsp_preset_2_sica_copy']['hf']: print('  ', row['stage'], row['type'], row['f_hz'], row['gain_db'], row['q'])
 # 4 filters: both presets against SICA's passive network (electrical)
 fig, ax = plt.subplots(figsize=(9, 4.6)); sel = (f >= 20) & (f <= 20000); seln = (f >= 100) & (f <= 20000)
-ax.plot(f[sel], dBx(P1[0])[sel], color=C1, lw=2, label='woofer channel, preset 1')
-ax.plot(f[sel], dBx(P1[1])[sel], color=C2, lw=2, label='tweeter channel, preset 1')
-ax.plot(f[sel], dBx(P2[0])[sel], color=C1, lw=1.6, ls=(0, (5, 2)), label='woofer channel, preset 2 (copy of SICA\'s network)')
-ax.plot(f[sel], dBx(P2[1])[sel], color=C2, lw=1.6, ls=(0, (5, 2)), label='tweeter channel, preset 2 (copy of SICA\'s network)')
+ax.plot(f[sel], dBx(P1[0])[sel], color=C1, lw=2, label='woofer channel, program 1')
+ax.plot(f[sel], dBx(P1[1])[sel], color=C2, lw=2, label='tweeter channel, program 1')
+ax.plot(f[sel], dBx(P2[0])[sel], color=C1, lw=1.6, ls=(0, (5, 2)), label='woofer channel, program 2 (copy of SICA\'s network)')
+ax.plot(f[sel], dBx(P2[1])[sel], color=C2, lw=1.6, ls=(0, (5, 2)), label='tweeter channel, program 2 (copy of SICA\'s network)')
 ax.plot(f[seln], dBx(NET_W)[seln], color=INK2, lw=1.2, ls=(0, (1, 1.5)), label='SICA passive network itself (schematic, published impedances)')
 ax.plot(f[seln], dBx(NET_T)[seln], color=INK2, lw=1.2, ls=(0, (1, 1.5)))
 axlog(ax, 20, 20000); ax.set_ylim(-30, 8)
 label(ax, 62, atx(dBx(P1[0]), 62), 'woofer', C1); label(ax, 11000, atx(dBx(P1[1]), 11000) - 2.0, 'tweeter', C2)
 ax.set_xlabel('frequency (Hz)'); ax.set_ylabel('filter gain (dB), before the common headroom cut')
 ax.set_title('First-test DSP filters (voltage at the drivers) and the maker\'s passive crossover', loc='left', fontsize=11, color=INK)
-ax.legend(loc='lower center', frameon=False, fontsize=8.5); fig.tight_layout(); fig.savefig(os.path.join(OUT, 'a4_dsp_filters.png'), dpi=110); plt.close(fig)
+ax.legend(loc='lower left', frameon=False, fontsize=8.5); fig.tight_layout(); fig.savefig(os.path.join(OUT, 'a4_dsp_filters.png'), dpi=110); plt.close(fig)
 # 5 the whole range: what each setting should give in front of the speaker
 fig, ax = plt.subplots(figsize=(9, 4.8)); sel = (f >= 30) & (f <= 20000)
-ax.plot(f[sel], system(P_OLD)[1][sel], color=GREY, lw=2, ls=(0, (4, 2)), label='settings of 8 Dec (superseded)')
-ax.plot(f[sel], system(P1)[1][sel], color=C1, lw=2, label='preset 1 (3 kHz filters, corrected levels)')
-ax.plot(f[sel], system(P2)[1][sel], color=C3, lw=2, ls=(0, (6, 2, 1, 2)), label='preset 2 (copy of SICA\'s network)')
+ax.plot(f[sel], system(P1, angles=('0',))[1][sel], color=C4, lw=1.4, label='program 1, exactly on the axis')
+ax.plot(f[sel], system(P1)[1][sel], color=C1, lw=2.2, label='program 1, 10-20 degrees beside the axis')
+ax.plot(f[sel], system(P2)[1][sel], color=C3, lw=2, ls=(0, (6, 2, 1, 2)), label='program 2 (SICA\'s network), 10-20 degrees')
 ax.plot(f[(f >= 60) & (f <= 19000)], (SUM_pub - sica_mid)[(f >= 60) & (f <= 19000)], color=INK2, lw=1.2, ls=(0, (1, 1.5)), label='SICA\'s own network in SICA\'s box (published)')
 axlog(ax, 30, 20000); ax.set_ylim(-12, 9); ax.axhline(0, color='#bbbbbb', lw=1)
-label(ax, 75, system(P_OLD)[1][np.searchsorted(f, 75)] + 1.3, '8 Dec settings', GREY); label(ax, 6800, system(P1)[1][np.searchsorted(f, 6800)] + 1.6, 'preset 1', C1)
-label(ax, 95, system(P2)[1][np.searchsorted(f, 95)] - 1.6, 'preset 2', C3)
+label(ax, 6800, system(P1)[1][np.searchsorted(f, 6800)] + 1.6, 'program 1', C1)
+label(ax, 95, system(P2)[1][np.searchsorted(f, 95)] - 1.6, 'program 2', C3)
 ax.set_xlabel('frequency (Hz)'); ax.set_ylabel('level relative to 600-1200 Hz (dB)')
-ax.set_title('Whole range, free-standing (estimate on SICA\'s published curves; waveguide not included)', loc='left', fontsize=11, color=INK)
+ax.set_title('Whole range, free-standing (estimate on SICA\'s published curves, with the waveguide)', loc='left', fontsize=11, color=INK)
 ax.legend(loc='lower center', frameon=False, fontsize=9); fig.tight_layout(); fig.savefig(os.path.join(OUT, 'a5_whole_range.png'), dpi=110); plt.close(fig)
 f = f_main
 print('charts written to', OUT)

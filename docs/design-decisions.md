@@ -4,12 +4,13 @@
 |---|---|
 | **Transmission line of 1.50 m**, Ø175 bore tapering to 79 cm² | The first version, 1.93 m without taper, let the cone pass its 4.5 mm limit and put a dip at 136 Hz |
 | **Bulb, round, on the driver's axis** | It gives the cage room and the cone free air. Where it would touch the pipe below, the bulb gives way, so that the pipe keeps its full bore |
-| **Cage with 5 ribs, 10 bars, 3 hoops** | It holds the rockwool in the path of *all* the air. Beside the path it would do nothing for the cone. The ribs replace five rods that crossed the air before |
+| **Cage with 5 ribs, 10 bars, 3 hoops** | It holds the rockwool in the middle of the bulb, behind the driver, and leaves the sides open for the air: about 1.5 times the area of the pipe. The ribs replace five rods that crossed the air before |
 | **Round bends, no creases** | Smooth air and a calm look |
 | **Flat lower ducts** | The body becomes low enough to print in one piece and stands on a wide base |
 | **Nine fins in the mouth** | They brace the flat floor and roof. Net open area 79 cm² |
 | **Three printed parts, one bolted joint** | Fewest parts for a 420 × 420 × 500 mm printer. The joint is where the filling must be reached. Nothing is glued for good |
-| **Head carried on gel pads, held by the rear cap** | A second rigid joint at the front would work against the first |
+| **Head carried on gel pads, held by the rear cap** | The pads keep vibration from passing between head and body and stop them buzzing. A second rigid joint at the front would also work against the first |
+| **Padding held by hooks and by thread through their holes** | It cannot sag into the line or reach the cone, and it can be taken out again |
 | **Nuts in slots** | No ledge hanging in the air while printing, and no spanner needed |
 | **Solid space behind the flare** | Printed as infill it carries the waveguide. Before, the head needed supports up to 384 mm tall; now none |
 | **Arrow-shaped guard bars in the amplifier bay** | Level bars would need supports up to 474 mm tall. At 45° they need none |

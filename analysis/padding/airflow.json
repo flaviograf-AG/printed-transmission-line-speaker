@@ -1,0 +1,66 @@
+{
+ "unit": "Pa s/m3, real and imaginary part, added to the bulb without wool",
+ "wool_pa_s_m2": 8000.0,
+ "y_wool": 2.0,
+ "geometry": {
+  "wool_front_d_mm": 149,
+  "open_ring_cm2": 364,
+  "open_ring_over_pipe": 1.51
+ },
+ "added_impedance": {
+  "chosen: wool on the cage hooks, sides open": {
+   "20 Hz": [
+    6,
+    72
+   ],
+   "50 Hz": [
+    37,
+    172
+   ],
+   "100 Hz": [
+    127,
+    301
+   ],
+   "200 Hz": [
+    331,
+    420
+   ]
+  },
+  "cage full of wool up to its rim": {
+   "20 Hz": [
+    506,
+    1275
+   ],
+   "50 Hz": [
+    1726,
+    1887
+   ],
+   "100 Hz": [
+    2751,
+    1846
+   ],
+   "200 Hz": [
+    3593,
+    1719
+   ]
+  },
+  "cage full, and a ring of wool round the magnet": {
+   "20 Hz": [
+    10724,
+    1510
+   ],
+   "50 Hz": [
+    12025,
+    2771
+   ],
+   "100 Hz": [
+    13651,
+    3342
+   ],
+   "200 Hz": [
+    15428,
+    3654
+   ]
+  }
+ }
+}

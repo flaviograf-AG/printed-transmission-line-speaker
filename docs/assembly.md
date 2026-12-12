@@ -17,18 +17,18 @@ Everything inside goes in while the rear cap is off. The cap goes on last.
    - Body: two M3 heat-set inserts into the rear posts of the amplifier bay. The top 2 mm of each post is thinner (about Ø7 mm): moderate heat, and stop if it starts to bulge.
    - Magnets into the head, if you want the protector ([below](#driver-protector-and-magnets)). They cannot be reached comfortably later.
 
-3. **Gel pads.** Four into the pockets under the body. Three into the pockets on top of it: two at the front, one at the rear. Set the **head on its three pads**. The collars at the rear line it up.
+3. **Gel pads.** Four into the pockets under the body. Three into the pockets on top of it: two at the front, one at the rear. These three keep vibration from passing between head and body and stop the two from buzzing against each other, so do not leave them out. Set the **head on its three pads**. No plastic may touch at the front. The collars at the rear line it up.
 
 4. **Cables.** Push each cable up through its own pipe under the rear cap until about 0.8 m is inside. Label both ends of both: *woofer*, *tweeter*. Stand the cap behind the speaker. Lead the inner ends into the bulb from behind, through the lowest gap between two bars of the cage, and out of the driver opening. Leave about 0.25 m of slack in the cap, so that it can be drawn back later.
 
-5. **Padding of the cage**, through the driver opening: [padding, part 4](padding.md#4-fill-the-cage-through-the-driver-opening).
+5. **Rockwool parcel into the cage**, through the driver opening: onto the ten hooks, then one thread through the holes of all ten. [Padding, part 4](padding.md#4-fix-the-parcel-in-the-cage-through-the-driver-opening).
 
 6. **Driver.**
    - Dry fit: nothing may touch the cone or block the frame's openings.
    - Woofer cable to the two larger terminals on the frame. Tweeter cable, through 15 cm of thin lead and two 2.8 mm receptacles, to the small tabs in the middle of the magnet's back. Mark plus and minus.
    - [Seal the flange](sealing.md#3-the-driver-flange). Eight M4 × 16 screws, crosswise, gently: the inserts sit in plastic.
 
-7. **Light filling and nets** in bulb, run 3 and cap: [padding, part 5](padding.md#5-light-filling-and-its-nets).
+7. **Light filling and nets** in run 3 and cap, the bulb stays empty: [padding, part 5](padding.md#5-light-filling-and-its-nets).
 
 8. **Nuts of the rear joint.**
    - In the body only, a printed film closes each of the seven bolt holes just before the nut slot, and another closes each slot's opening in the rim. Push a bolt through the first and a small screwdriver through the second. Pick out the bits.

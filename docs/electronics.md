@@ -33,43 +33,48 @@ RCA ───────►         └─ outputs 3 and 4: free
 
 Enter the values in SigmaStudio's own filter blocks. Program 1 is the starting point. Program 2 copies SICA's own passive crossover and is the control for the first measurement.
 
+> These values come from a calculation, not from a measurement. Two places in particular must be checked with a microphone before you trust them: 250–450 Hz and 1.3–3 kHz ([first test](first-test.md)).
+
 ### Program 1, woofer
 
-| Stage | Filter | Frequency | Gain | Q |
-|---|---|---|---|---|
-| 1–2 | high-pass, Butterworth 24 dB/oct (two sections) | 30 Hz | – | 0.541 and 1.307 |
-| 3 | peaking | 50 Hz | +3 dB | 0.7 |
-| 4 | low shelf | 220 Hz | +2 dB | 0.9 |
-| 5 | high shelf | 550 Hz | −8 dB | 0.55 |
-| 6–7 | low-pass, Linkwitz–Riley 24 dB/oct (two sections) | 3.0 kHz | – | 0.707 each |
+| Stage | Filter | Frequency | Gain | Q | What it is for |
+|---|---|---|---|---|---|
+| 1–2 | high-pass, Butterworth 24 dB/oct (two sections) | 30 Hz | – | 0.541 and 1.307 | protects the cone |
+| 3 | peaking | 50 Hz | +2.5 dB | 0.7 | deep bass |
+| 4 | low shelf | 220 Hz | **0 dB** | 0.9 | your knob for the room: −3 to +2 dB |
+| 5 | peaking | 290 Hz | **−5 dB** | 3.0 | the line's peak near 280 Hz |
+| 6 | high shelf | 400 Hz | −10 dB | 1.0 | the midrange, which this front and the waveguide lift |
+| 7 | peaking | 2.6 kHz | **+6 dB** | 0.7 | the trough between 1.3 and 2.5 kHz |
+| 8–9 | low-pass, Linkwitz–Riley 24 dB/oct (two sections) | 3.0 kHz | – | 0.707 each | crossover |
 
 ### Program 1, tweeter
 
 | Stage | Filter | Frequency | Gain | Q |
 |---|---|---|---|---|
 | 1–2 | high-pass, Linkwitz–Riley 24 dB/oct (two sections) | 3.0 kHz | – | 0.707 each |
-| 3 | high shelf | 9.0 kHz | +5 dB | 0.7 |
-| 4 | level | – | −6.5 dB against the woofer | – |
+| 3 | high shelf | 9.0 kHz | +3 dB | 0.7 |
+| 4 | level | – | −7.0 dB against the woofer | – |
 | 5 | delay | – | 0 to start, then by measurement | – |
 | 6 | limiter | – | about 4 V at the tweeter | – |
 
 ### Program 2 (SICA's crossover), what is different
 
-Woofer stages 1–4 are the same.
+Woofer stages 1–5 are the same.
 
 | Channel | Stage | Filter | Frequency | Gain | Q |
 |---|---|---|---|---|---|
-| Woofer | 5 | high shelf | 440 Hz | −4.08 dB | 0.696 |
-| Woofer | 6 | high shelf | 4.70 kHz | −3.77 dB | 1.09 |
-| Woofer | 7 | low-pass 12 dB/oct | 5.27 kHz | – | 0.324 |
+| Woofer | 6 | high shelf: this front and the waveguide | 380 Hz | −5.0 dB | 1.0 |
+| Woofer | 7 | high shelf | 440 Hz | −4.08 dB | 0.696 |
+| Woofer | 8 | high shelf | 4.70 kHz | −3.77 dB | 1.09 |
+| Woofer | 9 | low-pass 12 dB/oct | 5.27 kHz | – | 0.324 |
 | Tweeter | 1 | high-pass 12 dB/oct | 3.37 kHz | – | 2.19 |
 | Tweeter | 2 | high-pass 6 dB/oct | 1.22 kHz | – | – |
 | Tweeter | 3 | high shelf | 6.80 kHz | +16.6 dB | 0.57 |
-| Tweeter | 4 | level | – | −15.7 dB against the woofer | – |
+| Tweeter | 4 | level | – | −16.7 dB against the woofer | – |
 
-The −15.7 dB level and the +16.6 dB shelf belong together: enter both or neither.
+The −16.7 dB level and the +16.6 dB shelf belong together: enter both or neither.
 
-**On both channels of both programs:** a common gain of **−5 dB**, so that the bass boost does not clip.
+**On both channels of both programs:** a common gain of **−2.5 dB**, so that the bass boost does not clip.
 
 Coefficients for 48 kHz, if you prefer to type them in, are in [`acoustic_summary.json`](../analysis/acoustic_tl_v2/acoustic_summary.json) under `dsp` and `dsp_preset_2_sica_copy` (a0 = 1; check whether your block wants a1 and a2 with the opposite sign).
 
@@ -137,12 +142,16 @@ Connect a USB-C audio adapter (a small DAC) to the phone and run a 3.5 mm to 2 �
 
 1. Bypass all filters, woofer connected. Play a 100 Hz sine at −20 dBFS and measure the AC voltage **between the two woofer terminals** with a true-RMS meter. Times ten is the board's full-scale voltage, *V*.
 2. Tweeter limiter: 20 · log10(4 ÷ *V*) dBFS, about 4 V at the tweeter.
-3. Woofer limiter, if *V* is above 15.5: 20 · log10(15.5 ÷ *V*) dBFS.
+3. **Woofer limiter: 20 · log10(12.5 ÷ *V*) dBFS**, 12.5 V at the woofer. **Do not skip it:** at the amplifier's full 15.5 V the cone would travel about 5.4 mm near 50 Hz, and SICA's limit is 4.5 mm.
 4. Switch the filters back on. Only now connect the tweeter.
 
 ## Why these values
 
-- 3 kHz is SICA's lowest recommended crossover for this tweeter. With these filters the two are equally loud near 2.2–2.5 kHz, as with SICA's own crossover.
-- The −8 dB shelf removes the midrange's extra level, which every box with a narrow front has.
-- The +3 dB at 50 Hz uses up the cone's travel exactly at the amplifier's limit. Any more bass boost only lowers the maximum loudness.
+- **3 kHz** is SICA's lowest recommended crossover for this tweeter. With these filters the two are equally loud near 2.8 kHz (program 1) and 2.1 kHz (program 2).
+- **−5 dB at 290 Hz:** the mouth of the line plays in step with the cone there. The [dense filling at the start of the rear cap](padding.md#1-where) takes off part of that peak, this filter the rest.
+- **−10 dB above 400 Hz:** without any filter the midrange is about 10 dB louder than the bass. SICA's driver, the narrow front and the waveguide each add their share.
+- **+6 dB at 2.6 kHz:** it looks like a lot, but it fills what the shelf, the low-pass and the waveguide's rim take away between 1.3 and 2.5 kHz. The woofer's own low-pass cancels most of it above 3 kHz.
+- **+2.5 dB at 50 Hz** and no more: more boost only lowers the maximum loudness, because the cone reaches its limit sooner.
+- **They are made for a seat 15–20° beside the axis** ([placement](placement.md#angle-turn-and-tilt)). Straight on the axis a narrow dip of about 6 dB near 2.2 kHz remains. Do not try to fill it.
+- The woofer limiter costs about 2 dB of the loudest bass. About 94 dB at 1 m remain.
 - More in [calculations](calculations.md).

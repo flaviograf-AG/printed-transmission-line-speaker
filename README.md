@@ -24,8 +24,8 @@ Guides: [assembly](docs/assembly.md) · [padding](docs/padding.md) · [sealing](
 
 ![Section with the absorbing material](analysis/padding/padding_1_where.png)
 
-- **Transmission line.** The sound from the back of the cone is led through a long pipe. The pipe absorbs everything but the lowest notes and lets those out at the mouth, in step with the front of the cone. It also holds the cone back around the pipe's tuning, about 35–40 Hz.
-- **Bulb and cage.** Directly behind the driver the pipe widens into a bulb. In it stands a printed cage full of dense rockwool. All the air the cone moves has to pass through it, which is what keeps the cone's travel inside its limit.
+- **Transmission line.** The sound from the back of the cone is led through a long pipe. The pipe absorbs everything but the lowest notes and lets those out at the mouth, in step with the front of the cone. This pipe is tuned to about 38 Hz by calculation. That is lower than a plain pipe of the same 1.5 m (about 57 Hz), because it starts wide at the bulb and ends narrow. Not measured yet ([more](docs/calculations.md#tuning)).
+- **Bulb and cage.** Directly behind the driver the pipe widens into a bulb. In its middle, behind the driver, stands a printed cage with a parcel of rockwool in it, which soaks up sound that would come back through the cone. The air passes freely at the sides.
 - **Taper.** From the third run on, the pipe narrows from Ø175 to the area of a Ø100 pipe. That shortens the line needed and smooths the response.
 - **Coaxial driver.** The tweeter sits in the middle of the woofer, so both sound from one point.
 - **Waveguide.** The round flare keeps the woofer's sound pointed forward from about 600 Hz, so less of it hits floor and side walls.
@@ -35,9 +35,9 @@ Guides: [assembly](docs/assembly.md) · [padding](docs/padding.md) · [sealing](
 
 | Add-on | What it is for |
 |---|---|
-| **Gel pads** (7 per speaker) | Four under the body keep vibration out of the floor and stop it sliding. Three between head and body carry the head softly: front of head and body never touch. They sit in printed pockets 1 mm deep and stand 1 mm proud. |
+| **Gel pads** (7 per speaker) | Four under the body keep vibration out of the floor and stop it sliding. **Three between head and body** (the top and the middle part) stop vibration passing from one to the other and keep them from buzzing against each other: at the front the two parts touch only through the pads. At the rear the cap bolts both together, so the separation is not complete. The pads sit in printed pockets 1 mm deep and stand 1 mm proud. |
 | **Magnets and driver protector** | A removable three-arm guard keeps a hand off the cone. Three magnets hide in the head, behind 2.0–2.4 mm of plastic; the guard's feet carry steel discs or a second set of magnets. Nothing shows when it is off. |
-| **Wool holders** | Small fins with an eye and a notch at the ends of the filled zone, and ten hooks with eyes on the cage. Nylon thread laced between them holds the filling. |
+| **Hooks for the padding** | Ten hooks on the cage and 20 hooked fins in the rear cap and run 3, each with a hole. All padding is held twice: by the hooks, and by nylon thread laced through their holes. |
 | **Liquid-gasket grooves** | A groove round each opening of the rear joint takes a bead of silicone, so the joint is airtight and can still be opened. |
 | **Cable pipes** | Two oval pipes under the rear cap let the two speaker cables in; silicone closes the gap round them. |
 | **Amplifier bay** | The board slides in under the rear bend from the right (seen from the front) behind printed guard bars. |
@@ -53,8 +53,8 @@ Guides: [assembly](docs/assembly.md) · [padding](docs/padding.md) · [sealing](
 | Driver height | 481 mm above the surface it stands on |
 | Weight | about 10 kg as sliced, with driver and filling |
 | Line | 1.50 m long, 36.6 L of air, mouth 175 × 53 mm (79 cm² between the fins) |
-| Bass (estimate) | within about 1.5 dB of the midrange from 45 Hz; 2–3 dB down at 40 Hz, with the crossover program loaded |
-| Loudness (estimate) | about 94 dB at 1 m before the cone meets its ±4.5 mm limit |
+| Bass (estimate) | within about 2 dB of the midrange from 45 Hz; about 4 dB down at 40 Hz, with the crossover program loaded |
+| Loudness (estimate) | about 94 dB at 1 m, with the [woofer limiter](docs/electronics.md#limiters) that keeps the cone inside its ±4.5 mm |
 | Placement | free-standing, at least 0.5 m from any wall; top of the furniture or stand at **50–65 cm** |
 
 ## 3D files
@@ -147,7 +147,7 @@ Quantities are for **one** speaker. Double them for a pair.
 | **Body**, amplifier bay | Heat-set insert M3, 5.7 mm long | 2 | the two rear posts, holes Ø4.0 × 6 mm |
 | | Screw M3 × 6 to 8 | 2 | from above, through the board; its front edge sits on two printed pins |
 | **Body** underside | Gel pad, oval 32 × 25 × 2 mm | 4 | pockets in the four feet |
-| **Head** on **body** | Gel pad, oval 32 × 25 × 2 mm | 3 | pockets on top of the body |
+| **Head** on **body** | Gel pad, oval 32 × 25 × 2 mm, against vibration between the two | 3 | pockets on top of the body: two at the front, one at the rear |
 | **Head**, behind the flare | Magnet Ø20 × 6 mm | 3 | round pockets, glued with epoxy |
 | **Protector** feet | Steel disc Ø20 × 2 mm on a printed spacer, **or** a second magnet Ø20 × 6 mm | 3 | pockets in the feet, glued with epoxy |
 
@@ -170,11 +170,11 @@ Links were opened in December 2026 unless marked †; those shops refuse automat
 | **Faston receptacles** 2.8 mm and 30 cm of thin lead, for the tweeter | 2 | [RS 613-9817](https://uk.rs-online.com/web/p/products/6139817)† |
 | **Magnets** Ø20 × 6 mm | 3 (or 6) | [neodymium N42](https://www.supermagnete.de/eng/disc-magnets-neodymium/disc-magnet-20mm-6mm_S-20-06-N). Much weaker: [ferrite Ø20 × 5](https://www.supermagnete.de/eng/disc-magnets-ferrite/disc-magnet-20mm-5mm_FE-S-20-05) (no 6 mm one was found) |
 | **Steel discs** Ø20 × 2 mm | 3 (instead of the second 3 magnets) | [supermagnete PAS-20](https://www.supermagnete.de/eng/self-adhesive-metal-discs/metal-discs-self-adhesive-20mm_PAS-20) |
-| **Gel pads**, oval 32 × 25 × 2 mm | 7 | No shop with this exact oval was found. Cut them from [Sorbothane sheet 0.08" = 2.03 mm](https://www.dawkes.co.uk/musicmedic-sorbothane-254mm-strips/21032) (choose the 0.08" sheet). A [2.5 mm sheet](https://www.musicdirect.com/equipment/accessories/audioquest-sorbothane-6-x-6-self-stick-sheet-ea/) will do under the feet, but is too thick between head and body |
-| **Rockwool**: Sonorock 035, 60 mm thick | 2.5 L (one slab does a pair) | [Rockwool product page](https://www.rockwool.com/at/produkte/sonorock-035/) · [data sheet](https://www.rockwool.com/syssiteassets/rw-d/datenblatter/leichte-trennwand/db-sonorock-035-rockwool.pdf) |
-| **Fleece to wrap the rockwool**: non-woven polypropylene landscaping fabric (Unkrautvlies, garden fleece), **50 g/m²** | 1.0 × 0.65 m | [Hornbach, Floordirekt 1.5 × 2.5 m](https://www.hornbach.de/p/floordirekt-unkrautvlies-ground-control-schwarz-verrottungsfester-unkrautschutz-rollenware-50-g-m-1-5-x-2-5-m/12344611/) · [Hornbach, 1.5 × 50 m](https://www.hornbach.de/p/unkrautvlies-1-5-x-50-m/6011756/) |
-| **Light filling**: polyester fibre, about 6 denier | 360 g | [Monacor MDM-2](https://www.audiophonics.fr/en/absorbents/monacor-mdm-2-speaker-damping-polyester-130g-63x33x35cm-set-x2-p-1365.html): 130 g a pack, so 3 packs. Its fibre size is not stated |
-| **Thread**: braided nylon cord, **0.8 mm** (0.5–1.0) | 10 m; buy 15 | [Beadsmith 0.8 mm, about 15 m a spool](https://www.dickblick.com/products/beadsmith-chinese-knotting-nylon-cord/). To sew the fleece: [bonded nylon Tex 135, 0.4 mm](https://www.sailrite.com/Thread-Nylon-V-138-UV-Bonded-Beige-4oz-729-Yds) or any strong sewing thread |
+| **Gel pads**, oval 32 × 25 × 2 mm | 7 (14 for a pair) | [AliExpress, silicone drum-damper pads, 6 / 12 / 24 pieces](https://de.aliexpress.com/item/1005008231862037.html). **Choose blue** (32 × 25 mm in the seller's picture) or transparent (33 × 25); black and green are 34 × 26–27 and too big for the pockets (32.5 × 25.5). The seller gives no thickness: measure it. Between head and body it must be 2 mm, under the feet a little more does no harm. Otherwise cut them from [Sorbothane sheet 0.08" = 2.03 mm](https://www.dawkes.co.uk/musicmedic-sorbothane-254mm-strips/21032) (choose the 0.08" sheet). A [2.5 mm sheet](https://www.musicdirect.com/equipment/accessories/audioquest-sorbothane-6-x-6-self-stick-sheet-ea/) will do under the feet, but is too thick between head and body |
+| **Rockwool**: Sonorock 035, 60 mm thick | a piece 15 × 15 cm | [Rockwool product page](https://www.rockwool.com/at/produkte/sonorock-035/) · [data sheet](https://www.rockwool.com/syssiteassets/rw-d/datenblatter/leichte-trennwand/db-sonorock-035-rockwool.pdf) |
+| **Fleece to wrap the rockwool**: non-woven polypropylene landscaping fabric (Unkrautvlies, garden fleece), **50 g/m²** | 0.4 × 0.4 m | [Hornbach, Floordirekt 1.5 × 2.5 m](https://www.hornbach.de/p/floordirekt-unkrautvlies-ground-control-schwarz-verrottungsfester-unkrautschutz-rollenware-50-g-m-1-5-x-2-5-m/12344611/) · [Hornbach, 1.5 × 50 m](https://www.hornbach.de/p/unkrautvlies-1-5-x-50-m/6011756/) |
+| **Light filling**: polyester fibre, about 6 denier | 160 g | [Monacor MDM-2](https://www.audiophonics.fr/en/absorbents/monacor-mdm-2-speaker-damping-polyester-130g-63x33x35cm-set-x2-p-1365.html): 130 g a pack, so 2 packs (3 for a pair). Its fibre size is not stated |
+| **Thread**: braided nylon cord, **0.8 mm** (0.5–1.0) | 5 m; buy 10 | [Beadsmith 0.8 mm, about 15 m a spool](https://www.dickblick.com/products/beadsmith-chinese-knotting-nylon-cord/). To sew the fleece: [bonded nylon Tex 135, 0.4 mm](https://www.sailrite.com/Thread-Nylon-V-138-UV-Bonded-Beige-4oz-729-Yds) or any strong sewing thread |
 | **Sealant**: neutral-cure (oxime) RTV silicone | about 7 ml | [Elring Dirko HT **grey**, 70 ml](https://www.akf-shop.de/en/Sealant-Dirko-HT-60-to-3150C-gray-70ml/10082035). Not the red one |
 | **M3 heat-set inserts** 5.7 mm | 2 | [ruthex M3](https://www.3djake.com/ruthex/threaded-insert-m3-100-pieces) |
 | **M4/M6 inserts** | 8 | [Inserts Direct, A2, 8 mm long](https://www.insertsdirect.com/product/thread-reducer-insert-stainless-m6-to-m4-452)†. This one has a plain M6 × 1.0 outside thread: cut the thread first with an M6 tap. Self-cutting M4/M6 inserts need no tap. Avoid those with a 6.5 mm outside |
@@ -185,19 +185,20 @@ SICA's data sheets and TinySine's drawing are linked or named, not copied here: 
 
 ## Padding
 
-Two materials, three nets of thread and one firm rule: **the lower half of the line stays empty.** Full guide with cutting drawings: **[docs/padding.md](docs/padding.md)**.
+**All padding is held by the printed hooks and by thread through the holes in those hooks**, in the cage behind the woofer too. Where there are no hooks there is no padding: the air passes the cage at its sides, and the lower half of the line stays empty. Full guide with cutting drawings: **[docs/padding.md](docs/padding.md)**.
 
 | Where | Material | How much |
 |---|---|---|
-| **Cage**, directly behind the driver, and a **collar** round its magnet | Rockwool Sonorock 035, cut to shape, not squeezed, **completely wrapped in non-woven polypropylene landscaping fabric (Unkrautvlies / garden fleece, 50 g/m²)** | 1.55 L + 0.9 L |
-| **Bulb**, beside and behind the cage | polyester fibre, loosened | 10.8 L, 203 g |
-| **Rear cap** | polyester fibre | 7.1 L, 134 g |
-| **Run 3**, the first 44 mm below the rear joint | polyester fibre | 1.1 L, 20 g |
-| Rest of run 3, both lower bends, the tapered duct | **nothing** | – |
+| **Cage**, directly behind the driver | Rockwool Sonorock 035, cut to shape, not squeezed, **completely wrapped in non-woven polypropylene landscaping fabric (Unkrautvlies / garden fleece, 50 g/m²)** | 0.4 L, a blunt cone Ø149 × 60 mm |
+| **Rear cap, upper leg**: from the joint to the first hooks in the dome | polyester fibre, **packed dense**. It damps the line's peak near 280 Hz | 2.2 L, 82 g |
+| **Rear cap, the rest** | polyester fibre, loose | 4.9 L, 66 g |
+| **Run 3**, the first 44 mm below the rear joint | polyester fibre, loose | 1.1 L, 14 g |
+| Round the magnet, the bulb beside and behind the cage, the rest of run 3, both lower bends, the tapered duct | **nothing** | – |
 
 - **Why the fleece:** rockwool sheds sharp fibres. Loose ones would reach the voice coil and, through the mouth, the room. The fleece keeps them in and lets air through.
-- **Which thread:** braided nylon, **0.8 mm thick**. The eyes are 4.4 × 4.0 mm in the cage hooks and 6 × 5 mm in the fins, so the cord passes doubled, with a needle. Thinner than 0.5 mm it cuts into fleece and plastic; fishing line lets go at the knots.
-- **How it holds:** tie the thread to an eye, cross the pipe, hook it round the notch of the fin opposite, and come back.
+- **Which thread:** braided nylon, **0.8 mm thick**. The holes are 4.4 × 4.0 mm in the cage hooks and 6 × 5 mm in the fins, so the cord passes doubled, with a needle. Thinner than 0.5 mm it cuts into fleece and plastic; fishing line lets go at the knots.
+- **How it holds in the cage:** the parcel is pushed onto the ten hooks until their points come out through the fleece. One thread then runs through the holes of all ten, in a star across the front.
+- **How it holds in cap and run 3:** the filling catches on the hooks of the fins; threads run from hole to hole across the pipe.
 
 ## Sealing
 
@@ -254,9 +255,10 @@ They load into [VituixCAD](https://kimmosaunisto.net/) and [REW](https://www.roo
 ![Placement](docs/images/placement.png)
 
 - **Your own number:** sit down, have someone measure floor to ear, subtract 48 cm.
-- **Turn each speaker only halfway towards you.** The round waveguide sounds smoothest 10–15° beside its axis.
-- **On the floor** it works too: the ears are then 10–14° above the axis at 2.5–3.5 m, so point it straight at you. The sound will seem to come from low down.
-- Keep it upright, 0.5 m from any wall, with the mouth flush with the front edge of the furniture.
+- **Turn each speaker only a little towards you,** about 13°. It should point past your head on the outside, by about 30 cm for every metre of distance. The waveguide sounds smoothest 15–20° beside its axis.
+- **Do not tilt it.** Height, turn and tilt all add to that one angle; upright is right at every height.
+- **On the floor** it works too. The ears are then already 10–14° above the axis, so turn it in a little more: it should point about 50 cm beside you. The sound will seem to come from low down.
+- 0.5 m from any wall, with the mouth flush with the front edge of the furniture.
 
 Table for other heights, and what the stand must carry: **[docs/placement.md](docs/placement.md)**.
 
@@ -274,7 +276,7 @@ Method, assumptions, weak points and all results: **[docs/calculations.md](docs/
 1. Nothing has been printed, assembled or measured.
 2. Magnets or steel discs in the protector's feet: the test piece decides.
 3. The padding's cutting pattern is worked out from the model and has not been tried.
-4. The waveguide is not in the simulation. Between 1.5 and 3.5 kHz the estimate is uncertain by 3–5 dB until measured.
+4. The peak near 280 Hz and the trough at 1.3–2.5 kHz are corrected by filling and filters **on paper only**. The waveguide's share is computed, with the driver's sideways spread as SICA measured it, and is uncertain by 1–3 dB around 2–3 kHz. Measure both places and adjust ([first test](docs/first-test.md)).
 5. The delay between woofer and tweeter can only be set by measurement.
 6. The size of the board's power jack, which side each board plays in stereo pairing, and the volume knob's input to the processor have to be checked on the real board.
 7. The driver seat has no groove for a gasket.
@@ -292,11 +294,15 @@ blender -b tl_v2.blend --python analysis/print_check.py         # overhangs and 
 blender -b tl_v2.blend --python analysis/export_stl.py          # print_tl_v2/
 blender -b tl_v2.blend --python analysis/export_seat_test.py    # print_tl_v2/TL2_SeatTest.stl
 blender -b tl_v2.blend --python analysis/export_assembly.py     # assembly_tl_v2/
-blender -b tl_v2.blend --python analysis/section_outline.py     # input for the next two
+blender -b tl_v2.blend --python analysis/section_outline.py     # input for the next three
 python analysis/padding.py                                      # padding amounts, cutting pattern, threads
 python analysis/placement.py                                    # height table and drawing
+python analysis/bulb_airflow.py                                 # how freely the air passes the cage
+python analysis/waveguide_gain.py                               # what the waveguide adds, at each angle
 python analysis/tl_v2_acoustic.py                               # acoustic estimate and crossover programs
 ```
+
+Two slower steps are needed only if you change the head's shape or the driver: `analysis/waveguide_bem.py` (boundary-element simulation of the head, more than an hour, own Python environment) and `analysis/sica_polar.py` (reads SICA's data sheet). Their results are included.
 
 Rebuilt from a clean copy on 12 December 2026, the model gave the same report values and byte-identical print files.
 

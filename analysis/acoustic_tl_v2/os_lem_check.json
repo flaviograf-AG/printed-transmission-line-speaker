@@ -1,0 +1,35 @@
+{
+ "what": "empty line: frequencies of the impedance peaks and dips, Hz",
+ "sections": 76,
+ "peaks": {
+  "os_lem": [
+   27.5,
+   64.9,
+   155.0,
+   277.3,
+   398.8
+  ],
+  "this_repo": [
+   27.7,
+   66.1,
+   155.6,
+   278.1,
+   397.3
+  ]
+ },
+ "dips": {
+  "os_lem": [
+   37.8,
+   149.3,
+   267.2,
+   378.6
+  ],
+  "this_repo": [
+   37.9,
+   150.5,
+   270.2,
+   384.2
+  ]
+ },
+ "largest_difference_percent": 1.8
+}

@@ -1,6 +1,6 @@
 # Placement: height, distance and angle
 
-**In one line: top of the furniture or stand at 50–65 cm, ideally 60 cm; each speaker turned halfway towards you; at least 0.5 m from any wall.**
+**In one line: top of the furniture or stand at 50–65 cm, ideally 60 cm; upright; each speaker turned only a little towards you, so that it points past your head on the outside; at least 0.5 m from any wall.**
 
 ![Placement](images/placement.png)
 
@@ -32,13 +32,25 @@ How far the ears are above (+) or below (−) the driver's axis, for ears at 1.0
 | 70 cm (table) | −3° | −2° | −2° | −2° | good |
 | 80–90 cm (sideboard) | −6 to −9° | −5 to −7° | −4 to −6° | −3 to −5° | only if it must be; heavy and high |
 
-## Angle
+## Angle: turn and tilt
 
-The waveguide is round, so its rim sends a faint echo that arrives all at once **exactly on the axis**. The estimate gives a ripple of 1–3 dB between 1 and 5 kHz there. At 10–15° beside the axis, in any direction, only about 15–55 % of it is left at 2.2 kHz. So do not point the driver straight at your head:
+**Your ear should be 15–20° beside the direction the driver points in. 10–25° will do.** Height, turn and tilt all count towards this one angle.
 
-- **On a stand or furniture at ear height:** turn each speaker **halfway** between straight ahead and pointing at you. In a normal triangle that leaves 10–15°.
-- **On the floor:** the height already gives those 10–14°. Point the speaker straight at you.
-- **Keep it upright.** Do not tilt it back to aim at your ears.
+Why: the waveguide is round, so its rim sends back an echo that arrives all at once exactly on the axis. Computed with the sideways spread SICA measured on this driver, that leaves a dip near 2.2 kHz:
+
+| Beside the axis | 0° | 5° | 10° | **15°** | **20°** | 25° | 30° |
+|---|---|---|---|---|---|---|---|
+| Worst dip with program 1, 45 Hz–5 kHz | −5.7 dB | −7.1 | −3.8 | **−1.8** | **−2.2** | −3.5 | −4.8 |
+
+Beyond 25° a different loss sets in: the woofer sends less and less to the side from 1.2 kHz up. The treble hardly suffers from sitting at 15–20°: by SICA's own measurement it is at most 1–2 dB weaker up to 10 kHz.
+
+| Where it stands | What to do |
+|---|---|
+| **On a stand or furniture, driver level with the ears** | Turn it inwards by only about **13°**. It then points past your head on the outside, by about 30 cm for every metre between you and it: 75 cm at 2.5 m |
+| **On the floor** | The height already gives 10–14°. Turn it in further, about 19° at 2.5 m, so that it points about 50 cm beside you |
+| **Tilt** | **None. Keep it upright.** Tilting it back to aim at your ears would take away the angle that does the good |
+
+The turn is measured from straight ahead and is for a pair as far apart as you sit from each. Without measuring: stand behind the speaker and look along its top, over the middle of the waveguide. You should see the place beside your seat, not the seat.
 
 ## Distance
 
