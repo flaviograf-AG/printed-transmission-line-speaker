@@ -240,6 +240,7 @@ for model in ('rigid', 'miki'):
                               at_hz=round(float(f[(f >= 10) & (f <= 300)][band(xf, 10, 300).argmax()]), 1),
                               loudest_45_300_db_1m=round(float(band(lvl, 45, 300).min()), 1),
                               mouth_air_speed_full_output_m_s=round(float(band(rv['v_mouth'] * np.abs(EQ) * 10 ** (-HEAD / 20), 15, 300).max()), 1))
+        _v = np.interp(np.geomspace(48, 350, 300), f, y - mid); case['preset']['evenness_48_350_hz_db'] = dict(lowest=round(float(_v.min()), 1), highest=round(float(_v.max()), 1), rms=round(float(np.sqrt((_v ** 2).mean())), 1))
         summary['cases']['%s_%d_percent' % (model, round(100 * fill))] = case
 # group delay of cone + mouth (complex sum), rigid, filling as planned, preset
 kw = dict(R_dense=R_CAGE, fill=1.0, model='rigid')
@@ -488,6 +489,13 @@ def system(preset, T=None, dsp_delay=0.0, angles=LISTEN):
     i = np.argmin(np.abs(dBx(Wc) - dBx(Tc)) + 1e3 * ((f < 1200) | (f > 5000)))
     return dict(level_600_1200_hz_db_2_83v=round(mid, 1), response_re_600_1200_hz={q: round(atx(S, q) - mid, 1) for q in QX},
                 woofer_equals_tweeter_at_hz=int(round(float(f[i]), -1)), phase_apart_deg=int(round(float(np.degrees(np.angle((Tc / Wc)[i])))))), S - mid
+# the README's conclusions: program 1 against program 2 at the seat, each note interval counting the same
+def even(y, lo, hi):
+    v = np.interp(np.geomspace(lo, hi, 400), f, y); return dict(lowest=round(float(v.min()), 1), highest=round(float(v.max()), 1), rms=round(float(np.sqrt((v ** 2).mean())), 1))
+summary['program_1_against_program_2_db'] = {n: {lab: dict({'48_5000_hz': even(y, 48, 5000), '5000_15000_hz': even(y, 5000, 15000)}, equal_at_hz=r['woofer_equals_tweeter_at_hz'])
+    for lab, kw_ in (('seat', {}), ('seat_other_sica_tweeter_curve', dict(T=T_alt)), ('seat_tweeter_0_05_ms_early', dict(dsp_delay=-0.05e-3)), ('seat_tweeter_0_05_ms_late', dict(dsp_delay=0.05e-3)), ('on_axis', dict(angles=('0',))))
+    for r, y in (system(P, **kw_),)} for n, P in (('program_1', P1), ('program_2', P2))}
+print('program 1 against 2:', json.dumps(summary['program_1_against_program_2_db'], indent=1))
 sica_mid = float(np.mean(SUM_pub[(f >= 600) & (f <= 1200)]))
 summary['whole_range'] = dict(
     note='Estimate on SICA\'s published curves; the woofer below 350 Hz from the line model (rigid, filling as planned). The waveguide\'s effect on the woofer and the tweeter is included (waveguide_gain.py), heard 10-20 degrees beside the axis. '

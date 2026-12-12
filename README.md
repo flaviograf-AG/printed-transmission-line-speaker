@@ -12,6 +12,7 @@ An active, Bluetooth, 3D-printed loudspeaker: a 6.5-inch coaxial driver in a rou
 
 ## Contents
 
+- **[Conclusions: the recommended setup](#conclusions-the-recommended-setup)**
 - [The idea](#the-idea) · [Key figures](#key-figures) · [3D files](#3d-files)
 - [Printer: size needed, and which ones fit](#printer-size-needed-and-which-ones-fit) · [Print settings](#print-settings)
 - [Screws, nuts and inserts, part by part](#screws-nuts-and-inserts-part-by-part) · [Everything else to buy, with links](#everything-else-to-buy-with-links)
@@ -57,6 +58,65 @@ Guides: [assembly](docs/assembly.md) · [padding](docs/padding.md) · [sealing](
 | Sensitivity (estimate) | 86 dB at 2.83 V and 1 m for the finished speaker. The bare woofer has 91 dB, as SICA says ([where the 5 dB go](docs/calculations.md#sensitivity-why-86-db-when-sica-says-91)) |
 | Loudness (estimate) | about 97 dB at 1 m from 50 Hz up, 95 dB at 45 Hz, at the amplifier's full power. The cone then just reaches its ±4.5 mm |
 | Placement | free-standing, at least 0.5 m from any wall; top of the furniture or stand at **50–65 cm** |
+
+## Conclusions: the recommended setup
+
+**Load program 1, fill the pipe exactly as planned, use no limiter, and put each speaker on a 60 cm stand, upright, turned about 13° inwards and 0.5 m or more from any wall.** On paper that gives an even sound from about 48 Hz up, and about 97 dB at 1 m per speaker.
+
+| What | Recommended | Why this choice |
+|---|---|---|
+| **Crossover** | [**program 1**](docs/electronics.md#two-crossover-programs) | the more even of the two at your seat, and the one that forgives more ([below](#why-program-1-and-not-program-2)) |
+| **Filling** | [as planned](#padding): rockwool in the cage, 180 g of polyester, dense at the start of the rear cap | the most even bass. Less leaves the pipe's overtones in; more also makes the cone travel further ([below](#why-this-amount-of-filling)) |
+| **Limiter** | [none](docs/electronics.md#level-no-limiter-needed) | at full power the amplifier moves the cone 4.3–4.5 mm, just to the point where SICA's distortion reaches 10 %. Its outer mark is 8 mm |
+| **Level** | set once, so that the board does not clip | it costs one measurement and replaces the limiter |
+| **High-pass at 35 Hz** | always on | this is what protects the cone. Without it the deepest notes swing it past 8 mm |
+| **Amplifier and supply** | TinySine TSA7804B with **24 V**, one per speaker | about 30 W for the woofer: as much as the cone can use in the bass |
+| **Height** | stand or furniture **60 cm** high (50–65 cm) | puts the driver level with the ears of an adult in an armchair |
+| **Direction** | upright, turned inwards about **13°**, pointing past your head on the outside | 15–20° beside the axis the dip from the waveguide's rim is 2.5 dB deep, straight in front about 6 dB |
+| **Distance to walls** | 0.5 m or more | nearer to a wall the bass gets too strong |
+| **Bluetooth** | [aptX](docs/electronics.md#2-the-bluetooth-codec-aptx), phone at 90–100 % with a volume knob on the board, phone's equaliser off | loses the least; corrections belong in the board's program |
+
+### Why program 1 and not program 2
+
+Program 1 was made for this speaker. Program 2 copies the crossover that SICA made for a plain box, with the waveguide's share taken off. At your seat, against a perfectly even speaker (0 dB):
+
+| | Program 1 | Program 2 |
+|---|---|---|
+| 48 Hz to 5 kHz | **−2 to +2 dB**, 0.8 dB on average | −3 to +3 dB, 1.2 dB on average |
+| Treble, 5 to 15 kHz | **−2 to +3 dB**, centred | 0 to +4.5 dB: bright |
+| If SICA's other published tweeter curve is the right one | **−3 to +1 dB** | −6 to +2 dB, with a hole near 2.2 kHz |
+| Straight in front of the speaker | **−6 to +3 dB** | −11 to +3 dB |
+| Woofer and tweeter equally loud at | **2.8–3.3 kHz** | 2.1–2.5 kHz, lower than the 3 kHz that SICA recommends for this tweeter |
+| Cone travel at full power | 4.3–4.5 mm | the same: both use the same bass filters |
+
+(Up to 5 kHz, where not stated otherwise. "On average" is the root mean square.)
+
+**Be fair to program 2:** program 1 was fitted to this same estimate, so it is bound to look good in it. Program 2 rests on a crossover that SICA built and measured. That is why it stays as the control: [measure both](docs/first-test.md), and if the microphone prefers program 2, believe the microphone. One weak spot of program 1: if the tweeter plays 0.05 ms too early, a dip of nearly 5 dB appears near 3.6 kHz. Setting the delay (step 5 of the first test) removes it.
+
+### Why this amount of filling
+
+| Filling | Bass, 48–350 Hz, against an even speaker | Cone travel at full power |
+|---|---|---|
+| none | −11 to +15 dB | 5.8 mm |
+| half | −4 to +2 dB | 4.3–4.4 mm |
+| **as planned** | **−2 to +2 dB** | **4.3–4.5 mm** |
+| twice as much | −4 to +2 dB | 4.8–4.9 mm |
+
+Too little leaves the pipe's own overtones in the sound, too much takes away the bass at the tuning and the pipe's grip on the cone.
+
+### First start, in this order
+
+1. Put all the filling in and tie it, then close the speaker.
+2. Measure the woofer's [impedance](docs/first-test.md): it shows whether the filling is right.
+3. Load program 1 and set the level, tweeter still disconnected.
+4. Connect the tweeter. Start at low volume.
+5. Listen for a few days. Then adjust by taste, only these two: **220 Hz shelf** between −3 and +2 dB for your room, **tweeter level** by ±1 dB.
+
+### How sure is this?
+
+- **Well supported:** the pipe, its tuning near 43 Hz, the cone's travel. [Hornresp and a second program](docs/calculations.md#checked-with-two-other-programs) come to nearly the same results.
+- **Less sure, 1–3 dB either way:** 250–450 Hz, and 1.3–3 kHz, where the waveguide and the crossover work together.
+- **Not tested at all:** everything on a real speaker. The setup above is the best starting point, not a measured result.
 
 ## 3D files
 

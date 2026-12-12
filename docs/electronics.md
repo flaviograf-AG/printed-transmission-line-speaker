@@ -31,7 +31,7 @@ RCA ───────►         └─ outputs 3 and 4: free
 
 ## Two crossover programs
 
-Enter the values in SigmaStudio's own filter blocks. Program 1 is the starting point. Program 2 copies SICA's own passive crossover and is the control for the first measurement.
+Enter the values in SigmaStudio's own filter blocks. **Use program 1** ([why](../README.md#why-program-1-and-not-program-2)). Program 2 copies SICA's own passive crossover and is the control for the first measurement.
 
 > These values come from a calculation, not from a measurement. Two places in particular must be checked with a microphone before you trust them: 250–450 Hz and 1.3–3 kHz ([first test](first-test.md)).
 

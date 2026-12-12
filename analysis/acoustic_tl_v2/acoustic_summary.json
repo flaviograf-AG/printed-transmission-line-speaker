@@ -110,7 +110,12 @@
     "cone_travel_at_15_5_v_mm": 5.83,
     "at_hz": 36.0,
     "loudest_45_300_db_1m": 86.8,
-    "mouth_air_speed_full_output_m_s": 6.5
+    "mouth_air_speed_full_output_m_s": 6.5,
+    "evenness_48_350_hz_db": {
+     "lowest": -11.2,
+     "highest": 14.8,
+     "rms": 4.3
+    }
    }
   },
   "rigid_30_percent": {
@@ -220,7 +225,12 @@
     "cone_travel_at_15_5_v_mm": 4.39,
     "at_hz": 35.4,
     "loudest_45_300_db_1m": 91.0,
-    "mouth_air_speed_full_output_m_s": 4.5
+    "mouth_air_speed_full_output_m_s": 4.5,
+    "evenness_48_350_hz_db": {
+     "lowest": -6.9,
+     "highest": 3.1,
+     "rms": 2.3
+    }
    }
   },
   "rigid_50_percent": {
@@ -318,7 +328,12 @@
     "cone_travel_at_15_5_v_mm": 4.32,
     "at_hz": 56.8,
     "loudest_45_300_db_1m": 94.2,
-    "mouth_air_speed_full_output_m_s": 3.7
+    "mouth_air_speed_full_output_m_s": 3.7,
+    "evenness_48_350_hz_db": {
+     "lowest": -3.8,
+     "highest": 1.8,
+     "rms": 1.5
+    }
    }
   },
   "rigid_100_percent": {
@@ -396,7 +411,12 @@
     "cone_travel_at_15_5_v_mm": 4.27,
     "at_hz": 57.0,
     "loudest_45_300_db_1m": 95.4,
-    "mouth_air_speed_full_output_m_s": 2.6
+    "mouth_air_speed_full_output_m_s": 2.6,
+    "evenness_48_350_hz_db": {
+     "lowest": -1.3,
+     "highest": 1.0,
+     "rms": 0.7
+    }
    }
   },
   "rigid_200_percent": {
@@ -454,7 +474,12 @@
     "cone_travel_at_15_5_v_mm": 4.79,
     "at_hz": 43.7,
     "loudest_45_300_db_1m": 92.7,
-    "mouth_air_speed_full_output_m_s": 1.7
+    "mouth_air_speed_full_output_m_s": 1.7,
+    "evenness_48_350_hz_db": {
+     "lowest": -3.9,
+     "highest": 1.0,
+     "rms": 0.9
+    }
    }
   },
   "miki_0_percent": {
@@ -564,7 +589,12 @@
     "cone_travel_at_15_5_v_mm": 5.83,
     "at_hz": 36.0,
     "loudest_45_300_db_1m": 86.8,
-    "mouth_air_speed_full_output_m_s": 6.5
+    "mouth_air_speed_full_output_m_s": 6.5,
+    "evenness_48_350_hz_db": {
+     "lowest": -11.2,
+     "highest": 14.8,
+     "rms": 4.3
+    }
    }
   },
   "miki_30_percent": {
@@ -646,7 +676,12 @@
     "cone_travel_at_15_5_v_mm": 4.4,
     "at_hz": 54.6,
     "loudest_45_300_db_1m": 93.4,
-    "mouth_air_speed_full_output_m_s": 3.8
+    "mouth_air_speed_full_output_m_s": 3.8,
+    "evenness_48_350_hz_db": {
+     "lowest": -4.4,
+     "highest": 2.4,
+     "rms": 1.7
+    }
    }
   },
   "miki_50_percent": {
@@ -720,7 +755,12 @@
     "cone_travel_at_15_5_v_mm": 4.41,
     "at_hz": 54.1,
     "loudest_45_300_db_1m": 94.9,
-    "mouth_air_speed_full_output_m_s": 3.2
+    "mouth_air_speed_full_output_m_s": 3.2,
+    "evenness_48_350_hz_db": {
+     "lowest": -2.9,
+     "highest": 1.8,
+     "rms": 1.2
+    }
    }
   },
   "miki_100_percent": {
@@ -786,7 +826,12 @@
     "cone_travel_at_15_5_v_mm": 4.46,
     "at_hz": 52.4,
     "loudest_45_300_db_1m": 95.8,
-    "mouth_air_speed_full_output_m_s": 2.4
+    "mouth_air_speed_full_output_m_s": 2.4,
+    "evenness_48_350_hz_db": {
+     "lowest": -1.6,
+     "highest": 1.5,
+     "rms": 0.8
+    }
    }
   },
   "miki_200_percent": {
@@ -844,7 +889,12 @@
     "cone_travel_at_15_5_v_mm": 4.9,
     "at_hz": 44.5,
     "loudest_45_300_db_1m": 93.6,
-    "mouth_air_speed_full_output_m_s": 1.7
+    "mouth_air_speed_full_output_m_s": 1.7,
+    "evenness_48_350_hz_db": {
+     "lowest": -3.2,
+     "highest": 1.6,
+     "rms": 1.0
+    }
    }
   }
  },
@@ -1384,6 +1434,142 @@
    "10000": 7.3,
    "20000": 10.2,
    "least_margin_to_sica_db": 5.8
+  }
+ },
+ "program_1_against_program_2_db": {
+  "program_1": {
+   "seat": {
+    "48_5000_hz": {
+     "lowest": -2.2,
+     "highest": 2.1,
+     "rms": 0.8
+    },
+    "5000_15000_hz": {
+     "lowest": -2.1,
+     "highest": 2.8,
+     "rms": 1.3
+    },
+    "equal_at_hz": 2780
+   },
+   "seat_other_sica_tweeter_curve": {
+    "48_5000_hz": {
+     "lowest": -2.6,
+     "highest": 1.3,
+     "rms": 1.0
+    },
+    "5000_15000_hz": {
+     "lowest": -3.4,
+     "highest": 2.5,
+     "rms": 1.2
+    },
+    "equal_at_hz": 3310
+   },
+   "seat_tweeter_0_05_ms_early": {
+    "48_5000_hz": {
+     "lowest": -4.7,
+     "highest": 1.1,
+     "rms": 1.3
+    },
+    "5000_15000_hz": {
+     "lowest": -2.1,
+     "highest": 2.7,
+     "rms": 1.2
+    },
+    "equal_at_hz": 2780
+   },
+   "seat_tweeter_0_05_ms_late": {
+    "48_5000_hz": {
+     "lowest": -2.2,
+     "highest": 2.2,
+     "rms": 0.8
+    },
+    "5000_15000_hz": {
+     "lowest": -2.1,
+     "highest": 2.7,
+     "rms": 1.2
+    },
+    "equal_at_hz": 2780
+   },
+   "on_axis": {
+    "48_5000_hz": {
+     "lowest": -5.6,
+     "highest": 3.3,
+     "rms": 1.4
+    },
+    "5000_15000_hz": {
+     "lowest": -1.2,
+     "highest": 3.6,
+     "rms": 1.7
+    },
+    "equal_at_hz": 2780
+   }
+  },
+  "program_2": {
+   "seat": {
+    "48_5000_hz": {
+     "lowest": -2.9,
+     "highest": 2.7,
+     "rms": 1.2
+    },
+    "5000_15000_hz": {
+     "lowest": -0.2,
+     "highest": 4.5,
+     "rms": 2.1
+    },
+    "equal_at_hz": 2120
+   },
+   "seat_other_sica_tweeter_curve": {
+    "48_5000_hz": {
+     "lowest": -5.9,
+     "highest": 2.2,
+     "rms": 1.8
+    },
+    "5000_15000_hz": {
+     "lowest": -1.5,
+     "highest": 4.2,
+     "rms": 1.8
+    },
+    "equal_at_hz": 2480
+   },
+   "seat_tweeter_0_05_ms_early": {
+    "48_5000_hz": {
+     "lowest": -2.9,
+     "highest": 4.1,
+     "rms": 1.6
+    },
+    "5000_15000_hz": {
+     "lowest": -0.0,
+     "highest": 4.6,
+     "rms": 2.3
+    },
+    "equal_at_hz": 2120
+   },
+   "seat_tweeter_0_05_ms_late": {
+    "48_5000_hz": {
+     "lowest": -4.0,
+     "highest": 2.3,
+     "rms": 1.4
+    },
+    "5000_15000_hz": {
+     "lowest": -0.2,
+     "highest": 4.5,
+     "rms": 2.2
+    },
+    "equal_at_hz": 2120
+   },
+   "on_axis": {
+    "48_5000_hz": {
+     "lowest": -11.0,
+     "highest": 2.8,
+     "rms": 2.6
+    },
+    "5000_15000_hz": {
+     "lowest": 0.2,
+     "highest": 5.3,
+     "rms": 2.8
+    },
+    "equal_at_hz": 2120
+   }
   }
  },
  "whole_range": {
