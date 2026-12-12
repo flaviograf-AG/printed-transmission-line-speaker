@@ -144,7 +144,7 @@ Connect a USB-C audio adapter (a small DAC) to the phone and run a 3.5 mm to 2 �
 
 1. Bypass all filters, woofer connected. Play a 100 Hz sine at −20 dBFS and measure the AC voltage **between the two woofer terminals** with a true-RMS meter. Times ten is the board's full-scale voltage, *V*.
 2. Tweeter limiter: 20 · log10(4 ÷ *V*) dBFS, about 4 V at the tweeter.
-3. **Woofer limiter: 20 · log10(14.5 ÷ *V*) dBFS**, 14.5 V at the woofer. **Do not skip it.** SICA's limit for the cone is 4.5 mm. With the planned filling the cone travels 4.0–4.2 mm with this limiter, and 4.3–4.5 mm at the amplifier's full 15.5 V. With twice the filling it would be 4.8–4.9 mm at 15.5 V. **With an empty pipe it is too much even with the limiter (about 5.5 mm): never play loud before the filling is in.**
+3. **Woofer limiter: 20 · log10(14.5 ÷ *V*) dBFS**, 14.5 V at the woofer. **Do not skip it.** SICA's limit for the cone is 4.5 mm. With the planned filling the cone travels 4.0–4.2 mm with this limiter, and 4.3–4.5 mm at the amplifier's full 15.5 V. With twice the filling it would be 4.8–4.9 mm at 15.5 V, at the tuning (about 45 Hz). **With an empty pipe it is too much even with the limiter (about 5.5 mm): never play loud before the filling is in.**
 4. Switch the filters back on. Only now connect the tweeter.
 
 ## Why these values

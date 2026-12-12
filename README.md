@@ -306,7 +306,7 @@ How many millimetres the woofer's cone swings out and in from its middle positio
 | **Grey, dashed:** no program, only a 35 Hz high-pass | full power on every note, with nothing but the deepest bass taken away |
 | **Thin dark dashes, level, at 4.5 mm** | SICA's limit for this cone. Everything should stay below it |
 
-**What it says:** with the limiter the cone stays at 4.0–4.2 mm, a little inside its limit. Without it the cone reaches 4.3–4.5 mm near 55 Hz: just at the limit, with nothing left for mistakes. With too much filling it would go past it, and with an empty pipe far past it. The dip near 43 Hz, easiest to see in grey, is the pipe at work: there it holds the cone back, and the mouth makes the sound instead (chart 7). That is why the bass boost of program 1 sits exactly there.
+**What it says:** with the limiter the cone stays at 4.0–4.2 mm, a little inside its limit. Without it the cone reaches 4.3–4.5 mm near 55 Hz: just at the limit, with nothing left for mistakes. With too much filling it would go past it **at the tuning, 43–45 Hz**, because wool there robs the pipe of its grip on the cone; with an empty pipe far past it **below the tuning, near 36 Hz**. The dip near 43 Hz, easiest to see in grey, is the pipe at work: there it holds the cone back, and the mouth makes the sound instead (chart 7). That is why the bass boost of program 1 sits exactly there.
 
 ### Chart 3: the woofer's impedance
 

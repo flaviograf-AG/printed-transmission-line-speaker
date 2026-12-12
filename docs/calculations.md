@@ -77,6 +77,17 @@ More where music has most of its bass, less in the lowest half octave. The air i
 | **as planned** | **blue 0.8 dB (2.3 dB), orange 0.4 dB (0.8 dB)** | **4.4 mm** | **4.1–4.3 mm** |
 | twice as planned | blue 0.7 dB (1.6 dB), orange 0.3 dB (0.6 dB) | 4.9 mm | 4.6–4.8 mm |
 
+**Where the filling moves the cone more, and where less** (Hornresp, program 1 with limiter, mm):
+
+| Filling | 30 Hz | 36 Hz | 43 Hz, the tuning | 50 Hz | 60 Hz |
+|---|---|---|---|---|---|
+| none | 4.0 | 5.4 | 0.7 | 4.0 | 4.1 |
+| half as planned | 2.9 | 3.3 | 3.3 | 4.2 | 4.0 |
+| **as planned** | 2.5 | 3.5 | 4.2 | 4.4 | 4.0 |
+| twice as planned | 2.4 | 3.8 | 4.9 | 4.6 | 4.0 |
+
+At the tuning an empty pipe holds the cone almost still; the more filling, the weaker that grip. Below the tuning it is the other way round: the empty pipe lets the cone swing, and any filling calms it. From about 55 Hz up the filling makes no difference. The planned amount is the compromise between the two.
+
 Hornresp comes out close to the orange line. Where blue and orange part, below 50 Hz and at 220–300 Hz, the orange one is therefore the better guess. With the filling as planned the cone stays inside its 4.5 mm in all three. The empty pipe is tuned to about 43 Hz in both programs.
 
 **[os-lem](https://github.com/vladimir42000/os-lem)**, an independent open-source simulator, gives 43.6 Hz for the empty line, this one 43.7 Hz; the other peaks and dips of the ohms up to 400 Hz agree within 2 %. It knows only a fixed loss, not a fibre filling, so for the filled line its solver was given the two formulas used here, section by section. Level then agrees within about 0.5 dB, cone travel within 0.04 mm (4.15 and 4.36 mm there, 4.12 and 4.32 mm here).
