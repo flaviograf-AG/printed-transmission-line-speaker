@@ -13,7 +13,8 @@
 | SICA's curves as numbers, FRD and ZMA | [`analysis/sica_trace.py`](../analysis/sica_trace.py) (needs SICA's PDF, not included) | [`analysis/sica_z004102/`](../analysis/sica_z004102) |
 | SICA's sideways spread (directivity) as numbers | [`analysis/sica_polar.py`](../analysis/sica_polar.py) (needs SICA's PDF) | [`polar.json`](../analysis/sica_z004102/polar.json) |
 | What the waveguide and its rim change, for both drivers | [`analysis/waveguide_bem.py`](../analysis/waveguide_bem.py), [`analysis/waveguide_gain.py`](../analysis/waveguide_gain.py) | [`gain.json`](../analysis/waveguide/gain.json), [below](#the-waveguide) |
-| Second opinion on the line, with another program | [`analysis/check_os_lem.py`](../analysis/check_os_lem.py) | [`os_lem_check.json`](../analysis/acoustic_tl_v2/os_lem_check.json), [below](#tuning) |
+| Second opinion on the line: Hornresp | [`analysis/check_hornresp.py`](../analysis/check_hornresp.py) | [the speaker as Hornresp file, results, chart](../analysis/hornresp), [below](#checked-with-two-other-programs) |
+| Third opinion on the line: os-lem | [`analysis/check_os_lem.py`](../analysis/check_os_lem.py) | [`os_lem_check.json`](../analysis/acoustic_tl_v2/os_lem_check.json), [below](#checked-with-two-other-programs) |
 | Padding and threads | [`analysis/padding.py`](../analysis/padding.py) | [`padding.json`](../analysis/padding/padding.json), [guide](padding.md) |
 | Air past the cage | [`analysis/bulb_airflow.py`](../analysis/bulb_airflow.py) | [`airflow.json`](../analysis/padding/airflow.json), [below](#air-past-the-cage) |
 | Height of the stand, turn | [`analysis/placement.py`](../analysis/placement.py) | [`placement.json`](../analysis/placement/placement.json), [guide](placement.md) |
@@ -48,12 +49,6 @@ Small errors in print or assembly do no harm. A large change of the taper does m
 
 The line with no light filling has its lowest impedance, and the cone its least travel, at **43 Hz** (`rigid_0_percent` in the summary). With the filling in, the dip is at 43–46 Hz and shallow.
 
-**Checked with a second program.** [os-lem](https://github.com/vladimir42000/os-lem), an independent open-source simulator, gives 43.6 Hz for the same empty line, this one 43.7 Hz (both with the voice coil as a plain inductance, which is all os-lem knows). The other peaks and dips up to 400 Hz agree within 2 %.
-
-**The filled line was checked with it too.** os-lem by itself knows only a fixed loss, not a fibre filling, so its solver was given the two fibre formulas section by section. From 30 to 250 Hz the sound level then agrees within about 0.5 dB (0.2 dB on average), and the largest cone travel within 0.04 mm: 4.15 and 4.36 mm there, 4.12 and 4.32 mm here. (Both with the plain inductance; with SICA's measured coil it is the 4.0–4.2 mm given [below](#what-to-expect).)
-
-**What this proves and what it does not.** It proves that the arithmetic for the pipe is right. It does not prove that the fibre formulas and the planned amount of filling fit the real wool, because both programs were given the same ones. Only the [impedance measurement](first-test.md) shows that. os-lem was not used for the waveguide, the tweeter and the crossover.
-
 A plain straight pipe closed at one end and 1.5 m long would sit higher: 343 ÷ (4 × 1.5) = 57 Hz. This one is lower because it starts wide (the bulb) and ends narrower (the mouth), as with a bottle and its neck. Nothing of this has been measured; the impedance test will show the real figure.
 
 **What the gentler taper changed.** Version 2 narrowed to 79 cm² and was tuned to 38 Hz. The loudest level at 1 m, each version with its own program and limiter:
@@ -64,6 +59,31 @@ A plain straight pipe closed at one end and 1.5 m long would sit higher: 343 ÷ 
 | **This one, mouth 155 cm², 43 Hz** | **74.4 dB** | **83.4** | **90.2** | **94.8** | **97.0** | **98.4** | **98.1** | **98.0** |
 
 More where music has most of its bass, less in the lowest half octave. The air in the mouth also moves a third slower.
+
+## Checked with two other programs
+
+**[Hornresp](http://www.hornresp.net/)**, the usual program for transmission lines, was given this speaker and worked out sound level, ohms and cone travel itself, **with its own way of treating the filling**. ([The files](../analysis/hornresp) open in Hornresp, so you can try other lengths, areas and fillings.)
+
+![Sound level and impedance from Hornresp and from this project](../analysis/hornresp/hornresp_chart.png)
+
+- **Wide grey band:** Hornresp, filling as planned.
+- **Blue, solid, and orange, dotted:** this project with the same filling, worked out the two ways used in all charts.
+- **Grey, dashed:** Hornresp with an empty pipe. The spikes are what the filling is there to remove.
+
+| Filling | Difference in sound level, 30–250 Hz, on average (largest) | Largest cone travel with program 1 and limiter: Hornresp | this project |
+|---|---|---|---|
+| none | 0.2 dB (0.3 dB), up to 120 Hz | 5.4 mm | 5.4 mm |
+| half as planned | blue 0.9 dB (3.1 dB), orange 0.4 dB (1.3 dB) | 4.3 mm | 4.2–4.3 mm |
+| **as planned** | **blue 0.8 dB (2.3 dB), orange 0.4 dB (0.8 dB)** | **4.4 mm** | **4.1–4.3 mm** |
+| twice as planned | blue 0.7 dB (1.6 dB), orange 0.3 dB (0.6 dB) | 4.9 mm | 4.6–4.8 mm |
+
+Hornresp comes out close to the orange line. Where blue and orange part, below 50 Hz and at 220–300 Hz, the orange one is therefore the better guess. With the filling as planned the cone stays inside its 4.5 mm in all three. The empty pipe is tuned to about 43 Hz in both programs.
+
+**[os-lem](https://github.com/vladimir42000/os-lem)**, an independent open-source simulator, gives 43.6 Hz for the empty line, this one 43.7 Hz; the other peaks and dips of the ohms up to 400 Hz agree within 2 %. It knows only a fixed loss, not a fibre filling, so for the filled line its solver was given the two formulas used here, section by section. Level then agrees within about 0.5 dB, cone travel within 0.04 mm (4.15 and 4.36 mm there, 4.12 and 4.32 mm here).
+
+All these comparisons use the coil as a plain 0.44 mH, which is what both programs were given. With SICA's measured coil the cone travel is the 4.0–4.2 mm given [below](#what-to-expect).
+
+**What this proves and what it does not.** The pipe's arithmetic is right, and the treatment of the filling is in line with the usual program. It does not prove that the planned amount of filling has the planned resistance: that number was the same in all three. Only the [impedance measurement](first-test.md) shows it. The waveguide, the tweeter and the crossover are in neither check.
 
 ## Air past the cage
 
@@ -186,7 +206,7 @@ All values are against SICA's curve on the axis, so they hold the driver's own n
 ## Weak points
 
 - One-dimensional: bends count as straight pipe.
-- The filling's resistance is calculated, not measured, and the fleece is not in it at all.
+- The filling's resistance to the air is calculated from its weight and fibre size, not measured, and the fleece is not in it at all.
 - 250–450 Hz is the least certain part of the bass: the line's overtones are least damped there, and model and SICA's curve are joined there. The 300 Hz filter must be set by measurement.
 - The waveguide: head taken as round, body under it left out, depth of the cone estimated, and SICA does not give the size of its box's front. Two likely fronts differ by 1–2 dB for the woofer, and by up to 7 dB for the tweeter at 2.2 kHz, where the tweeter is already turned down by the crossover.
 - What the rockwool does above the bass has not been calculated.
@@ -200,7 +220,7 @@ All values are against SICA's curve on the axis, so they hold the driver's own n
 - M. T. Pelegrinis, K. V. Horoshenkov, A. Burnett (2015), flow resistivity of polyester fibre, Kozeny–Carman
 - R. Bristow-Johnson, Audio EQ Cookbook; Linkwitz–Riley crossover
 - [bempp-cl](https://github.com/bempp/bempp-cl), boundary-element library; [gmsh](https://gmsh.info/), mesh
-- [os-lem](https://github.com/vladimir42000/os-lem), second opinion on the line, empty and filled. [Hornresp](http://www.hornresp.net/) is the usual tool; it cannot be run from a script
+- [Hornresp](http://www.hornresp.net/) by David McBean and [os-lem](https://github.com/vladimir42000/os-lem), second and third opinion on the line, empty and filled
 - H. F. Olson, effect of the baffle's shape on response
 - Henkel / Loctite, guide to liquid gasketing (the groove's size)
 - [Rockwool Sonorock 035 data sheet](https://www.rockwool.com/syssiteassets/rw-d/datenblatter/leichte-trennwand/db-sonorock-035-rockwool.pdf)

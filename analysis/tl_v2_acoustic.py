@@ -84,7 +84,7 @@ def seg_matrix(S, l, sigma, model):
 def fill_at(s, part=1.0):
     return next((part * z['pa_s_m2'] for z in FILL if z['s_from_m'] < s <= z['s_to_m']), 0.0)
 
-def simulate(R_dense=R_CAGE, fill=1.0, model='rigid', filt=1.0, V=2.83, fill_map=None, Ze=None):
+def simulate(R_dense=R_CAGE, fill=1.0, model='rigid', filt=1.0, V=2.83, fill_map=None, Ze=None, path=DELTA_MOUTH):
     """fill: share of the planned flow resistivity (1 = as planned); fill_map: optional function s -> sigma instead."""
     A = np.ones_like(w, dtype=complex); B = np.zeros_like(A); C = np.zeros_like(A); D = np.ones_like(A)
     dense_done = False
@@ -105,7 +105,7 @@ def simulate(R_dense=R_CAGE, fill=1.0, model='rigid', filt=1.0, V=2.83, fill_map
     Ud = DRV['Sd'] * u
     pref = 1j * w * rho / (2 * np.pi)                                  # half space, 1 m
     p_cone = pref * Ud
-    p_mouth = -pref * Ud * H * np.exp(-1j * w / c * DELTA_MOUTH) / (1 + DELTA_MOUTH)
+    p_mouth = -pref * Ud * H * np.exp(-1j * w / c * path) / (1 + path)            # path: extra way from the mouth
     dB = lambda p: 20 * np.log10(np.abs(p) / 20e-6 + 1e-30)
     Zel = Ze + DRV['Bl'] ** 2 / Zm
     v_mouth = np.abs(Ud * H) / S_end
@@ -293,11 +293,17 @@ summary['woofer_limiter_v'] = V_LIM
 _z = np.abs(simulate(fill=0.0, Ze=DRV['Re'] + 1j * w * DRV['Le'])['Z']); _i = range(1, len(f) - 1)
 summary['empty_line_plain_inductance_hz'] = dict(peaks=[round(float(f[i]), 1) for i in _i if _z[i] > max(_z[i - 1], _z[i + 1]) and f[i] < 420],
                                                  dips=[round(float(f[i]), 1) for i in _i if _z[i] < min(_z[i - 1], _z[i + 1]) and f[i] < 420])
-# and its curves, empty and filled, for the same script
+# and its curves, empty and filled, for the same script and for check_hornresp.py
 _q = np.geomspace(25, 300, 160); _at = lambda y, n: [round(float(v), n) for v in np.interp(_q, f, y)]
-_lc = dict(note='line model with SICA\'s plain 0.44 mH, 2.83 V, half space, 1 m: for check_os_lem.py', limiter_v=float(V_LIM), freq_hz=[round(float(q), 3) for q in _q], program_1_db=_at(GAIN - HEAD, 3))
+_lc = dict(note='line model with SICA\'s plain 0.44 mH, 2.83 V, half space, 1 m: for check_os_lem.py and check_hornresp.py', limiter_v=float(V_LIM), freq_hz=[round(float(q), 3) for q in _q], program_1_db=_at(GAIN - HEAD, 3))
 for _n, _k in (('empty', dict(fill=0.0)), ('rigid', dict(model='rigid')), ('miki', dict(model='miki'))):
     _r = simulate(Ze=DRV['Re'] + 1j * w * DRV['Le'], **_k); _lc[_n] = dict(level_db=_at(_r['spl'], 2), travel_mm=_at(_r['x'] * 1e3, 4), impedance_ohm=_at(np.abs(_r['Z']), 2))
+# as Hornresp sees it: cone and mouth equally far away; 0, half, planned and double filling
+_lc['mouth_at_the_cone'] = {}
+for _fl, _nm in ((0.0, 'empty'), (0.5, 'half'), (1.0, 'filled'), (2.0, 'double')):
+    for _m in ('rigid', 'miki'):
+        _r = simulate(fill=_fl, model=_m, Ze=DRV['Re'] + 1j * w * DRV['Le'], path=0.0)
+        _lc['mouth_at_the_cone'][_nm + '_' + _m] = dict(level_db=_at(_r['spl'], 2), travel_mm=_at(_r['x'] * 1e3, 4), impedance_ohm=_at(np.abs(_r['Z']), 2))
 json.dump(_lc, open(os.path.join(OUT, 'line_curves.json'), 'w'))
 # DSP preset table, with biquad coefficients (a0 = 1, standard sign; SigmaStudio's custom biquad may want a1, a2 negated)
 def table(secs, shelf=None):

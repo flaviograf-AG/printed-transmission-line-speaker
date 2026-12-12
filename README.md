@@ -274,7 +274,7 @@ Eight charts show what the simulation expects. **All of them are estimates; noth
 - **From bottom to top: more.** In the sound charts the unit is the decibel: 1 dB is hardly audible, 3 dB is clearly audible, 10 dB sounds about twice as loud.
 - **The line at 0 dB** (charts 1, 5 and 7) is the speaker's own midrange, the average from 600 to 1200 Hz. A perfectly even speaker would be a flat line there. +2 means "2 dB louder than the midrange", −10 means "10 dB quieter".
 - **Blue, solid** is always the speaker as planned: this shape, this filling, crossover program 1, the limiter set. (Two charts differ. In chart 4 blue is the woofer and orange the tweeter. In chart 8 blue is your seat.)
-- **Orange, dotted** is the same speaker with the effect of the filling worked out by a second method. Nobody can say beforehand which of the two is right, so read the gap between blue and orange as the uncertainty. The blue one treats the fibres as rigid; the orange one uses Miki's formula of 1990.
+- **Orange, dotted** is the same speaker with the effect of the filling worked out by a second method. Read the gap between blue and orange as the uncertainty. The blue one treats the fibres as rigid; the orange one uses Miki's formula of 1990. [Hornresp](docs/calculations.md#checked-with-two-other-programs), the usual program for such pipes, comes out close to the orange one.
 - **Grey, dashed** is for comparison: no filters, no filling, the limit of what is possible, or an older calculation.
 - **Program 1** is this project's own set of crossover filters, the one to start with. **Program 2** copies the crossover that SICA, the driver's maker, designed for it. Both run in the amplifier board's signal processor ([values](docs/electronics.md#two-crossover-programs)).
 
@@ -431,6 +431,7 @@ python analysis/placement.py                                    # height table a
 python analysis/bulb_airflow.py                                 # how freely the air passes the cage
 python analysis/waveguide_gain.py                               # what the waveguide adds, at each angle
 python analysis/tl_v2_acoustic.py                               # acoustic estimate and crossover programs
+python analysis/check_hornresp.py                               # compares it with Hornresp's results
 ```
 
 Two slower steps are needed only if you change the head's shape or the driver: `analysis/waveguide_bem.py` (boundary-element simulation of the head, more than an hour, own Python environment) and `analysis/sica_polar.py` (reads SICA's data sheet). Their results are included.

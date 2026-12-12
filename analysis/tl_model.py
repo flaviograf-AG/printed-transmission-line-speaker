@@ -1,5 +1,5 @@
 """Rough 1-D plane-wave transmission-line model (textbook transfer-matrix cascade,
-the same class of model Hornresp uses). ESTIMATE ONLY - verify in Hornresp before printing.
+the same class of model Hornresp uses). ESTIMATE ONLY. The built line was compared with Hornresp: check_hornresp.py.
 Stuffing = rigid-frame flow-resistivity model: rho_eff = rho0*(1 - j*R/(w*rho0)).
 
 Why home-made (2026-11-24): Hornresp is the standard tool but has no scripting, so it could

@@ -11,7 +11,7 @@ Run after tl_v2_acoustic.py:
    fibre formulas (rigid frame; Miki 1990) section by section, in memory only. Independent here: the solver, the driver, the radiation at cone
    and mouth. Not independent: the fibre formulas and the planned flow resistivity. Those only a measurement can check.
 
-Prior art checked: Hornresp is the usual reference; it is a closed Windows program without command line or programming interface.
+Prior art checked: Hornresp, the usual reference, has no command line; its comparison is in check_hornresp.py, from files it exported.
 """
 import json, math, os, sys
 import numpy as np

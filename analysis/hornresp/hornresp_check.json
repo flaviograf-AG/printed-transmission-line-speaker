@@ -1,0 +1,104 @@
+{
+ "what": "Hornresp 60.00 against this repository, 30-250 Hz (empty pipe: 30-120 Hz, below its narrow spikes), plain 0.44 mH coil; travel: program 1 at the limiter's 14.5 V",
+ "cases": {
+  "empty": {
+   "no filling": {
+    "level_rms_difference_db": 0.17,
+    "level_largest_difference_db": 0.3,
+    "at_hz": 37,
+    "largest_travel_mm": {
+     "hornresp": 5.4,
+     "this_repo": 5.41
+    },
+    "least_ohms_35_60_hz_at": {
+     "hornresp": 43.2,
+     "this_repo": 43.9
+    }
+   }
+  },
+  "half": {
+   "rigid": {
+    "level_rms_difference_db": 0.85,
+    "level_largest_difference_db": 3.13,
+    "at_hz": 249,
+    "largest_travel_mm": {
+     "hornresp": 4.27,
+     "this_repo": 4.18
+    },
+    "least_ohms_35_60_hz_at": {
+     "hornresp": 43.2,
+     "this_repo": 46.0
+    }
+   },
+   "miki": {
+    "level_rms_difference_db": 0.43,
+    "level_largest_difference_db": 1.34,
+    "at_hz": 144,
+    "largest_travel_mm": {
+     "hornresp": 4.27,
+     "this_repo": 4.27
+    },
+    "least_ohms_35_60_hz_at": {
+     "hornresp": 43.2,
+     "this_repo": 43.2
+    }
+   }
+  },
+  "filled": {
+   "rigid": {
+    "level_rms_difference_db": 0.79,
+    "level_largest_difference_db": 2.31,
+    "at_hz": 249,
+    "largest_travel_mm": {
+     "hornresp": 4.39,
+     "this_repo": 4.12
+    },
+    "least_ohms_35_60_hz_at": {
+     "hornresp": 41.9,
+     "this_repo": 46.0
+    }
+   },
+   "miki": {
+    "level_rms_difference_db": 0.37,
+    "level_largest_difference_db": 0.8,
+    "at_hz": 139,
+    "largest_travel_mm": {
+     "hornresp": 4.39,
+     "this_repo": 4.32
+    },
+    "least_ohms_35_60_hz_at": {
+     "hornresp": 41.9,
+     "this_repo": 42.5
+    }
+   }
+  },
+  "double": {
+   "rigid": {
+    "level_rms_difference_db": 0.71,
+    "level_largest_difference_db": 1.61,
+    "at_hz": 234,
+    "largest_travel_mm": {
+     "hornresp": 4.91,
+     "this_repo": 4.64
+    },
+    "least_ohms_35_60_hz_at": {
+     "hornresp": 35.3,
+     "this_repo": 35.3
+    }
+   },
+   "miki": {
+    "level_rms_difference_db": 0.34,
+    "level_largest_difference_db": 0.56,
+    "at_hz": 30,
+    "largest_travel_mm": {
+     "hornresp": 4.91,
+     "this_repo": 4.75
+    },
+    "least_ohms_35_60_hz_at": {
+     "hornresp": 35.3,
+     "this_repo": 35.3
+    }
+   }
+  }
+ }
+}
