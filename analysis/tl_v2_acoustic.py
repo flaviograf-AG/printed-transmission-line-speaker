@@ -293,6 +293,12 @@ summary['woofer_limiter_v'] = V_LIM
 _z = np.abs(simulate(fill=0.0, Ze=DRV['Re'] + 1j * w * DRV['Le'])['Z']); _i = range(1, len(f) - 1)
 summary['empty_line_plain_inductance_hz'] = dict(peaks=[round(float(f[i]), 1) for i in _i if _z[i] > max(_z[i - 1], _z[i + 1]) and f[i] < 420],
                                                  dips=[round(float(f[i]), 1) for i in _i if _z[i] < min(_z[i - 1], _z[i + 1]) and f[i] < 420])
+# and its curves, empty and filled, for the same script
+_q = np.geomspace(25, 300, 160); _at = lambda y, n: [round(float(v), n) for v in np.interp(_q, f, y)]
+_lc = dict(note='line model with SICA\'s plain 0.44 mH, 2.83 V, half space, 1 m: for check_os_lem.py', limiter_v=float(V_LIM), freq_hz=[round(float(q), 3) for q in _q], program_1_db=_at(GAIN - HEAD, 3))
+for _n, _k in (('empty', dict(fill=0.0)), ('rigid', dict(model='rigid')), ('miki', dict(model='miki'))):
+    _r = simulate(Ze=DRV['Re'] + 1j * w * DRV['Le'], **_k); _lc[_n] = dict(level_db=_at(_r['spl'], 2), travel_mm=_at(_r['x'] * 1e3, 4), impedance_ohm=_at(np.abs(_r['Z']), 2))
+json.dump(_lc, open(os.path.join(OUT, 'line_curves.json'), 'w'))
 # DSP preset table, with biquad coefficients (a0 = 1, standard sign; SigmaStudio's custom biquad may want a1, a2 negated)
 def table(secs, shelf=None):
     rows = []

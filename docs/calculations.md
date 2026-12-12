@@ -48,7 +48,11 @@ Small errors in print or assembly do no harm. A large change of the taper does m
 
 The line with no light filling has its lowest impedance, and the cone its least travel, at **43 Hz** (`rigid_0_percent` in the summary). With the filling in, the dip is at 43–46 Hz and shallow.
 
-**Checked with a second program.** [os-lem](https://github.com/vladimir42000/os-lem), an independent open-source simulator, gives 43.6 Hz for the same empty line, this one 43.7 Hz (both with the voice coil as a plain inductance, which is all os-lem knows). The other peaks and dips up to 400 Hz agree within 2 %. os-lem cannot compute the filling, so that part has no second opinion.
+**Checked with a second program.** [os-lem](https://github.com/vladimir42000/os-lem), an independent open-source simulator, gives 43.6 Hz for the same empty line, this one 43.7 Hz (both with the voice coil as a plain inductance, which is all os-lem knows). The other peaks and dips up to 400 Hz agree within 2 %.
+
+**The filled line was checked with it too.** os-lem by itself knows only a fixed loss, not a fibre filling, so its solver was given the two fibre formulas section by section. From 30 to 250 Hz the sound level then agrees within about 0.5 dB (0.2 dB on average), and the largest cone travel within 0.04 mm: 4.15 and 4.36 mm there, 4.12 and 4.32 mm here. (Both with the plain inductance; with SICA's measured coil it is the 4.0–4.2 mm given [below](#what-to-expect).)
+
+**What this proves and what it does not.** It proves that the arithmetic for the pipe is right. It does not prove that the fibre formulas and the planned amount of filling fit the real wool, because both programs were given the same ones. Only the [impedance measurement](first-test.md) shows that. os-lem was not used for the waveguide, the tweeter and the crossover.
 
 A plain straight pipe closed at one end and 1.5 m long would sit higher: 343 ÷ (4 × 1.5) = 57 Hz. This one is lower because it starts wide (the bulb) and ends narrower (the mouth), as with a bottle and its neck. Nothing of this has been measured; the impedance test will show the real figure.
 
@@ -196,7 +200,7 @@ All values are against SICA's curve on the axis, so they hold the driver's own n
 - M. T. Pelegrinis, K. V. Horoshenkov, A. Burnett (2015), flow resistivity of polyester fibre, Kozeny–Carman
 - R. Bristow-Johnson, Audio EQ Cookbook; Linkwitz–Riley crossover
 - [bempp-cl](https://github.com/bempp/bempp-cl), boundary-element library; [gmsh](https://gmsh.info/), mesh
-- [os-lem](https://github.com/vladimir42000/os-lem), second opinion on the line. [Hornresp](http://www.hornresp.net/) is the usual tool; it cannot be run from a script
+- [os-lem](https://github.com/vladimir42000/os-lem), second opinion on the line, empty and filled. [Hornresp](http://www.hornresp.net/) is the usual tool; it cannot be run from a script
 - H. F. Olson, effect of the baffle's shape on response
 - Henkel / Loctite, guide to liquid gasketing (the groove's size)
 - [Rockwool Sonorock 035 data sheet](https://www.rockwool.com/syssiteassets/rw-d/datenblatter/leichte-trennwand/db-sonorock-035-rockwool.pdf)

@@ -31,5 +31,32 @@
    378.8
   ]
  },
- "largest_difference_percent": 2.0
+ "largest_difference_percent": 2.0,
+ "filled_line": {
+  "what": "os-lem's solver with the fibre formulas against this repository, 30-250 Hz; cone travel with program 1 at the limiter's 14.5 V",
+  "rigid": {
+   "level_largest_difference_db": 0.44,
+   "level_rms_difference_db": 0.17,
+   "largest_travel_mm": {
+    "os_lem": 4.15,
+    "this_repo": 4.12
+   },
+   "at_hz": {
+    "os_lem": 56,
+    "this_repo": 56
+   }
+  },
+  "miki": {
+   "level_largest_difference_db": 0.54,
+   "level_rms_difference_db": 0.17,
+   "largest_travel_mm": {
+    "os_lem": 4.36,
+    "this_repo": 4.32
+   },
+   "at_hz": {
+    "os_lem": 51,
+    "this_repo": 52
+   }
+  }
+ }
 }
