@@ -55,7 +55,7 @@ B = 2.2; y = math.sqrt(D ** 2 - (B / 2) ** 2)
 for s in (-1, 1):
     full = math.atan((B / 2) / y); h = full - math.radians(SEAT); px = s * B / 2
     c, n = (-s * math.sin(h), -math.cos(h)), (math.cos(h), -s * math.sin(h))
-    q = [(px + n[0] * u + c[0] * v, n[1] * u + c[1] * v) for u, v in ((-.208, 0), (.208, 0), (.10, -.2), (.10, -.58), (-.10, -.58), (-.10, -.2), (-.208, 0))]
+    q = [(px + n[0] * u + c[0] * v, n[1] * u + c[1] * v) for u, v in ((-.208, 0), (.208, 0), (.146, -.12), (.146, -.39), (.18, -.39), (.18, -.50), (.10, -.58), (-.10, -.58), (-.18, -.50), (-.18, -.39), (-.146, -.39), (-.146, -.12), (-.208, 0))]
     a.fill([p[0] for p in q], [p[1] for p in q], fc='#b8c4ce', ec='#42505c')
     a.plot([px, 0], [0, -y], color='#2e7d4f', lw=1.5, ls='--'); a.plot([px, px + c[0] * 2.9], [0, c[1] * 2.9], color='#c0392b', lw=1.5)
 a.add_patch(Circle((0, -y), 0.10, fc='#d9b79b', ec='#8a6f5a')); a.plot([-1.75, 1.75], [1.15, 1.15], color='k', lw=4)

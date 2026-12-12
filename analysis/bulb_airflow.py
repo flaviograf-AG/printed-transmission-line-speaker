@@ -17,15 +17,16 @@ import numpy as np, scipy.sparse as sp, scipy.sparse.linalg as sla
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAD = os.path.join(HERE, 'analysis', 'padding')
+HOOKS = json.load(open(os.path.join(HERE, 'tl_v2_report.json'), encoding='utf-8'))['cage_hooks']
 B = np.array(json.load(open(os.path.join(PAD, 'section.json')))['bulb'])
 bulb = lambda y: np.interp(y, B[:, 0], np.sqrt((B[:, 1:] ** 2).mean(axis=1)))
 RHO = 1.2
 WOOL = 8000.0                                        # flow resistivity, Pa s/m2: Sonorock 035 (data sheet: 8 000 or more)
 Y_IN, Y_OUT = -90.0, 138.0
 R_MAG, MAG = 51.0, (-77.6, -43.6)                    # the driver's magnet
-Y_RIM, Y_TIP = -38.0, 67.0; R_RIM = float(bulb(Y_RIM))   # the cage: widest end and point
+Y_RIM, Y_TIP = HOOKS['cage_rim_y'], HOOKS['cage_tip_y']; R_RIM = float(bulb(Y_RIM))   # the cage: widest end and point
 cone = lambda y: 2.0 + (R_RIM - 2.0) * (Y_TIP - y) / (Y_TIP - Y_RIM)
-Y_WOOL = 2.0                                         # front face of the rockwool, just behind the eyes of the cage hooks (Y -1.8)
+Y_WOOL = round(HOOKS['eyes_at_y'] + 3.8, 1)          # front face of the rockwool, just behind the eyes of the cage hooks
 H = 1.5
 y, r = np.arange(Y_IN + H / 2, Y_OUT, H), np.arange(H / 2, 160, H)
 YY, RR = np.meshgrid(y, r, indexing='ij')

@@ -36,8 +36,8 @@ def shoot(name, x, target, scale, res=(1400, 1000)):
     cam.location = Vector((x, target[1], target[2])); d = (Vector(target) - cam.location).normalized()
     cam.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
     sc.render.filepath = os.path.join(OUT, name + '.png'); bpy.ops.render.render(write_still=True)
-for nm, a, b in (('24_rib_holes_body_x0', -1.6, 1.6), ('24_rib_holes_body_x35', 33.4, 36.6),
-                 ('24_rib_holes_body_x43', 42.1, 45.4)):
+for nm, a, b in (('24_rib_holes_body_x0', -1.6, 1.6), ('24_rib_holes_body_x45', 43.4, 46.6),
+                 ('24_rib_holes_body_x50', 48.4, 51.6), ('24_rib_holes_body_x91', 89.4, 92.6)):
     slab('TL2_Body', nm, a, b); only({nm}); shoot(nm, 600, (0, 60, 190), 590)
 slab('TL2_Head', '25_rib_holes_head_top_rib', -1.7, 1.7); only({'25_rib_holes_head_top_rib'}); shoot('25_rib_holes_head_top_rib', 600, (0, 10, 480), 440)
 print('SLABS done')

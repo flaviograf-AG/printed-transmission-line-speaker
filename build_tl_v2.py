@@ -82,9 +82,11 @@ COLLAR_R, COLLAR_Y0 = 114.0, 195.0
 FLANGE_T = 8.0
 GAP = 1.0                        # air between head and body
 D_AX = 2 * (RB + WALL) + GAP     # 188: distance between head axis and run 3 axis
-# cage
-Y_CAGE_BASE, Y_APEX, Y_RIB_ANCHOR = -38.0, 70.0, 175.0
-RIB_T, BAR_T, HOOP_FR = 3.0, 2.5, (0.30, 0.55, 0.80)
+# cage. Version 3 (2026-12-12): 25 mm deeper (point at Y 95, was 70) and its hooks on the widest hoop instead of the middle
+# one, so it takes about three times the rockwool. The open ring between wool and wall stays wider than the mouth. The ribs
+# reach to Y 192 because their lower edge may lean 45 degrees at most in print.
+Y_CAGE_BASE, Y_APEX, Y_RIB_ANCHOR = -38.0, 95.0, 192.0
+RIB_T, BAR_T, HOOP_FR = 3.0, 2.5, (0.26, 0.51, 0.76)
 # cage hooks, with a hole for nylon thread since 2026-12-10: each arrowhead now carries a diamond eye, so it grew from 7 x 10.5 x 2 mm to 10.8 x 16 x 2.4 mm.
 HOOK_T, HOOK_EYE, HOOK_MIN_WEB = 2.4, (2.2, 2.0), 2.0   # thickness; the eye's half-diagonals along Y and radially; plastic round it
 HOOK_REPORT = {}
@@ -97,7 +99,7 @@ BACK_FILL = 0.25                 # share of that space counted as plastic in the
 # the head's underside (2026-12-07): the bulb's own round shape, trimmed only where it would come closer than
 # GAP to the body below (run 3, then the front bend), so its underbelly follows the pipe and the rest stays the bulb.
 TRIM_K = 6.0                     # smooth-min radius rounding the trim edge (mm); a sharp edge zig-zags across the mesh
-PROFILE_DY_FAIR = 2.0            # head profile step along Y over the bend (6 mm elsewhere): 6 mm left stair-steps
+PROFILE_DY_FAIR = 2.0            # bulb profile step along Y: 6 mm left a row of teeth where the bulb's edge runs over the pipe
 # joint bolts (2026-12-07): M5 x 30 button head (ISO 7380), A2, nyloc nut (DIN 985). Since 2026-12-10 a
 # washer under the head only: the nut sits in a slot (below).
 BOLT_L, BOLT_HOLE_R, WASHER_T, NUT_H = 30.0, 2.75, 1.0, 5.0
@@ -177,25 +179,43 @@ WOOL_MIN_WEB = 2.5                                # plastic round the eye, at le
 # Dome of the cap (2026-12-10): three more
 # pairs, on the two side walls where the bend has turned 55, 90 and 125 degrees ('bend<angle>'). Only the side walls
 # take them: they stay upright in print all round the bend, while the dome's outer wall is a ceiling there and the
-# inner side is the 6.5 mm pivot. Their hooks point at the dome's crown, like the leg fins'.
+# inner side is the 6.5 mm pivot. Their hooks point at the dome's crown, like the leg fins'. Version 3: two more pairs, at
+# 72 and 108 degrees, so that the thread can be laced crosswise over five pairs, like a shoe.
 WOOL_GATES = (('cap', 'head_leg', 90.0, (150.0, 210.0, 330.0, 30.0)),
               ('cap', 'body_leg', -90.0, (-30.0, 30.0, 150.0, 210.0)),
               ('cap', 'bend55', None, (0.0, 180.0)),
+              ('cap', 'bend72', None, (0.0, 180.0)),
               ('cap', 'bend90', None, (0.0, 180.0)),
+              ('cap', 'bend108', None, (0.0, 180.0)),
               ('cap', 'bend125', None, (0.0, 180.0)),
-              ('body', 'run3', None, (-90.0, -30.0, 30.0, 90.0, 150.0, 210.0)))
+              ('body', 'run3', None, (-90.0, -30.0, 30.0, 90.0, 150.0, 210.0)),
+              ('head', 'neck', None, (-90.0, -18.0, 54.0, 126.0, 198.0)))
+# Version 3 (2026-12-12): five fins in the bulb's neck, half-way between the cage's five ribs, for loose wool in the last
+# 5 cm before the rear joint. The head prints mouth-up, so these fins are the mirror image of the others: the ramp
+# faces the joint (the wool is pushed in over it from there) and the hook points at the driver.
+WOOL_NECK_S = 272.0                               # the neck's thread net (the fins' eyes) and so its wool starts here, mm from the seat
+WOOL_NECK_H = 18.0                                # height of these fins above the wall, which falls away from them
 WOOL_REPORT = []
 PAD_BOSS_TOP = 4.0              # the seat is built from the body's surface up to here, inside the head's wall
 # body
-A_W = 87.5                       # inner half width, constant
+A_W = 87.5                       # inner half width of run 3 and the front bend
+# Version 3 (2026-12-12): the line hardly tapers any more. Its lower half is made wider instead of lower, which tunes
+# the same 1.50 m line to about 43 Hz (version 2: 38). The width grows slowly and without a step, so that the whole
+# speaker keeps one flowing shape (the rest must follow the wider pipe harmoniously): one curve
+# from A_W in the upper bend, over A_BEND at its end and A_REAR at the end of the rear bend, to A_MOUTH, like the
+# waveguide's flare above it, while the roof of run 1 comes down a little as it did in version 2. The levels of all runs
+# stay, so the head, the rear cap and the joint between them fit both versions.
+A_BEND = 116.0                   # inner half width at the end of the upper (front) bend
+A_REAR = 127.0                   # at the end of the rear bend, and of the tray
+A_MOUTH = 140.0                  # at the mouth
+BM = 32.5                        # half height at the mouth (run 1 starts with B1)
 R0 = 3.0                         # tip radius of the wall between two runs
-N3, N2, N1, NM = 2.0, 4.0, 6.0, 8.0
+N3, N2, N1, NM = 2.0, 4.0, 6.0, 5.0
 AREA2 = 17200.0                  # run 2, mm2
-AREA1_NET = 11900.0              # run 1 at its start, net of ribs
-AREAM_NET = 7900.0               # mouth, net of fins (equivalent of D100)
-RIB_X = (0.0, 35.0, -35.0, 70.0, -70.0)
-FRONT_RIB_X = (0.0, 43.75, -43.75)  # ribs through the front bend: support its wall tip in printing, guide the flow
-FIN_X = (17.5, -17.5, 52.5, -52.5)
+B1_V2 = 38.04                    # half height of run 1 at its start, as in version 2
+RIB_X = (0.0, 45.0, -45.0, 91.0, -91.0)
+FRONT_RIB_X = (0.0, 50.0, -50.0)  # ribs through the front bend: support its wall tip in printing, guide the flow
+FIN_X = (22.5, -22.5, 68.0, -68.0, 115.5, -115.5)
 LONG_T, FIN_LEN = 2.5, 60.0
 # lightening holes in the internal ribs (2026-12-08): diamonds with their long axis along the print
 # direction (Y, for head and body alike), so each hole's roof leans 35 deg off the print axis and prints without
@@ -241,6 +261,11 @@ BOARD_KG = 0.20                  # board with heatsink: estimate
 # (rear-facing, centre X -31.9); at +-15 it is 8.9 mm clear. Spacing 55 / 30 / 55.
 BRIDGE_X, BRIDGE_T, BRIDGE_BEAM = (-70.0, -15.0, 15.0, 70.0), 5.0, 8.0
 WINDOW_TOP = 63.0                # windows from the floor up to here
+# over the rear pads (2026-12-12): since version 3 the pads stand further out (POD_X) than the bridges, so
+# their load had to cross bare floor. One more bridge stands over each pad, joined to its neighbour by the same arrows, and
+# under it a rib on the floor runs from the bend's leg to the pad; the rib carries the load, the thin bars above mainly guard.
+# The windows stay open: the board slides in over the rib on +X, the RCA plugs go in over the one on -X.
+PAD_RIB_T, PAD_RIB_TOP = 8.0, 18.5   # 1.2 mm under the plugs' room (BOARD_ACCESS), 4.6 mm under the raised board's lowest part
 # guard bars on the bay (2026-12-10): more protection for the board, with one side left
 # fully open so that it can be put in. First built as level bars: a rail across the four rear posts, a rail
 # across the four beams, a rail along the left side (-X, the RCA sockets' side) and a post in the middle of it.
@@ -255,7 +280,7 @@ WINDOW_TOP = 63.0                # windows from the floor up to here
 #  - the side rail stays (it runs along the print direction) and ends in the left rear arrow.
 # The right side (+X: the speaker terminals, and the cables up to the cap) stays fully open: the board slides in
 # there, raised BOARD_LIFT. No two faces coincide: bars lie BAY_BAR_IN inside the bridges' faces.
-BAY_RAIL_Z = (48.0, 54.0)        # the side rail, BAY_BAR_IN less above and below: clears the RCA sockets while raised
+BAY_RAIL_Z = (46.5, 52.5)        # the side rail, BAY_BAR_IN less above and below: clears the RCA sockets while raised
 BAY_BAR_IN = 0.5
 BAY_SIDE_T = 3.5                 # side rail, along X (its inner face 1 mm off the board's edge)
 ARROW_T = 4.0                    # legs of the rear arrows, across (in the bridge's plane)
@@ -275,7 +300,7 @@ BOARD_ACCESS = [('power plug, from behind', -51.0, -37.8, 46.1, 76.1, 0.0, 13.0)
                 ('speaker wires, from the right', 53.2, 83.2, -27.9, 28.5, 0.0, 9.2)]
 BOARD_PIN_D, BOARD_PIN_H, BOARD_BOSS_D = 2.8, 2.5, 8.0              # front holes drop onto pins (holes are 3.2)
 BOARD_INSERT_D, BOARD_INSERT_DEPTH, BOARD_SCREW_BOSS_D = 4.0, 6.0, 9.0   # rear holes: M3 x 5.7 heat-set inserts
-POD_X, POD_Y = 70.0, (-157.0, 262.0)   # floor pods: a pair just behind the mouth, a pair under the tray (their middle
+POD_X, POD_Y = 95.0, (-157.0, 262.0)   # floor pods: a pair just behind the mouth, a pair under the tray (their middle
 #                                        under the centre of gravity)
 POD_DROP, POD_RIM, POD_TOP = 2.0, 2.0, 7.0   # face 2 mm below the underside's lowest point; 2 mm rim round the pocket;
 #                                            built up to z = 7, inside the 8 mm floor
@@ -303,13 +328,15 @@ FILL_R = 10.0                    # fills where the pipes are less than about 20 
 FILL_VOXEL = 0.5
 FILL_SKIN = 0.4                  # the closed solid is shrunk by this before the union, so away from the slits it stays
 #                                  inside the pipes' walls and adds nothing; the round's face sits this far inside the ideal
-FILL_CROP = ((-115.0, 115.0), (-80.0, 182.0), (40.0, 262.0))   # region computed: both bends' slits, not the collar
+FILL_CROP = ((-155.0, 155.0), (-80.0, 182.0), (40.0, 262.0))   # region computed: both bends' slits, not the collar
 FILL_REPORT = {}
 FILL_ROOF_DEG = 50.0             # slicer check, 2026-12-10: seen in print (mouth down) the fill between run 1 and the
                                  # front bend began as a round arch with a level crown, which the slicer propped from
                                  # the bed. The crown is cut to a pointed roof whose two faces rise this steeply.
-FILL_ROOF_X, FILL_ROOF_FADE = 72.0, 8.0   # the roof is cut from the arch as far as FILL_ROOF_X each side; the notch then
-                                 # runs on straight for FILL_ROOF_FADE and leaves the plastic by itself (see fill_roof)
+FILL_ROOF_SIDE = 43.0            # towards the sides, where the crown climbs by itself, this steepness is enough, and the roof
+                                 # runs out to nothing (see fill_roof)
+FILL_COLLAR_Z = 206.0            # the filling stops here beside the body's collar: higher up it was only a ridge 0.4 mm thick in
+                                 # the angle between collar and pipe, which ended abruptly at the edge of FILL_CROP (2026-12-12)
 CAP_FILL_REPORT = {}
 # the tray: the rear bend's underside settles onto the tray's floor at a tangent, which left a wedge under 1 mm thick
 # beside every bridge leg (shape audit, 2026-12-08, down to 0.15 mm). Closed with the same rolling ball, radius 4,
@@ -324,7 +351,7 @@ CAP_FILL_R = 4.0
 CAP_FILL_CROP = ((-120.0, 120.0), (None, 40.0), (-215.0, 215.0))   # y and z relative to the flange's back and ZMID
 PETG = 1.27e-6                   # kg per mm3, solid walls
 DRIVER_KG, DRIVER_CG_BEHIND_SEAT = 1.7, 45.0                   # SICA net weight; centre of gravity assumed 45 mm behind the seat face
-EXTRAS = [('dense wool', 0.10, -45.0), ('light fill', 0.15, 170.0), ('seat screws and inserts', 0.03, Y_SEAT + 5.0), ('joint bolts, washers, nuts', 2 * BOLT_N * 0.009, 205.0)]   # about 9 g a set (M5 x 30 button head, 2 washers, nyloc); seat: 8 x (M4 x 16 + M4/M6 insert), about 3.5 g each
+EXTRAS = [('dense wool', 0.10, -45.0), ('light fill', 0.15, 170.0), ('loose wool in the neck', 0.025, 180.0), ('seat screws and inserts', 0.03, Y_SEAT + 5.0), ('joint bolts, washers, nuts', 2 * BOLT_N * 0.009, 205.0)]   # about 9 g a set (M5 x 30 button head, 2 washers, nyloc); seat: 8 x (M4 x 16 + M4/M6 insert), about 3.5 g each
 EXTRAS_Z = [('amplifier board (estimate)', BOARD_KG, BOARD_Y, BOARD_Z + 10.0)]
 L_TARGET = 1500.0                # line length, driver seat to mouth
 M = 96                           # points per cross-section
@@ -353,8 +380,7 @@ YMB = YM + MOUTH_RECESS          # mouth plane of the body
 
 # derived section sizes
 B2 = AREA2 / (4 * A_W * sk(N2))
-B1 = AREA1_NET / (4 * A_W * sk(N1) - len(RIB_X) * LONG_T * 2 * 0.98)
-BM = AREAM_NET / (4 * A_W * sk(NM) - (len(RIB_X) + len(FIN_X)) * LONG_T * 2 * 0.97)
+B1 = B1_V2
 # levels (inner surfaces)
 Z_TOP1 = FLOOR + 2 * B1          # run 1 ceiling (prismatic part)
 PVR_Z = Z_TOP1 + R0              # rear lower bend pivot
@@ -637,7 +663,7 @@ def head_profile():
     y = BULB[0][0]                                                        # the round ends where the bulb starts
     ys = []
     while y < YJ - 1e-6:
-        ys.append(y); y += PROFILE_DY_FAIR if y < YF + 25.0 else 6.0   # finer where the underside follows the bend
+        ys.append(y); y += PROFILE_DY_FAIR
     ys.append(YJ)
     P += [(yy, bulb_r(yy), 'in') for yy in ys]                            # bulb, inside
     P += [(YJ, COLLAR_R, 'collar'), (COLLAR_Y0 - COLLAR_BAND, COLLAR_R, 'collar')]   # rear collar, its rim carried forward
@@ -698,9 +724,15 @@ def sweep_mesh(name, rings, cap=True):
     return new_object(name, bm)
 
 
-def revolve_mesh(name, prof, z0, toward=-1.0, rho_fn=None, thetas=None):
+def box_mesh(name, lo, hi):
+    return sweep_mesh(name, [[(x, lo[1], lo[2]), (x, hi[1], lo[2]), (x, hi[1], hi[2]), (x, lo[1], hi[2])] for x in (lo[0], hi[0])])
+
+
+def revolve_mesh(name, prof, z0, toward=-1.0, rho_fn=None, thetas=None, ridge=()):
     """closed profile [(y, r, kind)] revolved about the axis (x = 0, z = z0); theta = 0 points to z0 + toward.
-    With thetas (ascending, one turn) the result is a polygon with a corner at each of them, straight between."""
+    With thetas (ascending, one turn) the result is a polygon with a corner at each of them, straight between.
+    ridge: profile kinds whose faces are split along the diagonal that stands further out. Where the radius is the lesser of
+    two surfaces their edge runs slantwise across the faces; a fixed diagonal left it as a row of teeth (2026-12-12)."""
     bm = bmesh.new()
     cols = []
     ths = THETAS if thetas is None else thetas
@@ -717,7 +749,13 @@ def revolve_mesh(name, prof, z0, toward=-1.0, rho_fn=None, thetas=None):
         j2 = (j + 1) % nth
         for k in range(n):
             k2 = (k + 1) % n
-            bm.faces.new((cols[j][k], cols[j][k2], cols[j2][k2], cols[j2][k]))
+            f = bm.faces.new((cols[j][k], cols[j][k2], cols[j2][k2], cols[j2][k]))
+            if prof[k][2] in ridge and prof[k2][2] in ridge:
+                a, b, c, d = f.verts[:]
+                out = lambda p, q: math.hypot(p.co.x + q.co.x, p.co.z + q.co.z - 2.0 * z0) / 2.0
+                da, db = out(a, c), out(b, d)
+                if abs(da - db) > 0.02:
+                    bmesh.utils.face_split(f, *((a, c) if da > db else (b, d)))
     return new_object(name, bm)
 
 
@@ -928,16 +966,48 @@ def fr_area(fr):
     return 2 * fr['a'] * (fr['bt'] + fr['bb']) * sk(fr['n'])
 
 
+def front_rc(al):
+    """front bend at angle al (0 = run 3, pi = run 2): half height and centre line radius of the duct"""
+    b = lerp(RB, B2, smooth(al / pi)) * (1 + BEND_RIB_GAIN * sin(al) ** 3)          # sin^3: no growth near the head
+    bp = ((R0 + 2 * b) * gothic(al - pi / 2) - R0) / 2
+    return bp, R0 + bp
+
+
+WIDE_FROM = 0.25 * pi            # the widening starts here in the front bend: the part under the head stays as it was
+_FB = [0.0]
+for _i in range(200):            # centre line from WIDE_FROM to the end of the front bend, in 200 steps
+    _FB.append(_FB[-1] + front_rc(WIDE_FROM + (pi - WIDE_FROM) * (_i + 0.5) / 200)[1] * (pi - WIDE_FROM) / 200)
+
+
+def duct_a(seg, v):
+    """inner half width of the duct. seg and v: 'front_bend', the angle; 'run2' and 'run1', y; 'rear_bend', t from 0 to 1.
+    It grows smoothly in the two bends, from A_W over A_BEND to A_REAR, and along run 1 to A_MOUTH. Where a bend meets a
+    straight piece the width stands still for a moment: a width still growing there left a crease in the side walls, because
+    in a bend the same growth is spread over a short way on the inside and a long one on the outside."""
+    if seg == 'run3':
+        return A_W
+    if seg == 'run2':
+        return A_BEND
+    if seg == 'front_bend':
+        f = max(0.0, (v - WIDE_FROM) / (pi - WIDE_FROM)) * 200
+        i = min(199, int(f))
+        return lerp(A_W, A_BEND, smooth(lerp(_FB[i], _FB[i + 1], f - i) / _FB[-1]))
+    if seg == 'rear_bend':
+        arc = lambda t: pi * ((R0 + B2) * t + (B1 - B2) * (t ** 3 - 0.5 * t ** 4))  # centre line at R0 + b(t)
+        return lerp(A_REAR, A_BEND, 1.0 - smooth(arc(v) / arc(1.0)))
+    t = min(1.0, max(0.0, (YR - 4.0 - v) / (YR - 4.0 - YMB)))                       # the first 4 mm stay even: the tray joins there
+    return A_REAR + (A_MOUTH - A_REAR) * (1.6 * t * t - 0.6 * t ** 3)               # like the waveguide it still widens at the mouth
+
+
 def front_bend_frames(yf, k=36):
     out = []
     for i in range(k + 1):
         t = i / k; al = pi * t
         e = (-sin(al), cos(al))
-        b = lerp(RB, B2, smooth(t)) * (1 + BEND_RIB_GAIN * sin(al) ** 3); n = lerp(N3, N2, smooth(t))   # sin^3: no growth near the head
-        bp = ((R0 + 2 * b) * gothic(al - pi / 2) - R0) / 2
-        rc = R0 + bp
+        n = lerp(N3, N2, smooth(t))
+        bp, rc = front_rc(al)
         out.append(dict(seg='front_bend', c=(yf + rc * e[0], PVF_Z + rc * e[1]), hd=e, tan=(-cos(al), -sin(al)),
-                        a=A_W, bt=bp, bb=bp, n=n, rho_c=rc, sgn=1.0, ang=al, pv=(yf, PVF_Z)))
+                        a=duct_a('front_bend', al), bt=bp, bb=bp, n=n, rho_c=rc, sgn=1.0, ang=al, pv=(yf, PVF_Z)))
     return out
 
 
@@ -949,7 +1019,7 @@ def rear_bend_frames(yr, k=36):
         b = lerp(B2, B1, smooth(t)); n = lerp(N2, N1, smooth(t))
         rc = R0 + b
         out.append(dict(seg='rear_bend', c=(yr + rc * e[0], PVR_Z + rc * e[1]), hd=(-e[0], -e[1]), tan=(cos(th), -sin(th)),
-                        a=A_W, bt=b, bb=b, n=n, rho_c=rc, sgn=-1.0, ang=th, pv=(yr, PVR_Z)))
+                        a=duct_a('rear_bend', t), bt=b, bb=b, n=n, rho_c=rc, sgn=-1.0, ang=th, pv=(yr, PVR_Z)))
     return out
 
 
@@ -999,7 +1069,7 @@ def solve_layout():
 
 
 YF, YR, LENGTHS = solve_layout()
-YT = YF - 30.0                   # run 1 keeps its section until here, then tapers to the mouth
+YT = YF - 30.0                   # run 1 keeps its height until here, then comes down to the mouth
 
 
 def body_air_frames():
@@ -1012,7 +1082,7 @@ def body_air_frames():
     n2 = max(2, int((YR - YF) / 10))
     for i in range(1, n2):
         y = lerp(YF, YR, i / n2)
-        F.append(dict(seg='run2', c=(y, Z2C), hd=(0.0, -1.0), tan=(1.0, 0.0), a=A_W, bt=B2, bb=B2, n=N2))
+        F.append(dict(seg='run2', c=(y, Z2C), hd=(0.0, -1.0), tan=(1.0, 0.0), a=duct_a('run2', y), bt=B2, bb=B2, n=N2))
     F += rear_bend_frames(YR)
     ys = []
     y = YR - 8.0
@@ -1021,7 +1091,7 @@ def body_air_frames():
     ys += [YMB + 3.0, YMB + 2.0, YMB + 1.0, YMB]
     for y in ys:
         b, n = run1_b(y, YT)
-        F.append(dict(seg='run1', c=(y, FLOOR + b), hd=(0.0, 1.0), tan=(-1.0, 0.0), a=A_W, bt=b, bb=b, n=n))
+        F.append(dict(seg='run1', c=(y, FLOOR + b), hd=(0.0, 1.0), tan=(-1.0, 0.0), a=duct_a('run1', y), bt=b, bb=b, n=n))
     return F
 
 
@@ -1365,7 +1435,7 @@ def bend_out_point(th, off=0.0, x=0.0):
     t = smooth(th / pi)
     b, n = lerp(B2, B1, t), lerp(N2, N1, t)
     wb = WALL + (FLOOR - WALL) * smooth((th - 0.75 * pi) / (0.25 * pi))
-    f = (1.0 - min(abs(x) / (A_W + WALL), 1.0) ** n) ** (1.0 / n)
+    f = (1.0 - min(abs(x) / (duct_a('rear_bend', th / pi) + WALL), 1.0) ** n) ** (1.0 / n)
     ro = R0 + b + (b + wb) * f - off
     return (YR + ro * sin(th), PVR_Z + ro * cos(th))
 
@@ -1417,8 +1487,8 @@ def tray_end_slope(cutter):
     print (rear end up; up to 4 mm deep at 484 mm), and the slicer stood two support trees from the bed to it (slicer
     check, 2026-12-10). The outside of the tray does not change: only the cutter does."""
     bvh = part_bvh(cutter)
-    rings, x = [], -(A_W + 2.0)
-    while x <= A_W + 2.0:
+    rings, x = [], -(A_REAR + 2.0)
+    while x <= A_REAR + 2.0:
         h = bvh.ray_cast(Vector((x, TRAY_YR - 5.0, TRAY_RIM)), Vector((0.0, 1.0, 0.0)), 200.0)
         if h[0] is not None and h[0].y > TRAY_YR + 1.0:
             y = h[0].y                            # the rim's inner edge here; keep what lies behind y - (TRAY_RIM - z)
@@ -1460,7 +1530,16 @@ def rear_arrow():
     return _ARROW['rear']
 
 
-def bridge_outlines(xw=0.0):
+def pad_arrow():
+    """peak of the rear arrows over the pads: behind the board as it slides past, raised (it never comes down there). Further
+    forward than the others, so they stay inside the tray's rounded corners"""
+    if 'pad' not in _ARROW:
+        boxes = [(b[3], b[4], b[5]) for b in (board_box(part, BOARD_LIFT, 0.5) for part in BOARD_PARTS)]
+        _ARROW['pad'] = arrow_peak(boxes, ARROW_T / sqrt(2.0), FLOOR - 1.0, WINDOW_TOP)
+    return _ARROW['pad']
+
+
+def bridge_outlines(xw=0.0, peak=None):
     """(y, z) outlines of one portal bridge: the front leg under the bend, and the beam over the board with the rear
     arrow that stands in for its post (see rear_arrow). The window between them runs from the floor to WINDOW_TOP,
     2 mm clear of the board in front. Where they meet the bend they reach 2 mm into its wall at lateral position xw
@@ -1473,7 +1552,7 @@ def bridge_outlines(xw=0.0):
     leg = [bend_out_point(thf + (tha - thf) * i / 24, 2.0, xw) for i in range(25)] + [(y_wf, zb)]
     thw, tht = bend_th(WINDOW_TOP, 1, 2.0, xw), bend_th(WINDOW_TOP + BRIDGE_BEAM, 1, 2.0, xw)
     beam = [bend_out_point(thw + (tht - thw) * i / 8, 2.0, xw) for i in range(9)]
-    (yp, zp), e, zt = rear_arrow(), ARROW_T / sqrt(2.0), WINDOW_TOP + BRIDGE_BEAM
+    (yp, zp), e, zt = peak or rear_arrow(), ARROW_T / sqrt(2.0), WINDOW_TOP + BRIDGE_BEAM
     beam += [(yp - (zt - zp) + e, zt), (yp, zp + e), (yp, zp - e), (yp - (zp - zb) + e, zb), (yp - (zp - zb) - e, zb),
              (yp - e, zp), (yp - (WINDOW_TOP - zp) - e, WINDOW_TOP)]      # upper leg, flat tip, lower leg, and back inside
     return leg, beam, (y_wf, y_wr)
@@ -1503,10 +1582,13 @@ def bay_bars(body):
     pts = {}
     # two rows of arrows across, inside the beams' height
     za, zc = WINDOW_TOP + BAY_BAR_IN, WINDOW_TOP + BRIDGE_BEAM - BAY_BAR_IN
-    y_rear = yp - (zc - zp) + ea - 0.5 - (BRIDGE_T / 2 - em)      # the arms' undersides leave the beams on solid plastic
+    leave = lambda peak: peak[0] - (zc - peak[1]) + ea - 0.5 - (BRIDGE_T / 2 - em)      # the arms' undersides leave the beams on solid plastic
+    y_rear, (ypo, zpo) = leave((yp, zp)), pad_arrow()
     xs = sorted(BRIDGE_X)
-    for row, ya in (('front', BAY_TOP_Y), ('rear', y_rear)):
-        for k, (xa, xb) in enumerate(zip(xs, xs[1:])):
+    spans = [(xa, xb, y_rear) for xa, xb in zip(xs, xs[1:])] + [(-POD_X, xs[0], leave((ypo, zpo))), (xs[-1], POD_X, leave((ypo, zpo)))]
+    for row in ('front', 'rear'):
+        for k, (xa, xb, yr) in enumerate(spans):
+            ya = BAY_TOP_Y if row == 'front' else yr
             boolean(body, arrow_across('bay_arrow_%s%d' % (row, k), xa, xb, ya, za, zc), 'UNION')
             h = (xb - xa) / 2
             for f in (0.25, 0.5, 0.75, 1.0):
@@ -1534,8 +1616,14 @@ def bay_bars(body):
     pts['middle arrow'] = [(-xo + BAY_SIDE_T / 2, y2 - abs(z - z2) - (0.5 * em if z == z2 else 0.0), z) for z in (16.0, 24.0, z2, 46.0, 58.0)]
     for x0 in BRIDGE_X:                          # the rear arrows are part of the bridges' outlines
         pts.setdefault('rear arrows', []).extend((x0, yp - abs(z - zp) - (0.5 * ea if z == zp else 0.0), z) for z in (14.0, 24.0, zp, 44.0, 56.0))
+    for x0 in (-POD_X, POD_X):                   # over the pads: the rib on the floor, round the arrow's lower leg, its end upright
+        yl = lambda z: ypo - (zpo - z)
+        boolean(body, plate_mesh('pad_rib%d' % (x0 > 0), [(y_wf - 3.0, zb), (yl(PAD_RIB_TOP), zb), (yl(PAD_RIB_TOP), PAD_RIB_TOP), (y_wf - 3.0, PAD_RIB_TOP)],
+                                 (x0, 0.0, 0.0), Ux, Vx, Wx, PAD_RIB_T), 'UNION')
+        pts.setdefault('rear arrows over the pads', []).extend((x0, ypo - abs(z - zpo) - (0.5 * ea if z == zpo else 0.0), z) for z in (14.0, 24.0, zpo, 44.0, 56.0))
+        pts.setdefault('ribs to the pads', []).extend((x0 + dx, lerp(y_wf, yl(PAD_RIB_TOP) - 3.0, f), PAD_RIB_TOP - 1.0) for f in (0.0, 0.25, 0.5, 0.75, 1.0) for dx in (-3.0, 3.0))
     BAY_BARS.clear(); BAY_BARS.update(pts)
-    BAY_INFO.update(rear_arrow_peak_yz=[round(yp, 2), round(zp, 2)], rear_arrow_tip_y=round(yp, 2), middle_arrow_peak_yz=[round(y2, 2), round(z2, 2)],
+    BAY_INFO.update(rear_arrow_peak_yz=[round(yp, 2), round(zp, 2)], pad_arrow_peak_yz=[round(ypo, 2), round(zpo, 2)], pad_rib_mm=[PAD_RIB_T, PAD_RIB_TOP], rear_arrow_tip_y=round(yp, 2), middle_arrow_peak_yz=[round(y2, 2), round(z2, 2)],
                     middle_arrow_room_y=[round(y_min, 2), round(y_max, 2)], side_rail_z=[zr0, zr1], side_rail_y=[round(y_wf - 2.0, 2), round(y_end, 2)],
                     arrows_across_z=[za, zc], arrows_across_leave_beams_at_y=[BAY_TOP_Y, round(y_rear, 2)],
                     arrows_across_tips_y=[round(ya + (xs[1] - xs[0]) / 2 + em, 2) for ya in (BAY_TOP_Y, y_rear)], legs_deg_in_print=45.0)
@@ -1640,7 +1728,7 @@ def check_board(body):
         if n:
             raise RuntimeError('board dropping onto its pins: %s clashes (%d points, e.g. %s)' % (part[0], n, w))
     sides = {}
-    for side, far in (('+x', 130.0), ('-x', -130.0)):
+    for side, far in (('+x', A_REAR + 45.0), ('-x', -A_REAR - 45.0)):
         worst = None
         for part in BOARD_PARTS:
             b = board_box(part, BOARD_LIFT, 0.5)
@@ -1861,7 +1949,8 @@ def tray_gaps(ob, y_end):
     underside again below TRAY_RIM + 6: a 4 mm grid across the tray, every 2 mm from the bend's wall tip to y_end"""
     bvh = part_bvh(ob)
     out = []
-    for i in range(-21, 22):
+    k = int((A_REAR - 3.0) / 4.0)
+    for i in range(-k, k + 1):
         x = 4.0 * i + 0.13
         y = YR
         while y <= y_end:
@@ -1877,10 +1966,13 @@ def tray_gaps(ob, y_end):
 def pipe_gaps(ob):
     """vertical gaps between the pipes, {(x, y): [(z_bottom, z_top)]}, on a grid over both bends' slits. Only out to
     x = 80, where the pipes' facing walls are still nearly flat, so a vertical gap is their real distance apart;
-    further out the walls turn steeply and the slit opens sideways"""
+    further out the walls turn steeply and the slit opens sideways. In front of YF (the crook of the front bend, which
+    widens on its way down since version 3) that already happens from about x = 65"""
     t, up, out = part_bvh(ob), Vector((0.0, 0.0, 1.0)), {}
     for x in (0.0, 20.0, 40.0, 60.0, 70.0, 75.0, 80.0):
         for y in range(-60, 181, 4):
+            if x > 60.0 and y < YF:
+                continue
             z, hits = -20.0, []
             while True:
                 h = t.ray_cast(Vector((x, float(y), z)), up, 600.0)
@@ -1896,7 +1988,8 @@ def fill_crown(bvh, x):
     rays in +y (print-up) from in front of the bend; the crown is the furthest first hit, with nearer hits on both
     sides (run 1's top below it, the belly above). z is taken half-way between the two points 2 mm short of it."""
     prof = []
-    z = FLOOR + 65.0
+    top = FLOOR + B1 + (B1 + WALL) * (1.0 - min(abs(x) / (A_REAR + WALL), 1.0) ** N1) ** (1.0 / N1)   # run 1's top here
+    z = max(FLOOR + 65.0, round(top * 4.0) / 4.0 + 0.25)      # rays below it would run through the duct
     while z <= FLOOR + 132.0:
         h = bvh.ray_cast(Vector((x, YM + 67.0, z)), Vector((0.0, 1.0, 0.0)), 400.0)
         prof.append((z, None if h[0] is None else h[0].y)); z += 0.25
@@ -1923,60 +2016,69 @@ def fill_crown(bvh, x):
 
 def fill_roof(body):
     """cut the level crown of the fill's arch to a pointed roof (see FILL_ROOF_DEG). The notch is a triangle along
-    the arch: its base joins the arch's two points where the slope is FILL_ROOF_DEG (0.2 mm inside the ball that
+    the arch: its base joins the arch's two points where the slope is the roof's (0.2 mm inside the ball that
     shaped the arch, so the base lies in air), its tip is where their tangents meet. It lies inside the fill: the
-    pipes' walls keep their thickness. Raises if the result is not at least 45 degrees steep."""
+    pipes' walls keep their thickness. Raises if the result is not steep enough to print without supports.
+
+    How the roof ends at the sides. The pipes' corners curve away there, so the crown itself climbs (in print) going
+    outwards, and less roof is needed: a face that rises by tan(q) across the arch while the tip rises by m along it
+    is steep by tan^2 = tan^2(q) + m^2. From the middle outwards the notch's depth therefore shrinks as fast as that
+    steepness allows, at most 0.35 mm per mm, and runs out gently. Ways that failed before: ending it square left a
+    lowest point in mid-air (2026-12-10), running it straight on till it left the plastic tore a jagged pit into the
+    side of the fold (2026-12-12)."""
     bvh = part_bvh(body)
-    R, a = FILL_R + FILL_SKIN, radians(FILL_ROOF_DEG)
-    xe = FILL_ROOF_X + FILL_ROOF_FADE
-    # How the roof ends at the sides. Beyond FILL_ROOF_X the arch's crown climbs steeply by itself (the pipes'
-    # corners curve away), so nothing more needs cutting there. The notch runs on, unchanged and straight, for
-    # FILL_ROOF_FADE more and so leaves the plastic by itself where the crown has climbed past its tip.
-    # Two ways that failed in the slicer and the shape audit (2026-12-10): ending it square at FILL_ROOF_X left the
-    # crown just outside it as a lowest point in mid-air; letting its angle fade to nothing left fins and a slit
-    # under 1 mm.
-    rings, n = [], int(round(2 * FILL_ROOF_X / 2.0))
-    for i in range(n + 1):
-        x = -FILL_ROOF_X + 2 * FILL_ROOF_X * i / n
-        c = fill_crown(bvh, x)
-        if c is None:
-            raise RuntimeError('fill roof: no arch found at x %.1f' % x)
-        zc, yc, _ = c
-        yb, db = yc - R + (R - 0.2) * cos(a), (R - 0.2) * sin(a)
-        rings.append([(x, yb, zc - db), (x, yc - R + R / cos(a), zc), (x, yb, zc + db)])
-    rings = [[(-xe, y, z) for (_, y, z) in rings[0]]] + rings + [[(xe, y, z) for (_, y, z) in rings[-1]]]
-    for ring in (rings[0], rings[-1]):                         # each end of the notch must lie in air
+    R, deepest = FILL_R + FILL_SKIN, (FILL_R + FILL_SKIN) * (1.0 / cos(radians(FILL_ROOF_DEG)) - 1.0)
+    xs = [2.0 * i for i in range(-54, 55)]
+    crown = [fill_crown(bvh, x) for x in xs]
+    if any(c is None for c in crown):
+        raise RuntimeError('fill roof: no arch found at x %s' % [x for x, c in zip(xs, crown) if c is None])
+    z_, y_ = [c[0] for c in crown], [c[1] for c in crown]
+    for _ in range(2):                                         # the arch comes from a 0.5 mm grid: smooth its crown line
+        for v in (z_, y_):
+            v[1:-1] = [(v[i - 1] + 2.0 * v[i] + v[i + 1]) / 4.0 for i in range(1, len(v) - 1)]
+    climb = [0.0] + [(y_[i + 1] - y_[i - 1]) / (xs[i + 1] - xs[i - 1]) for i in range(1, len(xs) - 1)] + [0.0]
+    mid, depth = len(xs) // 2, [deepest] * len(xs)
+    angle = lambda d: math.acos(R / (R + d))                   # of the roof, for a notch this deep
+    for sgn in (-1, 1):
+        for i in range(mid + sgn, 0 if sgn < 0 else len(xs) - 1, sgn):
+            x, m, d = abs(xs[i]), sgn * (climb[i] + climb[i - sgn]) / 2.0, depth[i - sgn]
+            need = math.tan(radians(lerp(FILL_ROOF_DEG, FILL_ROOF_SIDE, smooth((x - 30.0) / 45.0))))
+            drop = min(0.35, 0.05 + 0.2 * d)
+            while drop > 0.0 and hypot(math.tan(angle(max(0.0, d - 2.0 * drop))), m - drop) < need:
+                drop -= 0.01
+            depth[i] = max(0.0, d - 2.0 * max(0.0, drop))
+    q = [angle(d) for d in depth]
+    i0 = next(i for i in range(mid, -1, -1) if depth[i] < 0.05) + 1
+    i1 = next(i for i in range(mid, len(xs)) if depth[i] < 0.05) - 1
+    rings = []
+    for i in range(i0, i1 + 1):
+        yb, db = y_[i] - R + (R - 0.2) * cos(q[i]), (R - 0.2) * sin(q[i])
+        rings.append([(xs[i], yb, z_[i] - db), (xs[i], y_[i] - R + R / cos(q[i]), z_[i]), (xs[i], yb, z_[i] + db)])
+    out = lambda ring, dx: [(x + dx, y - 0.5, z) for (x, y, z) in ring]      # ends in air: the crown climbs away from it
+    rings = [out(rings[0], -2.0)] + rings + [out(rings[-1], 2.0)]
+    for ring in (rings[0], rings[-1]):
         for (x, y, z) in ring:
             h = bvh.ray_cast(Vector((x, YM + 67.0, z)), Vector((0.0, 1.0, 0.0)), 400.0)
-            if h[0] is None or h[0].y < y + 1.0:
+            if h[0] is None or h[0].y < y + 0.5:
                 raise RuntimeError('fill roof: the notch does not end in air at x %.1f, z %.1f (surface %s, notch %.2f)'
                                    % (x, z, None if h[0] is None else round(h[0].y, 2), y))
     v0 = volume(body)
     boolean(body, sweep_mesh('fill_roof', rings), 'DIFFERENCE')
     bvh = part_bvh(body)
-    for sgn in (-1.0, 1.0):                                    # along the ridge the underside must not dip going outwards
-        zr, prev = rings[0 if sgn < 0 else -1][1][2], None
-        x = FILL_ROOF_X - 4.0
-        while x <= xe + 2.0:
-            h = bvh.ray_cast(Vector((sgn * x, YM + 67.0, zr)), Vector((0.0, 1.0, 0.0)), 400.0)
-            if h[0] is None:
-                break
-            if prev is not None and h[0].y < prev - 0.05:
-                raise RuntimeError('fill roof: the underside dips going outwards at x %.1f (%.2f after %.2f)' % (sgn * x, h[0].y, prev))
-            prev = h[0].y; x += 0.5
-    worst = 90.0
-    for x in (-FILL_ROOF_X + 2.0, -40.0, -7.0, 7.0, 40.0, FILL_ROOF_X - 2.0):
-        zc, yc, prof = fill_crown(bvh, x)
-        at = {round(z, 2): y for z, y in prof}
-        for dz in (-4.0, 4.0):
-            ys = at.get(round(round(zc * 4) / 4 + dz, 2))
-            if ys is None:
+    worst = (90.0, None)                                       # steepness of the underside round the crown, over 1.5 mm each way
+    hit = lambda x, z: bvh.ray_cast(Vector((x, YM + 67.0, z)), Vector((0.0, 1.0, 0.0)), 400.0)[0]
+    for i in range(i0 - 4, i1 + 5):
+        for dz in (-6.0, -4.5, -3.0, -1.7, 1.7, 3.0, 4.5, 6.0):
+            x, z = xs[i] + 0.3, z_[i] + dz
+            a_, b_, c_, d_ = hit(x - 1.5, z), hit(x + 1.5, z), hit(x, z - 1.5), hit(x, z + 1.5)
+            if None in (a_, b_, c_, d_):
                 raise RuntimeError('fill roof: nothing found beside the tip at x %.1f' % x)
-            worst = min(worst, math.degrees(atan2(yc - ys, 4.0)))
-    if worst < 45.0:
-        raise RuntimeError('fill roof: only %.1f degrees steep after the cut' % worst)
-    return dict(roof_deg=FILL_ROOF_DEG, roof_measured_min_deg=round(worst, 1), roof_removed_cm3=round((v0 - volume(body)) / 1000.0, 2),
-                roof_cut_to_x=FILL_ROOF_X, notch_runs_out_by_x=xe)
+            steep = math.degrees(atan2(math.hypot((b_.y - a_.y) / 3.0, (d_.y - c_.y) / 3.0), 1.0))
+            worst = min(worst, (steep, (round(x, 1), round(dz, 1))))
+    if worst[0] < 40.0:
+        raise RuntimeError('fill roof: only %.1f degrees steep after the cut at (x, beside the tip) %s' % worst)
+    return dict(roof_deg=FILL_ROOF_DEG, roof_measured_min_deg=round(worst[0], 1), roof_min_at=worst[1],
+                roof_removed_cm3=round((v0 - volume(body)) / 1000.0, 2), roof_ends_at_x=[xs[i0], xs[i1]])
 
 
 def check_fill(before, after, added_cm3):
@@ -1998,7 +2100,7 @@ def build_head():
     hole_wall = check_seat_pattern()
     check_bolt_stack()
     prof = head_profile()
-    head = revolve_mesh('TL2_Head', prof, Z4, -1.0, head_rho)
+    head = revolve_mesh('TL2_Head', prof, Z4, -1.0, head_rho, ridge=('in', 'out'))
     print('head shell: non-manifold', nonmanifold(head), 'volume cm3', round(volume(head) / 1000, 1))
     org = (0.0, 0.0, Z4)
 
@@ -2049,11 +2151,11 @@ def build_head():
                 if hypot(px, pz) > head_inner_rho(yh, math.atan2(px, -pz)) + 1.5:
                     raise RuntimeError('hoop %d: its straight span after %.0f deg comes through the wall' % (k, math.degrees(th)))
         boolean(head, revolve_mesh('hoop%d' % k, prof_h, Z4, -1.0, fn, strut_az), 'UNION')
-    # double hooks on the middle hoop, pointing at the driver (2026-12-07): the inward barb engages the
+    # double hooks on the widest hoop (the middle one before version 3), pointing at the driver (2026-12-07): the inward barb engages the
     # wool and its fabric; the outward barb keeps a hand-tied nylon thread on the stem. Since 2026-12-10 each has a
     # diamond eye for the thread. Barb undersides lean 43 deg and the eye's roof 42 deg from the print direction
     # (mouth up), so they print without supports.
-    yh, rh = hoops[1]
+    yh, rh = hoops[-1]
     ey, er_ = HOOK_EYE
     eyes, gap_bar, gap_wall = [], 99.0, 99.0
     for k, th in enumerate(bar_az):
@@ -2083,7 +2185,8 @@ def build_head():
             raise RuntimeError('hook %d: its eye is not open' % k)
     HOOK_REPORT.update(count=len(eyes), size_mm=[10.8, 16.0, HOOK_T], eye_mm=[2 * ey, 2 * er_],
                        eye_web_mm=round(min(e[2] for e in eyes), 2), to_bar_mm=round(gap_bar, 1), to_wall_mm=round(gap_wall, 1),
-                       eyes_at_y=round(yh - 11.0, 1), hoop_r=round(rh, 1))
+                       eyes_at_y=round(yh - 11.0, 1), hoop_r=round(rh, 1), cage_rim_y=Y_CAGE_BASE, cage_tip_y=Y_APEX - 3.0)
+    add_wool_gates(head, 'head')                 # the neck's ring
     # blind holes for threaded inserts in the seat ledge
     for k, az in enumerate(HOLE_AZ):
         ph = radians(az)
@@ -2120,13 +2223,20 @@ def build_body():
     o_run3 = sweep_mesh('o_run3', [se_ring(r3[0], WALL, WALL, WALL)] + [se_ring(f, WALL, WALL, WALL) for f in r3[1:]] +
                         [se_ring(dict(r3[0], c=(YF - 2.0, Z3)), WALL, WALL, WALL)])
     o_fb = sweep_mesh('o_fb', [se_ring(f, WALL, WALL, WALL, clamp=1.5) for f in seg('front_bend')])
-    f2 = dict(seg='run2', c=(0.0, Z2C), hd=(0.0, -1.0), a=A_W, bt=B2, bb=B2, n=N2)
-    o_run2 = sweep_mesh('o_run2', [se_ring(dict(f2, c=(y, Z2C)), WALL, WALL, WALL) for y in (YF - 2.0, (YF + YR) / 2, YR + 2.0)])
+    # the 2 mm overlaps lie TUCK inside the neighbour's surface: surfaces that nearly coincide left rows of slivers there
+    # At the front bend's fold the bend's wall is cut off 1.5 mm from the fold's axis, run 2's wall is not: it stood 2 to 4 mm
+    # proud there, a ledge facing down in print, with supports 235 mm tall under it once the duct was wider than run 3 above
+    # (2026-12-12). So run 2 starts with the bend's outline and its wall grows to full thickness over 8 mm (30 degrees).
+    TUCK = 0.2
+    f2 = dict(seg='run2', hd=(0.0, -1.0), bt=B2, bb=B2, n=N2, a=A_BEND, rho_c=R0 + B2, sgn=1.0)
+    o_run2 = sweep_mesh('o_run2', [se_ring(dict(f2, c=(y, Z2C)), WALL - tk, WALL - tk, WALL - fold, clamp=cl)
+                                   for y, tk, fold, cl in ((YF - 2.0, TUCK, 4.0, 5.5), (YF, 0.0, 0.0, 1.5), (YF + 8.0, 0.0, 0.0, None),
+                                                           ((YF + YR) / 2, 0.0, 0.0, None), (YR, 0.0, 0.0, None), (YR + 2.0, TUCK, TUCK, None))])
     rbf = seg('rear_bend')
     o_rb = sweep_mesh('o_rb', [se_ring(f, WALL, WALL, WALL + (FLOOR - WALL) * smooth((f['ang'] - 0.75 * pi) / (0.25 * pi)), clamp=1.5) for f in rbf])
     r1 = seg('run1')
-    first = dict(r1[0], c=(YR + 2.0, FLOOR + B1), bt=B1, bb=B1, n=N1)
-    o_run1 = sweep_mesh('o_run1', [se_ring(first, WALL, WALL, FLOOR)] +
+    first = dict(r1[0], c=(YR, FLOOR + B1), bt=B1, bb=B1, n=N1, a=A_REAR)
+    o_run1 = sweep_mesh('o_run1', [se_ring(dict(first, c=(YR + 2.0, FLOOR + B1)), WALL - TUCK, WALL - TUCK, FLOOR - TUCK), se_ring(first, WALL, WALL, FLOOR)] +
                         [se_ring(f, WALL - lip_e(f['c'][0]), WALL - lip_e(f['c'][0]), FLOOR - lip_e(f['c'][0])) for f in r1])
     # rear collar, clipped at the plane half-way to the head
     # under it a 45-degree ring down to the pipe (see NUT_SLOT_W). Towards the head, collar and ring are cut by the
@@ -2143,18 +2253,20 @@ def build_body():
         boolean(body, tool, 'UNION')
     gaps_before, vol_before = pipe_gaps(body), volume(body)
     fill, fill_info = crevice_fill(body)          # from the pipes alone, before the tray
+    (xa, xb), (_, ye_), (_, zt) = FILL_CROP
+    boolean(fill, box_mesh('fill_collar', (xa - 5.0, 160.0, FILL_COLLAR_Z), (xb + 5.0, ye_ + 5.0, zt + 5.0)), 'DIFFERENCE')
     boolean(body, fill, 'UNION')
     FILL_REPORT.update(check_fill(gaps_before, pipe_gaps(body), (volume(body) - vol_before) / 1000.0), **fill_info)
     FILL_REPORT.update(fill_roof(body))
     print('FILL', json.dumps(FILL_REPORT))
     # the tray goes in before the air is cut: its inner face lies on run 1's floor, and the air cut then trims it cleanly
-    tray = tray_solid('tray', A_W + WALL, B1 + WALL, B1 + FLOOR, TRAY_END, TRAY_RIM, YR - 2.0)
-    tray_in = tray_solid('tray_in', A_W, B1, B1, TRAY_END - WALL, TRAY_RIM + 2.0, YR - 3.0)
+    tray = tray_solid('tray', A_REAR + WALL, B1 + WALL, B1 + FLOOR, TRAY_END, TRAY_RIM, YR - 2.0)
+    tray_in = tray_solid('tray_in', A_REAR, B1, B1, TRAY_END - WALL, TRAY_RIM + 2.0, YR - 3.0)
     TRAY_FILL_REPORT.update(rear_end_inside=tray_end_slope(tray_in))
     boolean(tray, tray_in, 'DIFFERENCE')
     boolean(body, tray, 'UNION')
     _, _, (y_wf, _) = bridge_outlines()
-    crop = ((-(A_W + WALL) - 1.0, A_W + WALL + 1.0), (YR - 4.0, y_wf - 1.0), (FLOOR - 1.0, TRAY_RIM + 6.0))
+    crop = ((-(A_REAR + WALL) - 1.0, A_REAR + WALL + 1.0), (YR - 4.0, y_wf - 1.0), (FLOOR - 1.0, TRAY_RIM + 6.0))
     gaps0, v0 = tray_gaps(body, y_wf - 2.0), volume(body)
     tw, _ = crevice_fill(body, crop, TRAY_FILL_R)
     boolean(body, tw, 'UNION')
@@ -2171,8 +2283,8 @@ def build_body():
     print('body shell: non-manifold', nonmanifold(body), 'volume cm3', round(volume(body) / 1000, 1))
     # ---- ribs along the flow (rear lower bend + run 1) and short fins at the mouth
     Ux, Vx, Wx = (0.0, 1.0, 0.0), (0.0, 0.0, 1.0), (1.0, 0.0, 0.0)
-    def hf(x, n):                 # height of a superellipse section at x, as a fraction of its centre height
-        return (1 - (abs(x) / A_W) ** n) ** (1 / n) if abs(x) < A_W else 0.0
+    def hf(x, n, a):        # height of a superellipse section at x, as a fraction of its centre height
+        return (1 - (abs(x) / a) ** n) ** (1 / n) if abs(x) < a else 0.0
 
     # each rib is sized for its own x, 2 mm into the wall, so it never comes out through the outside
     # Ribs and fins stand on the mouth plane (2026-12-10). Until then they began 4 mm inside it, so that, printed
@@ -2180,7 +2292,7 @@ def build_body():
     # plane they print from the first layer and double the body's area on the bed.
     def rib_edge(y, x0, sgn):     # z of a rib's edge: 2 mm into the wall, 1 mm more where the lip is rounded away
         b, n = run1_b(y, YT)
-        return FLOOR + b * (1 + sgn * hf(x0, n)) + sgn * (2.0 + 0.5 * lip_e(y))
+        return FLOOR + b * (1 + sgn * hf(x0, n, duct_a('run1', y))) + sgn * (2.0 + 0.5 * lip_e(y))
 
     LIP_YS = [YMB + 3.0, YMB + 1.5, YMB]
     ys = [f['c'][0] for f in r1 if f['c'][0] >= YMB + 4.0]
@@ -2190,12 +2302,12 @@ def build_body():
     for k, x0 in enumerate(RIB_X):
         far = []
         for f in rbf:                             # rear lower bend: far wall is on the -h side
-            ro = f['rho_c'] + f['bb'] * hf(x0, f['n']) + 2.0
+            ro = f['rho_c'] + f['bb'] * hf(x0, f['n'], f['a']) + 2.0
             far.append((f['pv'][0] + ro * sin(f['ang']), f['pv'][1] + ro * cos(f['ang'])))
         floor = [(y, rib_edge(y, x0, -1)) for y in ys]
         ceil = [(y, rib_edge(y, x0, 1)) for y in reversed(ys)]
-        near0 = rbf[0]['rho_c'] - rbf[0]['bt'] * hf(x0, rbf[0]['n']) - 2.0      # run 2 side of the wall tip
-        near1 = rbf[-1]['rho_c'] - rbf[-1]['bt'] * hf(x0, rbf[-1]['n']) - 2.0   # run 1 side
+        near0 = rbf[0]['rho_c'] - rbf[0]['bt'] * hf(x0, rbf[0]['n'], rbf[0]['a']) - 2.0      # run 2 side of the wall tip
+        near1 = rbf[-1]['rho_c'] - rbf[-1]['bt'] * hf(x0, rbf[-1]['n'], rbf[-1]['a']) - 2.0   # run 1 side
         # across run 2 the rib starts as a 45-degree arch (2026-12-10): printed mouth-down, a straight edge there was
         # a 2.5 mm wide strip starting in mid-air over the whole height of run 2, inside the line
         za, zb = PVR_Z + max(near0, 1.0), far[0][1]
@@ -2207,18 +2319,22 @@ def build_body():
     for k, x0 in enumerate(FRONT_RIB_X):
         farf = []
         for f in fbf:                             # front bend: far wall is on the +h side
-            ro = f['rho_c'] + f['bt'] * hf(x0, f['n']) + 2.0
+            ro = f['rho_c'] + f['bt'] * hf(x0, f['n'], f['a']) + 2.0
             farf.append((f['pv'][0] - ro * sin(f['ang']), f['pv'][1] + ro * cos(f['ang'])))
-        n0 = fbf[0]['rho_c'] - fbf[0]['bb'] * hf(x0, fbf[0]['n']) - 2.0         # run 3 side of the wall tip
-        n1 = fbf[-1]['rho_c'] - fbf[-1]['bb'] * hf(x0, fbf[-1]['n']) - 2.0      # run 2 side
+        n0 = fbf[0]['rho_c'] - fbf[0]['bb'] * hf(x0, fbf[0]['n'], fbf[0]['a']) - 2.0         # run 3 side of the wall tip
+        n1 = fbf[-1]['rho_c'] - fbf[-1]['bb'] * hf(x0, fbf[-1]['n'], fbf[-1]['a']) - 2.0      # run 2 side
         polyf = farf + [(YF, PVF_Z - max(n1, 1.0)), (YF, PVF_Z + max(n0, 1.0))]
         boolean(body, holed_plate('frib%d' % k, polyf, (x0, 0.0, 0.0), Ux, Vx, Wx, LONG_T, None, 'body', dict(x=x0)), 'UNION')
-    # ---- base: the tray (run 1's curved underside carried on behind the bend), four portal bridges over the board
-    # and their guard bars,
+    # ---- base: the tray (run 1's curved underside carried on behind the bend), four portal bridges over the board, one more
+    # over each rear pad, their guard bars and the ribs to the pads,
     # the board's pins and screw bosses, and four floor pods with their gel pad pockets
-    for k, x0 in enumerate(BRIDGE_X):
-        leg, beam, _ = bridge_outlines(abs(x0) + BRIDGE_T / 2)
-        boolean(body, plate_mesh('bridge_leg%d' % k, leg, (x0, 0.0, 0.0), Ux, Vx, Wx, BRIDGE_T), 'UNION')
+    for k, x0 in enumerate(BRIDGE_X + (-POD_X, POD_X)):
+        # a leg over a pad is as wide as the rib that grows out of it: 5 mm wide it left the rib a ledge 1.5 mm deep on each
+        # side in mid-air, and the slicer stood a tree 373 mm tall under each (slicer check, 2026-12-12)
+        pad = x0 not in BRIDGE_X
+        leg_t = PAD_RIB_T if pad else BRIDGE_T
+        leg, beam, _ = bridge_outlines(abs(x0) + leg_t / 2, pad_arrow() if pad else None)
+        boolean(body, plate_mesh('bridge_leg%d' % k, leg, (x0, 0.0, 0.0), Ux, Vx, Wx, leg_t), 'UNION')
         boolean(body, plate_mesh('bridge_beam%d' % k, beam, (x0, 0.0, 0.0), Ux, Vx, Wx, BRIDGE_T), 'UNION')
     bay_bars(body)
     for k, (hx, hy) in enumerate(board_holes_xy()):
@@ -2239,8 +2355,9 @@ def build_body():
     y0, y1 = YMB + 4.0, YMB + 4.0 + FIN_LEN
     for k, x0 in enumerate(FIN_X):
         b0, n0_ = run1_b(y0, YT); b1_, n1_ = run1_b(y1, YT)
-        lo0, hi0 = FLOOR + b0 * (1 - hf(x0, n0_)) - 2.0, FLOOR + b0 * (1 + hf(x0, n0_)) + 2.0
-        lo1, hi1 = FLOOR + b1_ * (1 - hf(x0, n1_)) - 2.0, FLOOR + b1_ * (1 + hf(x0, n1_)) + 2.0
+        a0, a1 = duct_a('run1', y0), duct_a('run1', y1)
+        lo0, hi0 = FLOOR + b0 * (1 - hf(x0, n0_, a0)) - 2.0, FLOOR + b0 * (1 + hf(x0, n0_, a0)) + 2.0
+        lo1, hi1 = FLOOR + b1_ * (1 - hf(x0, n1_, a1)) - 2.0, FLOOR + b1_ * (1 + hf(x0, n1_, a1)) + 2.0
         fin = ([(y, rib_edge(y, x0, -1)) for y in reversed(LIP_YS)] + [(y0, lo0), (y1 + (hi1 - lo1), lo1), (y1, hi1), (y0, hi0)]
                + [(y, rib_edge(y, x0, 1)) for y in LIP_YS])               # slanted rear end; foot on the mouth plane
         boolean(body, plate_mesh('fin%d' % k, fin, (x0, 0.0, 0.0), Ux, Vx, Wx, LONG_T), 'UNION')
@@ -2409,14 +2526,14 @@ def check_cable(cap):
                 to_nearest_bolt_mm=round(bolt, 1))
 
 
-def wool_fin_outline(wall, u_b):
+def wool_fin_outline(wall, u_b, h=WOOL_H):
     """one wool holder in its own plane: u along +Y (the print direction), v inwards; wall(u) is the wall's v.
     Outline: B foot of the ramp, C tip, D, T hook point, N notch, K back foot, then the root 2 mm inside the wall.
     Returns the outline, the eye (a diamond) and the number of exposed edges at the start of the outline."""
     wb = wall(u_b)
-    uc = u_b + WOOL_RAMP * WOOL_H
-    for _ in range(8):                  # the ramp keeps its angle in world terms; the tip lands WOOL_H above the wall
-        uc = u_b + WOOL_RAMP * (wall(uc) + WOOL_H - wb)
+    uc = u_b + WOOL_RAMP * h
+    for _ in range(8):                  # the ramp keeps its angle in world terms; the tip lands h above the wall
+        uc = u_b + WOOL_RAMP * (wall(uc) + h - wb)
     vc = wb + (uc - u_b) / WOOL_RAMP
     B, C, D = (u_b, wb), (uc, vc), (uc + 4.0, vc)
     T, N = (uc + 8.0, vc - 5.5), (uc + 3.0, vc - 4.0)
@@ -2495,11 +2612,12 @@ def add_wool_gates(part, which):
     """the rings of wool holders that belong to this part, each fin draped on the wall a ray finds"""
     bvh = part_bvh(part)
     s3 = LENGTHS['head'] + LENGTHS['gaskets'] + LENGTHS['cap']        # run 3 starts here (mm from the seat)
-    U = (0.0, 1.0, 0.0)
     for (pt, leg, outer, azs) in WOOL_GATES:
         if pt != which:
             continue
-        zc = Z4 if leg == 'head_leg' else Z3
+        sg = -1.0 if leg == 'neck' else 1.0          # the head prints with -Y up
+        U, h_fin = (0.0, sg, 0.0), WOOL_NECK_H if leg == 'neck' else WOOL_H
+        zc = Z4 if leg in ('head_leg', 'neck') else Z3
         if leg == 'run3':
             y_end = YJ - (WOOL_S_END - s3)              # the hooks' points sit where the fill zone ends
             u_b = y_end - (WOOL_RAMP * WOOL_H + 8.0)
@@ -2507,22 +2625,29 @@ def add_wool_gates(part, which):
             fr = cap_frames(180)[int(leg[4:])]
             zc = fr['c'][1]
             u_b = fr['c'][0] - (WOOL_RAMP * WOOL_H + 8.0) / 2
+        elif leg == 'neck':
+            u_b = None                                  # found per fin: its eye at WOOL_NECK_S
         else:
             u_b = YJC + WOOL_CAP_U0
         fins = []
         for k, al in enumerate(azs):
             ar = radians(al)
             V = (-cos(ar), 0.0, -sin(ar))               # inwards
-            W = (V[2], 0.0, -V[0])                      # U x V
+            W = (sg * V[2], 0.0, -sg * V[0])            # U x V
             Vv = Vector(V)
 
             def wall(u, Vv=Vv):
-                o = Vector((0.0, u, zc))
+                o = Vector((0.0, sg * u, zc))
                 h = bvh.ray_cast(o, -Vv, 200.0)
                 if h[0] is None:
                     raise RuntimeError('wool %s %s: no wall at y %.1f' % (leg, al, u))
                 return (h[0] - o).dot(Vv)
-            outline, eye, n_exp = wool_fin_outline(wall, u_b)
+            if leg == 'neck':                           # move the foot until the eye lies at WOOL_NECK_S
+                u_b = -(Y_SEAT + WOOL_NECK_S) - 20.0
+                for _ in range(25):
+                    outline, eye, n_exp = wool_fin_outline(wall, u_b, h_fin)
+                    u_b += 0.7 * (-(Y_SEAT + WOOL_NECK_S) - (eye[0][0] + eye[2][0]) / 2)
+            outline, eye, n_exp = wool_fin_outline(wall, u_b, h_fin)
             name = 'wool_%s%d' % (leg, k)
             chk = wool_fin_checks(name, outline, eye, n_exp, wall)
             fin = plate_mesh(name, outline, (0.0, 0.0, zc), U, V, W, WOOL_T)
@@ -2531,20 +2656,21 @@ def add_wool_gates(part, which):
             boolean(part, fin, 'UNION')
             ec = ((eye[0][0] + eye[2][0]) / 2, (eye[1][1] + eye[3][1]) / 2)
             fins.append(dict(azimuth_deg=al, added_cm3=round((volume(part) - v0) / 1000.0, 3), **chk,
-                             y_range=[round(outline[0][0], 1), round(outline[3][0], 1)],
-                             eye_world=[round(c_, 2) for c_ in (Vector((0.0, ec[0], zc)) + ec[1] * Vv)],
+                             y_range=[round(sg * outline[0][0], 1), round(sg * outline[3][0], 1)],
+                             eye_world=[round(c_, 2) for c_ in (Vector((0.0, sg * ec[0], zc)) + ec[1] * Vv)],
                              eye_dir=[round(c_, 4) for c_ in W],
-                             root_world=[round(c_, 2) for c_ in (Vector((0.0, (outline[0][0] + outline[5][0]) / 2, zc))
+                             root_world=[round(c_, 2) for c_ in (Vector((0.0, sg * (outline[0][0] + outline[5][0]) / 2, zc))
                                                                  + (wall((outline[0][0] + outline[5][0]) / 2) + 1.5) * Vv)]))
         WOOL_REPORT.append(dict(part=pt, leg=leg, zc=round(zc, 2), hooks_y=round(fins[0]['y_range'][1], 1),
-                                s_hooks_mm=(round(s3 + YJ - fins[0]['y_range'][1]) if leg == 'run3' else None),
+                                s_hooks_mm=(round(s3 + YJ - fins[0]['y_range'][1]) if leg == 'run3' else
+                                            round(fins[0]['y_range'][1] - Y_SEAT) if leg == 'neck' else None),
                                 fins=fins))
 
 
 def check_wool(parts):
     """after the build: every fin's eye is open (a ray through it along the fin's normal meets nothing within 8 mm)
     and every fin is joined to its wall (a point 1.5 mm above the wall in the fin's root is inside the part)"""
-    bvhs = {'cap': part_bvh(parts['cap']), 'body': part_bvh(parts['body'])}
+    bvhs = {pt: part_bvh(ob) for pt, ob in parts.items()}
     n = 0
     for g in WOOL_REPORT:
         t = bvhs[g['part']]
@@ -2824,10 +2950,26 @@ def guard_extras(head):
 def clean(ob):
     """merge near-duplicate vertices and drop sliver faces left by the booleans; keep the result only if still closed"""
     backup = ob.data.copy()
-    bm = bmesh.new(); bm.from_mesh(ob.data)
-    n0 = len(bm.faces)
-    bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=0.003)
-    bmesh.ops.dissolve_degenerate(bm, edges=bm.edges[:], dist=0.003)
+    n0, leave = len(ob.data.polygons), []
+    bm = bmesh.new(); bm.from_mesh(ob.data); crossed = bool(self_crossings(bm)); bm.free()     # did the booleans leave any?
+    for rad in (3.0, 3.0, 6.0, 12.0, 24.0):                            # dissolving a row of slivers can tear a long thin hole (version 3's body, along
+        # the fill's roof, 2026-12-12) or fold neighbours through each other where there was no crossing before (same roof).
+        # Leave the slivers round such a spot as they are (3 mm, more if that is not enough) and start again.
+        bm = bmesh.new(); bm.from_mesh(ob.data)
+        bmesh.ops.remove_doubles(bm, verts=[v for v in bm.verts if not any((v.co - c).length < rad for c in leave)], dist=0.003)
+        bmesh.ops.dissolve_degenerate(bm, dist=0.003, edges=[e for e in bm.edges if not any((v.co - c).length < rad for v in e.verts for c in leave)])
+        torn = [e for e in bm.edges if len(e.link_faces) == 1 and e.calc_length() > 0.15]
+        bad = [v.co.copy() for e in torn for v in e.verts]
+        if not bad and not crossed:
+            bad = [c.copy() for pr in self_crossings(bm) for c in pr]
+        if not bad:
+            break
+        leave += bad
+        bm.free()
+    else:
+        raise RuntimeError('%s: the clean-up tears the surface at %s' % (ob.name, tuple(round(c, 1) for c in leave[-1])))
+    if leave:
+        print('clean', ob.name, 'left slivers alone near', sorted({tuple(round(c) for c in v) for v in leave}))
     # where coplanar walls of two outer solids were united, zero-area slivers can cross their neighbours (the
     # 2026-12-08 shape audit found two crossing triangle pairs at X 93.5, Y 104, where run 2's outer solid ends):
     # collapse the short edges within 0.5 mm of such a crossing's corners only. Collapsing round every zero-area face instead
@@ -2878,10 +3020,8 @@ def clean(ob):
         bm.to_mesh(ob.data); bm.free()
         bpy.data.meshes.remove(backup)
     else:
-        bm.free()
-        old = ob.data; ob.data = backup; bpy.data.meshes.remove(old)
-    print('clean', ob.name, 'kept' if ok else 'REVERTED', 'faces', n0, '->', n1 if ok else n0)
-    return ok
+        raise RuntimeError('%s: not closed after the clean-up' % ob.name)
+    print('clean', ob.name, 'faces', n0, '->', n1)
 
 
 def main():
@@ -2916,7 +3056,7 @@ def main():
     pods = check_pods(body)
     grooves = check_grooves(head, body, cap)
     cable = check_cable(cap)
-    wool = check_wool({'cap': cap, 'body': body})
+    wool = check_wool({'cap': cap, 'body': body, 'head': head})
     print('WOOL', json.dumps(wool), json.dumps([(g['leg'], g['hooks_y'], g['s_hooks_mm'], len(g['fins']),
                                                    max(f['overhang_deg'] for f in g['fins']),
                                                    min(f['eye_web_mm'] for f in g['fins'])) for g in WOOL_REPORT]))
@@ -2978,7 +3118,7 @@ def main():
         params=dict(Z3=Z3, Z4=Z4, ZMID=ZMID, YF=YF, YR=YR, YT=YT, YM=YM, YJ=YJ, YJC=YJC, B1=B1, B2=B2, BM=BM, D_AX=D_AX,
                     PVF_Z=PVF_Z, PVR_Z=PVR_Z, WALL=WALL, FLOOR=FLOOR, R_TRIM=R_TRIM, part_radius=R_TRIM + LIP, YMB=YMB, REAR_SHIFT=REAR_SHIFT, MOUTH_RECESS=MOUTH_RECESS,
                     TRAY_RIM=TRAY_RIM, TRAY_YR=TRAY_YR, TRAY_END=TRAY_END, BOARD_Y=BOARD_Y, BOARD_Z=BOARD_Z, POD_X=POD_X, POD_Y=list(POD_Y),
-                    mouth_inner_w=2 * A_W, mouth_inner_h=2 * BM),
+                    mouth_inner_w=2 * A_MOUTH, A_W=A_W, A_REAR=A_REAR, A_MOUTH=A_MOUTH, RIB_X=list(RIB_X), FIN_X=list(FIN_X), mouth_inner_h=2 * BM),
         lengths=LENGTHS, line_length=line_len, line_length_from_frames=path_len_frames, head_info=head_info,
         stations=stations, joint=joint, pads=pads, head_wall=head_wall, board=board, floor_pods=pods, handles=handles, crevice_fill=FILL_REPORT, cap_crotch_fill=CAP_FILL_REPORT, tray_fill=TRAY_FILL_REPORT, grooves=grooves, cable=cable,
         wool=dict(summary=wool, gates=WOOL_REPORT, t_mm=WOOL_T, h_mm=WOOL_H, ramp_deg_from_vertical=round(math.degrees(math.atan(1.0 / WOOL_RAMP)), 1),

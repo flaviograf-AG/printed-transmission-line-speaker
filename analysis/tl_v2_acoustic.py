@@ -147,18 +147,18 @@ BS = BOXES + WG_GAIN                                   # the same for this front
 # ---------- the first-test DSP presets (woofer channel = LF, tweeter channel = HF); free-standing, 0.5 m or more from any wall
 # Program 1. Values fitted to the estimate at 10 to 25 degrees, with both stuffing models and both estimates of the tweeter, then
 # rounded. The waveguide lifts the woofer by 2-5 dB from 450 Hz up, on top of the front's own step, so the high shelf is deep.
-SHELF = 0.0
-LF = [('high-pass Butterworth 24 dB/oct (two sections)', 'hp', 30.0, 0.0, 0.5412), ('', 'hp', 30.0, 0.0, 1.3066),
-      ('bass peak', 'peq', 50.0, 2.5, 0.7), ('low shelf: 0 dB, for adjusting the bass to the room', 'ls', 220.0, SHELF, 0.9),
-      ('cut for the line\'s overtone (mouth in step with the cone near 280 Hz)', 'peq', 290.0, -5.0, 3.0),
-      ('high shelf: the front, the waveguide and SICA\'s tilt together', 'hs', 400.0, -10.0, 1.0),
-      ('lift for the trough that the shelf, the rim and the low-pass leave at 1.3-2.5 kHz', 'peq', 2600.0, 6.0, 0.7),
+SHELF = 0.0; OVERTONE = 300.0
+LF = [('high-pass Butterworth 24 dB/oct (two sections)', 'hp', 35.0, 0.0, 0.5412), ('', 'hp', 35.0, 0.0, 1.3066),
+      ('bass peak, where the line is tuned', 'peq', 45.0, 3.0, 1.4), ('low shelf: 0 dB, for adjusting the bass to the room', 'ls', 220.0, SHELF, 0.9),
+      ('cut for the line\'s overtone (mouth in step with the cone near 270 Hz, and the shelf\'s own rise beside it)', 'peq', OVERTONE, -7.0, 3.0),
+      ('high shelf: the front, the waveguide and SICA\'s tilt together', 'hs', 410.0, -9.0, 1.2),
+      ('lift for the trough that the shelf, the rim and the low-pass leave at 1.3-2.5 kHz', 'peq', 2800.0, 5.0, 0.7),
       ('low-pass Linkwitz-Riley 24 dB/oct (two sections)', 'lp', 3000.0, 0.0, 0.7071), ('', 'lp', 3000.0, 0.0, 0.7071)]
 HF = [('high-pass Linkwitz-Riley 24 dB/oct (two sections)', 'hp', 3000.0, 0.0, 0.7071), ('', 'hp', 3000.0, 0.0, 0.7071),
       ('top lift (SICA\'s tweeter falls 5-6 dB from 4 to 10 kHz on its axis)', 'hs', 9000.0, 3.0, 0.7)]
-HF_LEVEL = -7.0
+HF_LEVEL = -7.5
 # Program 2 is SICA's network in DSP form. SICA made it for a plain box, so it needs the waveguide's share taken off as well.
-P2_FRONT = [('high shelf: what this front and the waveguide add', 'hs', 380.0, -5.0, 1.0)]
+P2_FRONT = [('high shelf: what this front and the waveguide add', 'hs', 410.0, -5.0, 1.2)]
 P2_TWEETER_CUT = 1.0
 def analog(sec, shelf=None):
     _, t, f0, g, q = sec
@@ -195,7 +195,7 @@ def shelf_S(g, q):                                     # RBJ shelf slope S equiv
 
 summary = dict(driver='SICA 6.5 C 1.5 CP 8+8 ohm (Z004102)', amplifier_v_rms_max=V_MAX, xmax_mm=XMAX * 1e3, cases={})
 EQ = chain(LF)
-BASS = LF[:5]                                          # high-pass, bass peak, low shelf, cut at 290 Hz: the same in both programs
+BASS = LF[:5]                                          # high-pass, bass peak, low shelf, cut at 300 Hz: the same in both programs
 check = float(np.max(np.abs(20 * np.log10(np.abs(digital(LF)[f < 2500])) - 20 * np.log10(np.abs(EQ[f < 2500])))))
 print('digital vs analog filters below 2.5 kHz: max difference %.2f dB' % check)
 MIDBAND = 20 * np.log10(rho * DRV['Bl'] * 2.83 * DRV['Sd'] / (2 * np.pi * DRV['Re'] * DRV['Mms']) / 20e-6)
@@ -245,7 +245,7 @@ for model in ('rigid', 'miki'):
 kw = dict(R_dense=R_CAGE, fill=1.0, model='rigid')
 # the line's overtone near 280 Hz: what the dense filling does and what the filter does (docs/calculations.md)
 _even = lambda s: 1000.0 if FILL[0]['s_from_m'] < s <= FILL[-1]['s_to_m'] else 0.0
-_bare = [x for x in LF if not (x[1] == 'peq' and x[2] == 290.0)]; summary['overtone_280_hz'] = {}
+_bare = [x for x in LF if not (x[1] == 'peq' and x[2] == OVERTONE)]; summary['overtone_280_hz'] = {}
 for _m in ('rigid', 'miki'):
     for _n, _fill, _sec in (('even_fill_1000_no_filter', _even, _bare), ('planned_fill_no_filter', None, _bare), ('even_fill_1000_with_filter', _even, LF), ('planned_fill_with_filter', None, LF)):
         _y = whole(simulate(model=_m, fill_map=_fill)) + 20 * np.log10(np.abs(chain(_sec))); _y = _y - np.mean(band(_y, 600, 1200))
@@ -335,8 +335,8 @@ ax.legend(loc='lower right', frameon=False, fontsize=9); fig.tight_layout(); fig
 fig, ax = plt.subplots(figsize=(9, 4.2))
 xr = simulate(V=V_MAX, **kw)['x'] * np.abs(EQ) * 10 ** (-HEAD / 20) * 1e3
 xm_ = simulate(V=V_MAX, **km)['x'] * np.abs(EQ) * 10 ** (-HEAD / 20) * 1e3
-xn = simulate(V=V_MAX, filt=hp2(30), **kw)['x'] * 1e3
-ax.plot(f, xn, color=GREY, lw=2, ls=(0, (4, 2)), label='full power, only a 30 Hz high-pass')
+xn = simulate(V=V_MAX, filt=hp2(35), **kw)['x'] * 1e3
+ax.plot(f, xn, color=GREY, lw=2, ls=(0, (4, 2)), label='full power, only a 35 Hz high-pass')
 ax.plot(f, xr, color=C4, lw=2, ls=(0, (6, 2, 1, 2)), label='program 1, NO limiter: past the limit')
 ax.plot(f, xr * V_LIM / V_MAX, color=C1, lw=2, label='program 1, woofer limited to %.1f V' % V_LIM)
 ax.plot(f, xm_ * V_LIM / V_MAX, color=C2, lw=2, ls=(0, (1, 1.5)), label='same, other stuffing model (Miki)')

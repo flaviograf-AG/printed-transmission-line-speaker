@@ -2,6 +2,11 @@
  "note": "light fill along the line, distances from the driver; used by tl_v2_acoustic.py",
  "zones": [
   {
+   "s_from_m": 0.2715,
+   "s_to_m": 0.3214,
+   "pa_s_m2": 500.0
+  },
+  {
    "s_from_m": 0.3214,
    "s_to_m": 0.4116,
    "pa_s_m2": 4000.0

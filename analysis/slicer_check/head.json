@@ -1,24 +1,24 @@
 {
  "file": "head.gcode",
  "slicer_totals": {
-  "filament used [mm]": "985933.67",
-  "filament used [cm3]": "2371.45",
-  "filament used [g]": "3011.74",
-  "total filament used [g]": "3011.74",
-  "estimated printing time (normal mode)": "10d 3h 10m 41s"
+  "filament used [mm]": "988495.34",
+  "filament used [cm3]": "2377.61",
+  "filament used [g]": "3019.56",
+  "total filament used [g]": "3019.56",
+  "estimated printing time (normal mode)": "10d 3h 59m 25s"
  },
  "layers": 1945,
  "top_z": 389.0,
  "cm3_by_type": {
-  "Perimeter": 929.31,
-  "Internal infill": 736.02,
-  "Solid infill": 375.19,
-  "External perimeter": 324.64,
-  "Bridge infill": 3.52,
+  "Perimeter": 933.31,
+  "Internal infill": 736.08,
+  "Solid infill": 375.75,
+  "External perimeter": 326.23,
+  "Bridge infill": 3.55,
   "Top solid infill": 1.82,
-  "Overhang perimeter": 0.95
+  "Overhang perimeter": 0.88
  },
- "cm3_total": 2371.4,
+ "cm3_total": 2377.6,
  "z_range_by_type": {
   "Perimeter": [
    0.2,
@@ -72,12 +72,12 @@
    3.1,
    416.9,
    3.2,
-   416.7
+   416.6
   ],
   "Bridge infill": [
    99.5,
-   320.5,
-   116.7,
+   320.4,
+   116.6,
    328.4
   ],
   "Top solid infill": [

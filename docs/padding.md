@@ -15,23 +15,24 @@ All numbers are for **one** speaker and come from [`analysis/padding.py`](../ana
 
 | Zone | Material | Volume | Weight | Held by |
 |---|---|---|---|---|
-| **Cage**, behind the driver | Rockwool Sonorock 035 in fleece | 0.4 L | – | ten hooks, one thread through all ten holes |
+| **Cage**, behind the driver | Rockwool Sonorock 035 in fleece, three parcels | 1.1 L | – | ten hooks, one thread through all ten holes |
+| **Neck of the bulb**, from its net to the rear joint, 49 mm | polyester, loose | 1.4 L | 18 g | five hooked fins, one thread through their holes |
 | **Rear cap, upper leg**, from the joint to the first pair of hooks in the dome | polyester, **packed dense** | 2.2 L | **82 g** | four hooked fins and one thread in front, the first dome thread behind |
-| **Rear cap, the rest**: dome and lower leg | polyester, loose | 4.9 L | 66 g | ten hooked fins, two threads through their holes |
+| **Rear cap, the rest**: dome and lower leg | polyester, loose | 4.9 L | 66 g | fourteen hooked fins, two threads through their holes |
 | **Run 3**, from the joint to its net, 44 mm | polyester, loose | 1.1 L | 14 g | six hooked fins, one thread through their holes |
 | Round the magnet | **nothing** | – | – | |
-| Bulb, beside and behind the cage | **nothing** | – | – | |
+| Bulb, beside the cage and between cage and neck | **nothing** | – | – | |
 | Rest of run 3, both lower bends, runs 2 and 1 | **nothing** | – | – | |
-| **Total polyester** | | **8.2 L** | **about 160 g** | |
+| **Total polyester** | | **9.5 L** | **about 180 g** | |
 
-**Why denser at the start of the cap:** the mouth of the line plays in step with the cone around 280 Hz and against it from 100 to 250 Hz. Filled evenly, that leaves a peak near 280 Hz and a dip near 400 Hz. The crossover program takes care of what the filling cannot. The air moves most at the start of the cap at those notes, so that is where filling quietens the mouth best and costs the least deep bass ([calculations](calculations.md#the-280-hz-peak)).
+**Why denser at the start of the cap:** the mouth of the line plays in step with the cone around 270 Hz and against it from 100 to 250 Hz. Filled evenly, that leaves a peak near 270 Hz and a dip near 400 Hz. The crossover program takes care of what the filling cannot. The air moves most at the start of the cap at those notes, so that is where filling quietens the mouth best and costs the least deep bass ([calculations](calculations.md#the-270-hz-peak)).
 
 | Grams per litre | 4 denier | **6 denier** | 7 denier | 15 denier |
 |---|---|---|---|---|
 | dense part | 31 | **38** | 41 | 60 |
 | loose part | 11 | **13** | 14 | 21 |
 
-Hollow fibre: about 10 % less. The result is forgiving: 0.7 to 1.4 times the weight keeps the bass within about 2 dB of the plan (3 dB at 40 Hz).
+Hollow fibre: about 10 % less. The result is forgiving: 0.7 to 1.4 times the weight keeps the level within about 1.5 dB of the plan above 60 Hz and 3 dB below.
 
 The linked Monacor mat has about 9 g per litre as sold: pack it to about one and a half times its density for the loose part and four times for the dense part. Pull it apart by hand and fill evenly, without lumps and without empty corners.
 
@@ -55,27 +56,30 @@ Do **not** use fishing line (knots slip, and it is hard enough to cut into the p
 
 Needle: blunt, long (10 cm or more), at most 2 mm thick. Long tweezers help in the cage. Pull the nets **hand-tight only**: the hooks have 2 mm of plastic round the hole, and the filling weighs almost nothing. Secure each knot (a reef knot and two half hitches) with a drop of the joint silicone. Singe cut ends before the thread goes into the speaker, never inside it.
 
-## 3. Make the rockwool parcel
+## 3. Make the three rockwool parcels
 
 Wear gloves, safety glasses, long sleeves and a dust mask (FFP2). Cut outdoors with a long bread knife.
 
 ![Cutting pattern](../analysis/padding/padding_3_cut.png)
 
-1. **Rockwool:** one blunt cone from the 60 mm slab, Ø149 at the wide end, Ø15 at the narrow end.
-2. **Fleece:** a circle Ø380. Sew a running thread round it, 10 mm from the edge, and leave both ends long: this is the drawstring.
-3. Stand the narrow end of the cone in the middle of the circle. Lift the fleece up all round, pull the drawstring shut in the middle of the wide face, and knot it. No bare rockwool may show.
+The wool for the cage is wider (Ø195) than the opening it goes in through (Ø145), so it comes in three parcels:
+
+1. **Back cone, in one piece:** 40 mm thick, Ø87 at the wide end, Ø15 at the narrow end.
+2. **Front layer, in two halves:** a blunt cone from the 60 mm slab, Ø195 at the wide end, Ø87 at the narrow end. Cut it in two through the middle.
+3. **Fleece:** one circle Ø240 for the back cone, two circles Ø500 for the halves. All three fit on a piece of 0.51 × 1.26 m. Sew a running thread round each, 10 mm from the edge, and leave both ends long: this is the drawstring.
+4. Stand each piece of rockwool in the middle of its circle. Lift the fleece up all round, pull the drawstring shut on the side that will face the driver, and knot it. No bare rockwool may show.
 
 All of this happens on the table, so no loose rockwool ever gets into the speaker.
 
-## 4. Fix the parcel in the cage, through the driver opening
+## 4. Fix the parcels in the cage, through the driver opening
 
 ![Hooks and threads](../analysis/padding/padding_2_threads.png)
 
-1. **Lay the two speaker cables first**, from the rear of the bulb, through the lowest gap between two bars of the cage, and out of the driver opening ([assembly, step 4](assembly.md)). They run below the parcel, not through it.
-2. **Hooks.** Push the parcel into the cage, narrow end first. Its rim is slightly wider than the Ø144 opening: press it in a little as it passes. Push on until it fills the point of the cage and the **ten hooks** come out through the fleece near the rim (drawing B). The hook heads are 11 mm wide: where one does not come through by itself, snip a slit of about 10 mm. It closes round the stem.
-3. **Thread.** Take 1.3 m of the 0.8 mm cord and pass it **through the holes of all ten hooks**, always on to the third hook along (drawing A, 1 to 10 and back to 1). It makes a star across the front of the parcel. Draw it up until it rests on the fleece, and knot it at 1. The hooks sit about 11 cm behind the driver opening.
-4. **Check the way for the air:** you must be able to run a finger all round between the parcel and the wall of the bulb. Nothing may lie there except the two cables.
-5. **Try the driver.** There are about 4 cm between the magnet and the thread. Nothing may come near the frame's openings or the cone.
+1. **Lay the two speaker cables first**, from the rear of the bulb, through the lowest gap between two bars of the cage, and out of the driver opening ([assembly, step 4](assembly.md)). They run below the parcels, not through them.
+2. **Hooks.** Push the back cone into the point of the cage, narrow end first. Then bring in the two halves one after the other, edge first, and turn them flat behind the opening, their cut faces against each other. Push until the **ten hooks** come out through the fleece near the rim (drawing B). The hook heads are 11 mm wide: where one does not come through by itself, snip a slit of about 10 mm. It closes round the stem.
+3. **Thread.** Take 1.7 m of the 0.8 mm cord and pass it **through the holes of all ten hooks**, always on to the third hook along (drawing A, 1 to 10 and back to 1). It makes a star across the front of both halves and keeps them together. Draw it up until it rests on the fleece, and knot it at 1. The hooks sit about 9.5 cm behind the driver opening.
+4. **Check the way for the air:** you must be able to run a finger all round between the cage and the wall of the bulb. Nothing may lie there except the two cables.
+5. **Try the driver.** There are about 2.5 cm between the magnet and the thread. Nothing may come near the frame's openings or the cone.
 
 ## 5. Light filling and its nets
 
@@ -83,14 +87,15 @@ Weigh the portions into bags before you start. Press the fibre onto the hooks of
 
 | Order | Where | Net |
 |---|---|---|
-| 1 | **Run 3**: first the net, then 14 g of filling on it | **Six-point net** (drawing D), 1.0 m: 44 mm inside the pipe. Three lines cross the pipe, three follow the wall. Nothing goes beyond this net |
-| 2 | **Rear cap, dome**: the thread first, while you can still reach in | **Zigzag** (drawing C, red), 1.1 m: from side to side through the three pairs of holes |
-| 3 | **Rear cap, lower leg and dome**: 66 g, loose, from the lower opening up to the first pair of dome hooks (the pair nearest the upper opening) | **Lower net** (drawing C, green), 0.7 m: across, along the side, across, and back |
-| 4 | **Rear cap, upper leg**: 82 g, packed, from the upper opening down to the same pair of hooks | **Upper net** (drawing C, green), 0.7 m, the same way |
+| 1 | **Neck of the bulb**, from behind: first the net, then 18 g of filling on it, up to the joint | **Star** (drawing E), 1.1 m: 49 mm inside the rear opening, through the holes of the five fins. The two speaker cables pass beside it |
+| 2 | **Run 3**: first the net, then 14 g of filling on it | **Six-point net** (drawing D), 0.95 m: 44 mm inside the pipe. Three lines cross the pipe, three follow the wall. Nothing goes beyond this net |
+| 3 | **Rear cap, dome**: the thread first, while you can still reach in | **Laced like a shoe** (drawing C, red), 1.85 m: from side to side through the five pairs of holes |
+| 4 | **Rear cap, lower leg and dome**: 66 g, loose, from the lower opening up to the first pair of dome hooks (the pair nearest the upper opening) | **Lower net** (drawing C, green), 0.7 m: across, along the side, across, and back |
+| 5 | **Rear cap, upper leg**: 82 g, packed, from the upper opening down to the same pair of hooks | **Upper net** (drawing C, green), 0.7 m, the same way |
 
-Each fin has a ramp, a hook, a hole and a notch. The filling slides in over the ramp and catches behind the hook. **Lacing:** knot the thread in the first hole, cross the pipe, go through the next hole, and finish with a knot where you began. The notch under the hook keeps the thread from slipping. All five threads together take about 5 m; buy 10.
+Each fin (drawing F) has a ramp, a hook, a hole and a notch. The filling slides in over the ramp and catches behind the hook. **Lacing:** knot the thread in the first hole, cross the pipe, go through the next hole, and finish with a knot where you began. The notch under the hook keeps the thread from slipping. All six threads together take about 7 m; buy 15.
 
-Let a little filling stand proud of the joint face between cap and run 3, about 10 mm, so that no gap opens when the cap goes on. Keep every fibre and thread **out of the silicone groove**.
+Let a little filling stand proud of the joint face at both openings, about 10 mm, so that no gap opens when the cap goes on. Keep every fibre and thread **out of the silicone groove**.
 
 ## 6. Is it right?
 
@@ -98,11 +103,11 @@ Measure the woofer's impedance before you close anything for good ([first test](
 
 | You see | It means |
 |---|---|
-| a low, broad hump near 26 Hz (10–16 Ω), a dip near 40 Hz, a tall peak near 66 Hz | right |
-| a sharp peak near 155 Hz, or the 26 Hz hump above 16 Ω | too little filling: add about 20 % in the cap |
-| no hump near 26 Hz, only a slope | too much: take some out of the cap |
+| a low, broad hump near 30 Hz (10–16 Ω), a dip near 45 Hz, a tall peak near 68 Hz | right |
+| a sharp peak near 155 Hz, or the 30 Hz hump above 16 Ω | too little filling: add about 20 % in the cap |
+| no hump near 30 Hz, only a slope | too much: take some out of the cap |
 
-## What the parcel does, and what it does not
+## What the rockwool does, and what it does not
 
 - It soaks up sound that would otherwise come back through the cone from the bulb. How much has not been calculated.
 - It does **not** hold the cone back at low notes: the air goes round it ([calculated](calculations.md#air-past-the-cage)). The cone's travel is kept inside its limit by the [woofer limiter](electronics.md#limiters), so set that before you play loud.

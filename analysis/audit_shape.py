@@ -257,7 +257,7 @@ def main():
     # ---- holes: voxels, plugs for the intended openings, flood in the system Python
     solid, lo, xs, ys, zs, odd = voxel_grid(obs, bvhs)
     plug(solid, lo, xs, ys, zs, 'disc', x=0.0, z=T.Z4, r=T.RECESS_R + 1.0, y0=T.Y_SEAT - 4.0, y1=T.Y_SEAT - 1.0)   # driver
-    plug(solid, lo, xs, ys, zs, 'box', x0=-T.A_W - 3.0, x1=T.A_W + 3.0, y0=T.YMB + 1.0, y1=T.YMB + 3.0,
+    plug(solid, lo, xs, ys, zs, 'box', x0=-T.A_MOUTH - 3.0, x1=T.A_MOUTH + 3.0, y0=T.YMB + 1.0, y1=T.YMB + 3.0,
          z0=T.FLOOR - 3.0, z1=T.FLOOR + 2 * T.BM + 3.0)                                                             # mouth
     g = T.cable_pipe()                                                                                             # cable pipes: a slab across the boss, just above its foot
     plug(solid, lo, xs, ys, zs, 'box', x0=T.CABLE_PIPE_X - g['hw'], x1=T.CABLE_PIPE_X + g['hw'], y0=g['y0'], y1=g['y1'],

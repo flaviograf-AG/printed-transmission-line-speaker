@@ -2,19 +2,22 @@
 
 | Decision | Reason |
 |---|---|
-| **Transmission line of 1.50 m**, Ø175 bore tapering to 79 cm² | The first version, 1.93 m without taper, let the cone pass its 4.5 mm limit and put a dip at 136 Hz |
+| **Transmission line of 1.50 m** | The first version, 1.93 m without taper, let the cone pass its 4.5 mm limit and put a dip at 136 Hz |
+| **A gentle taper**, Ø175 to 155 cm² at the mouth | It sets the tuning. Narrowed to 79 cm² (version 2) the line was tuned to 38 Hz, below what this driver can play loud. At 155 cm² it is tuned to 43 Hz: 1.5 to 2.5 dB louder from 50 Hz up, the same at 45 Hz, 2 dB less at 40 Hz and 4–5 dB less at 30–35 Hz. The line stays 1.50 m long |
+| **The outside follows the inside** | The lower pipe grows wider from the second bend down to the mouth in one curve, so it reads as a foot, not as a bump |
 | **Bulb, round, on the driver's axis** | It gives the cage room and the cone free air. Where it would touch the pipe below, the bulb gives way, so that the pipe keeps its full bore |
-| **Cage with 5 ribs, 10 bars, 3 hoops** | It holds the rockwool in the middle of the bulb, behind the driver, and leaves the sides open for the air: about 1.5 times the area of the pipe. The ribs replace five rods that crossed the air before |
+| **Cage with 5 ribs, 10 bars, 3 hoops** | It holds the rockwool in the middle of the bulb, behind the driver, and leaves the sides open for the air: about 0.9 times the area of the pipe, 1.4 times the mouth. The ribs replace five rods that crossed the air before |
 | **Round bends, no creases** | Smooth air and a calm look |
 | **Flat lower ducts** | The body becomes low enough to print in one piece and stands on a wide base |
-| **Nine fins in the mouth** | They brace the flat floor and roof. Net open area 79 cm² |
+| **Eleven fins in the mouth** | They brace the flat floor and roof. Net open area 155 cm² |
 | **Three printed parts, one bolted joint** | Fewest parts for a 420 × 420 × 500 mm printer. The joint is where the filling must be reached. Nothing is glued for good |
 | **Head carried on gel pads, held by the rear cap** | The pads keep vibration from passing between head and body and stop them buzzing. A second rigid joint at the front would also work against the first |
 | **Padding held by hooks and by thread through their holes** | It cannot sag into the line or reach the cone, and it can be taken out again |
 | **Nuts in slots** | No ledge hanging in the air while printing, and no spanner needed |
 | **Solid space behind the flare** | Printed as infill it carries the waveguide. Before, the head needed supports up to 384 mm tall; now none |
 | **Arrow-shaped guard bars in the amplifier bay** | Level bars would need supports up to 474 mm tall. At 45° they need none |
-| **Diamond holes in the ribs** | 186 holes save about 0.45 kg of plastic. Diamonds print without supports |
+| **A bridge and a rib over each rear pad** | The rear pads carry half the weight. The ribs lead it straight into the pipe; without them it crosses a bare floor 8 mm thick, and across the printed layers, where plastic is weakest. With them the tray gives a quarter less under load |
+| **Diamond holes in the ribs** | 181 holes save about 0.45 kg of plastic. Diamonds print without supports |
 | **Liquid gasket instead of a flat one** | Both openings seal in one step, and the faces meet at 0.2 mm |
 | **Cables through pipes in the cap** | The earlier route through the line was out of reach |
 | **One amplifier board per speaker** | No cable between the speakers, and the crossover can be changed by software |

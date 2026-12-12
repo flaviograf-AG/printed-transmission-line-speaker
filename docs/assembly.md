@@ -10,7 +10,7 @@ Everything inside goes in while the rear cap is off. The cap goes on last.
 
 ## Steps
 
-1. **Clean the prints.** Remove the body's supports and brim, and the ten loose plates in its mouth. Remove the cap's supports through its two openings. Vacuum all the insides.
+1. **Clean the prints.** Remove the body's supports and brim, and the twelve loose plates in its mouth. Remove the cap's supports through its two openings. Vacuum all the insides.
 
 2. **Inserts.**
    - Head: eight M4/M6 inserts into the driver seat, square to its face. Screw them in with an insert tool, or with an M4 bolt and a locked nut. Plain inserts need a thread cut first with an M6 × 1.0 tap.
@@ -21,14 +21,14 @@ Everything inside goes in while the rear cap is off. The cap goes on last.
 
 4. **Cables.** Push each cable up through its own pipe under the rear cap until about 0.8 m is inside. Label both ends of both: *woofer*, *tweeter*. Stand the cap behind the speaker. Lead the inner ends into the bulb from behind, through the lowest gap between two bars of the cage, and out of the driver opening. Leave about 0.25 m of slack in the cap, so that it can be drawn back later.
 
-5. **Rockwool parcel into the cage**, through the driver opening: onto the ten hooks, then one thread through the holes of all ten. [Padding, part 4](padding.md#4-fix-the-parcel-in-the-cage-through-the-driver-opening).
+5. **Rockwool into the cage**, through the driver opening: three parcels, one after the other, onto the ten hooks, then one thread through the holes of all ten. [Padding, part 4](padding.md#4-fix-the-parcels-in-the-cage-through-the-driver-opening).
 
 6. **Driver.**
    - Dry fit: nothing may touch the cone or block the frame's openings.
    - Woofer cable to the two larger terminals on the frame. Tweeter cable, through 15 cm of thin lead and two 2.8 mm receptacles, to the small tabs in the middle of the magnet's back. Mark plus and minus.
    - [Seal the flange](sealing.md#3-the-driver-flange). Eight M4 × 16 screws, crosswise, gently: the inserts sit in plastic.
 
-7. **Light filling and nets** in run 3 and cap, the bulb stays empty: [padding, part 5](padding.md#5-light-filling-and-its-nets).
+7. **Light filling and nets** in the neck of the bulb, run 3 and the cap; the rest of the bulb stays empty: [padding, part 5](padding.md#5-light-filling-and-its-nets).
 
 8. **Nuts of the rear joint.**
    - In the body only, a printed film closes each of the seven bolt holes just before the nut slot, and another closes each slot's opening in the rim. Push a bolt through the first and a small screwdriver through the second. Pick out the bits.
@@ -41,7 +41,7 @@ Everything inside goes in while the rear cap is off. The cap goes on last.
 11. **Cable pipes.** [Close the gap round both cables with silicone](sealing.md#2-the-gap-round-the-speaker-cables). Wait 24 hours.
 
 12. **Amplifier board.**
-    - Slide it in from the right, raised by 10 mm so that it passes over the pins, power socket to the rear. Lower it onto the two front pins.
+    - Slide it in from the right, raised by 10 mm so that it passes over the rib on the floor and over the pins, power socket to the rear. Lower it onto the two front pins.
     - Two M3 screws from above into the rear posts, with a screwdriver whose shaft is at least 50 mm long.
     - The design allows 3 mm for solder joints under the board: trim longer leads.
     - The cables hang free for about 16 cm and reach the speaker terminals through the open right side.

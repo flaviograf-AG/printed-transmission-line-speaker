@@ -37,7 +37,8 @@ def wall(y, a):
 
 
 for y in range(-112, 205, 4):
-    r = [wall(float(y), math.radians(48 + 24 * k)) for k in range(15)]
+    r = [[wall(float(y), math.radians(48 + 24 * k + d)) for d in (0.0, 2.5)] for k in range(15)]
+    r = [None if None in q else max(q) for q in r]   # the wider of two rays: one may meet a wool holder's fin in the neck
     if all(r):                                       # one value per gap between the struts, from 48 deg in steps of 24
         res['bulb'].append([y] + [round(v, 2) for v in r])
 json.dump(res, open(os.path.join(OUT, 'section.json'), 'w'), separators=(',', ':'))

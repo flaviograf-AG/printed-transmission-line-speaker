@@ -2,7 +2,7 @@
 
 An active, Bluetooth, 3D-printed loudspeaker: a 6.5-inch coaxial driver in a round waveguide, a filled bulb behind it, and a 1.5 m folded, tapering pipe that ends in a finned mouth at the floor. It prints in three large parts, bolts together without permanent glue, and holds its own amplifier, crossover and Bluetooth receiver.
 
-> **Status: design complete, never built.** No part of this speaker has been printed, assembled or measured yet. The geometry has been checked in the model and in a slicer. Every acoustic figure here is an **estimate** from a simulation and from the driver maker's published curves. Print the two small test pieces before you commit 7 kg of filament.
+> **Status: design complete, never built.** No part of this speaker has been printed, assembled or measured yet. The geometry has been checked in the model and in a slicer. Every acoustic figure here is an **estimate** from a simulation and from the driver maker's published curves. Print the two small test pieces before you commit 8 kg of filament.
 
 | | |
 |---|---|
@@ -24,9 +24,9 @@ Guides: [assembly](docs/assembly.md) · [padding](docs/padding.md) · [sealing](
 
 ![Section with the absorbing material](analysis/padding/padding_1_where.png)
 
-- **Transmission line.** The sound from the back of the cone is led through a long pipe. The pipe absorbs everything but the lowest notes and lets those out at the mouth, in step with the front of the cone. This pipe is tuned to about 38 Hz by calculation. That is lower than a plain pipe of the same 1.5 m (about 57 Hz), because it starts wide at the bulb and ends narrow. Not measured yet ([more](docs/calculations.md#tuning)).
-- **Bulb and cage.** Directly behind the driver the pipe widens into a bulb. In its middle, behind the driver, stands a printed cage with a parcel of rockwool in it, which soaks up sound that would come back through the cone. The air passes freely at the sides.
-- **Taper.** From the third run on, the pipe narrows from Ø175 to the area of a Ø100 pipe. That shortens the line needed and smooths the response.
+- **Transmission line.** The sound from the back of the cone is led through a long pipe. The pipe absorbs everything but the lowest notes and lets those out at the mouth, in step with the front of the cone. This pipe is tuned to about 43 Hz by calculation. That is lower than a plain pipe of the same 1.5 m (about 57 Hz), because it starts wide at the bulb and ends narrower. Not measured yet ([more](docs/calculations.md#tuning)).
+- **Bulb and cage.** Directly behind the driver the pipe widens into a bulb. In its middle, behind the driver, stands a printed cage filled with rockwool, which soaks up sound that would come back through the cone. The air passes freely at the sides.
+- **Taper.** From the third run on, the pipe narrows gently, from Ø175 to the area of a Ø140 pipe at the mouth. That shortens the line needed. How much it narrows also sets the tuning: this taper puts the line's support at 43 Hz and above, where this driver can use it ([why](docs/design-decisions.md)).
 - **Coaxial driver.** The tweeter sits in the middle of the woofer, so both sound from one point.
 - **Waveguide.** The round flare keeps the woofer's sound pointed forward from about 600 Hz, so less of it hits floor and side walls.
 - **Active crossover.** There is no passive network. The amplifier board's signal processor splits the sound and corrects it; one amplifier channel drives the woofer, another the tweeter.
@@ -37,10 +37,10 @@ Guides: [assembly](docs/assembly.md) · [padding](docs/padding.md) · [sealing](
 |---|---|
 | **Gel pads** (7 per speaker) | Four under the body keep vibration out of the floor and stop it sliding. **Three between head and body** (the top and the middle part) stop vibration passing from one to the other and keep them from buzzing against each other: at the front the two parts touch only through the pads. At the rear the cap bolts both together, so the separation is not complete. The pads sit in printed pockets 1 mm deep and stand 1 mm proud. |
 | **Magnets and driver protector** | A removable three-arm guard keeps a hand off the cone. Three magnets hide in the head, behind 2.0–2.4 mm of plastic; the guard's feet carry steel discs or a second set of magnets. Nothing shows when it is off. |
-| **Hooks for the padding** | Ten hooks on the cage and 20 hooked fins in the rear cap and run 3, each with a hole. All padding is held twice: by the hooks, and by nylon thread laced through their holes. |
+| **Hooks for the padding** | Ten hooks on the cage and 29 hooked fins in the neck of the bulb, the rear cap and run 3, each with a hole. All padding is held twice: by the hooks, and by nylon thread laced through their holes. |
 | **Liquid-gasket grooves** | A groove round each opening of the rear joint takes a bead of silicone, so the joint is airtight and can still be opened. |
 | **Cable pipes** | Two oval pipes under the rear cap let the two speaker cables in; silicone closes the gap round them. |
-| **Amplifier bay** | The board slides in under the rear bend from the right (seen from the front) behind printed guard bars. |
+| **Amplifier bay** | The board slides in under the rear bend from the right (seen from the front) behind printed guard bars. Two ribs on its floor carry the weight from the rear pads to the pipe. |
 | **Handles** | One on each side of the rear cap. |
 
 ![Exploded view](docs/images/speaker_exploded.png)
@@ -52,9 +52,9 @@ Guides: [assembly](docs/assembly.md) · [padding](docs/padding.md) · [sealing](
 | Size assembled | 417 mm wide, 580 mm deep, 689 mm high on its pads |
 | Driver height | 481 mm above the surface it stands on |
 | Weight | about 10 kg as sliced, with driver and filling |
-| Line | 1.50 m long, 36.6 L of air, mouth 175 × 53 mm (79 cm² between the fins) |
-| Bass (estimate) | within about 2 dB of the midrange from 45 Hz; about 4 dB down at 40 Hz, with the crossover program loaded |
-| Loudness (estimate) | about 94 dB at 1 m, with the [woofer limiter](docs/electronics.md#limiters) that keeps the cone inside its ±4.5 mm |
+| Line | 1.50 m long, 40.1 L of air, mouth 280 × 65 mm (155 cm² between the fins) |
+| Bass (estimate) | within about 2 dB of the midrange from 48 Hz; 2–3 dB down at 45 Hz, about 7 dB down at 40 Hz, with the crossover program loaded |
+| Loudness (estimate) | about 97 dB at 1 m from 50 Hz up, 95 dB at 45 Hz, with the [woofer limiter](docs/electronics.md#limiters) that keeps the cone inside its ±4.5 mm |
 | Placement | free-standing, at least 0.5 m from any wall; top of the furniture or stand at **50–65 cm** |
 
 ## 3D files
@@ -77,7 +77,7 @@ All in millimetres (the GLB is in metres, as its standard asks).
 | Part | Width × depth × height as printed | What it uses up |
 |---|---|---|
 | Head | 417.3 × 417.3 × 389 mm | the bed: 1.3 mm spare on each side |
-| Body | 228 × 385 × 494 mm | the height: 6 mm spare |
+| Body | 292 × 385 × 494 mm | the height: 6 mm spare |
 | Rear cap | 360 × 416 × 188 mm | the bed: 2 mm spare |
 | Driver protector | 206 × 182 × 26 mm | nothing |
 
@@ -112,21 +112,21 @@ Sizes are from the linked pages and reviews, read in December 2026. (†: the sh
 
 | Part | Lies on | Supports | Brim | Filament |
 |---|---|---|---|---|
-| Head | its rear joint face, waveguide up | **off** | none | 3.01 kg |
-| Body | its mouth | **on build plate only**, tree type. They carry the part while it grows: do not switch them off | 8–10 mm, outside only | 3.20 kg |
+| Head | its rear joint face, waveguide up | **off** | none | 3.02 kg |
+| Body | its mouth | **on build plate only**, tree type. They carry the part while it grows: do not switch them off | 8–10 mm, outside only | 3.78 kg |
 | Rear cap | its joint face | **on build plate only** | none | 1.20 kg |
 | Protector, spacers, test piece | as in the file | off | none | 0.03 kg |
 
-One speaker takes **7.4 kg**: buy 9 rolls of 1 kg, or 17–18 for a pair.
+One speaker takes **8.0 kg**: buy 10 rolls of 1 kg, or 18–19 for a pair.
 
 - **Do not rotate the files.** Load, centre, slice.
 - **Do not print the head solid.** The thick body behind the flare is meant to be infill.
 - **Cut the sliced preview open** and make sure there are no supports inside the body's pipe or inside the head. If there are, the setting is on "everywhere".
-- Ten loose plates, 0.6 mm thick, print inside the body's mouth. They only keep supports out of the pipe. Throw them away.
+- Twelve loose plates, 0.6 mm thick, print inside the body's mouth. They only keep supports out of the pipe. Throw them away.
 - The body is 494 mm tall on a narrow foot. If your slicer allows it, slow the outer walls and the acceleration for the upper half.
-- The head and the body use more than three rolls each: set up the automatic roll change first.
+- The head uses just over three rolls, the body nearly four: set up the automatic roll change first.
 
-These settings were checked by slicing in PrusaSlicer 2.9.7 (supports: body 77 cm³, none taller than 98 mm; cap 72 cm³; head none). Profiles and results: [`analysis/slicer_check/`](analysis/slicer_check).
+These settings were checked by slicing in PrusaSlicer 2.9.7 (supports: body 85 cm³, none taller than 101 mm; cap 72 cm³; head none). Estimated printing time at the slicer's modest default speeds: head 10 days, body 12 days, cap 4 days. Profiles and results: [`analysis/slicer_check/`](analysis/slicer_check).
 
 **Print these two first:**
 1. [`TL2_MagnetTest.stl`](print_tl_v2/TL2_MagnetTest.stl) and the protector: they decide which magnets to buy before the pockets are fixed in the head ([how](docs/assembly.md#driver-protector-and-magnets)).
@@ -171,10 +171,10 @@ Links were opened in December 2026 unless marked †; those shops refuse automat
 | **Magnets** Ø20 × 6 mm | 3 (or 6) | [neodymium N42](https://www.supermagnete.de/eng/disc-magnets-neodymium/disc-magnet-20mm-6mm_S-20-06-N). Much weaker: [ferrite Ø20 × 5](https://www.supermagnete.de/eng/disc-magnets-ferrite/disc-magnet-20mm-5mm_FE-S-20-05) (no 6 mm one was found) |
 | **Steel discs** Ø20 × 2 mm | 3 (instead of the second 3 magnets) | [supermagnete PAS-20](https://www.supermagnete.de/eng/self-adhesive-metal-discs/metal-discs-self-adhesive-20mm_PAS-20) |
 | **Gel pads**, oval 32 × 25 × 2 mm | 7 (14 for a pair) | [AliExpress, silicone drum-damper pads, 6 / 12 / 24 pieces](https://de.aliexpress.com/item/1005008231862037.html). **Choose blue** (32 × 25 mm in the seller's picture) or transparent (33 × 25); black and green are 34 × 26–27 and too big for the pockets (32.5 × 25.5). The seller gives no thickness: measure it. Between head and body it must be 2 mm, under the feet a little more does no harm. Otherwise cut them from [Sorbothane sheet 0.08" = 2.03 mm](https://www.dawkes.co.uk/musicmedic-sorbothane-254mm-strips/21032) (choose the 0.08" sheet). A [2.5 mm sheet](https://www.musicdirect.com/equipment/accessories/audioquest-sorbothane-6-x-6-self-stick-sheet-ea/) will do under the feet, but is too thick between head and body |
-| **Rockwool**: Sonorock 035, 60 mm thick | a piece 15 × 15 cm | [Rockwool product page](https://www.rockwool.com/at/produkte/sonorock-035/) · [data sheet](https://www.rockwool.com/syssiteassets/rw-d/datenblatter/leichte-trennwand/db-sonorock-035-rockwool.pdf) |
-| **Fleece to wrap the rockwool**: non-woven polypropylene landscaping fabric (Unkrautvlies, garden fleece), **50 g/m²** | 0.4 × 0.4 m | [Hornbach, Floordirekt 1.5 × 2.5 m](https://www.hornbach.de/p/floordirekt-unkrautvlies-ground-control-schwarz-verrottungsfester-unkrautschutz-rollenware-50-g-m-1-5-x-2-5-m/12344611/) · [Hornbach, 1.5 × 50 m](https://www.hornbach.de/p/unkrautvlies-1-5-x-50-m/6011756/) |
-| **Light filling**: polyester fibre, about 6 denier | 160 g | [Monacor MDM-2](https://www.audiophonics.fr/en/absorbents/monacor-mdm-2-speaker-damping-polyester-130g-63x33x35cm-set-x2-p-1365.html): 130 g a pack, so 2 packs (3 for a pair). Its fibre size is not stated |
-| **Thread**: braided nylon cord, **0.8 mm** (0.5–1.0) | 5 m; buy 10 | [Beadsmith 0.8 mm, about 15 m a spool](https://www.dickblick.com/products/beadsmith-chinese-knotting-nylon-cord/). To sew the fleece: [bonded nylon Tex 135, 0.4 mm](https://www.sailrite.com/Thread-Nylon-V-138-UV-Bonded-Beige-4oz-729-Yds) or any strong sewing thread |
+| **Rockwool**: Sonorock 035, 60 mm thick | a piece 20 × 30 cm | [Rockwool product page](https://www.rockwool.com/at/produkte/sonorock-035/) · [data sheet](https://www.rockwool.com/syssiteassets/rw-d/datenblatter/leichte-trennwand/db-sonorock-035-rockwool.pdf) |
+| **Fleece to wrap the rockwool**: non-woven polypropylene landscaping fabric (Unkrautvlies, garden fleece), **50 g/m²** | 0.55 × 1.3 m | [Hornbach, Floordirekt 1.5 × 2.5 m](https://www.hornbach.de/p/floordirekt-unkrautvlies-ground-control-schwarz-verrottungsfester-unkrautschutz-rollenware-50-g-m-1-5-x-2-5-m/12344611/) · [Hornbach, 1.5 × 50 m](https://www.hornbach.de/p/unkrautvlies-1-5-x-50-m/6011756/) |
+| **Light filling**: polyester fibre, about 6 denier | 180 g | [Monacor MDM-2](https://www.audiophonics.fr/en/absorbents/monacor-mdm-2-speaker-damping-polyester-130g-63x33x35cm-set-x2-p-1365.html): 130 g a pack, so 2 packs (3 for a pair). Its fibre size is not stated |
+| **Thread**: braided nylon cord, **0.8 mm** (0.5–1.0) | 7 m; buy 15 | [Beadsmith 0.8 mm, about 15 m a spool](https://www.dickblick.com/products/beadsmith-chinese-knotting-nylon-cord/). To sew the fleece: [bonded nylon Tex 135, 0.4 mm](https://www.sailrite.com/Thread-Nylon-V-138-UV-Bonded-Beige-4oz-729-Yds) or any strong sewing thread |
 | **Sealant**: neutral-cure (oxime) RTV silicone | about 7 ml | [Elring Dirko HT **grey**, 70 ml](https://www.akf-shop.de/en/Sealant-Dirko-HT-60-to-3150C-gray-70ml/10082035). Not the red one |
 | **M3 heat-set inserts** 5.7 mm | 2 | [ruthex M3](https://www.3djake.com/ruthex/threaded-insert-m3-100-pieces) |
 | **M4/M6 inserts** | 8 | [Inserts Direct, A2, 8 mm long](https://www.insertsdirect.com/product/thread-reducer-insert-stainless-m6-to-m4-452)†. This one has a plain M6 × 1.0 outside thread: cut the thread first with an M6 tap. Self-cutting M4/M6 inserts need no tap. Avoid those with a 6.5 mm outside |
@@ -189,16 +189,17 @@ SICA's data sheets and TinySine's drawing are linked or named, not copied here: 
 
 | Where | Material | How much |
 |---|---|---|
-| **Cage**, directly behind the driver | Rockwool Sonorock 035, cut to shape, not squeezed, **completely wrapped in non-woven polypropylene landscaping fabric (Unkrautvlies / garden fleece, 50 g/m²)** | 0.4 L, a blunt cone Ø149 × 60 mm |
-| **Rear cap, upper leg**: from the joint to the first hooks in the dome | polyester fibre, **packed dense**. It damps the line's peak near 280 Hz | 2.2 L, 82 g |
+| **Cage**, directly behind the driver | Rockwool Sonorock 035, cut to shape, not squeezed, **completely wrapped in non-woven polypropylene landscaping fabric (Unkrautvlies / garden fleece, 50 g/m²)** | 1.1 L, in three parcels: together a cone, Ø195 in front, Ø15 behind, 100 mm deep |
+| **Neck of the bulb**, the last 49 mm before the rear joint | polyester fibre, loose | 1.4 L, 18 g |
+| **Rear cap, upper leg**: from the joint to the first hooks in the dome | polyester fibre, **packed dense**. It damps the line's peak near 270 Hz | 2.2 L, 82 g |
 | **Rear cap, the rest** | polyester fibre, loose | 4.9 L, 66 g |
 | **Run 3**, the first 44 mm below the rear joint | polyester fibre, loose | 1.1 L, 14 g |
-| Round the magnet, the bulb beside and behind the cage, the rest of run 3, both lower bends, the tapered duct | **nothing** | – |
+| Round the magnet, beside the cage and between cage and neck, the rest of run 3, both lower bends, the tapered duct | **nothing** | – |
 
 - **Why the fleece:** rockwool sheds sharp fibres. Loose ones would reach the voice coil and, through the mouth, the room. The fleece keeps them in and lets air through.
 - **Which thread:** braided nylon, **0.8 mm thick**. The holes are 4.4 × 4.0 mm in the cage hooks and 6 × 5 mm in the fins, so the cord passes doubled, with a needle. Thinner than 0.5 mm it cuts into fleece and plastic; fishing line lets go at the knots.
-- **How it holds in the cage:** the parcel is pushed onto the ten hooks until their points come out through the fleece. One thread then runs through the holes of all ten, in a star across the front.
-- **How it holds in cap and run 3:** the filling catches on the hooks of the fins; threads run from hole to hole across the pipe.
+- **How it holds in the cage:** the parcels are pushed onto the ten hooks until their points come out through the fleece. One thread then runs through the holes of all ten, in a star across the front.
+- **How it holds in neck, cap and run 3:** the filling catches on the hooks of the fins; threads run from hole to hole across the pipe.
 
 ## Sealing
 
@@ -276,7 +277,7 @@ Method, assumptions, weak points and all results: **[docs/calculations.md](docs/
 1. Nothing has been printed, assembled or measured.
 2. Magnets or steel discs in the protector's feet: the test piece decides.
 3. The padding's cutting pattern is worked out from the model and has not been tried.
-4. The peak near 280 Hz and the trough at 1.3–2.5 kHz are corrected by filling and filters **on paper only**. The waveguide's share is computed, with the driver's sideways spread as SICA measured it, and is uncertain by 1–3 dB around 2–3 kHz. Measure both places and adjust ([first test](docs/first-test.md)).
+4. The peak near 270 Hz and the trough at 1.3–2.5 kHz are corrected by filling and filters **on paper only**. The waveguide's share is computed, with the driver's sideways spread as SICA measured it, and is uncertain by 1–3 dB around 2–3 kHz. Measure both places and adjust ([first test](docs/first-test.md)).
 5. The delay between woofer and tweeter can only be set by measurement.
 6. The size of the board's power jack, which side each board plays in stereo pairing, and the volume knob's input to the processor have to be checked on the real board.
 7. The driver seat has no groove for a gasket.

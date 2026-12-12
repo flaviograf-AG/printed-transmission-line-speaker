@@ -1,19 +1,31 @@
 {
  "rockwool": {
-  "litres": 0.39,
-  "d_front_mm": 149,
+  "litres": 1.08,
+  "parcels": 3,
+  "d_front_mm": 195,
+  "d_middle_mm": 87,
   "d_back_mm": 15,
-  "thick_mm": 60.0
+  "front_thick_mm": 60.0,
+  "back_thick_mm": 40.0,
+  "driver_opening_mm": 145
  },
  "fleece": {
-  "circle_d_mm": 380,
-  "needed_to_the_middle_mm": 344,
+  "circle_back_mm": 240,
+  "circle_half_mm": 500,
+  "number_of_halves": 2,
   "piece_for_one_speaker_mm": [
-   390,
-   390
+   510,
+   1260
   ]
  },
  "light": [
+  {
+   "where": "neck of the bulb, its net to the joint",
+   "litres": 1.37,
+   "pa_s_m2": 500.0,
+   "g_per_l": 13.3,
+   "grams_6_denier": 18
+  },
   {
    "where": "rear cap, upper leg: joint to the first pair of dome hooks",
    "litres": 2.17,
@@ -36,17 +48,22 @@
    "grams_6_denier": 14
   }
  ],
- "light_total_l": 8.2,
- "light_total_g": 161,
+ "light_total_l": 9.5,
+ "light_total_g": 179,
  "threads": [
   {
    "where": "cage: star through the ten hook eyes",
-   "each_m": 1.27,
+   "each_m": 1.67,
    "number": 1
   },
   {
-   "where": "rear cap, dome: zigzag over its three pairs",
-   "each_m": 1.03,
+   "where": "neck of the bulb: star through the five fins",
+   "each_m": 1.1,
+   "number": 1
+  },
+  {
+   "where": "rear cap, dome: laced like a shoe over its five pairs",
+   "each_m": 1.84,
    "number": 1
   },
   {
@@ -65,5 +82,5 @@
    "number": 1
   }
  ],
- "thread_total_m": 4.6
+ "thread_total_m": 6.9
 }

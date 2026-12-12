@@ -1,6 +1,6 @@
 """Pictures of the wool holders (decision 37) and the two speaker-cable pipes under the rear cap. Run:
 blender -b tl_v2.blend --python analysis/render_wool.py
-Writes renders_tl_v2/26_* to 28_*. Thin slices are cut from copies of the parts (EXACT boolean intersect); the parts in
+Writes renders_tl_v2/26_* to 28_*, 37_* and 38_*. Thin slices are cut from copies of the parts (EXACT boolean intersect); the parts in
 the file are not changed or saved."""
 import bpy, bmesh, sys, os, json, math
 from mathutils import Vector, Matrix
@@ -96,8 +96,17 @@ if hk:
     cut('TL2_Head', nm, (-1.6, hk['eyes_at_y'] - 20, -130), (1.6, hk['eyes_at_y'] + 30, 0), mat); only({nm})
     shoot(nm, e + 400 * w, e, scale=70)
     nm = '37_cage_hooks_from_driver'
-    cut('TL2_Head', nm, (-130, hk['eyes_at_y'] - 30, Z4 - 130), (130, hk['eyes_at_y'] + 70, Z4 + 130)); only({nm})
+    cut('TL2_Head', nm, (-130, hk['eyes_at_y'] - 30, Z4 - 130), (130, hk['cage_tip_y'] + 18, Z4 + 130)); only({nm})
     shoot(nm, (150, hk['eyes_at_y'] - 330, Z4 + 120), (0, hk['eyes_at_y'], Z4), lens=60)
+# the bulb from the side, cut along its middle: cage, its hooks, and the ring of holders in the neck (version 3)
+nm = '38_cage_and_neck_cut'
+cut('TL2_Head', nm, (-1.5, -190.0, Z4 - 215), (215, 206, Z4 + 215)); only({nm})
+shoot(nm, (-900, 20, Z4), (0, 20, Z4), scale=440)
+f = gates['neck']['fins'][1]; e, w = Vector(f['eye_world']), Vector(f['eye_dir'])
+mat = Matrix.Translation((0.0, 0.0, Z4)) @ Matrix.Rotation(math.atan2(-w.z, w.x), 4, 'Y')
+nm = '38_neck_fin_profile'
+cut('TL2_Head', nm, (-1.7, 90.0, -130), (1.7, 206, 130), mat); only({nm})
+shoot(nm, e + 400 * w, e, scale=90)
 # the two cable pipes under the rear cap's lower leg: from below and behind, a level cut through both bores seen from
 # below, and an upright cut along one bore seen from the side
 c = REP['cable']

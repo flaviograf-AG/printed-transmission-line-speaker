@@ -40,7 +40,7 @@ Why: the waveguide is round, so its rim sends back an echo that arrives all at o
 
 | Beside the axis | 0° | 5° | 10° | **15°** | **20°** | 25° | 30° |
 |---|---|---|---|---|---|---|---|
-| Worst dip with program 1, 45 Hz–5 kHz | −5.7 dB | −7.1 | −3.8 | **−1.8** | **−2.2** | −3.5 | −4.8 |
+| Worst dip with program 1, 45 Hz–5 kHz | −6.1 dB | −7.2 | −4.0 | **−2.4** | **−2.4** | −3.5 | −4.7 |
 
 Beyond 25° a different loss sets in: the woofer sends less and less to the side from 1.2 kHz up. The treble hardly suffers from sitting at 15–20°: by SICA's own measurement it is at most 1–2 dB weaker up to 10 kHz.
 
@@ -62,7 +62,7 @@ The turn is measured from straight ahead and is for a pair as far apart as you s
 | | |
 |---|---|
 | Must carry | at least 20 kg for one speaker of about 10 kg |
-| Flat top | at least 25 cm wide and 50 cm deep. The four pads stand 14 cm apart sideways and 41 cm front to back; the waveguide is 42 cm wide and may overhang |
+| Flat top | at least 30 cm wide and 50 cm deep. The four pads stand 19 cm apart sideways and 42 cm front to back; the waveguide is 42 cm wide and may overhang |
 | Front edge | flush with the mouth. The bass leaves there, just above the surface: nothing may stand in front of it, and the speaker must not be pushed back on a deep shelf |
 | Not | inside a shelf or cabinet: the rear and the amplifier need air |
-| Stability | on a hard level surface it tips sideways at about 13° (calculated). On a stand, use a base plate at least 35 × 50 cm, and tie the speaker to the stand or wall if children or pets are around |
+| Stability | on a hard level surface it tips sideways at about 16° (calculated). On a stand, use a base plate at least 35 × 50 cm, and tie the speaker to the stand or wall if children or pets are around |
