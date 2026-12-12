@@ -27,7 +27,7 @@ RCA ───────►         └─ outputs 3 and 4: free
 
 - **No output terminal is ground.** The outputs are bridged: never join a minus terminal to ground or to another channel's minus.
 - The **47 µF non-polarised capacitor** in the tweeter's plus lead is a safety net against bass and DC. It costs about 0.5 dB at 3 kHz. Fit it before any measurement and leave it in.
-- Which side (left or right) each board hands to its processor when two are paired is not documented. Check it on the bench with a left/right test track before you write the programs.
+- When two boards are paired, one plays left and the other right ([below](#4-stereo-pairing-tws)). Whether that signal reaches both inputs of the processor or only one is not documented. Check it on the bench with a left/right test track before you write the programs.
 
 ## Two crossover programs
 
@@ -77,26 +77,61 @@ Coefficients for 48 kHz, if you prefer to type them in, are in [`acoustic_summar
 
 ## Playing from an Android phone
 
-These three players are free, open source (GPL-3.0), without advertising, and play FLAC files stored on the phone:
+> Not tried with the real board yet. Makers' data was checked in December 2026.
 
-| App | Good for | Get it |
+### 1. The player
+
+**First choice: Auxio.** Free, open source, no advertising. It plays FLAC from the phone's own storage, without gaps, and has full **ReplayGain**: albums play equally loud, and loud ones are turned down before they can overload the next stage. (ReplayGain works only if the files carry its tags.)
+
+**Second choice: PixelPlayerOSS,** if you want an equaliser on the phone, or want to play from your own Jellyfin or Navidrome server. It brings its own FFmpeg decoder.
+
+| App | Licence | Get it |
 |---|---|---|
-| **Auxio** | a light, simple player for a well-tagged local library; gapless playback, ReplayGain | [F-Droid](https://f-droid.org/packages/org.oxycblt.auxio/) · [GitHub](https://github.com/OxygenCobalt/Auxio) |
-| **Gramophone** | a clean offline player with synced lyrics and ReplayGain. It uses Android's own decoders: 32-bit FLAC needs Android 14 or later | [F-Droid](https://f-droid.org/packages/org.akanework.gramophone/) · [GitHub](https://github.com/FoedusProgramme/Gramophone) |
-| **PixelPlayerOSS** | the most features: brings its own FFmpeg decoder, edits tags, and can play from your own Jellyfin or Navidrome server | [F-Droid](https://f-droid.org/packages/com.lostf1sh.pixelplayeross/) · [GitHub](https://github.com/PixelPlayerHQ/PixelPlayerOSS) |
+| **Auxio** | GPL-3.0 | [F-Droid](https://f-droid.org/packages/org.oxycblt.auxio/) · [GitHub](https://github.com/OxygenCobalt/Auxio) |
+| **PixelPlayerOSS** | GPL-3.0 | [F-Droid](https://f-droid.org/packages/com.lostf1sh.pixelplayeross/) · [GitHub](https://github.com/PixelPlayerHQ/PixelPlayerOSS) |
 
-**What Bluetooth does to a FLAC file.** The phone unpacks it and compresses it again for the radio link. This board takes SBC, AAC, aptX and aptX Low Latency, and all of them lose something. aptX carries 16 bit / 48 kHz at about 350 kbit/s. So a 24-bit FLAC does not arrive as one, and the choice of player makes no difference to the sound over Bluetooth. Pick the one you like to use.
+**Correct the speaker in its own processor, not on the phone.** The crossover program is the better place for it, and it works for every source. Leave the phone's equaliser and bass boost flat: at full volume the cone has no travel left for more bass.
 
-**Settings that do matter**
+### 2. The Bluetooth codec: aptX
 
-1. **Codec.** Play something, then open Android's *Developer options* (tap the *Build number* seven times to unlock them) → *Bluetooth audio codec*. Choose **aptX** if it is offered, otherwise **AAC**. Phones differ in what they offer. [How the menu works](https://www.androidauthority.com/android-hidden-bluetooth-codec-menu-explained-3701480/).
-2. **Equaliser and bass boost off,** in the player and in the phone. The speaker's own processor already corrects the sound, and the cone has no travel left for more bass at full volume.
-3. **ReplayGain on** is fine: it only evens out the loudness between albums.
-4. **Pairing for stereo:** pair the two boards with each other first (TWS, as in TinySine's instructions), then pair the phone with the main one.
+The board takes SBC, AAC, aptX and aptX Low Latency. Bluetooth always compresses the music again: aptX carries it at 16 bit and about 350 kbit/s. A FLAC file is a clean starting point, but it does not arrive untouched.
 
-**Without Bluetooth's losses:** connect a USB-C audio adapter (a small DAC) to the phone and run a 3.5 mm to 2 × RCA cable from it, the left plug to the left speaker's board and the right plug to the right one's. Check on the bench which RCA input your DSP program listens to. The board turns this signal into 48 kHz digital again, but does not compress it.
+- **Nothing to set on most phones.** Android prefers aptX to AAC and SBC when both sides have it ([Android's own order](https://source.android.com/docs/core/connect/bluetooth/services)). Most phones since Android 8 have aptX, but each maker decides.
+- **To check:** Settings → Bluetooth → the gear beside *TSA7804B*. Look for **HD audio: aptX** and switch it on. If that line is missing, look under *Developer options* → *Bluetooth audio codec* ([how](https://www.androidauthority.com/android-hidden-bluetooth-codec-menu-explained-3701480/)).
+- **No aptX on your phone?** AAC is the next best.
 
-None of this has been tried with the board yet.
+**aptX Low Latency is only for films and games.** It sounds the same as aptX. The sound arrives about 0.04 s late instead of roughly 0.15 s. Hardly any current phone has it: newer ones have aptX Adaptive, which this board does not understand, and fall back to plain aptX. If you need it, use a USB-C transmitter that has aptX **Low Latency** by name:
+
+| Transmitter | aptX Low Latency? |
+|---|---|
+| [Creative BT-W3](https://za.creative.com/p/speakers/creative-bt-w3) | **Yes**, and it is the codec it tries first. An older model: check that it is still sold, and that it works with your phone |
+| [Creative BT-W5](https://en.creative.com/p/speakers/creative-bt-w5) | **No.** Its low-latency mode is aptX Adaptive, which this board lacks |
+| [Sennheiser BTD 600](https://support.sennheiser-hearing.com/hc/en-nl/articles/38318185386909-BTD-600-Specifications) | **Not according to Sennheiser,** who list SBC, aptX and aptX Adaptive. Some shops say otherwise |
+
+### 3. Volume
+
+**With a volume knob on the board:** set the phone to 90–100 % and use the knob. If the phone turns the signal down itself, some of the 16 bits are lost on the way.
+
+- **Start with the knob at its lowest.** With the phone at 100 % the speaker can play at full power at once. Set the [limiters](#limiters) first.
+- The knob is a 10 kΩ potentiometer on the board's POT port.
+- **The knob needs a place in your crossover program.** On TinySine's sister board the port leads to an input of the DSP chip (ADC1), and the program does the rest ([TSA7800B manual, 6.5](https://www.tinyosshop.com/datasheet/tsa7800bdatasheet.pdf)). Expect the same here. So add a volume control that reads this input to programs 1 and 2. Without it the knob does nothing.
+- Each speaker has its own knob: set both alike, or the stereo image moves to one side.
+
+**Without a knob:** use the phone's volume or the board's VOL+ / VOL− buttons, and **do not** leave the phone at 100 %. The loss is small. Android normally sends the music at full level and the volume setting separately, if the receiver can handle that.
+
+### 4. Stereo pairing (TWS)
+
+1. Hold **S1 + S3** for one second on the first board (master), and **S1 + S2** on the second (slave). S2 + S3 ends the pairing.
+2. Pair the phone with the **master only**.
+3. In this mode one board plays the left channel and the other the right, according to the sister board's manual. It does not say which is which: play a left/right test track and swap the speakers if needed.
+
+### 5. Antenna
+
+The speaker is plastic and the bay is open, so the version with the antenna **on the board** should do. Metal and thick wood weaken the signal, and the music then stutters. If you put the board in such a box, ask for a version with an external antenna (U.FL or SMA). We could not confirm which versions are sold at the moment.
+
+### Without Bluetooth's losses
+
+Connect a USB-C audio adapter (a small DAC) to the phone and run a 3.5 mm to 2 × RCA cable from it: the left plug to the left speaker's board, the right plug to the right one's. Check on the bench which RCA input your DSP program listens to. The board turns this signal into 48 kHz digital again, but does not compress it.
 
 ## Limiters
 

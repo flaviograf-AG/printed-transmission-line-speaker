@@ -228,9 +228,12 @@ A transmission line with a leak loses bass and hisses. Full guide: **[docs/seali
 
 ### Playing from an Android phone
 
-Free, open-source players that handle FLAC: [**Auxio**](https://github.com/OxygenCobalt/Auxio) (light and simple), [**Gramophone**](https://github.com/FoedusProgramme/Gramophone) (clean, synced lyrics), [**PixelPlayerOSS**](https://github.com/PixelPlayerHQ/PixelPlayerOSS) (most features, also plays from Jellyfin or Navidrome).
+- **Player:** [**Auxio**](https://github.com/OxygenCobalt/Auxio) (free, open source) plays FLAC and has ReplayGain, which keeps albums equally loud. Second choice: [**PixelPlayerOSS**](https://github.com/PixelPlayerHQ/PixelPlayerOSS), if you want an equaliser on the phone. Correcting the sound in the speaker's own processor is better.
+- **Codec:** Android picks **aptX** by itself on most phones. Check for *HD audio: aptX* in the board's Bluetooth settings. Bluetooth compresses the music again, FLAC included.
+- **Volume:** with a knob on the board, set the phone to 90–100 % and use the knob. Start with the knob at its lowest.
+- **Films and games:** aptX Low Latency needs a USB-C transmitter that really has it, such as the Creative BT-W3. The BT-W5 does not.
 
-Bluetooth compresses the music again, whatever the player: on this board the best you get is **aptX**. Choose it in Android's developer options and leave every equaliser off. For FLAC without that loss, use the RCA input with a small USB-C DAC. Details: [docs/electronics.md](docs/electronics.md#playing-from-an-android-phone).
+Details, stereo pairing and antenna: [docs/electronics.md](docs/electronics.md#playing-from-an-android-phone).
 
 ### Traced driver data (FRD and ZMA)
 
@@ -273,7 +276,7 @@ Method, assumptions, weak points and all results: **[docs/calculations.md](docs/
 3. The padding's cutting pattern is worked out from the model and has not been tried.
 4. The waveguide is not in the simulation. Between 1.5 and 3.5 kHz the estimate is uncertain by 3–5 dB until measured.
 5. The delay between woofer and tweeter can only be set by measurement.
-6. The size of the board's power jack, and which side each board plays in stereo pairing, have to be checked on the real board.
+6. The size of the board's power jack, which side each board plays in stereo pairing, and the volume knob's input to the processor have to be checked on the real board.
 7. The driver seat has no groove for a gasket.
 
 If you build one, please open an issue with what you found, above all if something does not fit.
