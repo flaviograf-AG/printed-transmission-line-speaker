@@ -210,7 +210,7 @@ All values are against SICA's curve on the axis, so they hold the driver's own n
 - **The waveguide lifts the woofer** by 2 to 5 dB between 350 Hz and 1.5 kHz. The crossover program takes that off again.
 - **The rim's echo** makes a dip near 2.2 kHz, strongest within 10° of the axis. At 15–20° little of it is left. That is the reason for the advice on [height, turn and tilt](placement.md).
 - **Above 4 kHz** the rim gets hardly any sound, and only SICA's measured beam was used.
-- A petal-shaped rim was considered and dropped: at this size it would remove less than sitting 15–20° off the axis does.
+- **Petals instead of a round rim would remove most of this echo.** An earlier version of this page said the opposite; that was wrong. Calculated again, with the shape of the cone and its rubber surround taken from SICA's drawing: four petals with their edges bent back, reaching into the corners of the same print bed, leave about 1 dB of the dip straight in front, where the round rim leaves about 7 dB. These are means over eight ways of describing the driver; they range from 2 to 20 dB for the round rim and from 0 to 5 dB for the petals. At 15–20° beside the axis the two are about equally even. The files here have the round rim.
 
 *An earlier version of this page gave 1–3 dB of ripple from the rim, and its response charts left the waveguide out. Both were wrong.*
 
