@@ -67,6 +67,11 @@
    "number": 1
   },
   {
+   "where": "rear cap, dome wall: diamond through the two eyes and the first pair of hooks",
+   "each_m": 0.72,
+   "number": 1
+  },
+  {
    "where": "rear cap, upper leg",
    "each_m": 0.69,
    "number": 1
@@ -82,5 +87,5 @@
    "number": 1
   }
  ],
- "thread_total_m": 6.9
+ "thread_total_m": 7.6
 }

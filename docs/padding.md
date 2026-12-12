@@ -18,7 +18,7 @@ All numbers are for **one** speaker and come from [`analysis/padding.py`](../ana
 | **Cage**, behind the driver | Rockwool Sonorock 035 in fleece, three parcels | 1.1 L | – | ten hooks, one thread through all ten holes |
 | **Neck of the bulb**, from its net to the rear joint, 49 mm | polyester, loose | 1.4 L | 18 g | five hooked fins, one thread through their holes |
 | **Rear cap, upper leg**, from the joint to the first pair of hooks in the dome | polyester, **packed dense** | 2.2 L | **82 g** | four hooked fins and one thread in front, the first dome thread behind |
-| **Rear cap, the rest**: dome and lower leg | polyester, loose | 4.9 L | 66 g | fourteen hooked fins, two threads through their holes |
+| **Rear cap, the rest**: dome and lower leg | polyester, loose | 4.9 L | 66 g | fourteen hooked fins, two threads through their holes; a third thread through two plain eyes on the dome's outer wall |
 | **Run 3**, from the joint to its net, 44 mm | polyester, loose | 1.1 L | 14 g | six hooked fins, one thread through their holes |
 | Round the magnet | **nothing** | – | – | |
 | Bulb, beside the cage and between cage and neck | **nothing** | – | – | |
@@ -89,11 +89,13 @@ Weigh the portions into bags before you start. Press the fibre onto the hooks of
 |---|---|---|
 | 1 | **Neck of the bulb**, from behind: first the net, then 18 g of filling on it, up to the joint | **Star** (drawing E), 1.1 m: 49 mm inside the rear opening, through the holes of the five fins. The two speaker cables pass beside it |
 | 2 | **Run 3**: first the net, then 14 g of filling on it | **Six-point net** (drawing D), 0.95 m: 44 mm inside the pipe. Three lines cross the pipe, three follow the wall. Nothing goes beyond this net |
-| 3 | **Rear cap, dome**: the thread first, while you can still reach in | **Laced like a shoe** (drawing C, red), 1.85 m: from side to side through the five pairs of holes |
+| 3 | **Rear cap, dome**: the thread first, while you can still reach in | **Laced like a shoe** (drawing C, red), 1.85 m: from side to side through the five pairs of holes. Then a **diamond** (drawing C, blue), 0.75 m: from one hook of the first pair up to the eye near the joint, across to the other hook of that pair, down to the eye at the back of the dome, and home. Keep both threads hand-tight; the filling is packed round them |
 | 4 | **Rear cap, lower leg and dome**: 66 g, loose, from the lower opening up to the first pair of dome hooks (the pair nearest the upper opening) | **Lower net** (drawing C, green), 0.7 m: across, along the side, across, and back |
 | 5 | **Rear cap, upper leg**: 82 g, packed, from the upper opening down to the same pair of hooks | **Upper net** (drawing C, green), 0.7 m, the same way |
 
-Each fin (drawing F) has a ramp, a hook, a hole and a notch. The filling slides in over the ramp and catches behind the hook. **Lacing:** knot the thread in the first hole, cross the pipe, go through the next hole, and finish with a knot where you began. The notch under the hook keeps the thread from slipping. All six threads together take about 7 m; buy 15.
+Each fin (drawing F) has a ramp, a hook, a hole and a notch. The filling slides in over the ramp and catches behind the hook. **Lacing:** knot the thread in the first hole, cross the pipe, go through the next hole, and finish with a knot where you began. The notch under the hook keeps the thread from slipping. The two eyes on the dome's outer wall have no hook: they only hold thread. All seven threads together take about 8 m; buy 15.
+
+![The two thread eyes on the dome's outer wall, seen from the neck of the bulb](../renders_tl_v2/39_crown_eyes_from_the_neck.png)
 
 Let a little filling stand proud of the joint face at both openings, about 10 mm, so that no gap opens when the cap goes on. Keep every fibre and thread **out of the silicone groove**.
 

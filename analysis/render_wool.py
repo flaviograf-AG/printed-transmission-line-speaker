@@ -1,6 +1,6 @@
 """Pictures of the wool holders (decision 37) and the two speaker-cable pipes under the rear cap. Run:
 blender -b tl_v2.blend --python analysis/render_wool.py
-Writes renders_tl_v2/26_* to 28_*, 37_* and 38_*. Thin slices are cut from copies of the parts (EXACT boolean intersect); the parts in
+Writes renders_tl_v2/26_* to 28_*, 37_*, 38_* and 39_*. Thin slices are cut from copies of the parts (EXACT boolean intersect); the parts in
 the file are not changed or saved."""
 import bpy, bmesh, sys, os, json, math
 from mathutils import Vector, Matrix
@@ -85,6 +85,12 @@ shoot(nm, (-500, 300, ZMID), (0, 300, ZMID), scale=430)
 nm = '37_wool_cap_dome_from_joint'
 cut('TL2_RearCap', nm, (-200, 240.0, 150), (200, 400, 620), colour=(0.45, 0.5, 0.6, 1.0)); only({nm})
 shoot(nm, (0, -400, ZMID), (0, 300, ZMID), lens=42, res=(1100, 1300))
+# the two plain thread eyes on the dome's outer wall: side-on in a slice along the middle, and looking in from the bulb's neck
+nm = '39_crown_eyes_profile'
+cut('TL2_RearCap', nm, (-2.2, 205.0, ZMID), (2.2, 400, 620), colour=(0.45, 0.5, 0.6, 1.0)); only({nm})
+shoot(nm, (-500, 300, ZMID + 95), (0, 300, ZMID + 95), scale=240)
+only({'TL2_RearCap'}); bpy.data.objects['TL2_RearCap'].hide_render = False
+shoot('39_crown_eyes_from_the_neck', (30, 90, 560), (10, 340, 470), lens=26, res=(1400, 1000))
 # the cage hooks with their eyes (2026-12-10): a thin slab through one hook and its bar, square-on, and the cage from the driver's side
 hk = REP.get('cage_hooks')
 if hk:

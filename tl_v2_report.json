@@ -2241,9 +2241,9 @@
  },
  "wool": {
   "summary": {
-   "fins": 29,
-   "gates": 9,
-   "added_cm3": 19.86
+   "fins": 31,
+   "gates": 10,
+   "added_cm3": 22.43
   },
   "gates": [
    {
@@ -3048,6 +3048,77 @@
        -85.95,
        280.35,
        329.69
+      ]
+     }
+    ]
+   },
+   {
+    "part": "cap",
+    "leg": "crown",
+    "zc": null,
+    "hooks_y": 386.5,
+    "s_hooks_mm": null,
+    "fins": [
+     {
+      "azimuth_deg": 20.0,
+      "added_cm3": 1.439,
+      "overhang_deg": 41.0,
+      "stands_on_supports": false,
+      "eye_web_mm": 3.0,
+      "height_mm": 14.0,
+      "feet_deg": [
+       10.2,
+       26.3
+      ],
+      "y_range": [
+       237.3,
+       286.4
+      ],
+      "eye_world": [
+       0.0,
+       264.78,
+       547.58
+      ],
+      "eye_dir": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "root_world": [
+       0.0,
+       267.52,
+       555.1
+      ]
+     },
+     {
+      "azimuth_deg": 75.0,
+      "added_cm3": 1.128,
+      "overhang_deg": null,
+      "stands_on_supports": true,
+      "eye_web_mm": 3.0,
+      "height_mm": 14.0,
+      "feet_deg": [
+       68.7,
+       81.3
+      ],
+      "y_range": [
+       366.7,
+       386.5
+      ],
+      "eye_world": [
+       0.0,
+       373.65,
+       428.77
+      ],
+      "eye_dir": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "root_world": [
+       0.0,
+       381.38,
+       430.84
       ]
      }
     ]
@@ -6640,7 +6711,7 @@
   "cage_tip_y": 92.0
  },
  "booleans": {
-  "total": 290,
+  "total": 294,
   "fallbacks": []
  },
  "parts": {
@@ -6674,7 +6745,7 @@
   },
   "TL2_RearCap": {
    "nonmanifold": 0,
-   "plastic_cm3": 1553.5519212400372,
+   "plastic_cm3": 1556.119292841563,
    "bbox": [
     -180.0,
     180.0,
@@ -6683,8 +6754,8 @@
     175.601318359375,
     591.601318359375
    ],
-   "verts": 58490,
-   "faces": 50437
+   "verts": 58666,
+   "faces": 50601
   },
   "TL2_Guard": {
    "nonmanifold": 0,
@@ -6717,9 +6788,9 @@
    },
    {
     "name": "TL2_RearCap",
-    "kg": 1.97295273164169,
-    "y": 265.10801102302855,
-    "z": 383.27359797596154
+    "kg": 1.9762143019731897,
+    "y": 265.18465652961765,
+    "z": 383.4614184930531
    },
    {
     "name": "driver",
@@ -6764,22 +6835,22 @@
     "z": 28.0
    }
   ],
-  "total_kg": 15.462721294029116,
-  "cg_y": 43.377937900384545,
-  "cg_z": 321.6831797522089,
+  "total_kg": 15.465982864360617,
+  "cg_y": 43.43449144645221,
+  "cg_z": 321.7201677068627,
   "base_flat": [
    -157.0,
    262.0
   ],
   "base_flat_mid": 52.5,
   "base_flat_len": 419.0,
-  "offset_mm": -9.122062099615455,
-  "offset_pct_of_base": -2.17710312639987,
+  "offset_mm": -9.065508553547787,
+  "offset_pct_of_base": -2.163605860035271,
   "body_extent_y": [
    -187.0,
    307.0284423828125
   ],
-  "tip_sideways_deg": 18.31929363442942,
+  "tip_sideways_deg": 18.317346247614207,
   "assumptions": "PETG 1.27 g/cm3 solid, except the space behind the flare, counted at 25 % (sparse infill); driver 1.7 kg with its centre of gravity 45 mm behind the seat face; wool, fill, fasteners and the board estimated"
  },
  "audit": {
@@ -6823,7 +6894,7 @@
    "cap": {
     "object": "TL2_RearCap",
     "nonmanifold": 0,
-    "plastic_cm3": 1553.6,
+    "plastic_cm3": 1556.1,
     "extent_x": 360.0,
     "extent_y": 187.5,
     "extent_z": 416.0,
@@ -7399,8 +7470,8 @@
     "z": 398.3,
     "target_cm2": 240.5,
     "target_net_cm2": 240.5,
-    "measured_cm2": 240.4,
-    "dev_pct": -0.07,
+    "measured_cm2": 240.3,
+    "dev_pct": -0.08,
     "loops": 1,
     "cage_zone": false,
     "gap": 174.0,

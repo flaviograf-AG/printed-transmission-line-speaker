@@ -91,9 +91,11 @@ STAR = [3 * k % 10 for k in range(11)]               # every third hook: one thr
 ring4 = lambda e: [e[0], e[2], e[3], e[1], e[0]]     # two crossing lines and two sides
 r3, nk = gate['run3'], gate['neck']; PENTA = (0, 2, 4, 1, 3, 0); DOME = [gate['bend%d' % a] for a in (55, 72, 90, 108, 125)]
 SHOE = [[DOME[k][(k + e) % 2] for k in range(5)] for e in (0, 1)]         # laced like a shoe: the two ends cross over at every pair
+CROWN = gate['crown']; DIAMOND = [DOME[0][0], CROWN[0], DOME[0][1], CROWN[1], DOME[0][0]]     # the two eyes on the dome's outer wall and the first pair of hooks
 threads = [dict(where='cage: star through the ten hook eyes', each_m=route([hook[i] for i in STAR]), number=1),
            dict(where='neck of the bulb: star through the five fins', each_m=route([nk[i] for i in PENTA]), number=1),
            dict(where='rear cap, dome: laced like a shoe over its five pairs', each_m=route(SHOE[0][::-1] + SHOE[1] + SHOE[0][-1:]), number=1),
+           dict(where='rear cap, dome wall: diamond through the two eyes and the first pair of hooks', each_m=route(DIAMOND), number=1),
            dict(where='rear cap, upper leg', each_m=route(ring4(gate['head_leg'])), number=1),
            dict(where='rear cap, lower leg', each_m=route(ring4(gate['body_leg'])), number=1),
            dict(where='run 3: three lines across and three along the wall', each_m=route([r3[i] for i in (0, 3, 4, 1, 2, 5, 0)]), number=1)]
@@ -133,6 +135,7 @@ for ring in ('head_leg', 'body_leg', 'run3'):
     ax.plot([e[:, 1].min(), e[:, 1].max()] if ring == 'run3' else e[[0, 1], 1], [e[:, 2].min(), e[:, 2].max()] if ring == 'run3' else e[[0, 1], 2], color=GREEN, lw=2, zorder=5)
 e = np.array(nk); ax.plot(e[:, 1], e[:, 2], 'o', color=GREEN, ms=7, zorder=6); ax.plot([P_NECK] * 2, [e[:, 2].min(), e[:, 2].max()], color=GREEN, lw=2, zorder=5)
 ax.plot([q[0][1] for q in DOME], [q[0][2] for q in DOME], '-s', color=GREEN, lw=2, ms=8, zorder=6)
+ax.plot([q[1] for q in DIAMOND[:4]], [q[2] for q in DIAMOND[:4]], color=GREEN, lw=2, ls='--', zorder=6); ax.plot([q[1] for q in CROWN], [q[2] for q in CROWN], 'D', color=GREEN, ms=8, zorder=7)
 ax.plot([Y_EYE] * 2, [Z4 - R_EYE, Z4 + R_EYE], color=GREEN, lw=2.4, zorder=6); ax.plot([Y_EYE] * 2, [Z4 - R_EYE, Z4 + R_EYE], 'o', color=GREEN, ms=7, zorder=7)
 
 
@@ -148,9 +151,10 @@ note('green: thread through\nthe holes of the ten hooks', (Y_EYE, Z4 - 45), (-19
 note('blue arrows: the air passes\nthe cage at its sides', (95, Z4 + 92), (190, Z4 + 235))
 note('neck of the bulb: loose polyester, %d g,\nbehind a thread net on five hooks' % light[0]['grams_6_denier'], (182, Z4 + 60), (300, Z4 + 190))
 note('dark blue: polyester, packed denser,\n%d g between the joint and the first\npair of dome hooks' % light[1]['grams_6_denier'], (262, Z4 + 20), (430, Z4 + 120))
-note('light blue: polyester, loose, %d g' % (light[2]['grams_6_denier'] + light[3]['grams_6_denier']), (340, ZMID + 10), (430, ZMID + 75))
-note('thread nets in both legs of the cap', (240, Z3 + 20), (430, Z3 - 60))
-note('dome: one thread, laced crosswise\nover five pairs of hooks', (302, ZMID), (430, ZMID - 15))
+note('light blue: polyester, loose, %d g' % (light[2]['grams_6_denier'] + light[3]['grams_6_denier']), (345, ZMID - 70), (430, ZMID - 85))
+note('dashed: one thread through the two eyes on\nthe outer wall; the filling is packed round it', (CROWN[1][1], CROWN[1][2]), (430, ZMID + 30))
+note('thread nets in both legs of the cap', (240, Z3 + 20), (430, Z3 - 55))
+note('dome: one thread, laced crosswise\nover five pairs of hooks', (302, ZMID), (430, ZMID - 30))
 note('run 3: the fill ends at this net;\nno fill beyond it', (161, Z3 - 30), (-190, Z3 - 45), ha='right')
 note('both lower bends and the wide\nduct to the mouth: EMPTY', (110, 120), (250, 130))
 ax.set_xlim(-440, 700); ax.set_ylim(-15, 775); ax.set_aspect('equal'); ax.axis('off')
@@ -202,7 +206,8 @@ for end in SHOE:
 for pair in (DOME[0], DOME[-1]):
     a.plot([q[0] for q in pair], [q[2] - ZMID for q in pair], color=RED, lw=1.8, ls='--', zorder=6)
 a.plot([q[0] for p in DOME for q in p], [q[2] - ZMID for p in DOME for q in p], 's', color='white', mec=RED, mew=2, ms=9, zorder=7)
-a.text(0, -208, 'green: leg nets (last); red dashes: dome, laced like a shoe (first)', ha='center', fontsize=10.5)
+a.plot([q[0] for q in DIAMOND], [q[2] - ZMID for q in DIAMOND], color='#1f6fb5', lw=2.2, ls=':', zorder=8); a.plot([q[0] for q in CROWN], [q[2] - ZMID for q in CROWN], 'D', color='white', mec='#1f6fb5', mew=2, ms=9, zorder=9)
+a.text(0, -208, 'red dashes: dome, laced like a shoe (first); blue dots: diamond\nthrough the two eyes on the outer wall (second); green: leg nets (last)', ha='center', va='top', fontsize=10.5)
 a = axs[1][1]; frame(a, 'D. Run 3 in the body, seen from the joint face:\nsix eyes, 44 mm inside the pipe')
 lace(a, [(-q[0], q[2] - Z3) for q in r3], (0, 3, 4, 1, 2, 5, 0)); a.text(0, -128, 'lace this net before the fill goes in', ha='center', fontsize=10.5)
 a = axs[0][2]; frame(a, 'E. Neck of the bulb, seen from the rear joint:\nfive eyes, %d mm inside the opening' % round(204.9 - P_NECK), float(bulb(P_NECK)), 130)

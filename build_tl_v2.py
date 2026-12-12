@@ -195,6 +195,12 @@ WOOL_GATES = (('cap', 'head_leg', 90.0, (150.0, 210.0, 330.0, 30.0)),
 # faces the joint (the wool is pushed in over it from there) and the hook points at the driver.
 WOOL_NECK_S = 272.0                               # the neck's thread net (the fins' eyes) and so its wool starts here, mm from the seat
 WOOL_NECK_H = 18.0                                # height of these fins above the wall, which falls away from them
+# two plain thread eyes on the dome's outer wall, on the centre line, where the bend has turned 20 and 75 degrees (2026-12-13): low
+# rounded ears with a hole across, no hook. The first leans 42 degrees at most in print and needs nothing under it: its lower ramp is
+# long for that. At 75 degrees the wall is a ceiling in print; that eye stands on the same supports from the bed as the crown round it.
+CROWN_EYES = (20.0, 75.0)
+CROWN_EYE, CROWN_WEB, CROWN_T = (4.0, 3.5), 3.0, 4.0     # hole: half-diagonals along Y (print direction) and across; plastic round it; thickness
+CROWN_FOOT, CROWN_LEAN = 20.0, 42.0                # from the hole's centre to a foot along the wall; steepest lean in print where it can be kept
 WOOL_REPORT = []
 PAD_BOSS_TOP = 4.0              # the seat is built from the body's surface up to here, inside the head's wall
 # body
@@ -2667,6 +2673,50 @@ def add_wool_gates(part, which):
                                 fins=fins))
 
 
+def add_crown_eyes(cap):
+    """the thread eyes on the dome's outer wall, in the plane x = 0; ang: how far the bend has turned"""
+    ro = R0C + 2 * RB                              # the outer wall's radius round the pivot
+    on = lambda ang, off=0.0: (YJC + (ro + off) * sin(radians(ang)), ZMID + (ro + off) * cos(radians(ang)))    # (y, z); off > 0: into the wall
+    r = CROWN_EYE[0] + CROWN_WEB
+    fins = []
+    for k, ang in enumerate(CROWN_EYES):
+        c = on(ang, -r)                            # the hole's centre
+        lean = None
+        for grow in range(0, 25):                  # lengthen the lower ramp until it is steep enough to print on its own
+            a0, a1 = ang - math.degrees((CROWN_FOOT + grow) / ro), ang + math.degrees(CROWN_FOOT / ro)
+            F0, F1 = on(a0), on(a1)
+            def tangent(F, side):                  # where the line from a foot touches the circle round the hole
+                d = math.atan2(F[1] - c[1], F[0] - c[0]); b = math.acos(r / hypot(F[0] - c[0], F[1] - c[1]))
+                return d + side * b
+            inner = (math.atan2(-cos(radians(ang)), -sin(radians(ang))))          # direction from the hole away from the wall
+            pick = lambda F: min((tangent(F, 1), tangent(F, -1)), key=lambda t: abs((t - inner + pi) % (2 * pi) - pi))
+            t0, t1 = pick(F0), pick(F1)
+            T0 = (c[0] + r * cos(t0), c[1] + r * sin(t0))
+            lean = math.degrees(math.atan2(F0[1] - T0[1], T0[0] - F0[0]))          # from the print direction (+Y)
+            if lean <= CROWN_LEAN:
+                break
+        own = lean <= CROWN_LEAN
+        if not own:                                # a ceiling: the ear stands on the crown's supports, short ramp on both sides
+            a0 = ang - math.degrees(CROWN_FOOT / ro); F0 = on(a0); t0 = pick(F0)
+        sweep = (t1 - t0 + pi) % (2 * pi) - pi
+        arc = [(c[0] + r * cos(t0 + sweep * i / 16), c[1] + r * sin(t0 + sweep * i / 16)) for i in range(17)]
+        n = 14
+        outline = [F0] + arc + [F1] + [on(a1 + (a0 - a1) * i / n, 2.0) for i in range(n + 1)]
+        ey, ez = CROWN_EYE
+        hole = [(c[0] - ey, c[1]), (c[0], c[1] - ez), (c[0] + ey, c[1]), (c[0], c[1] + ez)]
+        U, V, W = (0.0, 1.0, 0.0), (0.0, 0.0, 1.0), (1.0, 0.0, 0.0)
+        ear = plate_mesh('crown_eye%d' % k, outline, (0.0, 0.0, 0.0), U, V, W, CROWN_T)
+        boolean(ear, plate_mesh('crown_hole%d' % k, hole, (0.0, 0.0, 0.0), U, V, W, CROWN_T + 2.0), 'DIFFERENCE')
+        v0 = volume(cap)
+        boolean(cap, ear, 'UNION')
+        root = on(ang, 1.0)
+        fins.append(dict(azimuth_deg=ang, added_cm3=round((volume(cap) - v0) / 1000.0, 3), overhang_deg=round(lean, 1) if own else None,
+                         stands_on_supports=not own, eye_web_mm=CROWN_WEB, height_mm=round(2 * r, 1), feet_deg=[round(a0, 1), round(a1, 1)],
+                         y_range=[round(min(p[0] for p in outline), 1), round(max(p[0] for p in outline), 1)],
+                         eye_world=[0.0, round(c[0], 2), round(c[1], 2)], eye_dir=[1.0, 0.0, 0.0], root_world=[0.0, round(root[0], 2), round(root[1], 2)]))
+    WOOL_REPORT.append(dict(part='cap', leg='crown', zc=None, hooks_y=fins[-1]['y_range'][1], s_hooks_mm=None, fins=fins))
+
+
 def check_wool(parts):
     """after the build: every fin's eye is open (a ray through it along the fin's normal meets nothing within 8 mm)
     and every fin is joined to its wall (a point 1.5 mm above the wall in the fin's root is inside the part)"""
@@ -2708,6 +2758,7 @@ def build_cap():
         boolean(outer, handle_bow(sx), 'UNION')
     boolean(outer, air, 'DIFFERENCE')
     add_wool_gates(outer, 'cap')
+    add_crown_eyes(outer)
     bolt_holes(outer, 'cap')
     cable_bores(outer)
     for nm, zc, up in (('body', Z3, 1.0), ('head', Z4, -1.0)):
@@ -3058,7 +3109,7 @@ def main():
     cable = check_cable(cap)
     wool = check_wool({'cap': cap, 'body': body, 'head': head})
     print('WOOL', json.dumps(wool), json.dumps([(g['leg'], g['hooks_y'], g['s_hooks_mm'], len(g['fins']),
-                                                   max(f['overhang_deg'] for f in g['fins']),
+                                                   max(f['overhang_deg'] or 0.0 for f in g['fins']),
                                                    min(f['eye_web_mm'] for f in g['fins'])) for g in WOOL_REPORT]))
     print('GROOVES', json.dumps(grooves)); print('CABLE', json.dumps(cable)); print('CAPFILL', json.dumps(CAP_FILL_REPORT))
     print('HEADINFO', json.dumps(head_info)); print('JOINT', json.dumps(joint)); print('PADS', json.dumps(pads)); print('HEADWALL', json.dumps(head_wall))
