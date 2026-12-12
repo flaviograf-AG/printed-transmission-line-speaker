@@ -80,6 +80,8 @@ Coefficients for 48 kHz, if you prefer to type them in, are in [`acoustic_summar
 
 ![Filters](../analysis/acoustic_tl_v2/a4_dsp_filters.png)
 
+Blue is the woofer, orange the tweeter; solid lines are program 1, dashed ones program 2. [Every line explained](../README.md#chart-4-the-crossover-filters).
+
 ## Playing from an Android phone
 
 > Not tried with the real board yet. Makers' data was checked in December 2026.

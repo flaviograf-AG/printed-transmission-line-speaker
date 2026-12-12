@@ -8,6 +8,8 @@ You need a calibrated USB measurement microphone, [REW](https://www.roomeqwizard
    - No hump near 30 Hz at all, only a slope: too much filling (about double).
 
    ![Impedance](../analysis/acoustic_tl_v2/a3_impedance.png)
+
+   Your curve should look like the blue one. [What the other lines mean](../README.md#chart-3-the-woofers-impedance).
 2. **Load program 1** and set both [limiters](electronics.md#limiters), woofer and tweeter.
 3. **Connect the tweeter** through its capacitor.
 4. **Microphone at 1 m, height of the driver.** Woofer alone, then tweeter alone, at 10°, 15° and 20° to one side, the angle you will [sit at](placement.md#angle-turn-and-tilt); average the three. Also at 0°, 30°, 45° and 60°. Repeat with program 2.

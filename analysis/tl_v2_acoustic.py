@@ -12,7 +12,8 @@ without filter, both impedances, and SICA's passive crossover ZC04102 measured i
 printed head change against such a box comes from waveguide_bem.py and waveguide_gain.py, for both drivers.
 Placement: free-standing, at least 0.5 m from any wall, heard 10-20 degrees beside the axis (docs/placement.md).
 
-Run: python analysis/tl_v2_acoustic.py   (writes analysis/acoustic_tl_v2/: acoustic_summary.json and charts a1-a5)
+Run: python analysis/tl_v2_acoustic.py   (writes analysis/acoustic_tl_v2/: acoustic_summary.json and charts a1-a7;
+the README explains every line of every chart)
 Prior art used: tl_model.py (textbook transfer matrix, the class of model Hornresp uses; Hornresp itself has no scripting),
 Miki (1990) porous-material model, Pelegrinis, Horoshenkov & Burnett (2015) Kozeny-Carman flow resistivity of polyester fibre
 (Garai & Pompoli 2005 rejected: that paper shows it does not fit), SICA ZC04102 passive crossover (preset 2 is its copy in DSP form),
@@ -307,6 +308,8 @@ for row in summary['dsp']['lf'] + summary['dsp']['hf']: print(row)
 
 
 # ---------- charts 1-3: bass, cone travel, impedance (palette: reference slots 1-4, validated; every line also labelled)
+# The same thing has the same look in every chart but the filter chart: blue, solid = the speaker as planned; orange, dotted = the same with
+# the filling worked out a second way; grey, dashed = the comparison. The README's text goes by these names: change both together.
 C1, C2, C3, C4, GREY, INK, INK2 = '#257de0', '#f47230', '#00b894', '#f2a600', '#9c9c9c', '#191919', '#666666'
 plt.rcParams.update({'font.size': 10, 'axes.edgecolor': '#cccccc', 'axes.labelcolor': INK2, 'xtick.color': INK2, 'ytick.color': INK2,
                      'axes.spines.top': False, 'axes.spines.right': False, 'axes.grid': True, 'grid.color': '#eeeeee', 'grid.linewidth': 0.8})
@@ -323,42 +326,70 @@ RAW_R, RAW_M = whole(simulate(**kw)), whole(simulate(**km))            # woofer 
 fig, ax = plt.subplots(figsize=(9, 4.8))
 y0 = RAW_R - np.mean(band(RAW_R, 600, 1200))
 y1 = RAW_R + GAIN - np.mean(band(RAW_R + GAIN, 600, 1200)); y2 = RAW_M + GAIN - np.mean(band(RAW_M + GAIN, 600, 1200))
-ax.plot(f, y0, color=GREY, lw=2, ls=(0, (4, 2)), label='line as built, no DSP')
-ax.plot(f, y1, color=C1, lw=2, label='program 1')
-ax.plot(f, y2, color=C2, lw=2, ls=(0, (1, 1.5)), label='same, other stuffing model (Miki)')
+ax.plot(f, y0, color=GREY, lw=2, ls=(0, (4, 2)), label='no filters at all: the woofer in this speaker as it is')
+ax.plot(f, y1, color=C1, lw=2, label='with program 1: what you should hear')
+ax.plot(f, y2, color=C2, lw=2, ls=(0, (1, 1.5)), label='with program 1, filling worked out a second way')
 axlog(ax, 20, 1500); ax.set_ylim(-24, 9); ax.axhline(0, color='#bbbbbb', lw=1)
-label(ax, 70, at(y0, 70), 'no DSP', GREY); label(ax, 120, at(y1, 120) + 1.6, 'program 1', C1)
-ax.set_xlabel('frequency (Hz)'); ax.set_ylabel('level relative to 600-1200 Hz (dB)')
-ax.set_title('Woofer channel, free-standing (estimate; line model up to 350 Hz, SICA\'s curve and the waveguide from 600 Hz)', loc='left', fontsize=10, color=INK)
+label(ax, 70, at(y0, 70), 'no filters', GREY); label(ax, 80, at(y1, 80) + 1.8, 'program 1', C1); label(ax, 150, at(y2, 150) - 2.0, 'second way', C2)
+ax.set_xlabel('frequency (Hz)'); ax.set_ylabel('level against the midrange, 600-1200 Hz (dB)')
+ax.set_title('1  Woofer and mouth together: how loud each note is (estimate, free-standing)', loc='left', fontsize=11, color=INK)
 ax.legend(loc='lower right', frameon=False, fontsize=9); fig.tight_layout(); fig.savefig(os.path.join(OUT, 'a1_bass_response.png'), dpi=110); plt.close(fig)
 # 2 cone travel at full output
 fig, ax = plt.subplots(figsize=(9, 4.2))
 xr = simulate(V=V_MAX, **kw)['x'] * np.abs(EQ) * 10 ** (-HEAD / 20) * 1e3
 xm_ = simulate(V=V_MAX, **km)['x'] * np.abs(EQ) * 10 ** (-HEAD / 20) * 1e3
 xn = simulate(V=V_MAX, filt=hp2(35), **kw)['x'] * 1e3
-ax.plot(f, xn, color=GREY, lw=2, ls=(0, (4, 2)), label='full power, only a 35 Hz high-pass')
-ax.plot(f, xr, color=C4, lw=2, ls=(0, (6, 2, 1, 2)), label='program 1, NO limiter: past the limit')
-ax.plot(f, xr * V_LIM / V_MAX, color=C1, lw=2, label='program 1, woofer limited to %.1f V' % V_LIM)
-ax.plot(f, xm_ * V_LIM / V_MAX, color=C2, lw=2, ls=(0, (1, 1.5)), label='same, other stuffing model (Miki)')
-ax.axhline(4.5, color=INK2, lw=1, ls='--'); ax.text(130, 4.62, 'Xmax 4.5 mm (SICA)', color=INK2, fontsize=9)
+ax.plot(f, xn, color=GREY, lw=2, ls=(0, (4, 2)), label='full power, no program, only a 35 Hz high-pass')
+ax.plot(f, xr, color=C4, lw=2, ls=(0, (6, 2, 1, 2)), label='program 1, limiter forgotten (15.5 V)')
+ax.plot(f, xr * V_LIM / V_MAX, color=C1, lw=2, label='program 1, limiter set to %.1f V: as planned' % V_LIM)
+ax.plot(f, xm_ * V_LIM / V_MAX, color=C2, lw=2, ls=(0, (1, 1.5)), label='as planned, filling worked out a second way')
+ax.axhline(4.5, color=INK2, lw=1, ls='--'); ax.text(150, 4.62, 'SICA\'s limit for the cone: 4.5 mm', color=INK2, fontsize=9)
 axlog(ax, 20, 500); ax.set_ylim(0, 8)
-label(ax, 130, at(xr, 130) * V_LIM / V_MAX - 0.15, 'with limiter', C1)
-ax.set_xlabel('frequency (Hz)'); ax.set_ylabel('cone travel, peak (mm)')
-ax.set_title('Cone travel at full output (15.5 V rms on the most boosted note, and with the limiter)', loc='left', fontsize=11, color=INK)
+label(ax, 34, at(xr, 34) * V_LIM / V_MAX - 0.55, 'as planned', C1); label(ax, 23, at(xn, 23) + 0.4, 'no program', GREY)
+ax.set_xlabel('frequency (Hz)'); ax.set_ylabel('cone travel, each way from the middle (mm)')
+ax.set_title('2  How far the cone moves at full volume', loc='left', fontsize=11, color=INK)
 ax.legend(loc='upper right', frameon=False, fontsize=9); fig.tight_layout(); fig.savefig(os.path.join(OUT, 'a2_cone_travel.png'), dpi=110); plt.close(fig)
 # 3 impedance: what the measurement should show, empty line vs filled
 fig, ax = plt.subplots(figsize=(9, 4.4))
-for fill, col, ls, nm in ((0.0, GREY, (0, (4, 2)), 'wool in the cage only, rest of the line empty'), (0.5, C4, (0, (6, 2, 1, 2)), 'filling with half the planned resistance'),
-                           (1.0, C1, '-', 'filling as planned'), (2.0, C3, (0, (1, 1.5)), 'filling with twice the planned resistance')):
+for fill, col, ls, nm in ((0.0, GREY, (0, (4, 2)), 'no filling: only the rockwool in the cage'), (0.5, C4, (0, (6, 2, 1, 2)), 'too little filling: half the planned resistance'),
+                           (1.0, C1, '-', 'filling as planned'), (2.0, C3, (0, (1, 1.5)), 'too much filling: twice the planned resistance')):
     zz = np.abs(simulate(R_dense=R_CAGE, fill=fill, model='rigid')['Z'])
     ax.plot(f, zz, color=col, lw=2, ls=ls, label=nm)
-ax.axhline(DRV['Re'], color=INK2, lw=1, ls='--'); ax.text(21, DRV['Re'] + 0.4, 'Re 5.1 Ω', color=INK2, fontsize=9)
+ax.axhline(DRV['Re'], color=INK2, lw=1, ls='--'); ax.text(16, 1.6, 'resistance of the bare coil wire: 5.1 Ω', color=INK2, fontsize=9)
 axlog(ax, 15, 1000); ax.set_ylim(0, 85)
-label(ax, 165, 33, 'empty line: sharp peak near 155 Hz', GREY)
-z1 = np.abs(simulate(R_dense=R_CAGE, fill=1.0)['Z']); label(ax, 68, at(z1, 68), 'as planned', C1)
+label(ax, 158, 27, 'no filling: sharp peak near 155 Hz', GREY); label(ax, 32, 77, 'no filling', GREY); label(ax, 30, 20.5, 'too little', C4)
+label(ax, 15.2, 14.5, 'as planned', C1); label(ax, 43, 17, 'too much', C3)
 ax.set_xlabel('frequency (Hz)'); ax.set_ylabel('woofer impedance |Z| (Ω)')
-ax.set_title('Woofer impedance in the line: what a measurement should show', loc='left', fontsize=11, color=INK)
+ax.set_title('3  Woofer impedance: how to see whether the filling is right', loc='left', fontsize=11, color=INK)
 ax.legend(loc='upper right', frameon=False, fontsize=9); fig.tight_layout(); fig.savefig(os.path.join(OUT, 'a3_impedance.png'), dpi=110); plt.close(fig)
+# 6 the loudest level, and 7 cone and mouth apart: the line model only, so no further up than 300 Hz
+F_IN = np.abs(EQ) * 10 ** (-HEAD / 20); lev = lambda r, v=1.0: r['spl'] + BS + 20 * np.log10(v)
+loud_r, loud_m = lev(simulate(V=V_LIM, **kw), F_IN), lev(simulate(V=V_LIM, **km), F_IN)
+_full = simulate(V=V_MAX, **kw); loud_max = lev(_full, np.minimum(1.0, XMAX / _full['x']))      # every note by itself: 15.5 V or 4.5 mm, whichever comes first
+summary['loudest_level_db_1m'] = {n: {q: round(at(y, q), 1) for q in (30, 35, 40, 45, 50, 60, 80, 100, 150, 200)} for n, y in
+                                  (('program_1_with_limiter_rigid', loud_r), ('program_1_with_limiter_miki', loud_m), ('limit_of_driver_and_amplifier_rigid', loud_max))}
+fig, ax = plt.subplots(figsize=(9, 4.4))
+ax.plot(f, loud_max, color=GREY, lw=2, ls=(0, (4, 2)), label='the most this driver and amplifier can give, whatever the filters')
+ax.plot(f, loud_r, color=C1, lw=2, label='program 1, limiter at %.1f V: as planned' % V_LIM)
+ax.plot(f, loud_m, color=C2, lw=2, ls=(0, (1, 1.5)), label='as planned, filling worked out a second way')
+axlog(ax, 25, 300); ax.set_ylim(70, 108)
+label(ax, 70, at(loud_max, 70) + 2.4, 'the most possible', GREY); label(ax, 37, at(loud_r, 37) - 2.5, 'as planned', C1)
+ax.set_xlabel('frequency (Hz)'); ax.set_ylabel('sound level at 1 m (dB)')
+ax.set_title('6  The loudest clean level of one speaker at 1 m (estimate, free-standing)', loc='left', fontsize=11, color=INK)
+ax.legend(loc='lower right', frameon=False, fontsize=9); fig.tight_layout(); fig.savefig(os.path.join(OUT, 'a6_loudest_level.png'), dpi=110); plt.close(fig)
+_r = simulate(**kw); mid1 = float(np.mean(band(RAW_R + GAIN, 600, 1200))); rel = lambda y: y + BS + GAIN - mid1
+summary['cone_and_mouth_program_1_db'] = {q: dict(cone=round(at(rel(_r['cone']), q), 1), mouth=round(at(rel(_r['mouth']), q), 1), both=round(at(rel(_r['spl']), q), 1)) for q in (35, 40, 45, 50, 60, 80, 100, 150, 200, 250, 270, 300)}
+fig, ax = plt.subplots(figsize=(9, 4.4))
+ax.plot(f, rel(_r['cone']), color=C4, lw=2, ls=(0, (6, 2, 1, 2)), label='the front of the cone alone')
+ax.plot(f, rel(_r['mouth']), color=C3, lw=2, ls=(0, (4, 2)), label='the mouth of the pipe alone')
+ax.plot(f, rel(_r['spl']), color=C1, lw=2, label='both together: what you hear')
+axlog(ax, 25, 300); ax.set_ylim(-30, 8); ax.axhline(0, color='#bbbbbb', lw=1)
+label(ax, 34, at(rel(_r['cone']), 34) - 2.5, 'cone', C4); label(ax, 75, at(rel(_r['mouth']), 75) - 2.5, 'mouth', C3); label(ax, 62, at(rel(_r['spl']), 62) + 2.4, 'both together', C1)
+ax.set_xlabel('frequency (Hz)'); ax.set_ylabel('level against the midrange, 600-1200 Hz (dB)')
+ax.set_title('7  Who makes the bass: the cone and the mouth of the pipe (program 1)', loc='left', fontsize=11, color=INK)
+ax.legend(loc='lower right', frameon=False, fontsize=9); fig.tight_layout(); fig.savefig(os.path.join(OUT, 'a7_cone_and_mouth.png'), dpi=110); plt.close(fig)
+print('cone and mouth:', summary['cone_and_mouth_program_1_db']); print('loudest:', summary['loudest_level_db_1m'])
+print('mouth against cone, degrees:', {q: round(at(_r['ph_rel'], q)) for q in (35, 40, 45, 50, 60, 80, 100, 120, 150, 200, 250, 270, 300)})
 
 # ---------- whole range on SICA's published curves: the crossover region, SICA's own network, the two presets
 # From here on f is a linear grid to 96 kHz (needed for the minimum-phase step); the filter functions read the global f.
@@ -473,28 +504,28 @@ print('preset 2 fit:', summary['dsp_preset_2_sica_copy']['fit_to_sica_network'],
 for row in summary['dsp_preset_2_sica_copy']['lf'][5:] + summary['dsp_preset_2_sica_copy']['hf']: print('  ', row['stage'], row['type'], row['f_hz'], row['gain_db'], row['q'])
 # 4 filters: both presets against SICA's passive network (electrical)
 fig, ax = plt.subplots(figsize=(9, 4.6)); sel = (f >= 20) & (f <= 20000); seln = (f >= 100) & (f <= 20000)
-ax.plot(f[sel], dBx(P1[0])[sel], color=C1, lw=2, label='woofer channel, program 1')
-ax.plot(f[sel], dBx(P1[1])[sel], color=C2, lw=2, label='tweeter channel, program 1')
-ax.plot(f[sel], dBx(P2[0])[sel], color=C1, lw=1.6, ls=(0, (5, 2)), label='woofer channel, program 2 (copy of SICA\'s network)')
-ax.plot(f[sel], dBx(P2[1])[sel], color=C2, lw=1.6, ls=(0, (5, 2)), label='tweeter channel, program 2 (copy of SICA\'s network)')
-ax.plot(f[seln], dBx(NET_W)[seln], color=INK2, lw=1.2, ls=(0, (1, 1.5)), label='SICA passive network itself (schematic, published impedances)')
+ax.plot(f[sel], dBx(P1[0])[sel], color=C1, lw=2, label='woofer, program 1')
+ax.plot(f[sel], dBx(P1[1])[sel], color=C2, lw=2, label='tweeter, program 1')
+ax.plot(f[sel], dBx(P2[0])[sel], color=C1, lw=1.6, ls=(0, (5, 2)), label='woofer, program 2 (copy of SICA\'s crossover)')
+ax.plot(f[sel], dBx(P2[1])[sel], color=C2, lw=1.6, ls=(0, (5, 2)), label='tweeter, program 2 (copy of SICA\'s crossover)')
+ax.plot(f[seln], dBx(NET_W)[seln], color=INK2, lw=1.2, ls=(0, (1, 1.5)), label='SICA\'s own crossover of coils and capacitors, for comparison')
 ax.plot(f[seln], dBx(NET_T)[seln], color=INK2, lw=1.2, ls=(0, (1, 1.5)))
 axlog(ax, 20, 20000); ax.set_ylim(-30, 8)
 label(ax, 62, atx(dBx(P1[0]), 62), 'woofer', C1); label(ax, 11000, atx(dBx(P1[1]), 11000) - 2.0, 'tweeter', C2)
-ax.set_xlabel('frequency (Hz)'); ax.set_ylabel('filter gain (dB), before the common headroom cut')
-ax.set_title('First-test DSP filters (voltage at the drivers) and the maker\'s passive crossover', loc='left', fontsize=11, color=INK)
+ax.set_xlabel('frequency (Hz)'); ax.set_ylabel('what the filters do to the signal (dB)')
+ax.set_title('4  The crossover filters: what goes to the woofer and to the tweeter', loc='left', fontsize=11, color=INK)
 ax.legend(loc='lower left', frameon=False, fontsize=8.5); fig.tight_layout(); fig.savefig(os.path.join(OUT, 'a4_dsp_filters.png'), dpi=110); plt.close(fig)
 # 5 the whole range: what each setting should give in front of the speaker
 fig, ax = plt.subplots(figsize=(9, 4.8)); sel = (f >= 30) & (f <= 20000)
-ax.plot(f[sel], system(P1, angles=('0',))[1][sel], color=C4, lw=1.4, label='program 1, exactly on the axis')
-ax.plot(f[sel], system(P1)[1][sel], color=C1, lw=2.2, label='program 1, 10-20 degrees beside the axis')
-ax.plot(f[sel], system(P2)[1][sel], color=C3, lw=2, ls=(0, (6, 2, 1, 2)), label='program 2 (SICA\'s network), 10-20 degrees')
-ax.plot(f[(f >= 60) & (f <= 19000)], (SUM_pub - sica_mid)[(f >= 60) & (f <= 19000)], color=INK2, lw=1.2, ls=(0, (1, 1.5)), label='SICA\'s own network in SICA\'s box (published)')
+ax.plot(f[sel], system(P1, angles=('0',))[1][sel], color=C4, lw=1.4, label='program 1, heard exactly from the front')
+ax.plot(f[sel], system(P1)[1][sel], color=C1, lw=2.2, label='program 1, 10-20 degrees beside the axis: your seat')
+ax.plot(f[sel], system(P2)[1][sel], color=C3, lw=2, ls=(0, (6, 2, 1, 2)), label='program 2, 10-20 degrees beside the axis')
+ax.plot(f[(f >= 60) & (f <= 19000)], (SUM_pub - sica_mid)[(f >= 60) & (f <= 19000)], color=INK2, lw=1.2, ls=(0, (1, 1.5)), label='SICA\'s crossover in SICA\'s test box (measured by SICA)')
 axlog(ax, 30, 20000); ax.set_ylim(-12, 9); ax.axhline(0, color='#bbbbbb', lw=1)
-label(ax, 6800, system(P1)[1][np.searchsorted(f, 6800)] + 1.6, 'program 1', C1)
-label(ax, 95, system(P2)[1][np.searchsorted(f, 95)] - 1.6, 'program 2', C3)
-ax.set_xlabel('frequency (Hz)'); ax.set_ylabel('level relative to 600-1200 Hz (dB)')
-ax.set_title('Whole range, free-standing (estimate on SICA\'s published curves, with the waveguide)', loc='left', fontsize=11, color=INK)
+label(ax, 8800, -4.4, 'program 1', C1); label(ax, 2350, -6.0, 'exactly from the front', C4)
+label(ax, 62, system(P2)[1][np.searchsorted(f, 62)] + 1.2, 'program 2', C3)
+ax.set_xlabel('frequency (Hz)'); ax.set_ylabel('level against the midrange, 600-1200 Hz (dB)')
+ax.set_title('5  The whole speaker, woofer and tweeter together (estimate, free-standing)', loc='left', fontsize=11, color=INK)
 ax.legend(loc='lower center', frameon=False, fontsize=9); fig.tight_layout(); fig.savefig(os.path.join(OUT, 'a5_whole_range.png'), dpi=110); plt.close(fig)
 f = f_main
 print('charts written to', OUT)

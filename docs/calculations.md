@@ -9,7 +9,7 @@
 | Overhangs, bed fit, footing while printing | [`analysis/print_check.py`](../analysis/print_check.py) | [`tl_v2_print_check.json`](../tl_v2_print_check.json) |
 | Supports and filament, from a real slicer | PrusaSlicer, [`analysis/gcode_stats.py`](../analysis/gcode_stats.py) | [`analysis/slicer_check/`](../analysis/slicer_check) |
 | Choosing the line: length, taper, filling | [`analysis/tl_model.py`](../analysis/tl_model.py), [`tl_bulb.py`](../analysis/tl_bulb.py), [`tl_taper_req.py`](../analysis/tl_taper_req.py) | below |
-| The built line, the crossover programs | [`analysis/tl_v2_acoustic.py`](../analysis/tl_v2_acoustic.py) | [`acoustic_summary.json`](../analysis/acoustic_tl_v2/acoustic_summary.json), five charts |
+| The built line, the crossover programs | [`analysis/tl_v2_acoustic.py`](../analysis/tl_v2_acoustic.py) | [`acoustic_summary.json`](../analysis/acoustic_tl_v2/acoustic_summary.json), seven charts |
 | SICA's curves as numbers, FRD and ZMA | [`analysis/sica_trace.py`](../analysis/sica_trace.py) (needs SICA's PDF, not included) | [`analysis/sica_z004102/`](../analysis/sica_z004102) |
 | SICA's sideways spread (directivity) as numbers | [`analysis/sica_polar.py`](../analysis/sica_polar.py) (needs SICA's PDF) | [`polar.json`](../analysis/sica_z004102/polar.json) |
 | What the waveguide and its rim change, for both drivers | [`analysis/waveguide_bem.py`](../analysis/waveguide_bem.py), [`analysis/waveguide_gain.py`](../analysis/waveguide_gain.py) | [`gain.json`](../analysis/waveguide/gain.json), [below](#the-waveguide) |
@@ -19,6 +19,8 @@
 | Height of the stand, turn | [`analysis/placement.py`](../analysis/placement.py) | [`placement.json`](../analysis/placement/placement.json), [guide](placement.md) |
 
 **About the weight.** [`tl_v2_report.json`](../tl_v2_report.json) says 15.5 kg because it counts the plastic as solid (only the space behind the flare at 25 %). Sliced with the recommended settings the plastic weighs 8.0 kg; with a 1.7 kg driver, screws, board and filling that makes about 10.4 kg. The centre of gravity is then about 33 cm above the floor and well inside the four pads, and the speaker tips sideways at about 16°.
+
+> **The eight charts are explained line by line in the [README](../README.md#how-to-read-the-charts).**
 
 ## How the acoustic model works
 
@@ -132,6 +134,8 @@ Simulated with the boundary-element method ([bempp-cl](https://github.com/bempp/
 So the sources in the simulation were adjusted until their beam matched the one SICA measured (within about 1 dB), and only then put into the waveguide. With the simple model the dip on the axis would have come out far too deep (more than 18 dB).
 
 ![What the waveguide changes](../analysis/waveguide/w1_rim_and_beam.png)
+
+[What each line means](../README.md#chart-8-what-the-waveguide-does).
 
 | Added by the head, dB | 250 Hz | 450 Hz | 550 Hz | 950 Hz | 1.5 kHz | 2.25 kHz | 3 kHz | 4 kHz |
 |---|---|---|---|---|---|---|---|---|

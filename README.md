@@ -16,7 +16,7 @@ An active, Bluetooth, 3D-printed loudspeaker: a 6.5-inch coaxial driver in a rou
 - [Printer: size needed, and which ones fit](#printer-size-needed-and-which-ones-fit) · [Print settings](#print-settings)
 - [Screws, nuts and inserts, part by part](#screws-nuts-and-inserts-part-by-part) · [Everything else to buy, with links](#everything-else-to-buy-with-links)
 - [Padding](#padding) · [Sealing](#sealing) · [Amplifier, crossover and Bluetooth](#amplifier-crossover-and-bluetooth) · [How high to place it](#how-high-to-place-it)
-- [Calculations](#calculations) · [Open points](#open-points) · [Rebuild the model](#rebuild-the-model) · [Licence](#licence)
+- [Calculations](#calculations), [every chart line by line](#how-to-read-the-charts) · [Open points](#open-points) · [Rebuild the model](#rebuild-the-model) · [Licence](#licence)
 
 Guides: [assembly](docs/assembly.md) · [padding](docs/padding.md) · [sealing](docs/sealing.md) · [electronics and crossover](docs/electronics.md) · [first test](docs/first-test.md) · [placement](docs/placement.md) · [calculations](docs/calculations.md) · [why it is shaped this way](docs/design-decisions.md)
 
@@ -265,10 +265,139 @@ Table for other heights, and what the stand must carry: **[docs/placement.md](do
 
 ## Calculations
 
-| Chart | |
+Eight charts show what the simulation expects. **All of them are estimates; nothing has been measured yet.**
+
+### How to read the charts
+
+- **From left to right: low notes to high notes.** 40 Hz is about the lowest string of a bass guitar, 100 Hz a deep male voice, 1 kHz the middle of speech, 10 kHz the shine of cymbals.
+- **From bottom to top: more.** In the sound charts the unit is the decibel: 1 dB is hardly audible, 3 dB is clearly audible, 10 dB sounds about twice as loud.
+- **The line at 0 dB** (charts 1, 5 and 7) is the speaker's own midrange, the average from 600 to 1200 Hz. A perfectly even speaker would be a flat line there. +2 means "2 dB louder than the midrange", −10 means "10 dB quieter".
+- **Blue, solid** is always the speaker as planned: this shape, this filling, crossover program 1, the limiter set. (Two charts differ. In chart 4 blue is the woofer and orange the tweeter. In chart 8 blue is your seat.)
+- **Orange, dotted** is the same speaker with the effect of the filling worked out by a second method. Nobody can say beforehand which of the two is right, so read the gap between blue and orange as the uncertainty. The blue one treats the fibres as rigid; the orange one uses Miki's formula of 1990.
+- **Grey, dashed** is for comparison: no filters, no filling, the limit of what is possible, or an older calculation.
+- **Program 1** is this project's own set of crossover filters, the one to start with. **Program 2** copies the crossover that SICA, the driver's maker, designed for it. Both run in the amplifier board's signal processor ([values](docs/electronics.md#two-crossover-programs)).
+
+### Chart 1: how loud each bass note is
+
+![Chart 1: bass](analysis/acoustic_tl_v2/a1_bass_response.png)
+
+This is the woofer and the mouth of the pipe together, up to 1500 Hz, without the tweeter.
+
+| Line | What it is |
 |---|---|
-| ![Bass](analysis/acoustic_tl_v2/a1_bass_response.png) | ![Whole range](analysis/acoustic_tl_v2/a5_whole_range.png) |
-| ![Cone travel](analysis/acoustic_tl_v2/a2_cone_travel.png) | ![Impedance](analysis/acoustic_tl_v2/a3_impedance.png) |
+| **Blue, solid:** with program 1 | what you should hear |
+| **Orange, dotted:** filling worked out a second way | the same speaker, other method: the gap shows how sure the estimate is |
+| **Grey, dashed:** no filters at all | the woofer in this speaker straight from an ordinary amplifier |
+
+**What it says:** without filters the bass is 9 to 11 dB weaker than the midrange, because this driver, the narrow front and the waveguide all favour the midrange. Program 1 turns the midrange down until both are level. From about 48 Hz up everything then stays within about 2 dB of the midrange. Below that it falls away fast: 2–3 dB down at 45 Hz, 6–7 dB at 40 Hz, more than 20 dB at 30 Hz. The small dip near 400 Hz is where the sound from the mouth works against the cone. The stretch from 250 to 450 Hz is the least certain part of this chart, so check it by measurement.
+
+### Chart 2: how far the cone moves
+
+![Chart 2: cone travel](analysis/acoustic_tl_v2/a2_cone_travel.png)
+
+How many millimetres the woofer's cone swings out and in from its middle position when the amplifier plays as loud as it can. Too far means distortion, and in the end damage.
+
+| Line | What it is |
+|---|---|
+| **Blue, solid:** program 1, limiter set to 14.5 V | as planned |
+| **Orange, dotted:** filling worked out a second way | the same, other method |
+| **Yellow, dash-dot:** program 1, limiter forgotten | the amplifier's full 15.5 V |
+| **Grey, dashed:** no program, only a 35 Hz high-pass | full power on every note, with nothing but the deepest bass taken away |
+| **Thin dark dashes, level, at 4.5 mm** | SICA's limit for this cone. Everything should stay below it |
+
+**What it says:** with the limiter the cone stays at 4.2–4.4 mm, just inside its limit. Without it the cone reaches 4.5–4.7 mm near 55 Hz: at the limit or past it. The dip near 43 Hz, easiest to see in grey, is the pipe at work: there it holds the cone back, and the mouth makes the sound instead (chart 7). That is why the bass boost of program 1 sits there, at 45 Hz.
+
+### Chart 3: the woofer's impedance
+
+![Chart 3: impedance](analysis/acoustic_tl_v2/a3_impedance.png)
+
+The electrical resistance the woofer shows at each note. You do not hear this. It is here because it can be measured at home with a simple adapter, and it shows **whether the right amount of filling is inside** ([how](docs/first-test.md)).
+
+| Line | What it is |
+|---|---|
+| **Blue, solid:** filling as planned | what your measurement should look like |
+| **Yellow, dash-dot:** too little filling | half the planned resistance to the air |
+| **Green, dotted:** too much filling | twice the planned resistance |
+| **Grey, dashed:** no filling | only the rockwool in the cage, the rest of the pipe empty |
+| **Thin dark dashes, level, at 5.1 Ω** | the bare copper wire of the coil: no part of a curve can lie below it |
+
+**What it says:** look at the left, near 30 Hz. A low, round hump of about 12 Ω is right. A taller one means too little filling, a plain slope without a hump means too much. A needle near 155 Hz means the filling is missing. The tall peak near 68 Hz belongs there and looks nearly the same in all four cases.
+
+### Chart 4: the crossover filters
+
+![Chart 4: filters](analysis/acoustic_tl_v2/a4_dsp_filters.png)
+
+This is not sound. It is what the signal processor does to the music before it reaches each driver: 0 dB means "passed on unchanged", −10 dB "turned down by 10 dB".
+
+| Line | What it is |
+|---|---|
+| **Blue, solid** | program 1, signal for the woofer |
+| **Orange, solid** | program 1, signal for the tweeter |
+| **Blue, dashed** | program 2, signal for the woofer |
+| **Orange, dashed** | program 2, signal for the tweeter |
+| **Thin dark dots** (two lines) | SICA's own crossover made of coils and capacitors, for woofer and tweeter: the pattern for program 2 |
+
+**What it says,** from left to right along the blue line: steeply down below 35 Hz, to protect the cone; a small boost at 45 Hz, where the pipe helps; a notch at 300 Hz against the pipe's own overtone; then about 5–10 dB down, because the midrange is too loud by nature; and out above 3 kHz, where the tweeter takes over. The two lines cross near 3.3 kHz: there both drivers get the same share of the signal. Program 2 sends less to the woofer between about 800 Hz and 4 kHz and more to the tweeter.
+
+### Chart 5: the whole speaker
+
+![Chart 5: whole range](analysis/acoustic_tl_v2/a5_whole_range.png)
+
+Woofer and tweeter together over the whole range of hearing, waveguide included. The closer to 0, the more even the sound.
+
+| Line | What it is |
+|---|---|
+| **Blue, solid, thick:** program 1, 10–20° beside the axis | what you should hear at your seat, if the speakers are turned [as advised](docs/placement.md#angle-turn-and-tilt) |
+| **Yellow, solid, thin:** program 1, exactly from the front | the same, if the speaker points straight at you |
+| **Green, dash-dot:** program 2, 10–20° beside the axis | the second program at the same seat |
+| **Thin dark dots:** SICA's crossover in SICA's test box | measured by SICA: the only line here that is not a simulation. It shows how even the maker's own version is |
+
+**What it says:** at your seat the blue line stays within about 2 dB of the midrange from 48 Hz to 5 kHz. The thin yellow line falls into a hole of 6 dB near 2.2 kHz: that is the echo from the waveguide's round rim, and the reason for not pointing the speakers straight at you. Program 2 is about 1 dB stronger in the bass and 2 to 3.5 dB stronger in the treble. The small teeth above 5 kHz come from SICA's own curve of the tweeter.
+
+### Chart 6: how loud it can play
+
+![Chart 6: loudest level](analysis/acoustic_tl_v2/a6_loudest_level.png)
+
+The loudest steady note one speaker can play without driving cone or amplifier too far, heard from 1 m away. Unlike charts 1 and 5 this is real loudness, not a comparison with the midrange. For orientation: conversation is about 60 dB, a lawnmower about 90.
+
+| Line | What it is |
+|---|---|
+| **Blue, solid:** program 1, limiter at 14.5 V | as planned |
+| **Orange, dotted:** filling worked out a second way | the same, other method |
+| **Grey, dashed:** the most possible | each note alone, pushed until the cone reaches 4.5 mm or the amplifier 15.5 V. No filter can get more out of this driver in this pipe |
+
+**What it says:** about 97–99 dB from 50 to 120 Hz, 95 dB at 45 Hz, 90 dB at 40 Hz, 75 dB at 30 Hz. Between 45 and 60 Hz blue and grey are less than 1 dB apart: there the speaker already gives nearly all it has, so more bass boost would not make it play louder. A second speaker adds 3 to 6 dB, and sitting further away than 1 m takes away about as much or a little more.
+
+### Chart 7: who makes the bass, cone or pipe
+
+![Chart 7: cone and mouth](analysis/acoustic_tl_v2/a7_cone_and_mouth.png)
+
+The front of the cone and the mouth of the pipe both make sound. Here they are apart, with program 1.
+
+| Line | What it is |
+|---|---|
+| **Yellow, dash-dot:** the front of the cone alone | the sound if you could not hear the mouth |
+| **Green, dashed:** the mouth of the pipe alone | the sound that comes out at the bottom, just above the surface the speaker stands on |
+| **Blue, solid:** both together | what you hear: the blue line of chart 1 |
+
+**What it says:** below about 65 Hz the mouth is louder than the cone, at 45 Hz by 9 dB. That is the purpose of a transmission line. Two sounds do not simply add up, though. Where blue lies **above** both others (about 40 to 145 Hz) they push together. Where blue lies **below** the yellow line (about 145 to 255 Hz) the mouth works against the cone. Below 40 Hz, where blue lies below the green line, the cone works against the mouth. The filling in the pipe is there to keep the mouth quiet above 100 Hz.
+
+### Chart 8: what the waveguide does
+
+![Chart 8: waveguide](analysis/waveguide/w1_rim_and_beam.png)
+
+The difference the round flare makes, compared with the same driver in SICA's plain test box. 0 means "no change". Left the woofer, right the tweeter. This is before any filter; the programs already take it into account.
+
+| Line | What it is |
+|---|---|
+| **Blue, solid, thick:** 20° beside the axis | about where you should sit |
+| **Yellow, solid:** exactly from the front | the speaker points straight at you |
+| **Green, solid:** 30° beside the axis | further to the side than advised |
+| **Grey, dashed:** with a simple textbook cone or dome | a first, cruder calculation, from the front. It sends too much sound to the rim and makes the hole far too deep. It is shown only to explain why SICA's measured spread was used instead |
+
+**What it says:** at your seat the waveguide makes the woofer 2 to 5 dB louder between about 350 Hz and 1.3 kHz, which the crossover takes off again. The hole near 2.2 kHz is deep from the front (yellow) and nearly gone at 20° (blue). Far to the side (green) the woofer loses its upper notes.
+
+### More
 
 Method, assumptions, weak points and all results: **[docs/calculations.md](docs/calculations.md)**. Numbers: [`acoustic_summary.json`](analysis/acoustic_tl_v2/acoustic_summary.json) (acoustics), [`tl_v2_report.json`](tl_v2_report.json) (geometry), [`padding.json`](analysis/padding/padding.json), [`placement.json`](analysis/placement/placement.json).
 

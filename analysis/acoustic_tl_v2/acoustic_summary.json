@@ -1222,6 +1222,106 @@
   "hf_level_db": -7.5,
   "hf_level_note": "relative to the LF channel; both channels also get the common headroom cut"
  },
+ "loudest_level_db_1m": {
+  "program_1_with_limiter_rigid": {
+   "30": 74.5,
+   "35": 83.4,
+   "40": 89.9,
+   "45": 94.6,
+   "50": 97.4,
+   "60": 98.9,
+   "80": 98.3,
+   "100": 98.0,
+   "150": 96.6,
+   "200": 95.9
+  },
+  "program_1_with_limiter_miki": {
+   "30": 75.8,
+   "35": 84.6,
+   "40": 90.9,
+   "45": 95.0,
+   "50": 97.1,
+   "60": 98.1,
+   "80": 98.0,
+   "100": 97.8,
+   "150": 95.5,
+   "200": 96.5
+  },
+  "limit_of_driver_and_amplifier_rigid": {
+   "30": 79.3,
+   "35": 85.9,
+   "40": 91.7,
+   "45": 95.3,
+   "50": 98.0,
+   "60": 99.5,
+   "80": 100.6,
+   "100": 100.5,
+   "150": 99.2,
+   "200": 98.8
+  }
+ },
+ "cone_and_mouth_program_1_db": {
+  "35": {
+   "cone": -17.7,
+   "mouth": -11.9,
+   "both": -13.9
+  },
+  "40": {
+   "cone": -14.8,
+   "mouth": -7.1,
+   "both": -7.4
+  },
+  "45": {
+   "cone": -12.5,
+   "mouth": -3.9,
+   "both": -2.7
+  },
+  "50": {
+   "cone": -9.8,
+   "mouth": -2.5,
+   "both": 0.1
+  },
+  "60": {
+   "cone": -5.8,
+   "mouth": -3.2,
+   "both": 1.6
+  },
+  "80": {
+   "cone": -3.4,
+   "mouth": -6.7,
+   "both": 1.0
+  },
+  "100": {
+   "cone": -2.2,
+   "mouth": -8.3,
+   "both": 0.7
+  },
+  "150": {
+   "cone": -0.1,
+   "mouth": -8.4,
+   "both": -0.7
+  },
+  "200": {
+   "cone": 1.6,
+   "mouth": -8.9,
+   "both": -1.4
+  },
+  "250": {
+   "cone": 0.3,
+   "mouth": -8.5,
+   "both": -0.3
+  },
+  "270": {
+   "cone": -1.0,
+   "mouth": -10.0,
+   "both": 0.4
+  },
+  "300": {
+   "cone": -2.8,
+   "mouth": -14.3,
+   "both": -0.8
+  }
+ },
  "whole_range": {
   "note": "Estimate on SICA's published curves; the woofer below 350 Hz from the line model (rigid, filling as planned). The waveguide's effect on the woofer and the tweeter is included (waveguide_gain.py), heard 10-20 degrees beside the axis. Levels are relative to each system's own 600-1200 Hz level.",
   "sica_published_woofer_rise_db": {
