@@ -1,0 +1,309 @@
+# Printed transmission-line speaker
+
+An active, Bluetooth, 3D-printed loudspeaker: a 6.5-inch coaxial driver in a round waveguide, a filled bulb behind it, and a 1.5 m folded, tapering pipe that ends in a finned mouth at the floor. It prints in three large parts, bolts together without permanent glue, and holds its own amplifier, crossover and Bluetooth receiver.
+
+> **Status: design complete, never built.** No part of this speaker has been printed, assembled or measured yet. The geometry has been checked in the model and in a slicer. Every acoustic figure here is an **estimate** from a simulation and from the driver maker's published curves. Print the two small test pieces before you commit 7 kg of filament.
+
+| | |
+|---|---|
+| ![Front view](docs/images/speaker_front.png) | ![Rear view](docs/images/speaker_rear.png) |
+
+**[Look at the assembled speaker in 3D](assembly_tl_v2/TL2_Assembly_preview.stl)** (GitHub opens it in the browser)
+
+## Contents
+
+- [The idea](#the-idea) · [Key figures](#key-figures) · [3D files](#3d-files)
+- [Printer: size needed, and which ones fit](#printer-size-needed-and-which-ones-fit) · [Print settings](#print-settings)
+- [Screws, nuts and inserts, part by part](#screws-nuts-and-inserts-part-by-part) · [Everything else to buy, with links](#everything-else-to-buy-with-links)
+- [Padding](#padding) · [Sealing](#sealing) · [Amplifier, crossover and Bluetooth](#amplifier-crossover-and-bluetooth) · [How high to place it](#how-high-to-place-it)
+- [Calculations](#calculations) · [Open points](#open-points) · [Rebuild the model](#rebuild-the-model) · [Licence](#licence)
+
+Guides: [assembly](docs/assembly.md) · [padding](docs/padding.md) · [sealing](docs/sealing.md) · [electronics and crossover](docs/electronics.md) · [first test](docs/first-test.md) · [placement](docs/placement.md) · [calculations](docs/calculations.md) · [why it is shaped this way](docs/design-decisions.md)
+
+## The idea
+
+![Section with the absorbing material](analysis/padding/padding_1_where.png)
+
+- **Transmission line.** The sound from the back of the cone is led through a long pipe. The pipe absorbs everything but the lowest notes and lets those out at the mouth, in step with the front of the cone. It also holds the cone back around the pipe's tuning, about 35–40 Hz.
+- **Bulb and cage.** Directly behind the driver the pipe widens into a bulb. In it stands a printed cage full of dense rockwool. All the air the cone moves has to pass through it, which is what keeps the cone's travel inside its limit.
+- **Taper.** From the third run on, the pipe narrows from Ø175 to the area of a Ø100 pipe. That shortens the line needed and smooths the response.
+- **Coaxial driver.** The tweeter sits in the middle of the woofer, so both sound from one point.
+- **Waveguide.** The round flare keeps the woofer's sound pointed forward from about 600 Hz, so less of it hits floor and side walls.
+- **Active crossover.** There is no passive network. The amplifier board's signal processor splits the sound and corrects it; one amplifier channel drives the woofer, another the tweeter.
+
+### The add-ons
+
+| Add-on | What it is for |
+|---|---|
+| **Gel pads** (7 per speaker) | Four under the body keep vibration out of the floor and stop it sliding. Three between head and body carry the head softly: front of head and body never touch. They sit in printed pockets 1 mm deep and stand 1 mm proud. |
+| **Magnets and driver protector** | A removable three-arm guard keeps a hand off the cone. Three magnets hide in the head, behind 2.0–2.4 mm of plastic; the guard's feet carry steel discs or a second set of magnets. Nothing shows when it is off. |
+| **Wool holders** | Small fins with an eye and a notch at the ends of the filled zone, and ten hooks with eyes on the cage. Nylon thread laced between them holds the filling. |
+| **Liquid-gasket grooves** | A groove round each opening of the rear joint takes a bead of silicone, so the joint is airtight and can still be opened. |
+| **Cable pipes** | Two oval pipes under the rear cap let the two speaker cables in; silicone closes the gap round them. |
+| **Amplifier bay** | The board slides in under the rear bend from the right (seen from the front) behind printed guard bars. |
+| **Handles** | One on each side of the rear cap. |
+
+![Exploded view](docs/images/speaker_exploded.png)
+
+## Key figures
+
+| | |
+|---|---|
+| Size assembled | 417 mm wide, 580 mm deep, 689 mm high on its pads |
+| Driver height | 481 mm above the surface it stands on |
+| Weight | about 10 kg as sliced, with driver and filling |
+| Line | 1.50 m long, 36.6 L of air, mouth 175 × 53 mm (79 cm² between the fins) |
+| Bass (estimate) | within about 1.5 dB of the midrange from 45 Hz; 2–3 dB down at 40 Hz, with the crossover program loaded |
+| Loudness (estimate) | about 94 dB at 1 m before the cone meets its ±4.5 mm limit |
+| Placement | free-standing, at least 0.5 m from any wall; top of the furniture or stand at **50–65 cm** |
+
+## 3D files
+
+All in millimetres (the GLB is in metres, as its standard asks).
+
+| Use | Files |
+|---|---|
+| **To print**: each part separately, already turned the way it prints | [`print_tl_v2/`](print_tl_v2): [head](print_tl_v2/TL2_Head.stl), [body](print_tl_v2/TL2_Body.stl), [rear cap](print_tl_v2/TL2_RearCap.stl), [driver protector](print_tl_v2/TL2_Guard.stl), [spacers for steel discs](print_tl_v2/TL2_GuardSpacers.stl), [magnet test piece](print_tl_v2/TL2_MagnetTest.stl), [driver seat test ring](print_tl_v2/TL2_SeatTest.stl) |
+| **Whole speaker in one file** | [`TL2_Assembly.stl`](assembly_tl_v2/TL2_Assembly.stl) (full detail), [`TL2_Assembly_preview.stl`](assembly_tl_v2/TL2_Assembly_preview.stl) (lighter, opens on GitHub), [`TL2_Assembly.glb`](assembly_tl_v2/TL2_Assembly.glb) (four named, coloured parts you can hide one by one) |
+| **Each part in its place in the speaker** | [`assembly_tl_v2/parts/`](assembly_tl_v2/parts): load all four and they fit together |
+| **Editable model** | [`tl_v2.blend`](tl_v2.blend) (Blender 5.3), built entirely by [`build_tl_v2.py`](build_tl_v2.py) |
+
+![Parts as they print](docs/images/parts_print_position.png)
+
+## Printer: size needed, and which ones fit
+
+**You need at least 420 × 420 mm of bed and 500 mm of height.** Both limits are tight, and both are needed:
+
+| Part | Width × depth × height as printed | What it uses up |
+|---|---|---|
+| Head | 417.3 × 417.3 × 389 mm | the bed: 1.3 mm spare on each side |
+| Body | 228 × 385 × 494 mm | the height: 6 mm spare |
+| Rear cap | 360 × 416 × 188 mm | the bed: 2 mm spare |
+| Driver protector | 206 × 182 × 26 mm | nothing |
+
+| Printer | Build volume (mm) | Fits? |
+|---|---|---|
+| [Anycubic Kobra 3 Max](https://store.anycubic.com/products/kobra-3-max)† ([review](https://www.tomshardware.com/3d-printing/anycubic-kobra-3-max-combo-review)) | 420 × 420 × 500 | **Yes. The parts were designed for it.** |
+| [Anycubic Kobra 3 Max V2](https://store.anycubic.com/collections/3d-printers/products/kobra-3-max-v2-combo-3d-printer)† | 420 × 420 × 500, as reported | Yes |
+| [Anycubic Kobra 2 Max](https://www.tomshardware.com/3d-printing/anycubic-kobra-2-max-review) | 420 × 420 × 500 | Yes |
+| [Sovol SV08 Max](https://www.3djake.com/sovol/sv08-max) | 500 × 500 × 500 | Yes, **without** the enclosure kit, which is reported to lower the height to 450 |
+| [Comgrow / Sovol T500](https://www.3djake.com/comgrow/t500) | 500 × 500 × 500 | Yes |
+| [Rat Rig V-Core 4.1, size 500](https://wiki.ratrig.com/products/v-core-4-1) | 500 × 500 × 500 nominal | Yes, if your build really reaches 494 mm of height: check |
+| [Modix BIG-60](https://www.modix3d.com/big60/) | 600 × 600 × 660 | Yes |
+| [Elegoo OrangeStorm Giga](https://www.3djake.com/elegoo/orangestorm-giga) | 800 × 800 × 1000 | Yes, with room to spare |
+| [Elegoo Neptune 4 Max](https://wiki.elegoo.com/en/faq/neptune-4-max-faq) | 420 × 420 × 480 | **No**: the body is 14 mm too tall |
+| [Creality CR-M4](https://www.creality.com/products/cr-m4-3d-printer) | 450 × 450 × 470 | **No**: the body is 24 mm too tall |
+| Anycubic Kobra Max (the first one), 400 × 400 × 450 | | **No** |
+| Printers of 350 mm and below | | **No** |
+
+Sizes are from the linked pages and reviews, read in December 2026. (†: the shop refuses automated checks; the size comes from the review or from search results.) Nobody has printed these parts on any of these machines yet. Before buying, check the *usable* bed: purge lines and bed clips can take a few millimetres, and the head has 1.3 mm to give.
+
+## Print settings
+
+**Material: plain, unfilled PETG.** Not PETG-CF: the fibres weaken the bond between layers, and this box has to be airtight. Keep it dry, one brand and colour.
+
+| Setting | Value |
+|---|---|
+| Nozzle, layer | 0.4 mm, 0.2 mm |
+| Walls | 4 |
+| Infill | 15–20 % gyroid |
+| Top / bottom layers | 6 / 4 |
+| Temperature | 240 °C nozzle, 80 °C bed (start from your filament's own label) |
+
+| Part | Lies on | Supports | Brim | Filament |
+|---|---|---|---|---|
+| Head | its rear joint face, waveguide up | **off** | none | 3.01 kg |
+| Body | its mouth | **on build plate only**, tree type. They carry the part while it grows: do not switch them off | 8–10 mm, outside only | 3.20 kg |
+| Rear cap | its joint face | **on build plate only** | none | 1.20 kg |
+| Protector, spacers, test piece | as in the file | off | none | 0.03 kg |
+
+One speaker takes **7.4 kg**: buy 9 rolls of 1 kg, or 17–18 for a pair.
+
+- **Do not rotate the files.** Load, centre, slice.
+- **Do not print the head solid.** The thick body behind the flare is meant to be infill.
+- **Cut the sliced preview open** and make sure there are no supports inside the body's pipe or inside the head. If there are, the setting is on "everywhere".
+- Ten loose plates, 0.6 mm thick, print inside the body's mouth. They only keep supports out of the pipe. Throw them away.
+- The body is 494 mm tall on a narrow foot. If your slicer allows it, slow the outer walls and the acceleration for the upper half.
+- The head and the body use more than three rolls each: set up the automatic roll change first.
+
+These settings were checked by slicing in PrusaSlicer 2.9.7 (supports: body 77 cm³, none taller than 98 mm; cap 72 cm³; head none). Profiles and results: [`analysis/slicer_check/`](analysis/slicer_check).
+
+**Print these two first:**
+1. [`TL2_MagnetTest.stl`](print_tl_v2/TL2_MagnetTest.stl) and the protector: they decide which magnets to buy before the pockets are fixed in the head ([how](docs/assembly.md#driver-protector-and-magnets)).
+2. [`TL2_SeatTest.stl`](print_tl_v2/TL2_SeatTest.stl), the driver seat cut out of the head as a ring (Ø192 × 31 mm, waveguide side up, no supports). Try an insert and the real driver in it: the driver has to sit flush and its eight holes have to line up.
+
+## Screws, nuts and inserts, part by part
+
+Quantities are for **one** speaker. Double them for a pair.
+
+| Where | Part | Qty | Goes into |
+|---|---|---|---|
+| **Head**, driver seat | Threaded insert, M4 inside, M6 outside, up to 10 mm long | 8 | printed holes Ø5.0 × 14 mm on a Ø164.2 circle |
+| | Screw M4 × 16, button head (ISO 7380) | 8 | through the driver's frame into the inserts |
+| **Rear cap** to **head** | Screw M5 × 30, button head (ISO 7380), stainless A2 | 7 | from behind, through the cap |
+| | Washer M5 | 7 | under the screw heads only |
+| | Self-locking nut M5 (DIN 985) | 7 | slots in the rim of the head's collar; no spanner needed |
+| **Rear cap** to **body** | Screw M5 × 30, washer M5, self-locking nut M5 | 7 of each | the same, in the body's collar |
+| **Body**, amplifier bay | Heat-set insert M3, 5.7 mm long | 2 | the two rear posts, holes Ø4.0 × 6 mm |
+| | Screw M3 × 6 to 8 | 2 | from above, through the board; its front edge sits on two printed pins |
+| **Body** underside | Gel pad, oval 32 × 25 × 2 mm | 4 | pockets in the four feet |
+| **Head** on **body** | Gel pad, oval 32 × 25 × 2 mm | 3 | pockets on top of the body |
+| **Head**, behind the flare | Magnet Ø20 × 6 mm | 3 | round pockets, glued with epoxy |
+| **Protector** feet | Steel disc Ø20 × 2 mm on a printed spacer, **or** a second magnet Ø20 × 6 mm | 3 | pockets in the feet, glued with epoxy |
+
+**Total: 14 × M5 × 30, 14 × M5 washers, 14 × M5 lock nuts, 8 × M4 × 16, 8 × M4/M6 inserts, 2 × M3 inserts, 2 × M3 screws.**
+
+Tools: hex keys 2, 2.5 and 3 mm, soldering iron with an insert tip, screwdriver with a shaft of at least 50 mm, calipers, kitchen scale, long blunt needle.
+
+## Everything else to buy, with links
+
+Links were opened in December 2026 unless marked †; those shops refuse automated checks, so only the search entry was seen. They are examples, not endorsements, and nobody paid for them.
+
+| Item | Per speaker | Link |
+|---|---|---|
+| **Driver**: SICA 6,5 C 1,5 CP, 8 + 8 Ω, code **Z004102** | 1 | [SICA product page](https://sica.it/prodotto/6-5-c-1-5-cp/) · [data sheet 2023](https://sica.it/wp-content/uploads/2023/12/Z004102.pdf) · shops: [Uraltone](https://en.uraltone.com/sica-6-5-c-1-5-cp-8-ohm-6-5-8ohm-6-5-speaker.html), [BS Acoustic](https://www.bsacoustic.com/wide-range-hifi-speakers/65c15cp/), [SoundImports](https://www.soundimports.eu/en/sica-65-c-15-cp.html) (sold out when checked) · [SICA distributors](https://sica.it/distributors/) |
+| **Amplifier + crossover + Bluetooth**: TinySine **TSA7804B** | 1 | [TinySine](https://www.tinysineaudio.com/products/4-x-50w-bluetooth-dsp-amplifier-board-tsa7804bapt-x)† · [Audiophonics](https://www.audiophonics.fr/en/amplifier-boards/tinysine-tsa7804b-p-19161.html) |
+| **Programmer** for the board's DSP: TinySine USBi | 1 per pair | [Audiophonics](https://www.audiophonics.fr/en/dsp-av-processors/tinysine-usbi-jtag-dsp-sigma-dsp-programmer-p-14836.html) |
+| **Power supply** 24 V DC, 3–5 A | 1 | [Mean Well GST120A24](https://www.meanwell.com/webapp/product/search.aspx?prod=GST120A) (-P1M has a 5.5 × 2.5 mm plug). The board's jack size is not published: measure it first |
+| **Cable**: flat twin 14 AWG / 2 × 2.5 mm², **4 × 8 mm outside** | 2 × 1.1 m | [Adam Hall KLS 225 FLB](https://www.adamhall.com/shop/en/kls-225-flb-kls225flb) (4 × 8 mm ± 0.2; the maker now sells a successor) · [Southwire 14-2 zip](https://www.southwire.com/wire-cable/networking-audio-and-video/flat-speaker-wire-cl3/p/946146618) |
+| **Capacitor** 47 µF, non-polarised, at least 63 V; protects the tweeter | 1 | [SoundImports](https://www.soundimports.eu/en/027-352.html) · [Mundorf E-Cap](https://www.audiophonics.fr/en/mundorf-ecap/mundorf-e-cap-ecap100-br100-raw-capacitor-100vdc-32vac-47f-p-4267.html) |
+| **Faston receptacles** 2.8 mm and 30 cm of thin lead, for the tweeter | 2 | [RS 613-9817](https://uk.rs-online.com/web/p/products/6139817)† |
+| **Magnets** Ø20 × 6 mm | 3 (or 6) | [neodymium N42](https://www.supermagnete.de/eng/disc-magnets-neodymium/disc-magnet-20mm-6mm_S-20-06-N). Much weaker: [ferrite Ø20 × 5](https://www.supermagnete.de/eng/disc-magnets-ferrite/disc-magnet-20mm-5mm_FE-S-20-05) (no 6 mm one was found) |
+| **Steel discs** Ø20 × 2 mm | 3 (instead of the second 3 magnets) | [supermagnete PAS-20](https://www.supermagnete.de/eng/self-adhesive-metal-discs/metal-discs-self-adhesive-20mm_PAS-20) |
+| **Gel pads**, oval 32 × 25 × 2 mm | 7 | No shop with this exact oval was found. Cut them from [Sorbothane sheet 0.08" = 2.03 mm](https://www.dawkes.co.uk/musicmedic-sorbothane-254mm-strips/21032) (choose the 0.08" sheet). A [2.5 mm sheet](https://www.musicdirect.com/equipment/accessories/audioquest-sorbothane-6-x-6-self-stick-sheet-ea/) will do under the feet, but is too thick between head and body |
+| **Rockwool**: Sonorock 035, 60 mm thick | 2.5 L (one slab does a pair) | [Rockwool product page](https://www.rockwool.com/at/produkte/sonorock-035/) · [data sheet](https://www.rockwool.com/syssiteassets/rw-d/datenblatter/leichte-trennwand/db-sonorock-035-rockwool.pdf) |
+| **Fleece to wrap the rockwool**: non-woven polypropylene landscaping fabric (Unkrautvlies, garden fleece), **50 g/m²** | 1.0 × 0.65 m | [Hornbach, Floordirekt 1.5 × 2.5 m](https://www.hornbach.de/p/floordirekt-unkrautvlies-ground-control-schwarz-verrottungsfester-unkrautschutz-rollenware-50-g-m-1-5-x-2-5-m/12344611/) · [Hornbach, 1.5 × 50 m](https://www.hornbach.de/p/unkrautvlies-1-5-x-50-m/6011756/) |
+| **Light filling**: polyester fibre, about 6 denier | 360 g | [Monacor MDM-2](https://www.audiophonics.fr/en/absorbents/monacor-mdm-2-speaker-damping-polyester-130g-63x33x35cm-set-x2-p-1365.html): 130 g a pack, so 3 packs. Its fibre size is not stated |
+| **Thread**: braided nylon cord, **0.8 mm** (0.5–1.0) | 10 m; buy 15 | [Beadsmith 0.8 mm, about 15 m a spool](https://www.dickblick.com/products/beadsmith-chinese-knotting-nylon-cord/). To sew the fleece: [bonded nylon Tex 135, 0.4 mm](https://www.sailrite.com/Thread-Nylon-V-138-UV-Bonded-Beige-4oz-729-Yds) or any strong sewing thread |
+| **Sealant**: neutral-cure (oxime) RTV silicone | about 7 ml | [Elring Dirko HT **grey**, 70 ml](https://www.akf-shop.de/en/Sealant-Dirko-HT-60-to-3150C-gray-70ml/10082035). Not the red one |
+| **M3 heat-set inserts** 5.7 mm | 2 | [ruthex M3](https://www.3djake.com/ruthex/threaded-insert-m3-100-pieces) |
+| **M4/M6 inserts** | 8 | [Inserts Direct, A2, 8 mm long](https://www.insertsdirect.com/product/thread-reducer-insert-stainless-m6-to-m4-452)†. This one has a plain M6 × 1.0 outside thread: cut the thread first with an M6 tap. Self-cutting M4/M6 inserts need no tap. Avoid those with a 6.5 mm outside |
+| **M5 × 30 screws, M5 lock nuts** | 14 each | [Horst M5 × 30 A2](https://www.ehorst.de/en/Linsenschraube-ISO-7380-1-M-5x30-mm-Edelstahl-A2-1163333.html) · [lock nuts M5 A2](https://www.hornbach.at/p/sechskant-sicherungsmutter-selbstsichernd-reyher-din-985-m5-edelstahl-a2-100-stueck/10317052/). Standard parts: any screw shop has them, and the M4, M3 and washers too |
+| Two-part epoxy, for the magnets only | a little | any |
+
+SICA's data sheets and TinySine's drawing are linked or named, not copied here: they belong to their makers.
+
+## Padding
+
+Two materials, three nets of thread and one firm rule: **the lower half of the line stays empty.** Full guide with cutting drawings: **[docs/padding.md](docs/padding.md)**.
+
+| Where | Material | How much |
+|---|---|---|
+| **Cage**, directly behind the driver, and a **collar** round its magnet | Rockwool Sonorock 035, cut to shape, not squeezed, **completely wrapped in non-woven polypropylene landscaping fabric (Unkrautvlies / garden fleece, 50 g/m²)** | 1.55 L + 0.9 L |
+| **Bulb**, beside and behind the cage | polyester fibre, loosened | 10.8 L, 203 g |
+| **Rear cap** | polyester fibre | 7.1 L, 134 g |
+| **Run 3**, the first 44 mm below the rear joint | polyester fibre | 1.1 L, 20 g |
+| Rest of run 3, both lower bends, the tapered duct | **nothing** | – |
+
+- **Why the fleece:** rockwool sheds sharp fibres. Loose ones would reach the voice coil and, through the mouth, the room. The fleece keeps them in and lets air through.
+- **Which thread:** braided nylon, **0.8 mm thick**. The eyes are 4.4 × 4.0 mm in the cage hooks and 6 × 5 mm in the fins, so the cord passes doubled, with a needle. Thinner than 0.5 mm it cuts into fleece and plastic; fishing line lets go at the knots.
+- **How it holds:** tie the thread to an eye, cross the pipe, hook it round the notch of the fin opposite, and come back.
+
+## Sealing
+
+A transmission line with a leak loses bass and hisses. Full guide: **[docs/sealing.md](docs/sealing.md)**.
+
+| Gap | Seal with | How |
+|---|---|---|
+| **Groove in the rear cap's face** (two rings, 3.0 wide × 1.5 deep, 609 mm each) | neutral-cure (oxime) RTV silicone, sold as *flange sealant* or *liquid gasket* | a bead 2–2.5 mm thick, unbroken, standing proud of the face; bolt up while wet; 24 h |
+| **Round each speaker cable**, in the two pipes under the cap | the same silicone | push it up the pipe from below until it fills the 0.35 mm gap all round, then a collar round the cable |
+| **Driver flange** | the same silicone, or a flat gasket of at most 0.5 mm | a thin bead inside the ring of screw holes |
+
+**Do not use** silicone that smells of vinegar (acetoxy): it corrodes copper and solder. Do not use super glue (brittle, does not fill gaps). Epoxy is for the magnets only, because it never comes off again.
+
+## Amplifier, crossover and Bluetooth
+
+**One board does all three: the TinySine TSA7804B**, one per speaker.
+
+| | |
+|---|---|
+| Amplifier | 4 × 50 W class D (TPA3116D2). One channel drives the woofer, one the tweeter, two stay free |
+| Crossover | in the board's signal processor (Analog Devices **ADAU1701**). Crossover filters at 3 kHz, 24 dB per octave |
+| Bluetooth | 5.0 with SBC, AAC, aptX and aptX Low Latency; two boards pair as left and right (TWS) |
+| Other input | stereo RCA |
+| Supply | 12–24 V DC; this design assumes 24 V |
+| Size | 135 × 92 mm, holes 125 × 82 mm: the bay is made for it |
+
+**The crossover must be programmed before the tweeter is connected.** As delivered, the board sends full bass to every output, which destroys a tweeter. The two ready-made programs, the wiring and the limiter settings are in **[docs/electronics.md](docs/electronics.md)**.
+
+### Playing from an Android phone
+
+Free, open-source players that handle FLAC: [**Auxio**](https://github.com/OxygenCobalt/Auxio) (light and simple), [**Gramophone**](https://github.com/FoedusProgramme/Gramophone) (clean, synced lyrics), [**PixelPlayerOSS**](https://github.com/PixelPlayerHQ/PixelPlayerOSS) (most features, also plays from Jellyfin or Navidrome).
+
+Bluetooth compresses the music again, whatever the player: on this board the best you get is **aptX**. Choose it in Android's developer options and leave every equaliser off. For FLAC without that loss, use the RCA input with a small USB-C DAC. Details: [docs/electronics.md](docs/electronics.md#playing-from-an-android-phone).
+
+### Traced driver data (FRD and ZMA)
+
+SICA publishes curves but no data files, so they were read out of the data sheet's vector drawings:
+
+| File | What it holds |
+|---|---|
+| [`Z004102_woofer_traced.frd`](analysis/sica_z004102/Z004102_woofer_traced.frd), [`Z004102_tweeter_traced.frd`](analysis/sica_z004102/Z004102_tweeter_traced.frd) | frequency response |
+| [`Z004102_woofer_traced.zma`](analysis/sica_z004102/Z004102_woofer_traced.zma), [`Z004102_tweeter_traced.zma`](analysis/sica_z004102/Z004102_tweeter_traced.zma) | impedance |
+| [`curves.json`](analysis/sica_z004102/curves.json) | all curves, SICA's own crossover included |
+
+They load into [VituixCAD](https://kimmosaunisto.net/) and [REW](https://www.roomeqwizard.com/). **Levels are SICA's; the phase is calculated, not measured.** They describe the driver in SICA's 18-litre test box, not in this waveguide.
+
+## How high to place it
+
+**Put the top of the furniture or stand at 50–65 cm, ideally 60 cm.** The driver sits 48 cm above its base, and the ears of an adult in an armchair are about 1.00–1.17 m above the floor (1.08 m on average), so this brings the driver level with the ears.
+
+![Placement](docs/images/placement.png)
+
+- **Your own number:** sit down, have someone measure floor to ear, subtract 48 cm.
+- **Turn each speaker only halfway towards you.** The round waveguide sounds smoothest 10–15° beside its axis.
+- **On the floor** it works too: the ears are then 10–14° above the axis at 2.5–3.5 m, so point it straight at you. The sound will seem to come from low down.
+- Keep it upright, 0.5 m from any wall, with the mouth flush with the front edge of the furniture.
+
+Table for other heights, and what the stand must carry: **[docs/placement.md](docs/placement.md)**.
+
+## Calculations
+
+| Chart | |
+|---|---|
+| ![Bass](analysis/acoustic_tl_v2/a1_bass_response.png) | ![Whole range](analysis/acoustic_tl_v2/a5_whole_range.png) |
+| ![Cone travel](analysis/acoustic_tl_v2/a2_cone_travel.png) | ![Impedance](analysis/acoustic_tl_v2/a3_impedance.png) |
+
+Method, assumptions, weak points and all results: **[docs/calculations.md](docs/calculations.md)**. Numbers: [`acoustic_summary.json`](analysis/acoustic_tl_v2/acoustic_summary.json) (acoustics), [`tl_v2_report.json`](tl_v2_report.json) (geometry), [`padding.json`](analysis/padding/padding.json), [`placement.json`](analysis/placement/placement.json).
+
+## Open points
+
+1. Nothing has been printed, assembled or measured.
+2. Magnets or steel discs in the protector's feet: the test piece decides.
+3. The padding's cutting pattern is worked out from the model and has not been tried.
+4. The waveguide is not in the simulation. Between 1.5 and 3.5 kHz the estimate is uncertain by 3–5 dB until measured.
+5. The delay between woofer and tweeter can only be set by measurement.
+6. The size of the board's power jack, and which side each board plays in stereo pairing, have to be checked on the real board.
+7. The driver seat has no groove for a gasket.
+
+If you build one, please open an issue with what you found, above all if something does not fit.
+
+## Rebuild the model
+
+The whole speaker comes out of one script. With [Blender 5.3](https://www.blender.org/download/) and Python 3 (`numpy`, `scipy`, `matplotlib`):
+
+```bash
+blender -b --factory-startup --python build_tl_v2.py            # builds tl_v2.blend and tl_v2_report.json, about 4 minutes
+blender -b tl_v2.blend --python analysis/audit_tl_v2.py         # checks the air path, adds its results to the report
+blender -b tl_v2.blend --python analysis/print_check.py         # overhangs and bed fit
+blender -b tl_v2.blend --python analysis/export_stl.py          # print_tl_v2/
+blender -b tl_v2.blend --python analysis/export_seat_test.py    # print_tl_v2/TL2_SeatTest.stl
+blender -b tl_v2.blend --python analysis/export_assembly.py     # assembly_tl_v2/
+blender -b tl_v2.blend --python analysis/section_outline.py     # input for the next two
+python analysis/padding.py                                      # padding amounts, cutting pattern, threads
+python analysis/placement.py                                    # height table and drawing
+python analysis/tl_v2_acoustic.py                               # acoustic estimate and crossover programs
+```
+
+Rebuilt from a clean copy on 12 December 2026, the model gave the same report values and byte-identical print files.
+
+The cable's size is set by `CABLE_LOBE_D` and `CABLE_PITCH` in `build_tl_v2.py`: change them and rebuild **before** printing the rear cap if your cable is not 4 × 8 mm.
+
+## Licence
+
+- Design, 3D files, drawings and texts: [CC BY-SA 4.0](LICENSE-DESIGN.txt)
+- Scripts: [MIT](LICENSE)
+
+Product names belong to their owners. This project has no connection with SICA, TinySine or any shop linked here.
+
+**Safety:** this is a hobby design without any certification. The speaker weighs about 10 kg and stands tall: secure it on furniture if children are around. Wear gloves, glasses and a dust mask when cutting rockwool.

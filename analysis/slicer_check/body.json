@@ -1,0 +1,133 @@
+{
+ "file": "body.gcode",
+ "slicer_totals": {
+  "filament used [mm]": "1047575.68",
+  "filament used [cm3]": "2519.71",
+  "filament used [g]": "3200.04",
+  "total filament used [g]": "3200.04",
+  "estimated printing time (normal mode)": "10d 3h 31m 52s"
+ },
+ "layers": 2470,
+ "top_z": 494.0,
+ "cm3_by_type": {
+  "Perimeter": 1345.09,
+  "External perimeter": 501.14,
+  "Internal infill": 412.36,
+  "Solid infill": 163.49,
+  "Support material": 75.43,
+  "Bridge infill": 9.46,
+  "Top solid infill": 5.49,
+  "Overhang perimeter": 4.88,
+  "Support material interface": 1.61,
+  "Skirt/Brim": 0.77
+ },
+ "cm3_total": 2519.7,
+ "z_range_by_type": {
+  "Skirt/Brim": [
+   0.2,
+   0.2
+  ],
+  "Support material": [
+   0.2,
+   98.2
+  ],
+  "Perimeter": [
+   0.2,
+   494.0
+  ],
+  "External perimeter": [
+   0.2,
+   494.0
+  ],
+  "Solid infill": [
+   0.2,
+   493.8
+  ],
+  "Top solid infill": [
+   0.6,
+   494.0
+  ],
+  "Internal infill": [
+   1.0,
+   489.8
+  ],
+  "Support material interface": [
+   76.0,
+   82.2
+  ],
+  "Overhang perimeter": [
+   76.8,
+   468.2
+  ],
+  "Bridge infill": [
+   77.0,
+   491.4
+  ]
+ },
+ "xy_box_by_type": {
+  "Skirt/Brim": [
+   110.8,
+   309.2,
+   327.9,
+   406.3
+  ],
+  "Support material": [
+   143.6,
+   276.6,
+   101.5,
+   240.1
+  ],
+  "Perimeter": [
+   96.6,
+   323.4,
+   18.1,
+   401.9
+  ],
+  "External perimeter": [
+   96.2,
+   323.8,
+   17.7,
+   402.3
+  ],
+  "Solid infill": [
+   97.7,
+   322.3,
+   19.0,
+   400.9
+  ],
+  "Top solid infill": [
+   97.7,
+   322.3,
+   19.2,
+   394.0
+  ],
+  "Internal infill": [
+   97.8,
+   322.2,
+   19.2,
+   400.8
+  ],
+  "Support material interface": [
+   158.2,
+   261.9,
+   132.1,
+   211.1
+  ],
+  "Overhang perimeter": [
+   135.1,
+   285.1,
+   115.5,
+   384.0
+  ],
+  "Bridge infill": [
+   97.8,
+   322.2,
+   19.0,
+   394.6
+  ]
+ },
+ "support_cm3_by_height_band": {
+  "0-50": 22.17,
+  "50-100": 54.83
+ }
+}

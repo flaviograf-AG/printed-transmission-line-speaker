@@ -1,0 +1,11 @@
+__pycache__/
+*.blend1
+*.blend2
+*.gcode
+*.pdf
+.env*
+*.key
+*.pem
+.claude/
+.DS_Store
+Thumbs.db

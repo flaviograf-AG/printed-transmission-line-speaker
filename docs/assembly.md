@@ -1,0 +1,95 @@
+# Assembly
+
+> Written from the model. Nobody has built the speaker yet. Read it through once before you start, and tell us what is wrong.
+
+*Left* and *right* are always seen **from the front**.
+
+Everything inside goes in while the rear cap is off. The cap goes on last.
+
+**Before you print the head,** print and try the two test pieces ([driver seat](#driver-seat-test) and [magnets](#driver-protector-and-magnets)). **Before you print the rear cap,** measure your cable: the pipes take a flat cord of 4.0 × 8.0 mm.
+
+## Steps
+
+1. **Clean the prints.** Remove the body's supports and brim, and the ten loose plates in its mouth. Remove the cap's supports through its two openings. Vacuum all the insides.
+
+2. **Inserts.**
+   - Head: eight M4/M6 inserts into the driver seat, square to its face. Screw them in with an insert tool, or with an M4 bolt and a locked nut. Plain inserts need a thread cut first with an M6 × 1.0 tap.
+   - Body: two M3 heat-set inserts into the rear posts of the amplifier bay. The top 2 mm of each post is thinner (about Ø7 mm): moderate heat, and stop if it starts to bulge.
+   - Magnets into the head, if you want the protector ([below](#driver-protector-and-magnets)). They cannot be reached comfortably later.
+
+3. **Gel pads.** Four into the pockets under the body. Three into the pockets on top of it: two at the front, one at the rear. Set the **head on its three pads**. The collars at the rear line it up.
+
+4. **Cables.** Push each cable up through its own pipe under the rear cap until about 0.8 m is inside. Label both ends of both: *woofer*, *tweeter*. Stand the cap behind the speaker. Lead the inner ends into the bulb from behind, through the lowest gap between two bars of the cage, and out of the driver opening. Leave about 0.25 m of slack in the cap, so that it can be drawn back later.
+
+5. **Padding of the cage**, through the driver opening: [padding, part 4](padding.md#4-fill-the-cage-through-the-driver-opening).
+
+6. **Driver.**
+   - Dry fit: nothing may touch the cone or block the frame's openings.
+   - Woofer cable to the two larger terminals on the frame. Tweeter cable, through 15 cm of thin lead and two 2.8 mm receptacles, to the small tabs in the middle of the magnet's back. Mark plus and minus.
+   - [Seal the flange](sealing.md#3-the-driver-flange). Eight M4 × 16 screws, crosswise, gently: the inserts sit in plastic.
+
+7. **Light filling and nets** in bulb, run 3 and cap: [padding, part 5](padding.md#5-light-filling-and-its-nets).
+
+8. **Nuts of the rear joint.**
+   - In the body only, a printed film closes each of the seven bolt holes just before the nut slot, and another closes each slot's opening in the rim. Push a bolt through the first and a small screwdriver through the second. Pick out the bits.
+   - Slide one M5 lock nut into each of the 14 slots, from the outside, until it stops. The slot holds it: no spanner needed.
+
+9. **Test before you seal.** Bolt the cap on dry and measure the woofer's impedance ([first test, step 1](first-test.md)). Correct the filling now if needed. Small leaks do not matter for this test.
+
+10. **Rear joint.** [Silicone into the two grooves](sealing.md#1-the-groove-at-the-rear-joint), cap on, 14 × M5 × 30 with washers under the heads. Keep a finger on each nut until its bolt catches.
+
+11. **Cable pipes.** [Close the gap round both cables with silicone](sealing.md#2-the-gap-round-the-speaker-cables). Wait 24 hours.
+
+12. **Amplifier board.**
+    - Slide it in from the right, raised by 10 mm so that it passes over the pins, power socket to the rear. Lower it onto the two front pins.
+    - Two M3 screws from above into the rear posts, with a screwdriver whose shaft is at least 50 mm long.
+    - The design allows 3 mm for solder joints under the board: trim longer leads.
+    - The cables hang free for about 16 cm and reach the speaker terminals through the open right side.
+    - Solder the 47 µF capacitor into the tweeter's plus lead near the board and insulate it.
+    - Connect the **woofer only**. Insulate the tweeter's ends until the [crossover is programmed](electronics.md).
+    - RCA plugs go in from the left, the power plug from behind.
+
+## Driver seat test
+
+![Seat test ring](images/seat_test.png)
+
+Print [`TL2_SeatTest.stl`](../print_tl_v2/TL2_SeatTest.stl) in the head's settings, with the filament you will use. Check:
+
+- An insert grips in its Ø5.0 hole without splitting the plastic. Makers often ask for a larger hole in plastics (5.3–5.5 mm). If it is too tight, drill to that size.
+- The driver drops into the recess (Ø176 × 6.5 mm) and sits flush.
+- Its eight holes line up with the inserts.
+
+## Driver protector and magnets
+
+![Protector](../renders_tl_v2/36_guard_three_quarter.png)
+
+The protector is optional and comes off with a pull at its hub. It keeps a hand off the cone; a finger still fits between the arms.
+
+**Decide on the magnets first.** The pockets end 2.0–2.4 mm behind the waveguide's surface, and that cannot be changed after printing.
+
+1. Print [`TL2_MagnetTest.stl`](../print_tl_v2/TL2_MagnetTest.stl) (a piece of the head with one real pocket), [`TL2_Guard.stl`](../print_tl_v2/TL2_Guard.stl) and [`TL2_GuardSpacers.stl`](../print_tl_v2/TL2_GuardSpacers.stl).
+2. Lay the test piece waveguide side down and drop a magnet into the pocket, without glue.
+3. Hold one foot of the protector against it from below: first with a steel disc on a spacer in its pocket, then with a second magnet.
+
+| In the head | In the foot | Pull per foot (calculated, not measured) |
+|---|---|---|
+| neodymium Ø20 × 6 | steel disc Ø20 × 2 on a spacer | about 2 kg: the likely choice |
+| neodymium Ø20 × 6 | neodymium Ø20 × 6 | about 4 kg: too strong |
+| ferrite | either | about a tenth of these |
+
+Too strong: a layer of tape or felt on the disc. Too weak in every combination: do not print the head yet.
+
+**Fitting**
+
+- **Head:** push a magnet into each of the three round holes behind the flare with a wooden rod until it stops, with a little two-part epoxy. With magnets in the feet too, all three must show **the same pole** to the waveguide: mark them first.
+- **Feet, steel discs:** glue in the spacer, then the disc on top. **Feet, magnets:** glue them in with the attracting pole outwards. Either way the piece stands 0.5 mm out of the foot, so that only it touches the waveguide.
+- Set the protector on with one arm pointing straight up.
+
+Neodymium magnets this size pinch hard and break if they snap together. Keep them away from children, pacemakers and bank cards.
+
+The magnets sit about 80 mm from the driver's own and change the field in its gap by less than 0.1 % (calculated).
+
+## Opening and carrying
+
+- **To open:** cut the silicone in the joint with a thin blade, take out the bolts, draw the cap back on the cables' slack and lay it beside the speaker.
+- **To carry:** one hand on a handle, the other under the mouth or the bulb. The handles are about 20 cm behind the centre of gravity, so the front swings down if you lift by them alone.

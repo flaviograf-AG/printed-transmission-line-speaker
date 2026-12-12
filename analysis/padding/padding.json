@@ -1,0 +1,113 @@
+{
+ "dense": {
+  "cone_l": 1.55,
+  "collar_l": 0.9,
+  "total_l": 2.45,
+  "whole_space_behind_the_seat_l": 3.1,
+  "base_block_mm": {
+   "d_front": 238,
+   "d_back": 104,
+   "thick": 60.0
+  },
+  "tip_block_mm": {
+   "d_front": 104,
+   "thick": 45.0
+  },
+  "collar_mm": {
+   "d_in": 108.0,
+   "d_front": 186,
+   "d_back": 238,
+   "thick": 35.0
+  }
+ },
+ "fleece": {
+  "liner_circle_d": 500,
+  "liner_reaches_r": 28,
+  "patch_d": 120,
+  "collar_wrap_mm": [
+   450,
+   210
+  ],
+  "piece_for_one_speaker_mm": [
+   1000,
+   650
+  ]
+ },
+ "light": [
+  {
+   "where": "bulb, beside the cage, pocket(s) between the ribs: bottom",
+   "litres": 0.47,
+   "grams_6_denier": 9
+  },
+  {
+   "where": "bulb, beside the cage, pocket(s) between the ribs: lower sides (2)",
+   "litres": 2.32,
+   "grams_6_denier": 44
+  },
+  {
+   "where": "bulb, beside the cage, pocket(s) between the ribs: upper sides (2)",
+   "litres": 2.32,
+   "grams_6_denier": 44
+  },
+  {
+   "where": "bulb, behind the cage up to the thread star",
+   "litres": 3.7,
+   "grams_6_denier": 70
+  },
+  {
+   "where": "bulb, from the star to the joint",
+   "litres": 2.01,
+   "grams_6_denier": 38
+  },
+  {
+   "where": "rear cap",
+   "litres": 7.1,
+   "grams_6_denier": 134
+  },
+  {
+   "where": "run 3, joint to its holders",
+   "litres": 1.06,
+   "grams_6_denier": 20
+  }
+ ],
+ "light_total_l": 19.0,
+ "light_total_g": 357,
+ "threads": [
+  {
+   "where": "cage: one thread per hook eye, ten in all",
+   "each_m": 0.5,
+   "number": 10
+  },
+  {
+   "where": "cage: loop dia 130 in front of the collar",
+   "each_m": 0.6,
+   "number": 1
+  },
+  {
+   "where": "bulb: star through the rearmost hole of the five cage ribs",
+   "each_m": 1.04,
+   "number": 1
+  },
+  {
+   "where": "rear cap, dome: zigzag over its three pairs",
+   "each_m": 1.03,
+   "number": 1
+  },
+  {
+   "where": "rear cap, upper leg",
+   "each_m": 0.69,
+   "number": 1
+  },
+  {
+   "where": "rear cap, lower leg",
+   "each_m": 0.69,
+   "number": 1
+  },
+  {
+   "where": "run 3: three lines across and three along the wall",
+   "each_m": 0.93,
+   "number": 1
+  }
+ ],
+ "thread_total_m": 10.0
+}

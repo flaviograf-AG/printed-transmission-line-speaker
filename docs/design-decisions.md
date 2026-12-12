@@ -1,0 +1,36 @@
+# Why it is shaped this way
+
+| Decision | Reason |
+|---|---|
+| **Transmission line of 1.50 m**, Ø175 bore tapering to 79 cm² | The first version, 1.93 m without taper, let the cone pass its 4.5 mm limit and put a dip at 136 Hz |
+| **Bulb, round, on the driver's axis** | It gives the cage room and the cone free air. Where it would touch the pipe below, the bulb gives way, so that the pipe keeps its full bore |
+| **Cage with 5 ribs, 10 bars, 3 hoops** | It holds the rockwool in the path of *all* the air. Beside the path it would do nothing for the cone. The ribs replace five rods that crossed the air before |
+| **Round bends, no creases** | Smooth air and a calm look |
+| **Flat lower ducts** | The body becomes low enough to print in one piece and stands on a wide base |
+| **Nine fins in the mouth** | They brace the flat floor and roof. Net open area 79 cm² |
+| **Three printed parts, one bolted joint** | Fewest parts for a 420 × 420 × 500 mm printer. The joint is where the filling must be reached. Nothing is glued for good |
+| **Head carried on gel pads, held by the rear cap** | A second rigid joint at the front would work against the first |
+| **Nuts in slots** | No ledge hanging in the air while printing, and no spanner needed |
+| **Solid space behind the flare** | Printed as infill it carries the waveguide. Before, the head needed supports up to 384 mm tall; now none |
+| **Arrow-shaped guard bars in the amplifier bay** | Level bars would need supports up to 474 mm tall. At 45° they need none |
+| **Diamond holes in the ribs** | 186 holes save about 0.45 kg of plastic. Diamonds print without supports |
+| **Liquid gasket instead of a flat one** | Both openings seal in one step, and the faces meet at 0.2 mm |
+| **Cables through pipes in the cap** | The earlier route through the line was out of reach |
+| **One amplifier board per speaker** | No cable between the speakers, and the crossover can be changed by software |
+| **Free-standing, 0.5 m from walls** | One crossover program for one kind of placement |
+| **Waveguide rim at Ø410, lip to Ø417** | The largest that fits the bed; inside that the curve is unchanged |
+
+The waveguide's curve, in mm, *r* from the axis: depth(*r*) = 60 · (1 − u)^1.45 · e^(−0.25 u) with u = (*r* − 93.5) / 130, followed inwards to r = 88, the edge of the driver's recess.
+
+## Pictures
+
+| | |
+|---|---|
+| ![Section](../renders_tl_v2/08_section_three_quarter.png) | ![Cage and hooks](../renders_tl_v2/37_cage_hooks_from_driver.png) |
+| Cut in half | The cage with its hooks, seen from the driver |
+| ![Wool holders](../renders_tl_v2/27_wool_cap_from_joint.png) | ![Cable pipes](../renders_tl_v2/28_cable_pipes_from_below.png) |
+| Wool holders in the rear cap | The two cable pipes |
+| ![Nut slots](../renders_tl_v2/34_nut_slots_side.png) | ![Amplifier bay](../renders_tl_v2/29_bay_bars_from_behind.png) |
+| Nut slots | The amplifier bay |
+
+More in [`renders_tl_v2/`](../renders_tl_v2).

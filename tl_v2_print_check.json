@@ -1,0 +1,808 @@
+{
+ "head": {
+  "fit": {
+   "footprint_mm": [
+    417.3,
+    417.3
+   ],
+   "height_mm": 389.1,
+   "spare_each_side_mm": [
+    1.3,
+    1.3
+   ],
+   "spare_height_mm": 110.9,
+   "fits": true
+  },
+  "footing": {
+   "on_bed_cm2": 148.3,
+   "on_bed_x": [
+    -114.0,
+    114.0
+   ],
+   "on_bed_z": [
+    384.1,
+    591.6
+   ],
+   "cg_x": -0.0,
+   "cg_z": 479.3,
+   "cg_height_mm": 271.3,
+   "cg_outside_footing_mm": 0.0
+  },
+  "overhangs": {
+   "30": {
+    "cm2": {
+     "from_bed": 7.5,
+     "over_part": 14.2,
+     "bridges": 15.6
+    },
+    "support_column_litres": {
+     "from_bed": 0.14,
+     "over_part": 0.25
+    },
+    "tallest_mm": {
+     "from_bed": 193,
+     "over_part": 192
+    },
+    "largest_spots": [
+     {
+      "kind": "from_bed",
+      "x": -40,
+      "y": 0,
+      "z": 520,
+      "cm2": 1.2,
+      "support_mm": 193
+     },
+     {
+      "kind": "from_bed",
+      "x": 40,
+      "y": 0,
+      "z": 520,
+      "cm2": 1.2,
+      "support_mm": 193
+     },
+     {
+      "kind": "over_part",
+      "x": -40,
+      "y": 0,
+      "z": 560,
+      "cm2": 0.9,
+      "support_mm": 190
+     },
+     {
+      "kind": "over_part",
+      "x": 0,
+      "y": 0,
+      "z": 400,
+      "cm2": 0.9,
+      "support_mm": 22
+     },
+     {
+      "kind": "over_part",
+      "x": 80,
+      "y": 0,
+      "z": 440,
+      "cm2": 0.9,
+      "support_mm": 192
+     },
+     {
+      "kind": "over_part",
+      "x": -80,
+      "y": 0,
+      "z": 440,
+      "cm2": 0.9,
+      "support_mm": 192
+     },
+     {
+      "kind": "over_part",
+      "x": 40,
+      "y": 0,
+      "z": 560,
+      "cm2": 0.9,
+      "support_mm": 192
+     },
+     {
+      "kind": "over_part",
+      "x": 40,
+      "y": 0,
+      "z": 400,
+      "cm2": 0.9,
+      "support_mm": 191
+     },
+     {
+      "kind": "over_part",
+      "x": -40,
+      "y": 0,
+      "z": 400,
+      "cm2": 0.9,
+      "support_mm": 192
+     },
+     {
+      "kind": "over_part",
+      "x": -80,
+      "y": 0,
+      "z": 520,
+      "cm2": 0.9,
+      "support_mm": 192
+     }
+    ]
+   },
+   "45": {
+    "cm2": {
+     "from_bed": 48.8,
+     "over_part": 18.6,
+     "bridges": 26.1
+    },
+    "support_column_litres": {
+     "from_bed": 0.77,
+     "over_part": 0.26
+    },
+    "tallest_mm": {
+     "from_bed": 382,
+     "over_part": 192
+    },
+    "largest_spots": [
+     {
+      "kind": "from_bed",
+      "x": 0,
+      "y": 40,
+      "z": 520,
+      "cm2": 4.2,
+      "support_mm": 170
+     },
+     {
+      "kind": "from_bed",
+      "x": 0,
+      "y": 40,
+      "z": 440,
+      "cm2": 3.5,
+      "support_mm": 167
+     },
+     {
+      "kind": "from_bed",
+      "x": -40,
+      "y": 40,
+      "z": 480,
+      "cm2": 2.2,
+      "support_mm": 170
+     },
+     {
+      "kind": "from_bed",
+      "x": 40,
+      "y": 40,
+      "z": 480,
+      "cm2": 2.2,
+      "support_mm": 170
+     },
+     {
+      "kind": "from_bed",
+      "x": -80,
+      "y": 0,
+      "z": 480,
+      "cm2": 2.2,
+      "support_mm": 204
+     },
+     {
+      "kind": "from_bed",
+      "x": 80,
+      "y": 0,
+      "z": 480,
+      "cm2": 2.2,
+      "support_mm": 204
+     },
+     {
+      "kind": "from_bed",
+      "x": 80,
+      "y": 0,
+      "z": 440,
+      "cm2": 2.2,
+      "support_mm": 204
+     },
+     {
+      "kind": "from_bed",
+      "x": -80,
+      "y": 0,
+      "z": 440,
+      "cm2": 2.2,
+      "support_mm": 204
+     },
+     {
+      "kind": "from_bed",
+      "x": -40,
+      "y": 40,
+      "z": 520,
+      "cm2": 2.1,
+      "support_mm": 170
+     },
+     {
+      "kind": "from_bed",
+      "x": 40,
+      "y": 40,
+      "z": 520,
+      "cm2": 2.1,
+      "support_mm": 170
+     }
+    ]
+   }
+  }
+ },
+ "body": {
+  "fit": {
+   "footprint_mm": [
+    228.0,
+    385.1
+   ],
+   "height_mm": 494.0,
+   "spare_each_side_mm": [
+    96.0,
+    17.4
+   ],
+   "spare_height_mm": 6.0,
+   "fits": true
+  },
+  "footing": {
+   "on_bed_cm2": 25.7,
+   "on_bed_x": [
+    -91.5,
+    91.5
+   ],
+   "on_bed_z": [
+    2.0,
+    64.9
+   ],
+   "cg_x": -0.0,
+   "cg_z": 143.5,
+   "cg_height_mm": 242.1,
+   "cg_outside_footing_mm": 78.6
+  },
+  "overhangs": {
+   "30": {
+    "cm2": {
+     "from_bed": 166.7,
+     "over_part": 15.0,
+     "bridges": 126.3
+    },
+    "support_column_litres": {
+     "from_bed": 1.33,
+     "over_part": 0.19
+    },
+    "tallest_mm": {
+     "from_bed": 235,
+     "over_part": 358
+    },
+    "largest_spots": [
+     {
+      "kind": "from_bed",
+      "x": 0,
+      "y": -120,
+      "z": 200,
+      "cm2": 15.4,
+      "support_mm": 85
+     },
+     {
+      "kind": "from_bed",
+      "x": -40,
+      "y": -120,
+      "z": 240,
+      "cm2": 15.3,
+      "support_mm": 86
+     },
+     {
+      "kind": "from_bed",
+      "x": 40,
+      "y": -120,
+      "z": 240,
+      "cm2": 15.3,
+      "support_mm": 86
+     },
+     {
+      "kind": "from_bed",
+      "x": 40,
+      "y": -120,
+      "z": 200,
+      "cm2": 15.2,
+      "support_mm": 87
+     },
+     {
+      "kind": "from_bed",
+      "x": -40,
+      "y": -120,
+      "z": 200,
+      "cm2": 15.2,
+      "support_mm": 87
+     },
+     {
+      "kind": "from_bed",
+      "x": 0,
+      "y": -120,
+      "z": 240,
+      "cm2": 13.5,
+      "support_mm": 79
+     },
+     {
+      "kind": "from_bed",
+      "x": 0,
+      "y": -120,
+      "z": 280,
+      "cm2": 11.1,
+      "support_mm": 87
+     },
+     {
+      "kind": "from_bed",
+      "x": 40,
+      "y": -80,
+      "z": 160,
+      "cm2": 8.0,
+      "support_mm": 98
+     },
+     {
+      "kind": "from_bed",
+      "x": -40,
+      "y": -80,
+      "z": 160,
+      "cm2": 8.0,
+      "support_mm": 98
+     },
+     {
+      "kind": "from_bed",
+      "x": 40,
+      "y": -80,
+      "z": 280,
+      "cm2": 6.8,
+      "support_mm": 95
+     }
+    ]
+   },
+   "45": {
+    "cm2": {
+     "from_bed": 313.2,
+     "over_part": 37.7,
+     "bridges": 204.0
+    },
+    "support_column_litres": {
+     "from_bed": 2.54,
+     "over_part": 0.47
+    },
+    "tallest_mm": {
+     "from_bed": 379,
+     "over_part": 381
+    },
+    "largest_spots": [
+     {
+      "kind": "from_bed",
+      "x": 40,
+      "y": -80,
+      "z": 160,
+      "cm2": 18.3,
+      "support_mm": 111
+     },
+     {
+      "kind": "from_bed",
+      "x": -40,
+      "y": -80,
+      "z": 160,
+      "cm2": 18.3,
+      "support_mm": 111
+     },
+     {
+      "kind": "from_bed",
+      "x": 0,
+      "y": -80,
+      "z": 320,
+      "cm2": 17.0,
+      "support_mm": 120
+     },
+     {
+      "kind": "from_bed",
+      "x": 0,
+      "y": -80,
+      "z": 160,
+      "cm2": 15.7,
+      "support_mm": 107
+     },
+     {
+      "kind": "from_bed",
+      "x": 0,
+      "y": -120,
+      "z": 200,
+      "cm2": 15.4,
+      "support_mm": 85
+     },
+     {
+      "kind": "from_bed",
+      "x": -40,
+      "y": -120,
+      "z": 240,
+      "cm2": 15.3,
+      "support_mm": 86
+     },
+     {
+      "kind": "from_bed",
+      "x": 40,
+      "y": -120,
+      "z": 240,
+      "cm2": 15.3,
+      "support_mm": 86
+     },
+     {
+      "kind": "from_bed",
+      "x": 40,
+      "y": -120,
+      "z": 200,
+      "cm2": 15.2,
+      "support_mm": 87
+     },
+     {
+      "kind": "from_bed",
+      "x": -40,
+      "y": -120,
+      "z": 200,
+      "cm2": 15.2,
+      "support_mm": 87
+     },
+     {
+      "kind": "from_bed",
+      "x": 40,
+      "y": -80,
+      "z": 280,
+      "cm2": 14.8,
+      "support_mm": 110
+     }
+    ]
+   }
+  }
+ },
+ "cap": {
+  "fit": {
+   "footprint_mm": [
+    360.0,
+    416.0
+   ],
+   "height_mm": 187.5,
+   "spare_each_side_mm": [
+    30.0,
+    2.0
+   ],
+   "spare_height_mm": 312.5,
+   "fits": true
+  },
+  "footing": {
+   "on_bed_cm2": 431.6,
+   "on_bed_x": [
+    -178.5,
+    178.5
+   ],
+   "on_bed_z": [
+    175.6,
+    591.6
+   ],
+   "cg_x": 0.1,
+   "cg_z": 383.2,
+   "cg_height_mm": 59.9,
+   "cg_outside_footing_mm": 0.0
+  },
+  "overhangs": {
+   "30": {
+    "cm2": {
+     "from_bed": 138.1,
+     "over_part": 19.0,
+     "bridges": 1.4
+    },
+    "support_column_litres": {
+     "from_bed": 1.9,
+     "over_part": 0.3
+    },
+    "tallest_mm": {
+     "from_bed": 181,
+     "over_part": 177
+    },
+    "largest_spots": [
+     {
+      "kind": "from_bed",
+      "x": 0,
+      "y": 360,
+      "z": 320,
+      "cm2": 16.2,
+      "support_mm": 175
+     },
+     {
+      "kind": "from_bed",
+      "x": 0,
+      "y": 400,
+      "z": 360,
+      "cm2": 14.2,
+      "support_mm": 181
+     },
+     {
+      "kind": "from_bed",
+      "x": 0,
+      "y": 360,
+      "z": 440,
+      "cm2": 13.0,
+      "support_mm": 175
+     },
+     {
+      "kind": "from_bed",
+      "x": 0,
+      "y": 400,
+      "z": 400,
+      "cm2": 10.6,
+      "support_mm": 181
+     },
+     {
+      "kind": "from_bed",
+      "x": -40,
+      "y": 360,
+      "z": 440,
+      "cm2": 6.8,
+      "support_mm": 173
+     },
+     {
+      "kind": "from_bed",
+      "x": 40,
+      "y": 360,
+      "z": 440,
+      "cm2": 6.8,
+      "support_mm": 173
+     },
+     {
+      "kind": "from_bed",
+      "x": 0,
+      "y": 360,
+      "z": 480,
+      "cm2": 6.5,
+      "support_mm": 164
+     },
+     {
+      "kind": "from_bed",
+      "x": -40,
+      "y": 360,
+      "z": 320,
+      "cm2": 6.0,
+      "support_mm": 172
+     },
+     {
+      "kind": "from_bed",
+      "x": 40,
+      "y": 360,
+      "z": 320,
+      "cm2": 6.0,
+      "support_mm": 172
+     },
+     {
+      "kind": "from_bed",
+      "x": 40,
+      "y": 360,
+      "z": 360,
+      "cm2": 4.7,
+      "support_mm": 175
+     }
+    ]
+   },
+   "45": {
+    "cm2": {
+     "from_bed": 292.7,
+     "over_part": 46.2,
+     "bridges": 4.8
+    },
+    "support_column_litres": {
+     "from_bed": 3.6,
+     "over_part": 0.57
+    },
+    "tallest_mm": {
+     "from_bed": 181,
+     "over_part": 177
+    },
+    "largest_spots": [
+     {
+      "kind": "from_bed",
+      "x": 0,
+      "y": 360,
+      "z": 480,
+      "cm2": 20.3,
+      "support_mm": 164
+     },
+     {
+      "kind": "from_bed",
+      "x": 40,
+      "y": 360,
+      "z": 320,
+      "cm2": 17.7,
+      "support_mm": 172
+     },
+     {
+      "kind": "from_bed",
+      "x": -40,
+      "y": 360,
+      "z": 440,
+      "cm2": 17.4,
+      "support_mm": 173
+     },
+     {
+      "kind": "from_bed",
+      "x": 40,
+      "y": 360,
+      "z": 440,
+      "cm2": 17.4,
+      "support_mm": 173
+     },
+     {
+      "kind": "from_bed",
+      "x": -40,
+      "y": 360,
+      "z": 320,
+      "cm2": 17.3,
+      "support_mm": 172
+     },
+     {
+      "kind": "from_bed",
+      "x": 0,
+      "y": 360,
+      "z": 280,
+      "cm2": 17.1,
+      "support_mm": 159
+     },
+     {
+      "kind": "from_bed",
+      "x": 0,
+      "y": 360,
+      "z": 320,
+      "cm2": 16.2,
+      "support_mm": 175
+     },
+     {
+      "kind": "from_bed",
+      "x": 0,
+      "y": 400,
+      "z": 360,
+      "cm2": 14.2,
+      "support_mm": 181
+     },
+     {
+      "kind": "from_bed",
+      "x": 0,
+      "y": 360,
+      "z": 440,
+      "cm2": 13.0,
+      "support_mm": 175
+     },
+     {
+      "kind": "from_bed",
+      "x": 40,
+      "y": 360,
+      "z": 480,
+      "cm2": 11.4,
+      "support_mm": 156
+     }
+    ]
+   }
+  }
+ },
+ "guard": {
+  "fit": {
+   "footprint_mm": [
+    206.1,
+    181.9
+   ],
+   "height_mm": 26.1,
+   "spare_each_side_mm": [
+    106.9,
+    119.0
+   ],
+   "spare_height_mm": 473.9,
+   "fits": true
+  },
+  "footing": {
+   "on_bed_cm2": 16.3,
+   "on_bed_x": [
+    -96.0,
+    96.0
+   ],
+   "on_bed_z": [
+    419.3,
+    585.6
+   ],
+   "cg_x": -0.0,
+   "cg_z": 477.6,
+   "cg_height_mm": 8.3,
+   "cg_outside_footing_mm": 0.0
+  },
+  "overhangs": {
+   "30": {
+    "cm2": {
+     "from_bed": 0.0,
+     "over_part": 0.0,
+     "bridges": 0.0
+    },
+    "support_column_litres": {
+     "from_bed": 0.0,
+     "over_part": 0.0
+    },
+    "tallest_mm": {
+     "from_bed": 0,
+     "over_part": 0
+    },
+    "largest_spots": []
+   },
+   "45": {
+    "cm2": {
+     "from_bed": 0.0,
+     "over_part": 0.0,
+     "bridges": 0.0
+    },
+    "support_column_litres": {
+     "from_bed": 0.0,
+     "over_part": 0.0
+    },
+    "tallest_mm": {
+     "from_bed": 0,
+     "over_part": 0
+    },
+    "largest_spots": []
+   }
+  }
+ },
+ "magnet_test": {
+  "fit": {
+   "footprint_mm": [
+    40.0,
+    50.0
+   ],
+   "height_mm": 55.9,
+   "spare_each_side_mm": [
+    190.0,
+    185.0
+   ],
+   "spare_height_mm": 444.1,
+   "fits": true
+  },
+  "footing": {
+   "on_bed_cm2": 13.7,
+   "on_bed_x": [
+    -20.0,
+    20.0
+   ],
+   "on_bed_z": [
+    569.6,
+    610.0
+   ],
+   "cg_x": -0.0,
+   "cg_z": 597.7,
+   "cg_height_mm": 22.5,
+   "cg_outside_footing_mm": 0.0
+  },
+  "overhangs": {
+   "30": {
+    "cm2": {
+     "from_bed": 0.0,
+     "over_part": 0.0,
+     "bridges": 0.0
+    },
+    "support_column_litres": {
+     "from_bed": 0.0,
+     "over_part": 0.0
+    },
+    "tallest_mm": {
+     "from_bed": 0,
+     "over_part": 0
+    },
+    "largest_spots": []
+   },
+   "45": {
+    "cm2": {
+     "from_bed": 0.0,
+     "over_part": 0.0,
+     "bridges": 3.3
+    },
+    "support_column_litres": {
+     "from_bed": 0.0,
+     "over_part": 0.0
+    },
+    "tallest_mm": {
+     "from_bed": 0,
+     "over_part": 0
+    },
+    "largest_spots": []
+   }
+  }
+ }
+}
