@@ -16,7 +16,7 @@ Run: python analysis/tl_v2_acoustic.py   (writes analysis/acoustic_tl_v2/: acous
 the README explains every line of every chart)
 Prior art used: tl_model.py (textbook transfer matrix, the class of model Hornresp uses; Hornresp itself has no scripting),
 Miki (1990) porous-material model, Pelegrinis, Horoshenkov & Burnett (2015) Kozeny-Carman flow resistivity of polyester fibre
-(Garai & Pompoli 2005 rejected: that paper shows it does not fit), SICA ZC04102 passive crossover (preset 2 is its copy in DSP form),
+(Garai & Pompoli 2005 rejected: that paper shows it does not fit), SICA ZC04102 passive crossover (preset 2 is its copy in DSP form, adapted to this speaker),
 RBJ Audio-EQ-Cookbook biquads, Linkwitz-Riley crossover, minimum phase from a
 published magnitude by the cepstrum method (what VituixCAD and REW do with traced curves; VituixCAD itself has no scripting).
 Needs numpy, matplotlib and scipy (least-squares fits of the impedance model and of the DSP copy).
@@ -543,9 +543,9 @@ for row in summary['dsp_preset_2_sica_copy']['lf'][5:] + summary['dsp_preset_2_s
 fig, ax = plt.subplots(figsize=(9, 4.6)); sel = (f >= 20) & (f <= 20000); seln = (f >= 100) & (f <= 20000)
 ax.plot(f[sel], dBx(P1[0])[sel], color=C1, lw=2, label='woofer, program 1')
 ax.plot(f[sel], dBx(P1[1])[sel], color=C2, lw=2, label='tweeter, program 1')
-ax.plot(f[sel], dBx(P2[0])[sel], color=C1, lw=1.6, ls=(0, (5, 2)), label='woofer, program 2 (copy of SICA\'s crossover)')
-ax.plot(f[sel], dBx(P2[1])[sel], color=C2, lw=1.6, ls=(0, (5, 2)), label='tweeter, program 2 (copy of SICA\'s crossover)')
-ax.plot(f[seln], dBx(NET_W)[seln], color=INK2, lw=1.2, ls=(0, (1, 1.5)), label='SICA\'s own crossover of coils and capacitors, for comparison')
+ax.plot(f[sel], dBx(P2[0])[sel], color=C1, lw=1.6, ls=(0, (5, 2)), label='woofer, program 2 (SICA\'s crossover, adapted to this speaker)')
+ax.plot(f[sel], dBx(P2[1])[sel], color=C2, lw=1.6, ls=(0, (5, 2)), label='tweeter, program 2 (SICA\'s crossover, adapted to this speaker)')
+ax.plot(f[seln], dBx(NET_W)[seln], color=INK2, lw=1.2, ls=(0, (1, 1.5)), label='SICA\'s own crossover, made for a plain box')
 ax.plot(f[seln], dBx(NET_T)[seln], color=INK2, lw=1.2, ls=(0, (1, 1.5)))
 axlog(ax, 20, 20000); ax.set_ylim(-30, 8)
 label(ax, 62, atx(dBx(P1[0]), 62), 'woofer', C1); label(ax, 11000, atx(dBx(P1[1]), 11000) - 2.0, 'tweeter', C2)

@@ -31,7 +31,7 @@ RCA ───────►         └─ outputs 3 and 4: free
 
 ## Two crossover programs
 
-Enter the values in SigmaStudio's own filter blocks. **Use program 1** ([why](../README.md#why-program-1-and-not-program-2)). Program 2 copies SICA's own passive crossover and is the control for the first measurement.
+Enter the values in SigmaStudio's own filter blocks. **Use program 1** ([why](../README.md#why-program-1-and-not-program-2)). Program 2 is SICA's own passive crossover, adapted to this speaker, and is the control for the first measurement.
 
 > These values come from a calculation, not from a measurement. Two places in particular must be checked with a microphone before you trust them: 250–450 Hz and 1.3–3 kHz ([first test](first-test.md)).
 
@@ -56,9 +56,9 @@ Enter the values in SigmaStudio's own filter blocks. **Use program 1** ([why](..
 | 4 | level | – | −7.5 dB against the woofer | – |
 | 5 | delay | – | 0 to start, then by measurement | – |
 
-### Program 2 (SICA's crossover), what is different
+### Program 2 (SICA's crossover, adapted), what is different
 
-Woofer stages 1–5 are the same.
+Woofer stages 1–5 are the same as in program 1. Woofer stages 7–9 and the tweeter's stages copy SICA's crossover, within 0.4 dB. Stage 6 is not SICA's: it takes off what this front and the waveguide add. The tweeter's level is 1 dB lower than SICA's.
 
 | Channel | Stage | Filter | Frequency | Gain | Q |
 |---|---|---|---|---|---|

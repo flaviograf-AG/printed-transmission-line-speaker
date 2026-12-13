@@ -78,7 +78,7 @@ Guides: [assembly](docs/assembly.md) · [padding](docs/padding.md) · [sealing](
 
 ### Why program 1 and not program 2
 
-Program 1 was made for this speaker. Program 2 copies the crossover that SICA made for a plain box, with the waveguide's share taken off. At your seat, against a perfectly even speaker (0 dB):
+Program 1 was made for this speaker. Program 2 starts from the crossover that SICA made for a plain box and adapts it to this speaker ([what was changed](#chart-4-the-crossover-filters)). At your seat, against a perfectly even speaker (0 dB):
 
 | | Program 1 | Program 2 |
 |---|---|---|
@@ -91,7 +91,7 @@ Program 1 was made for this speaker. Program 2 copies the crossover that SICA ma
 
 (Up to 5 kHz, where not stated otherwise. "On average" is the root mean square.)
 
-**Be fair to program 2:** program 1 was fitted to this same estimate, so it is bound to look good in it. Program 2 rests on a crossover that SICA built and measured. That is why it stays as the control: [measure both](docs/first-test.md), and if the microphone prefers program 2, believe the microphone. One weak spot of program 1: if the tweeter plays 0.05 ms too early, a dip of 4 dB appears near 3.6 kHz. Setting the delay (step 5 of the first test) removes it.
+**Be fair to program 2:** program 1 was fitted to this same estimate, so it is bound to look good in it. Program 2 rests on a crossover that SICA built and measured, though in a plain box. That is why it stays as the control: [measure both](docs/first-test.md), and if the microphone prefers program 2, believe the microphone. One weak spot of program 1: if the tweeter plays 0.05 ms too early, a dip of 4 dB appears near 3.6 kHz. Setting the delay (step 5 of the first test) removes it.
 
 ### Why this amount of filling
 
@@ -337,7 +337,7 @@ Eight charts show what the simulation expects. **All of them are estimates; noth
 - **Blue, solid** is always the speaker as planned: this shape, this filling, crossover program 1. (Two charts differ. In chart 4 blue is the woofer and orange the tweeter. In chart 8 blue is your seat.)
 - **Orange, dotted** is the same speaker with the effect of the filling worked out by a second method. Read the gap between blue and orange as the uncertainty. The blue one treats the fibres as rigid; the orange one uses Miki's formula of 1990. [Hornresp](docs/calculations.md#checked-with-two-other-programs), the usual program for such pipes, comes out close to the orange one.
 - **Grey, dashed** is for comparison: no filters, no filling, the limit of what is possible, or an older calculation.
-- **Program 1** is this project's own set of crossover filters, the one to start with. **Program 2** copies the crossover that SICA, the driver's maker, designed for it. Both run in the amplifier board's signal processor ([values](docs/electronics.md#two-crossover-programs)).
+- **Program 1** is this project's own set of crossover filters, the one to start with. **Program 2** is the crossover that SICA, the driver's maker, designed for it, adapted to this speaker. Both run in the amplifier board's signal processor ([values](docs/electronics.md#two-crossover-programs)).
 
 ### Chart 1: how loud each bass note is
 
@@ -397,9 +397,18 @@ This is not sound. It is what the signal processor does to the music before it r
 | **Orange, solid** | program 1, signal for the tweeter |
 | **Blue, dashed** | program 2, signal for the woofer |
 | **Orange, dashed** | program 2, signal for the tweeter |
-| **Thin dark dots** (two lines) | SICA's own crossover made of coils and capacitors, for woofer and tweeter: the pattern for program 2 |
+| **Thin dark dots** (two lines) | SICA's own crossover, made of coils and capacitors for a plain box: the starting point for program 2 |
 
 **What it says,** from left to right along the blue line: steeply down below 35 Hz, to protect the cone; a small boost at 43 Hz, where the pipe helps; a notch at 300 Hz against the pipe's own overtone; then about 5–10 dB down, because the midrange is too loud by nature; and out above 3 kHz, where the tweeter takes over. The two lines cross near 3.2 kHz: there both drivers get the same share of the signal. Program 2 sends less to the woofer between about 1 and 4 kHz and a little more to the tweeter.
+
+**Why the dashed lines do not lie on the dots:** program 2 is a copy of SICA's crossover (within 0.4 dB over the range that matters) **plus** what this speaker needs on top:
+
+| Added to SICA's crossover | Where | Why |
+|---|---|---|
+| woofer 4.5 to 5 dB down | from about 600 Hz up | this narrow front and the waveguide make the midrange louder than SICA's plain box does. Without this the bass would be about 5 dB too weak |
+| woofer 7 dB down, a narrow notch | 300 Hz | the pipe's own overtone; SICA's box has no pipe |
+| woofer: protection below 35 Hz and a small boost at 43 Hz | bass | the same as in program 1 |
+| tweeter 1 dB down | everywhere | the treble of program 2 is bright here; without this it would be brighter still |
 
 ### Chart 5: the whole speaker
 
