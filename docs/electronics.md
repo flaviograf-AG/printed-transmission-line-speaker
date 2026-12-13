@@ -43,8 +43,8 @@ Enter the values in SigmaStudio's own filter blocks. **Use program 1** ([why](..
 | 3 | peaking | 43 Hz | +3 dB | 2.0 | deep bass, exactly where the line is tuned |
 | 4 | low shelf | 220 Hz | **0 dB** | 0.9 | your knob for the room: −3 to +2 dB |
 | 5 | peaking | 300 Hz | **−7 dB** | 3.0 | the line's peak near 270 Hz |
-| 6 | high shelf | 410 Hz | −9 dB | 1.2 | the midrange, which this front and the waveguide lift |
-| 7 | peaking | 2.8 kHz | **+5 dB** | 0.7 | the trough between 1.3 and 2.5 kHz |
+| 6 | high shelf | 450 Hz | −9.5 dB | 1.2 | the midrange, which this front and the waveguide lift |
+| 7 | peaking | 3.0 kHz | **+5 dB** | 0.5 | the trough between 1.3 and 3 kHz |
 | 8–9 | low-pass, Linkwitz–Riley 24 dB/oct (two sections) | 3.0 kHz | – | 0.707 each | crossover |
 
 ### Program 1, tweeter
@@ -53,7 +53,7 @@ Enter the values in SigmaStudio's own filter blocks. **Use program 1** ([why](..
 |---|---|---|---|---|
 | 1–2 | high-pass, Linkwitz–Riley 24 dB/oct (two sections) | 3.0 kHz | – | 0.707 each |
 | 3 | high shelf | 10 kHz | +5 dB | 0.7 |
-| 4 | level | – | −7.0 dB against the woofer | – |
+| 4 | level | – | −7.5 dB against the woofer | – |
 | 5 | delay | – | 0 to start, then by measurement | – |
 
 ### Program 2 (SICA's crossover), what is different
@@ -62,7 +62,7 @@ Woofer stages 1–5 are the same.
 
 | Channel | Stage | Filter | Frequency | Gain | Q |
 |---|---|---|---|---|---|
-| Woofer | 6 | high shelf: this front and the waveguide | 410 Hz | −5.0 dB | 1.2 |
+| Woofer | 6 | high shelf: this front and the waveguide | 450 Hz | −4.5 dB | 1.2 |
 | Woofer | 7 | high shelf | 440 Hz | −4.08 dB | 0.696 |
 | Woofer | 8 | high shelf | 4.70 kHz | −3.77 dB | 1.09 |
 | Woofer | 9 | low-pass 12 dB/oct | 5.27 kHz | – | 0.324 |
@@ -164,12 +164,12 @@ Connect a USB-C audio adapter (a small DAC) to the phone and run a 3.5 mm to 2 �
 
 ## Why these values
 
-- **3 kHz** is SICA's lowest recommended crossover for this tweeter. With these filters the two are equally loud near 2.8 kHz (program 1) and 2.1 kHz (program 2).
+- **3 kHz** is SICA's lowest recommended crossover for this tweeter. With these filters the two are equally loud near 3.2 kHz (program 1) and 2.0 kHz (program 2).
 - **−7 dB at 300 Hz:** the mouth of the line plays in step with the cone there, and the shelf below adds a little of its own. The [dense filling at the start of the rear cap](padding.md#1-where) takes off part of that peak, this filter the rest.
-- **−9 dB above 410 Hz:** without any filter the midrange is about 10 dB louder than the bass. SICA's driver, the narrow front and the waveguide each add their share.
-- **+5 dB at 2.8 kHz:** it looks like a lot, but it fills what the shelf, the low-pass and the waveguide's rim take away between 1.3 and 2.5 kHz. The woofer's own low-pass cancels most of it above 3 kHz.
+- **−9.5 dB above 450 Hz:** without any filter the midrange is about 10 dB louder than the bass. SICA's driver, the narrow front and the waveguide each add their share.
+- **+5 dB at 3 kHz:** it looks like a lot, but it fills what the shelf, the low-pass and the waveguide's edge take away between 1.3 and 3 kHz. The woofer's own low-pass cancels most of it above 3 kHz.
 - **High-pass at 35 Hz, +3 dB at 43 Hz:** the boost sits exactly where the line carries the cone, so it costs little travel. It is narrow on purpose: a wider one also lifts 60 Hz, where the bass is strong anyway and the cone travels most. Below that the line no longer helps and the cone would only swing, so the high-pass starts early. More boost would lower the maximum loudness.
-- **Tweeter −7.0 dB, +5 dB above 10 kHz:** this puts the treble half way between SICA's own crossover, which is bright here, and a darker first version of this program. From 5 to 12 kHz the estimate is then centred on the midrange. It is also the easiest thing to set by taste: ± 1 dB at the tweeter's level is clearly audible.
-- **They are made for a seat 15–20° beside the axis** ([placement](placement.md#angle-turn-and-tilt)). Straight on the axis a narrow dip of about 6 dB near 2.2 kHz remains. Do not try to fill it.
+- **Tweeter −7.5 dB, +5 dB above 10 kHz:** this puts the treble half way between SICA's own crossover, which is bright here, and a darker first version of this program. From 5 to 12 kHz the estimate is then centred on the midrange. It is also the easiest thing to set by taste: ± 1 dB at the tweeter's level is clearly audible.
+- **They hold from straight in front to 20° beside the axis** ([placement](placement.md#angle-turn-and-tilt)). Further to the side the range from 1.3 to 3 kHz gets weaker. Do not try to fill that: it would be too loud in front.
 - The loudest steady bass is about 97 dB at 1 m from 50 Hz up, 95 dB at 45 Hz.
 - More in [calculations](calculations.md).

@@ -1,6 +1,6 @@
 # Placement: height, distance and angle
 
-**In one line: top of the furniture or stand at 50–65 cm, ideally 60 cm; upright; each speaker turned only a little towards you, so that it points past your head on the outside; at least 0.5 m from any wall.**
+**In one line: top of the furniture or stand at 50–65 cm, ideally 60 cm; upright; each speaker turned half way towards you, so that it points a little past your head on the outside; at least 0.5 m from any wall.**
 
 ![Placement](images/placement.png)
 
@@ -34,23 +34,24 @@ How far the ears are above (+) or below (−) the driver's axis, for ears at 1.0
 
 ## Angle: turn and tilt
 
-**Your ear should be 15–20° beside the direction the driver points in. 10–25° will do.** Height, turn and tilt all count towards this one angle.
+**Your ear should be within 20° of the direction the driver points in. About 15° is a good aim.** Height, turn and tilt all count towards this one angle.
 
-Why: the waveguide is round, so its rim sends back an echo that arrives all at once exactly on the axis. Computed with the sideways spread SICA measured on this driver, that leaves a dip near 2.2 kHz:
+From straight in front to 20° beside, the calculated sound is nearly the same. The waveguide's petals do that: with a round edge there was [a deep dip straight in front](calculations.md#the-waveguide). Program 1, 200 Hz to 5 kHz, against an even speaker:
 
 | Beside the axis | 0° | 5° | 10° | **15°** | **20°** | 25° | 30° |
 |---|---|---|---|---|---|---|---|
-| Worst dip with program 1, 45 Hz–5 kHz | −5.9 dB | −7.2 | −3.9 | **−2.5** | **−2.5** | −3.6 | −4.8 |
+| Weakest place | −1.8 dB | −1.7 | **−1.5** | **−1.6** | −2.4 | −3.2 | −4.1 |
+| Strongest place | +2.2 dB | +2.1 | **+1.8** | **+1.7** | +1.6 | +1.5 | +1.4 |
 
-Beyond 25° a different loss sets in: the woofer sends less and less to the side from 1.2 kHz up. The treble hardly suffers from sitting at 15–20°: by SICA's own measurement it is at most 1–2 dB weaker up to 10 kHz.
+Beyond 20° the woofer sends less and less to the side from 1.2 kHz up. The treble hardly suffers from sitting at 15°: by SICA's own measurement it is at most 1–2 dB weaker up to 10 kHz.
 
 | Where it stands | What to do |
 |---|---|
-| **On a stand or furniture, driver level with the ears** | Turn it inwards by only about **13°**. It then points past your head on the outside, by about 30 cm for every metre between you and it: 75 cm at 2.5 m |
-| **On the floor** | The height already gives 10–14°. Turn it in further, about 19° at 2.5 m, so that it points about 50 cm beside you |
-| **Tilt** | **None. Keep it upright.** Tilting it back to aim at your ears would take away the angle that does the good |
+| **On a stand or furniture, driver level with the ears** | Turn it inwards by about **15°**, half way towards you. It then points past your head on the outside, by about 27 cm for every metre between you and it: 67 cm at 2.5 m. That leaves room on both sides: you can move, and a second person sits well too. Pointing it straight at you is fine as well |
+| **On the floor** | The height already uses up 10–17°. Point it nearly at you: at 2.5 m about 30 cm beside you |
+| **Tilt** | **None. Keep it upright.** On a stand there is nothing to gain, and it stands safest that way |
 
-The turn is measured from straight ahead and is for a pair as far apart as you sit from each. Without measuring: stand behind the speaker and look along its top, over the middle of the waveguide. You should see the place beside your seat, not the seat.
+The turn is measured from straight ahead and is for a pair as far apart as you sit from each: pointing straight at you would be 30°.
 
 ## Distance
 
@@ -62,7 +63,7 @@ The turn is measured from straight ahead and is for a pair as far apart as you s
 | | |
 |---|---|
 | Must carry | at least 20 kg for one speaker of about 10 kg |
-| Flat top | at least 30 cm wide and 50 cm deep. The four pads stand 19 cm apart sideways and 42 cm front to back; the waveguide is 42 cm wide and may overhang |
+| Flat top | at least 30 cm wide and 50 cm deep. The four pads stand 19 cm apart sideways and 42 cm front to back; the waveguide is 38 cm wide and may overhang |
 | Front edge | flush with the mouth. The bass leaves there, just above the surface: nothing may stand in front of it, and the speaker must not be pushed back on a deep shelf |
 | Not | inside a shelf or cabinet: the rear and the amplifier need air |
 | Stability | on a hard level surface it tips sideways at about 16° (calculated). On a stand, use a base plate at least 35 × 50 cm, and tie the speaker to the stand or wall if children or pets are around |

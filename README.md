@@ -1,8 +1,8 @@
 # Printed transmission-line speaker
 
-An active, Bluetooth, 3D-printed loudspeaker: a 6.5-inch coaxial driver in a round waveguide, a filled bulb behind it, and a 1.5 m folded, tapering pipe that ends in a finned mouth at the floor. It prints in three large parts, bolts together without permanent glue, and holds its own amplifier, crossover and Bluetooth receiver.
+An active, Bluetooth, 3D-printed loudspeaker: a 6.5-inch coaxial driver in a waveguide with four petals, a filled bulb behind it, and a 1.5 m folded, tapering pipe that ends in a finned mouth at the floor. It prints in three large parts, bolts together without permanent glue, and holds its own amplifier, crossover and Bluetooth receiver.
 
-> **Status: design complete, never built.** No part of this speaker has been printed, assembled or measured yet. The geometry has been checked in the model and in a slicer. Every acoustic figure here is an **estimate** from a simulation and from the driver maker's published curves. Print the two small test pieces before you commit 8 kg of filament.
+> **Status: design complete, never built.** No part of this speaker has been printed, assembled or measured yet. The geometry has been checked in the model and in a slicer. Every acoustic figure here is an **estimate** from a simulation and from the driver maker's published curves. Print the two small test pieces before you commit more than 8 kg of filament.
 
 | | |
 |---|---|
@@ -29,7 +29,7 @@ Guides: [assembly](docs/assembly.md) · [padding](docs/padding.md) · [sealing](
 - **Bulb and cage.** Directly behind the driver the pipe widens into a bulb. In its middle, behind the driver, stands a printed cage filled with rockwool, which soaks up sound that would come back through the cone. The air passes freely at the sides.
 - **Taper.** From the third run on, the pipe narrows gently, from Ø175 to the area of a Ø140 pipe at the mouth. That shortens the line needed. How much it narrows also sets the tuning: this taper puts the line's support at 43 Hz and above, where this driver can use it ([why](docs/design-decisions.md)).
 - **Coaxial driver.** The tweeter sits in the middle of the woofer, so both sound from one point.
-- **Waveguide.** The round flare keeps the woofer's sound pointed forward from about 600 Hz, so less of it hits floor and side walls.
+- **Waveguide with petals.** The flare keeps the woofer's sound pointed forward from about 600 Hz, so less of it hits floor and side walls. Its edge is cut into four petals and bent back. A round edge, equally far from the driver all the way round, would send its echo back all at once and leave a hole near 2.3 kHz ([how much the petals help](docs/calculations.md#the-waveguide)).
 - **Active crossover.** There is no passive network. The amplifier board's signal processor splits the sound and corrects it; one amplifier channel drives the woofer, another the tweeter.
 
 ### The add-ons
@@ -37,7 +37,7 @@ Guides: [assembly](docs/assembly.md) · [padding](docs/padding.md) · [sealing](
 | Add-on | What it is for |
 |---|---|
 | **Gel pads** (7 per speaker) | Four under the body keep vibration out of the floor and stop it sliding. **Three between head and body** (the top and the middle part) stop vibration passing from one to the other and keep them from buzzing against each other: at the front the two parts touch only through the pads. At the rear the cap bolts both together, so the separation is not complete. The pads sit in printed pockets 1 mm deep and stand 1 mm proud. |
-| **Magnets and driver protector** | A removable three-arm guard keeps a hand off the cone. Three magnets hide in the head, behind 2.0–2.4 mm of plastic; the guard's feet carry steel discs or a second set of magnets. Nothing shows when it is off. |
+| **Magnets and driver protector** | A removable four-arm guard keeps a hand off the cone, with one foot on each petal. Four magnets hide in the head, behind 2.0–2.4 mm of plastic; the guard's feet carry steel discs or a second set of magnets. Nothing shows when it is off. |
 | **Hooks for the padding** | Ten hooks on the cage and 29 hooked fins in the neck of the bulb, the rear cap and run 3, each with a hole; and two plain thread eyes on the outer wall of the rear cap's dome. All padding is held twice: by the hooks, and by nylon thread laced through the holes. |
 | **Liquid-gasket grooves** | A groove round each opening of the rear joint takes a bead of silicone, so the joint is airtight and can still be opened. |
 | **Cable pipes** | Two oval pipes under the rear cap let the two speaker cables in; silicone closes the gap round them. |
@@ -50,18 +50,18 @@ Guides: [assembly](docs/assembly.md) · [padding](docs/padding.md) · [sealing](
 
 | | |
 |---|---|
-| Size assembled | 417 mm wide, 580 mm deep, 689 mm high on its pads |
+| Size assembled | 381 mm wide, 580 mm deep, 671 mm high on its pads |
 | Driver height | 481 mm above the surface it stands on |
-| Weight | about 10 kg as sliced, with driver and filling |
+| Weight | about 11 kg as sliced, with driver and filling |
 | Line | 1.50 m long, 40.1 L of air, mouth 280 × 65 mm (155 cm² between the fins) |
 | Bass (estimate) | within about 2 dB of the midrange from 48 Hz; 2–3 dB down at 45 Hz, about 7 dB down at 40 Hz, with the crossover program loaded |
-| Sensitivity (estimate) | 86 dB at 2.83 V and 1 m for the finished speaker. The bare woofer has 91 dB, as SICA says ([where the 5 dB go](docs/calculations.md#sensitivity-why-86-db-when-sica-says-91)) |
+| Sensitivity (estimate) | 85 dB at 2.83 V and 1 m for the finished speaker. The bare woofer has 91 dB, as SICA says ([where the 6 dB go](docs/calculations.md#sensitivity-why-85-db-when-sica-says-91)) |
 | Loudness (estimate) | about 97 dB at 1 m from 50 Hz up, 95 dB at 45 Hz, at the amplifier's full power. The cone then just reaches its ±4.5 mm |
 | Placement | free-standing, at least 0.5 m from any wall; top of the furniture or stand at **50–65 cm** |
 
 ## Conclusions: the recommended setup
 
-**Load program 1, fill the pipe exactly as planned, use no limiter, and put each speaker on a 60 cm stand, upright, turned about 13° inwards and 0.5 m or more from any wall.** On paper that gives an even sound from about 48 Hz up, and about 97 dB at 1 m per speaker.
+**Load program 1, fill the pipe exactly as planned, use no limiter, and put each speaker on a 60 cm stand, upright, turned half way towards you (about 15°) and 0.5 m or more from any wall.** On paper that gives an even sound from about 48 Hz up, and about 97 dB at 1 m per speaker.
 
 | What | Recommended | Why this choice |
 |---|---|---|
@@ -72,7 +72,7 @@ Guides: [assembly](docs/assembly.md) · [padding](docs/padding.md) · [sealing](
 | **High-pass at 35 Hz** | always on | this is what protects the cone. Without it the deepest notes swing it past 8 mm |
 | **Amplifier and supply** | TinySine TSA7804B with **24 V**, one per speaker | about 30 W for the woofer: as much as the cone can use in the bass |
 | **Height** | stand or furniture **60 cm** high (50–65 cm) | puts the driver level with the ears of an adult in an armchair |
-| **Direction** | upright, turned inwards about **13°**, pointing past your head on the outside | 15–20° beside the axis the dip from the waveguide's rim is 2.5 dB deep, straight in front about 6 dB |
+| **Direction** | upright, turned **half way towards you**, about 15° | no need to be exact: from pointing straight at you to 20° past you the sound is nearly the same. The waveguide's petals do that |
 | **Distance to walls** | 0.5 m or more | nearer to a wall the bass gets too strong |
 | **Bluetooth** | [aptX](docs/electronics.md#2-the-bluetooth-codec-aptx), phone at 90–100 % with a volume knob on the board, phone's equaliser off | loses the least; corrections belong in the board's program |
 
@@ -82,16 +82,16 @@ Program 1 was made for this speaker. Program 2 copies the crossover that SICA ma
 
 | | Program 1 | Program 2 |
 |---|---|---|
-| 48 Hz to 5 kHz | **−2 to +2 dB**, 0.8 dB on average | −3 to +3 dB, 1.2 dB on average |
-| Treble, 5 to 15 kHz | **−2 to +3 dB**, centred | 0 to +4.5 dB: bright |
-| If SICA's other published tweeter curve is the right one | **−3 to +1 dB** | −6 to +2 dB, with a hole near 2.2 kHz |
-| Straight in front of the speaker | **−6 to +3 dB** | −11 to +3 dB |
-| Woofer and tweeter equally loud at | **2.8–3.3 kHz** | 2.1–2.5 kHz, lower than the 3 kHz that SICA recommends for this tweeter |
+| 48 Hz to 5 kHz | **−2 to +2 dB**, 0.8 dB on average | −2 to +3 dB, 1.2 dB on average |
+| Treble, 5 to 15 kHz | **−2 to +3 dB**, centred | 0 to +4 dB: bright |
+| If SICA's other published tweeter curve is the right one | **−2 to +2 dB** | −6 to +2 dB, with a hole near 2.6 kHz |
+| Straight in front of the speaker | **−2 to +2 dB** | −4 to +6 dB |
+| Woofer and tweeter equally loud at | **3.2–3.6 kHz** | 2.0–2.2 kHz, lower than the 3 kHz that SICA recommends for this tweeter |
 | Cone travel at full power | 4.3–4.5 mm | the same: both use the same bass filters |
 
 (Up to 5 kHz, where not stated otherwise. "On average" is the root mean square.)
 
-**Be fair to program 2:** program 1 was fitted to this same estimate, so it is bound to look good in it. Program 2 rests on a crossover that SICA built and measured. That is why it stays as the control: [measure both](docs/first-test.md), and if the microphone prefers program 2, believe the microphone. One weak spot of program 1: if the tweeter plays 0.05 ms too early, a dip of nearly 5 dB appears near 3.6 kHz. Setting the delay (step 5 of the first test) removes it.
+**Be fair to program 2:** program 1 was fitted to this same estimate, so it is bound to look good in it. Program 2 rests on a crossover that SICA built and measured. That is why it stays as the control: [measure both](docs/first-test.md), and if the microphone prefers program 2, believe the microphone. One weak spot of program 1: if the tweeter plays 0.05 ms too early, a dip of 4 dB appears near 3.6 kHz. Setting the delay (step 5 of the first test) removes it.
 
 ### Why this amount of filling
 
@@ -137,10 +137,10 @@ All in millimetres (the GLB is in metres, as its standard asks).
 
 | Part | Width × depth × height as printed | What it uses up |
 |---|---|---|
-| Head | 417.3 × 417.3 × 389 mm | the bed: 1.3 mm spare on each side |
+| Head | 381 × 381 × 388 mm | nothing: 19 mm spare on each side |
 | Body | 292 × 385 × 494 mm | the height: 6 mm spare |
 | Rear cap | 360 × 416 × 188 mm | the bed: 2 mm spare |
-| Driver protector | 206 × 182 × 26 mm | nothing |
+| Driver protector | 221 × 221 × 26 mm | nothing |
 
 | Printer | Build volume (mm) | Fits? |
 |---|---|---|
@@ -157,7 +157,7 @@ All in millimetres (the GLB is in metres, as its standard asks).
 | Anycubic Kobra Max (the first one), 400 × 400 × 450 | | **No** |
 | Printers of 350 mm and below | | **No** |
 
-Sizes are from the linked pages and reviews, read in December 2026. (†: the shop refuses automated checks; the size comes from the review or from search results.) Nobody has printed these parts on any of these machines yet. Before buying, check the *usable* bed: purge lines and bed clips can take a few millimetres, and the head has 1.3 mm to give.
+Sizes are from the linked pages and reviews, read in December 2026. (†: the shop refuses automated checks; the size comes from the review or from search results.) Nobody has printed these parts on any of these machines yet. Before buying, check the *usable* bed: purge lines and bed clips can take a few millimetres, and the rear cap has only 2 mm to give.
 
 ## Print settings
 
@@ -173,21 +173,22 @@ Sizes are from the linked pages and reviews, read in December 2026. (†: the sh
 
 | Part | Lies on | Supports | Brim | Filament |
 |---|---|---|---|---|
-| Head | its rear joint face, waveguide up | **off** | none | 3.02 kg |
+| Head | its rear joint face, waveguide up | **off** | none | 3.39 kg |
 | Body | its mouth | **on build plate only**, tree type. They carry the part while it grows: do not switch them off | 8–10 mm, outside only | 3.78 kg |
 | Rear cap | its joint face | **on build plate only** | none | 1.20 kg |
-| Protector, spacers, test piece | as in the file | off | none | 0.03 kg |
+| Protector, spacers, test piece | as in the file | off | none | 0.08 kg |
 
-One speaker takes **8.0 kg**: buy 10 rolls of 1 kg, or 18–19 for a pair.
+One speaker takes **8.4 kg**: buy 10 rolls of 1 kg, or 19–20 for a pair.
 
 - **Do not rotate the files.** Load, centre, slice.
-- **Do not print the head solid.** The thick body behind the flare is meant to be infill.
+- **The head needs no supports.** Your slicer may mark eight small spots in the grooves behind the petals. Each is about 2 × 3 mm and held from both sides, so it closes by itself.
+- **Do not print the head solid.** The thick ribs behind the petals are meant to be infill.
 - **Cut the sliced preview open** and make sure there are no supports inside the body's pipe or inside the head. If there are, the setting is on "everywhere".
 - Twelve loose plates, 0.6 mm thick, print inside the body's mouth. They only keep supports out of the pipe. Throw them away.
 - The body is 494 mm tall on a narrow foot. If your slicer allows it, slow the outer walls and the acceleration for the upper half.
-- The head uses just over three rolls, the body nearly four: set up the automatic roll change first.
+- The head uses nearly three and a half rolls, the body nearly four: set up the automatic roll change first.
 
-These settings were checked by slicing in PrusaSlicer 2.9.7 (supports: body 85 cm³, none taller than 101 mm; cap 72 cm³; head none). Estimated printing time at the slicer's modest default speeds: head 10 days, body 12 days, cap 4 days. Profiles and results: [`analysis/slicer_check/`](analysis/slicer_check).
+These settings were checked by slicing in PrusaSlicer 2.9.7 (supports: body 85 cm³, none taller than 101 mm; cap 72 cm³; head none). Estimated printing time at the slicer's modest default speeds: head 11 days, body 12 days, cap 4 days. Profiles and results: [`analysis/slicer_check/`](analysis/slicer_check).
 
 **Print these two first:**
 1. [`TL2_MagnetTest.stl`](print_tl_v2/TL2_MagnetTest.stl) and the protector: they decide which magnets to buy before the pockets are fixed in the head ([how](docs/assembly.md#driver-protector-and-magnets)).
@@ -209,8 +210,8 @@ Quantities are for **one** speaker. Double them for a pair.
 | | Screw M3 × 6 to 8 | 2 | from above, through the board; its front edge sits on two printed pins |
 | **Body** underside | Gel pad, oval 32 × 25 × 2 mm | 4 | pockets in the four feet |
 | **Head** on **body** | Gel pad, oval 32 × 25 × 2 mm, against vibration between the two | 3 | pockets on top of the body: two at the front, one at the rear |
-| **Head**, behind the flare | Magnet Ø20 × 6 mm | 3 | round pockets, glued with epoxy |
-| **Protector** feet | Steel disc Ø20 × 2 mm on a printed spacer, **or** a second magnet Ø20 × 6 mm | 3 | pockets in the feet, glued with epoxy |
+| **Head**, behind the petals | Magnet Ø20 × 6 mm | 4 | round pockets, glued with epoxy |
+| **Protector** feet | Steel disc Ø20 × 2 mm on a printed spacer, **or** a second magnet Ø20 × 6 mm | 4 | pockets in the feet, glued with epoxy |
 
 **Total: 14 × M5 × 30, 14 × M5 washers, 14 × M5 lock nuts, 8 × M4 × 16, 8 × M4/M6 inserts, 2 × M3 inserts, 2 × M3 screws.**
 
@@ -229,8 +230,8 @@ Links were opened in December 2026 unless marked †; those shops refuse automat
 | **Cable**: flat twin 14 AWG / 2 × 2.5 mm², **4 × 8 mm outside** | 2 × 1.1 m | [Adam Hall KLS 225 FLB](https://www.adamhall.com/shop/en/kls-225-flb-kls225flb) (4 × 8 mm ± 0.2; the maker now sells a successor) · [Southwire 14-2 zip](https://www.southwire.com/wire-cable/networking-audio-and-video/flat-speaker-wire-cl3/p/946146618) |
 | **Capacitor** 47 µF, non-polarised, at least 63 V; protects the tweeter | 1 | [SoundImports](https://www.soundimports.eu/en/027-352.html) · [Mundorf E-Cap](https://www.audiophonics.fr/en/mundorf-ecap/mundorf-e-cap-ecap100-br100-raw-capacitor-100vdc-32vac-47f-p-4267.html) |
 | **Faston receptacles** 2.8 mm and 30 cm of thin lead, for the tweeter | 2 | [RS 613-9817](https://uk.rs-online.com/web/p/products/6139817)† |
-| **Magnets** Ø20 × 6 mm | 3 (or 6) | [neodymium N42](https://www.supermagnete.de/eng/disc-magnets-neodymium/disc-magnet-20mm-6mm_S-20-06-N). Much weaker: [ferrite Ø20 × 5](https://www.supermagnete.de/eng/disc-magnets-ferrite/disc-magnet-20mm-5mm_FE-S-20-05) (no 6 mm one was found) |
-| **Steel discs** Ø20 × 2 mm | 3 (instead of the second 3 magnets) | [supermagnete PAS-20](https://www.supermagnete.de/eng/self-adhesive-metal-discs/metal-discs-self-adhesive-20mm_PAS-20) |
+| **Magnets** Ø20 × 6 mm | 4 (or 8) | [neodymium N42](https://www.supermagnete.de/eng/disc-magnets-neodymium/disc-magnet-20mm-6mm_S-20-06-N). Much weaker: [ferrite Ø20 × 5](https://www.supermagnete.de/eng/disc-magnets-ferrite/disc-magnet-20mm-5mm_FE-S-20-05) (no 6 mm one was found) |
+| **Steel discs** Ø20 × 2 mm | 4 (instead of the second 4 magnets) | [supermagnete PAS-20](https://www.supermagnete.de/eng/self-adhesive-metal-discs/metal-discs-self-adhesive-20mm_PAS-20) |
 | **Gel pads**, oval 32 × 25 × 2 mm | 7 (14 for a pair) | [AliExpress, silicone drum-damper pads, 6 / 12 / 24 pieces](https://de.aliexpress.com/item/1005008231862037.html). **Choose blue** (32 × 25 mm in the seller's picture) or transparent (33 × 25); black and green are 34 × 26–27 and too big for the pockets (32.5 × 25.5). The seller gives no thickness: measure it. Between head and body it must be 2 mm, under the feet a little more does no harm. Otherwise cut them from [Sorbothane sheet 0.08" = 2.03 mm](https://www.dawkes.co.uk/musicmedic-sorbothane-254mm-strips/21032) (choose the 0.08" sheet). A [2.5 mm sheet](https://www.musicdirect.com/equipment/accessories/audioquest-sorbothane-6-x-6-self-stick-sheet-ea/) will do under the feet, but is too thick between head and body |
 | **Rockwool**: Sonorock 035, 60 mm thick | a piece 20 × 30 cm | [Rockwool product page](https://www.rockwool.com/at/produkte/sonorock-035/) · [data sheet](https://www.rockwool.com/syssiteassets/rw-d/datenblatter/leichte-trennwand/db-sonorock-035-rockwool.pdf) |
 | **Fleece to wrap the rockwool**: non-woven polypropylene landscaping fabric (Unkrautvlies, garden fleece), **50 g/m²** | 0.55 × 1.3 m | [Hornbach, Floordirekt 1.5 × 2.5 m](https://www.hornbach.de/p/floordirekt-unkrautvlies-ground-control-schwarz-verrottungsfester-unkrautschutz-rollenware-50-g-m-1-5-x-2-5-m/12344611/) · [Hornbach, 1.5 × 50 m](https://www.hornbach.de/p/unkrautvlies-1-5-x-50-m/6011756/) |
@@ -317,9 +318,9 @@ They load into [VituixCAD](https://kimmosaunisto.net/) and [REW](https://www.roo
 ![Placement](docs/images/placement.png)
 
 - **Your own number:** sit down, have someone measure floor to ear, subtract 48 cm.
-- **Turn each speaker only a little towards you,** about 13°. It should point past your head on the outside, by about 30 cm for every metre of distance. The waveguide sounds smoothest 15–20° beside its axis.
+- **Turn each speaker half way towards you,** about 15°. It then points a little past your head on the outside, by about 27 cm for every metre of distance. No need to be exact: from pointing straight at you to 20° past you the sound is nearly the same ([why](docs/placement.md#angle-turn-and-tilt)).
 - **Do not tilt it.** Height, turn and tilt all add to that one angle; upright is right at every height.
-- **On the floor** it works too. The ears are then already 10–14° above the axis, so turn it in a little more: it should point about 50 cm beside you. The sound will seem to come from low down.
+- **On the floor** it works too. The ears are then already 10–17° above the axis, so point it nearly at you: about 30 cm beside you. The sound will seem to come from low down.
 - 0.5 m from any wall, with the mouth flush with the front edge of the furniture.
 
 Table for other heights, and what the stand must carry: **[docs/placement.md](docs/placement.md)**.
@@ -398,7 +399,7 @@ This is not sound. It is what the signal processor does to the music before it r
 | **Orange, dashed** | program 2, signal for the tweeter |
 | **Thin dark dots** (two lines) | SICA's own crossover made of coils and capacitors, for woofer and tweeter: the pattern for program 2 |
 
-**What it says,** from left to right along the blue line: steeply down below 35 Hz, to protect the cone; a small boost at 43 Hz, where the pipe helps; a notch at 300 Hz against the pipe's own overtone; then about 5–10 dB down, because the midrange is too loud by nature; and out above 3 kHz, where the tweeter takes over. The two lines cross near 3.2 kHz: there both drivers get the same share of the signal. Program 2 sends less to the woofer between about 800 Hz and 4 kHz and a little more to the tweeter.
+**What it says,** from left to right along the blue line: steeply down below 35 Hz, to protect the cone; a small boost at 43 Hz, where the pipe helps; a notch at 300 Hz against the pipe's own overtone; then about 5–10 dB down, because the midrange is too loud by nature; and out above 3 kHz, where the tweeter takes over. The two lines cross near 3.2 kHz: there both drivers get the same share of the signal. Program 2 sends less to the woofer between about 1 and 4 kHz and a little more to the tweeter.
 
 ### Chart 5: the whole speaker
 
@@ -413,7 +414,7 @@ Woofer and tweeter together over the whole range of hearing, waveguide included.
 | **Green, dash-dot:** program 2, 10–20° beside the axis | the second program at the same seat |
 | **Thin dark dots:** SICA's crossover in SICA's test box | measured by SICA: the only line here that is not a simulation. It shows how even the maker's own version is |
 
-**What it says:** at your seat the blue line stays within about 2 dB of the midrange from 48 Hz to 5 kHz. The thin yellow line falls into a hole of 6 dB near 2.2 kHz: that is the echo from the waveguide's round rim, and the reason for not pointing the speakers straight at you. Program 2 is about 1 dB stronger in the bass and 1 to 2 dB stronger in the treble. The small teeth above 5 kHz come from SICA's own curve of the tweeter.
+**What it says:** at your seat the blue line stays within about 2 dB of the midrange from 48 Hz to 5 kHz. So does the thin yellow line, with the speaker pointing straight at you: with a round waveguide it fell into a hole of 6 dB near 2.2 kHz, and the petals fill that hole. Program 2 is about as strong in the bass and 1 to 2 dB stronger in the treble. The small teeth above 5 kHz come from SICA's own curve of the tweeter.
 
 ### Chart 6: how loud it can play
 
@@ -427,7 +428,7 @@ The loudest steady note one speaker can play without driving cone or amplifier t
 | **Orange, dotted:** filling worked out a second way | the same, other method |
 | **Grey, dashed:** the most possible | each note alone, pushed until the cone reaches 4.5 mm or the amplifier 15.5 V. No filter can get more out of this driver in this pipe |
 
-**What it says:** about 97–99 dB from 50 to 120 Hz, 95 dB at 45 Hz, 91 dB at 40 Hz, 75 dB at 30 Hz. Between 40 and 60 Hz blue and grey are less than 1 dB apart: there the speaker already gives nearly all it has, so more bass boost would not make it play louder. A second speaker adds 3 to 6 dB, and sitting further away than 1 m takes away about as much or a little more. (SICA's 91 dB and 120 W look like more: [why this is less](docs/calculations.md#sensitivity-why-86-db-when-sica-says-91).)
+**What it says:** about 97–99 dB from 50 to 120 Hz, 95 dB at 45 Hz, 91 dB at 40 Hz, 75 dB at 30 Hz. Between 40 and 60 Hz blue and grey are less than 1 dB apart: there the speaker already gives nearly all it has, so more bass boost would not make it play louder. A second speaker adds 3 to 6 dB, and sitting further away than 1 m takes away about as much or a little more. (SICA's 91 dB and 120 W look like more: [why this is less](docs/calculations.md#sensitivity-why-85-db-when-sica-says-91).)
 
 ### Chart 7: who makes the bass, cone or pipe
 
@@ -447,16 +448,16 @@ The front of the cone and the mouth of the pipe both make sound. Here they are a
 
 ![Chart 8: waveguide](analysis/waveguide/w1_rim_and_beam.png)
 
-The difference the round flare makes, compared with the same driver in SICA's plain test box. 0 means "no change". Left the woofer, right the tweeter. This is before any filter; the programs already take it into account.
+The difference the waveguide with its petals makes, compared with the same driver in SICA's plain test box. 0 means "no change". Left the woofer, right the tweeter. This is before any filter; the programs already take it into account.
 
 | Line | What it is |
 |---|---|
 | **Blue, solid, thick:** 20° beside the axis | about where you should sit |
 | **Yellow, solid:** exactly from the front | the speaker points straight at you |
 | **Green, solid:** 30° beside the axis | further to the side than advised |
-| **Grey, dashed:** with a simple textbook cone or dome | a first, cruder calculation, from the front. It sends too much sound to the rim and makes the hole far too deep. It is shown only to explain why SICA's measured spread was used instead |
+| **Grey, dashed:** exactly from the front, with the round edge it had before | an earlier version of this head. It is shown only to explain why the edge now has petals |
 
-**What it says:** at your seat the waveguide makes the woofer 2 to 5 dB louder between about 350 Hz and 1.3 kHz, which the crossover takes off again. The hole near 2.2 kHz is deep from the front (yellow) and nearly gone at 20° (blue). Far to the side (green) the woofer loses its upper notes.
+**What it says:** at your seat the waveguide makes the woofer 1 to 3 dB louder between about 450 Hz and 1.6 kHz, which the crossover takes off again. From the front the round edge tore a hole of 14 dB into the woofer near 2.3 kHz (grey). With the petals 5 dB are left (yellow), and at your seat 2 dB (blue). The tweeter lacks 5 to 6 dB from the front near 2.8 kHz; at your seat it is 2 to 3 dB. Chart 5 shows what remains when both play together with the filters: about 2 dB either way. Far to the side (green) the woofer loses its upper notes.
 
 ### More
 
@@ -479,7 +480,7 @@ If you build one, please open an issue with what you found, above all if somethi
 The whole speaker comes out of one script. With [Blender 5.3](https://www.blender.org/download/) and Python 3 (`numpy`, `scipy`, `matplotlib`):
 
 ```bash
-blender -b --factory-startup --python build_tl_v2.py            # builds tl_v2.blend and tl_v2_report.json, about 4 minutes
+blender -b --factory-startup --python build_tl_v2.py            # builds tl_v2.blend and tl_v2_report.json, about 6 minutes
 blender -b tl_v2.blend --python analysis/audit_tl_v2.py         # checks the air path, adds its results to the report
 blender -b tl_v2.blend --python analysis/print_check.py         # overhangs and bed fit
 blender -b tl_v2.blend --python analysis/export_stl.py          # print_tl_v2/
@@ -494,9 +495,9 @@ python analysis/tl_v2_acoustic.py                               # acoustic estim
 python analysis/check_hornresp.py                               # compares it with Hornresp's results
 ```
 
-Two slower steps are needed only if you change the head's shape or the driver: `analysis/waveguide_bem.py` (boundary-element simulation of the head, more than an hour, own Python environment) and `analysis/sica_polar.py` (reads SICA's data sheet). Their results are included.
+Two slower steps are needed only if you change the head's shape or the driver: `analysis/waveguide_bem.py` (boundary-element simulation of the head, some hours, own Python environment) and `analysis/sica_polar.py` (reads SICA's data sheet). Their results are included.
 
-Rebuilt from a clean copy on 12 December 2026, the model gave the same report values and byte-identical print files.
+Rebuilt from a clean copy on 13 December 2026, the model gave the same report values and byte-identical print files.
 
 The cable's size is set by `CABLE_LOBE_D` and `CABLE_PITCH` in `build_tl_v2.py`: change them and rebuild **before** printing the rear cap if your cable is not 4 × 8 mm.
 

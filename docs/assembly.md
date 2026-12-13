@@ -63,7 +63,7 @@ Print [`TL2_SeatTest.stl`](../print_tl_v2/TL2_SeatTest.stl) in the head's settin
 
 ![Protector](../renders_tl_v2/36_guard_three_quarter.png)
 
-The protector is optional and comes off with a pull at its hub. It keeps a hand off the cone; a finger still fits between the arms.
+The protector is optional. It has one foot on each petal, beside the petal's middle. It keeps a hand off the cone; a finger still fits between the arms.
 
 **Decide on the magnets first.** The pockets end 2.0–2.4 mm behind the waveguide's surface, and that cannot be changed after printing.
 
@@ -81,9 +81,10 @@ Too strong: a layer of tape or felt on the disc. Too weak in every combination: 
 
 **Fitting**
 
-- **Head:** push a magnet into each of the three round holes behind the flare with a wooden rod until it stops, with a little two-part epoxy. With magnets in the feet too, all three must show **the same pole** to the waveguide: mark them first.
+- **Head:** push a magnet into each of the four round holes behind the petals, 4 to 6 cm deep, with a wooden rod until it stops, with a little two-part epoxy. With magnets in the feet too, all four must show **the same pole** to the waveguide: mark them first.
 - **Feet, steel discs:** glue in the spacer, then the disc on top. **Feet, magnets:** glue them in with the attracting pole outwards. Either way the piece stands 0.5 mm out of the foot, so that only it touches the waveguide.
-- Set the protector on with one arm pointing straight up.
+- **Setting it on:** the arms do not point straight up and sideways. Seen from the front, the upper arm leans to the right, halfway between 12 and 1 o'clock or a little more (20°). Any of the four arms can be the upper one. Turn it slowly until it snaps into place.
+- **Taking it off:** lift one foot first, then the next. All four together hold hard, and the arms would bend.
 
 Neodymium magnets this size pinch hard and break if they snap together. Keep them away from children, pacemakers and bank cards.
 

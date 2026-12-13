@@ -132,7 +132,7 @@ import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(REPO, 'analysis', 'acoustic_tl_v2')
 os.makedirs(OUT, exist_ok=True)
 FS = 48000.0
-# The front, from waveguide_gain.py: what the printed head (flare, lip, bulb) adds to SICA's curves, which were measured in a plain box,
+# The front, from waveguide_gain.py: what the printed head (petals, bent edge, bulb) adds to SICA's curves, which were measured in a plain box,
 # for woofer and tweeter with the beam SICA measured. The seat is 10-20 degrees beside the axis (docs/placement.md).
 WG = json.load(open(os.path.join(REPO, 'analysis', 'waveguide', 'gain.json')))
 LISTEN = ('10', '15', '20')
@@ -153,14 +153,14 @@ SHELF = 0.0; OVERTONE = 300.0
 LF = [('high-pass Butterworth 24 dB/oct (two sections)', 'hp', 35.0, 0.0, 0.5412), ('', 'hp', 35.0, 0.0, 1.3066),
       ('bass peak, where the line is tuned', 'peq', 43.0, 3.0, 2.0), ('low shelf: 0 dB, for adjusting the bass to the room', 'ls', 220.0, SHELF, 0.9),
       ('cut for the line\'s overtone (mouth in step with the cone near 270 Hz, and the shelf\'s own rise beside it)', 'peq', OVERTONE, -7.0, 3.0),
-      ('high shelf: the front, the waveguide and SICA\'s tilt together', 'hs', 410.0, -9.0, 1.2),
-      ('lift for the trough that the shelf, the rim and the low-pass leave at 1.3-2.5 kHz', 'peq', 2800.0, 5.0, 0.7),
+      ('high shelf: the front, the waveguide and SICA\'s tilt together', 'hs', 450.0, -9.5, 1.2),
+      ('lift for the trough that the shelf, the waveguide\'s edge and the low-pass leave at 1.3-3 kHz', 'peq', 3000.0, 5.0, 0.5),
       ('low-pass Linkwitz-Riley 24 dB/oct (two sections)', 'lp', 3000.0, 0.0, 0.7071), ('', 'lp', 3000.0, 0.0, 0.7071)]
 HF = [('high-pass Linkwitz-Riley 24 dB/oct (two sections)', 'hp', 3000.0, 0.0, 0.7071), ('', 'hp', 3000.0, 0.0, 0.7071),
       ('top lift (SICA\'s tweeter falls 5-6 dB from 4 to 10 kHz on its axis)', 'hs', 10000.0, 5.0, 0.7)]
-HF_LEVEL = -7.0
+HF_LEVEL = -7.5
 # Program 2 is SICA's network in DSP form. SICA made it for a plain box, so it needs the waveguide's share taken off as well.
-P2_FRONT = [('high shelf: what this front and the waveguide add', 'hs', 410.0, -5.0, 1.2)]
+P2_FRONT = [('high shelf: what this front and the waveguide add', 'hs', 450.0, -4.5, 1.2)]
 P2_TWEETER_CUT = 1.0
 def analog(sec, shelf=None):
     _, t, f0, g, q = sec
@@ -514,7 +514,7 @@ summary['whole_range'] = dict(
     preset_1=system(P1)[0], preset_1_other_tweeter_estimate=system(P1, T=T_alt)[0],
     preset_1_tweeter_delay_minus_0_05_ms=system(P1, dsp_delay=-0.05e-3)[0], preset_1_tweeter_delay_plus_0_05_ms=system(P1, dsp_delay=0.05e-3)[0],
     preset_1_by_angle_re_600_1200_hz={a: system(P1, angles=(a,))[0]['response_re_600_1200_hz'] for a in G_ANG},
-    worst_45_5000_hz_db={n: {a: [round(float(v), 1) for v in (lambda y: (y.min(), y.max()))(system(P, angles=(a,))[1][(f >= 45) & (f <= 5000)])] for a in G_ANG} for n, P in (('preset_1', P1), ('preset_2', P2))},
+    worst_200_5000_hz_db={n: {a: [round(float(v), 1) for v in (lambda y: (y.min(), y.max()))(system(P, angles=(a,))[1][(f >= 200) & (f <= 5000)])] for a in G_ANG} for n, P in (('preset_1', P1), ('preset_2', P2))},
     preset_2=system(P2)[0], preset_2_other_tweeter_estimate=system(P2, T=T_alt)[0],
     tweeter_drive_db_at_1000_1500_2000_hz=dict(sica_network=[round(atx(dBx(NET_T), q), 1) for q in (1000, 1500, 2000)],
                                                preset_1=[round(atx(dBx(P1[1]), q), 1) for q in (1000, 1500, 2000)],
@@ -536,7 +536,7 @@ for k in ('sica_published_woofer_rise_db', 'acoustic_offset_from_sica_sum', 'sic
 for k in ('preset_1', 'preset_1_other_tweeter_estimate', 'preset_1_tweeter_delay_minus_0_05_ms', 'preset_1_tweeter_delay_plus_0_05_ms', 'preset_2', 'preset_2_other_tweeter_estimate'):
     v = wr[k]; print('  %-38s' % k, ' '.join('%5.1f' % v['response_re_600_1200_hz'][q] for q in QX), '| equal at', v['woofer_equals_tweeter_at_hz'], 'Hz,', v['phase_apart_deg'], 'deg apart')
 print('  %-38s' % 'sica published (its own box)', ' ' * 12 + ' '.join('%5.1f' % wr['sica_published_system_re_600_1200_hz'][q] for q in QX if q >= 60))
-print('worst 45-5000 Hz by angle:', wr['worst_45_5000_hz_db'])
+print('worst 200-5000 Hz by angle:', wr['worst_200_5000_hz_db'])
 print('preset 2 fit:', summary['dsp_preset_2_sica_copy']['fit_to_sica_network'], 'tweeter level', COPY_T_LEVEL, '| digital vs analog:', summary['digital_vs_analog_1_to_16_khz_max_db'])
 for row in summary['dsp_preset_2_sica_copy']['lf'][5:] + summary['dsp_preset_2_sica_copy']['hf']: print('  ', row['stage'], row['type'], row['f_hz'], row['gain_db'], row['q'])
 # 4 filters: both presets against SICA's passive network (electrical)
@@ -559,7 +559,7 @@ ax.plot(f[sel], system(P1)[1][sel], color=C1, lw=2.2, label='program 1, 10-20 de
 ax.plot(f[sel], system(P2)[1][sel], color=C3, lw=2, ls=(0, (6, 2, 1, 2)), label='program 2, 10-20 degrees beside the axis')
 ax.plot(f[(f >= 60) & (f <= 19000)], (SUM_pub - sica_mid)[(f >= 60) & (f <= 19000)], color=INK2, lw=1.2, ls=(0, (1, 1.5)), label='SICA\'s crossover in SICA\'s test box (measured by SICA)')
 axlog(ax, 30, 20000); ax.set_ylim(-12, 9); ax.axhline(0, color='#bbbbbb', lw=1)
-label(ax, 8800, -4.4, 'program 1', C1); label(ax, 2350, -6.0, 'exactly from the front', C4)
+label(ax, 8800, -4.4, 'program 1', C1); label(ax, 1150, 3.6, 'exactly from the front', C4)
 label(ax, 62, system(P2)[1][np.searchsorted(f, 62)] + 1.2, 'program 2', C3)
 ax.set_xlabel('frequency (Hz)'); ax.set_ylabel('level against the midrange, 600-1200 Hz (dB)')
 ax.set_title('5  The whole speaker, woofer and tweeter together (estimate, free-standing)', loc='left', fontsize=11, color=INK)

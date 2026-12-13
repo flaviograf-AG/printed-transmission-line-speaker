@@ -1,23 +1,23 @@
 {
  "file": "guard.gcode",
  "slicer_totals": {
-  "filament used [mm]": "9651.44",
-  "filament used [cm3]": "23.21",
-  "filament used [g]": "29.48",
-  "total filament used [g]": "29.48",
-  "estimated printing time (normal mode)": "2h 23m 49s"
+  "filament used [mm]": "12760.11",
+  "filament used [cm3]": "30.69",
+  "filament used [g]": "38.98",
+  "total filament used [g]": "38.98",
+  "estimated printing time (normal mode)": "3h 8m 53s"
  },
  "layers": 130,
  "top_z": 26.0,
  "cm3_by_type": {
-  "Perimeter": 13.25,
-  "External perimeter": 4.96,
-  "Internal infill": 2.59,
-  "Solid infill": 2.3,
-  "Bridge infill": 0.09,
-  "Top solid infill": 0.03
+  "Perimeter": 17.52,
+  "External perimeter": 6.55,
+  "Internal infill": 3.43,
+  "Solid infill": 3.03,
+  "Bridge infill": 0.12,
+  "Top solid infill": 0.04
  },
- "cm3_total": 23.2,
+ "cm3_total": 30.7,
  "z_range_by_type": {
   "Perimeter": [
    0.2,
@@ -46,40 +46,40 @@
  },
  "xy_box_by_type": {
   "Perimeter": [
-   107.6,
-   312.4,
-   119.7,
-   300.3
+   100.1,
+   319.9,
+   100.1,
+   319.9
   ],
   "External perimeter": [
-   107.2,
-   312.8,
-   119.3,
-   300.7
+   99.7,
+   320.3,
+   99.7,
+   320.3
   ],
   "Solid infill": [
-   110.9,
-   309.1,
-   123.3,
-   297.5
+   103.3,
+   316.7,
+   103.4,
+   316.7
   ],
   "Internal infill": [
-   111.9,
-   308.0,
-   124.5,
-   297.2
+   104.4,
+   315.6,
+   104.4,
+   315.3
   ],
   "Bridge infill": [
-   111.4,
-   308.6,
-   123.8,
-   295.8
+   104.0,
+   316.0,
+   104.0,
+   316.0
   ],
   "Top solid infill": [
-   110.9,
-   309.1,
-   123.1,
-   296.0
+   103.3,
+   316.7,
+   103.3,
+   316.7
   ]
  }
 }

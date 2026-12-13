@@ -14,7 +14,7 @@
 | **Head carried on gel pads, held by the rear cap** | The pads keep vibration from passing between head and body and stop them buzzing. A second rigid joint at the front would also work against the first |
 | **Padding held by hooks and by thread through their holes** | It cannot sag into the line or reach the cone, and it can be taken out again |
 | **Nuts in slots** | No ledge hanging in the air while printing, and no spanner needed |
-| **Solid space behind the flare** | Printed as infill it carries the waveguide. Before, the head needed supports up to 384 mm tall; now none |
+| **A 45° back and a rib behind each petal** | Printed as infill they carry the waveguide. With a bare flare the head needed supports up to 384 mm tall; now none. The waist between bulb and waveguide stays slim: a back filled straight out to the petals' tips would cost 0.9 kg more |
 | **Arrow-shaped guard bars in the amplifier bay** | Level bars would need supports up to 474 mm tall. At 45° they need none |
 | **A bridge and a rib over each rear pad** | The rear pads carry half the weight. The ribs lead it straight into the pipe; without them it crosses a bare floor 8 mm thick, and across the printed layers, where plastic is weakest. With them the tray gives a quarter less under load |
 | **Diamond holes in the ribs** | 181 holes save about 0.45 kg of plastic. Diamonds print without supports |
@@ -22,9 +22,10 @@
 | **Cables through pipes in the cap** | The earlier route through the line was out of reach |
 | **One amplifier board per speaker** | No cable between the speakers, and the crossover can be changed by software |
 | **Free-standing, 0.5 m from walls** | One crossover program for one kind of placement |
-| **Waveguide rim at Ø410, lip to Ø417** | The largest that fits the bed; inside that the curve is unchanged |
+| **Waveguide with four petals, edge bent back** | A round edge lies equally far from the driver everywhere, so its echo arrives all at once. The petals' edge lies 160 to 240 mm away, so the echo is spread out, and the bend makes it weaker. In return the head needs 0.37 kg more plastic than with the round edge. The petals sit on the diagonals, where the square bed has room |
+| **Protector with four feet beside the petals' middles** | In the middle of a petal the rib is thickest and a magnet would lie over 7 cm deep. 25° beside it the pocket is 4 to 6 cm deep |
 
-The waveguide's curve, in mm, *r* from the axis: depth(*r*) = 60 · (1 − u)^1.45 · e^(−0.25 u) with u = (*r* − 93.5) / 130, followed inwards to r = 88, the edge of the driver's recess.
+The waveguide's curve, in mm, *r* from the axis: depth(*r*) = 60 · (1 − u)^1.45 · e^(−0.25 u) with u = (*r* − 93.5) / 130, followed inwards to r = 88, the edge of the driver's recess. The outline is r(*φ*) = 200 − 40 · cos 4*φ*, with *φ* from straight up: 160 in the four gaps, 240 at the tips. Over the last 45 mm before the outline the surface bends back on a radius of 50 mm, measured square to the outline.
 
 ## Pictures
 

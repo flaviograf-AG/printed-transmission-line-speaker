@@ -37,8 +37,12 @@ WALL, FLOOR = 6.0, 8.0
 # waveguide (documented profile, do not change)
 YM = -187.0                      # mouth plane
 R_TH, RUN, DEPTH = 93.5, 130.0, 60.0
-R_TRIM = 205.0                   # acoustic surface kept up to this radius (documented: 223.5)
-LIP = WALL / 2                   # rounded lip radius -> part radius R_TRIM + LIP = 208
+# petal rim (2026-12-13): the round edge sent its echo back all at once, a hole near 2.3 kHz straight in front. Four petals on the
+# diagonals spread the edge's distance from the driver over 80 mm, and the edge is bent back so that the sound leaves it gently
+# (docs/calculations.md, "The waveguide"). The documented curve is unchanged up to RIM_BEND_W inside the outline.
+RIM_LO, RIM_HI = 160.0, 240.0    # outline: radius in the gaps (up, down, left, right) and at the tips of the petals
+RIM_BEND_W, RIM_BEND_R = 45.0, 50.0   # width of the bent edge, square to the outline, and its radius
+RIM_T, RIM_SLOPE = 5.0, 2.0      # thickness of the edge along Y; from there the back falls away this steeply (63 degrees)
 # driver seat, from the SICA Z004102 datasheet drawing: flange Ø175; 6.5 mm from the driver's front to the back
 # of its flange; cut-out Ø143, basket Ø142; 8 holes Ø5.5 on Ø164.2 in four pairs, 30 deg apart within a pair,
 # 60 deg between pairs (traced on the drawing 2026-12-07)
@@ -66,7 +70,6 @@ HOLE_PCR = 82.1
 # Printed holes come out a little small: test-print the seat and set one insert before printing the head.
 INSERT_OD, HOLE_R, HOLE_DEPTH, HOLE_CHAMFER, HOLE_WALL_MIN = 6.0, 2.5, 14.0, 0.5, 2.0
 HOLE_AZ = (30.0, 60.0, 120.0, 150.0, 210.0, 240.0, 300.0, 330.0)   # deg from "towards body": 60 deg gaps centred
-N_HOLES = len(HOLE_AZ)                                              # at 0/90/180/270, so the terminals can face any way
 # bulb: inner radius knots (y, r), from the measured area profile of the old model
 BULB = [(-87.5, 87.5), (-78.0, 90.6), (-59.5, 101.4), (-40.9, 116.9), (-22.4, 134.0), (-3.8, 148.6),
         (14.7, 157.4), (33.3, 159.1), (51.8, 156.4), (70.4, 150.6), (88.9, 142.5), (107.5, 132.4),
@@ -94,7 +97,12 @@ HOOK_REPORT = {}
 # down to the bulb belongs to the solid. Printed mouth-up, nothing behind the flare overhangs more than 45 degrees,
 # so it needs no supports (before: 790 to 1 130 cm2 of flare over supports up to 384 mm tall). The slicer fills
 # the space with sparse infill, which carries the acoustic surface. It replaces the 12 fins of 2026-12-08.
-BACK_BLEND = 12.0                # smooth-max radius rounding the cone into the seat ring and the bulb (no crease)
+WAIST_C = 28.7                   # y + r of the cone that widens from the waist, as with the round head
+RIB_FOOT = (-39.0, 125.9)        # (y, r) of the point of the 45-degree cone under each petal: 0.9 mm inside the bulb's skin, so that the rib grows
+                                 # out of it (5 mm outside, as first drawn, each rib would have begun in the air in print)
+BACK_SMOOTH, BACK_ROUND = 5.0, 12.0   # rounding between cone, rib and edge slope; length of the round into the bulb on either side
+Y_FIX = -28.0                    # bulb outside: the same points at every azimuth behind this y
+FRONT_N, BACK_N = 64, 52         # points from the throat to the outline, and from the bulb to the outline
 BACK_FILL = 0.25                 # share of that space counted as plastic in the mass: 15 % infill plus the cone's skin
 # the head's underside (2026-12-07): the bulb's own round shape, trimmed only where it would come closer than
 # GAP to the body below (run 3, then the front bend), so its underbelly follows the pipe and the rest stays the bulb.
@@ -586,66 +594,114 @@ def seat_round():
     return out
 
 
+def rim_r(th):
+    """radius of the waveguide's outline at azimuth th (0 = towards the body): four petals on the diagonals"""
+    return RIM_LO + (RIM_HI - RIM_LO) * (0.5 + 0.5 * np.cos(4.0 * (np.asarray(th, float) - pi / 4)))
+
+
+_RIM_T = np.linspace(0.0, 2 * pi, 1441)
+_RIM_P = np.stack([rim_r(_RIM_T) * np.sin(_RIM_T), rim_r(_RIM_T) * np.cos(_RIM_T)], 1)
+
+
+def rim_dist(r, th):
+    """distance from points inside the outline to the outline (not along the radius)"""
+    r, th = np.broadcast_arrays(np.asarray(r, float), np.asarray(th, float))
+    P = np.stack([(r * np.sin(th)).ravel(), (r * np.cos(th)).ravel()], 1)
+    A, D = _RIM_P[:-1], np.diff(_RIM_P, axis=0)
+    out = np.empty(len(P))
+    for i in range(0, len(P), 400):
+        q = P[i:i + 400, None, :] - A[None]
+        s = np.clip((q * D).sum(2) / (D * D).sum(1), 0.0, 1.0)
+        out[i:i + 400] = np.sqrt(((q - s[..., None] * D) ** 2).sum(2).min(1))
+    return out.reshape(r.shape)
+
+
+def front_y(r, th):
+    """the waveguide's surface: the documented curve, its edge bent back over RIM_BEND_W along the outline"""
+    r, th = np.broadcast_arrays(np.asarray(r, float), np.asarray(th, float))
+    u = (np.minimum(r, R_TH + RUN) - R_TH) / RUN
+    y = YM + DEPTH * np.maximum(1 - u, 0.0) ** 1.45 * np.exp(-0.25 * u)
+    b = np.clip(RIM_BEND_W - rim_dist(r, th), 0.0, RIM_BEND_W)
+    return y + np.clip((r - WG_START_R) / 20.0, 0.0, 1.0) * (RIM_BEND_R - np.sqrt(RIM_BEND_R ** 2 - b * b))
+
+
 def smax(a, b, k):
-    return -smin(-a, -b, k)
+    h = np.clip(0.5 + 0.5 * (a - b) / k, 0.0, 1.0)
+    return b * (1 - h) + a * h + k * h * (1 - h)
 
 
-def lip_round():
-    """the rounded lip: centre (y, r), unit normal pointing to the back, unit tangent pointing outwards"""
-    a0, b0 = flare_point(R_TRIM), flare_point(R_TRIM, WALL)
-    cy, cr = (a0[0] + b0[0]) / 2, (a0[1] + b0[1]) / 2
-    ny, nr = (b0[0] - a0[0]) / WALL, (b0[1] - a0[1]) / WALL
-    ty, tr = -nr, ny
-    if tr < 0:
-        ty, tr = -ty, -tr
-    return (cy, cr), (ny, nr), (ty, tr)
+def back_y(r, th):
+    """the back of the waveguide (larger = further back). Everything is carried from below in print: by a 45-degree cone that widens
+    from the waist, and under each petal by a 45-degree cone that stands on the bulb (the rib). Towards the
+    outline it thins to RIM_T on a slope of RIM_SLOPE, so the petals have an even edge."""
+    r, th = np.broadcast_arrays(np.asarray(r, float), np.asarray(th, float))
+    waist = WAIST_C - r
+    a = (th - pi / 4 + pi / 4) % (pi / 2) - pi / 4                      # angle from the nearest petal's middle
+    rib = RIB_FOOT[0] - np.sqrt(np.maximum(r * r + RIB_FOOT[1] ** 2 - 2 * r * RIB_FOOT[1] * np.cos(a), 0.0) + 1.0)
+    d = rim_dist(r, th)
+    edge = front_y(rim_r(th), th) + RIM_T + RIM_SLOPE * d
+    return -smax(-smax(waist, rib, BACK_SMOOTH), -edge, BACK_SMOOTH)
 
 
-def back_cone_start():
-    """(y, r) where the 45-degree cone behind the flare leaves the lip: the point of the lip's round whose outward
-    normal points half back, half outwards, so cone and round are tangent"""
-    (cy, cr), _, _ = lip_round()
-    return (cy + LIP / sqrt(2.0), cr + LIP / sqrt(2.0))
-
-
-def back_r(y):
-    """outer radius of the head behind the flare: the cone, rounded into the seat ring and the bulb"""
-    y0, r0 = back_cone_start()
-    return smax(head_outer_r(y), r0 - (y - y0), BACK_BLEND)
-
-
-def back_end_y():
-    """from here back the cone has run out and the surface is the bulb's own"""
-    y0, r0 = back_cone_start()
-    y = y0
-    while r0 - (y - y0) > head_outer_r(y) - BACK_BLEND:
-        y += 0.25
-    return y
+def back_path(th):
+    """outside of the head at azimuth th from Y_FIX forward, [(y, r)]: the bulb, a round into the back of the waveguide, the back
+    out to the outline. The same number of points at every azimuth."""
+    if RIB_FOOT[1] > head_outer_r(RIB_FOOT[0]):
+        raise RuntimeError('behind the waveguide: the ribs begin in the air, outside the bulb')
+    f = lambda y: y - float(back_y(head_outer_r(y), th))                 # > 0: the bulb's own surface still shows
+    y = Y_FIX
+    if f(y) <= 0:
+        raise RuntimeError('behind the waveguide: the rib reaches further back than Y %.0f' % Y_FIX)
+    while f(y) > 0:
+        y -= 1.0
+        if y < Y_SEAT:
+            raise RuntimeError('behind the waveguide: its back does not meet the bulb at %.0f degrees' % math.degrees(th))
+    lo, hi = y, y + 1.0
+    for _ in range(40):
+        mid = 0.5 * (lo + hi); lo, hi = (lo, mid) if f(mid) > 0 else (mid, hi)
+    yc = 0.5 * (lo + hi); rc = head_outer_r(yc)
+    if yc > Y_CLIP0 and abs(head_rho(yc, rc, 'out', th) - rc) > 0.05:    # the petals' backs are not trimmed towards the body
+        raise RuntimeError('behind the waveguide: the head is trimmed towards the body where the back joins it (%.0f degrees)' % math.degrees(th))
+    R = float(rim_r(th))
+    A = [(v, head_outer_r(v)) for v in np.linspace(Y_FIX, yc, 60)]
+    rr = rc + (R - rc) * np.linspace(0.0, 1.0, 300)
+    B = list(zip(np.asarray(back_y(rr, np.full(300, th)), float), rr))
+    def cut(L, s):                                                       # split a polyline at the length s from its first point
+        for i in range(len(L) - 1):
+            e = hypot(L[i + 1][0] - L[i][0], L[i + 1][1] - L[i][1])
+            if s <= e:
+                q = (lerp(L[i][0], L[i + 1][0], s / e), lerp(L[i][1], L[i + 1][1], s / e)); return [q] + L[i + 1:]
+            s -= e
+        raise RuntimeError('back path too short')
+    def even(L, n):                                                      # n points evenly along it, ends included
+        L = np.array(L, float); s = np.concatenate(([0.0], np.cumsum(np.hypot(*np.diff(L, axis=0).T)))); q = np.linspace(0.0, s[-1], n)
+        return list(zip(np.interp(q, s, L[:, 0]), np.interp(q, s, L[:, 1])))
+    A = cut(A[::-1], BACK_ROUND)[::-1]; B = cut(B, BACK_ROUND)           # the round: a cubic that leaves each side in that side's own direction
+    def ahead(p, q_):                                                    # from p, two thirds of the round's length away from q_
+        d = hypot(p[0] - q_[0], p[1] - q_[1]); return (p[0] + (p[0] - q_[0]) / d * BACK_ROUND * 2 / 3, p[1] + (p[1] - q_[1]) / d * BACK_ROUND * 2 / 3)
+    K = (A[-1], ahead(A[-1], A[-2]), ahead(B[0], B[2]), B[0])
+    C = [tuple(sum(w * k[i] for w, k in zip(((1 - q) ** 3, 3 * q * (1 - q) ** 2, 3 * q * q * (1 - q), q ** 3), K)) for i in (0, 1)) for q in np.linspace(0.0, 1.0, 10)]
+    bl = [p_[1] for p_ in B]                                             # on the back itself: exact heights at even radii
+    br = np.linspace(bl[0], R, BACK_N)
+    return [(v, w, 'out') for v, w in even(A, 32)[:-1]] + [(v, w, 'x') for v, w in C[:-1]] + \
+           [(float(v), float(w), 'back') for v, w in zip(back_y(br, np.full(BACK_N, th)), br)]
 
 
 def back_fill_props():
-    """volume (mm3) and centroid y of the space between the flare's back and the cone, which is printed as infill:
-    summed on a 0.5 mm grid in (y, r) over what the cone adds to the head as it was with a bare flare"""
-    rs = [WG_START_R + (R_TRIM - WG_START_R) * i / 400 for i in range(401)]
-    bk = sorted((flare_point(r, WALL)[1], flare_point(r, WALL)[0]) for r in rs)      # (r, y) of the flare's back
-    rb_, yb_ = [q[0] for q in bk], [q[1] for q in bk]
-    (cy, cr), _, _ = lip_round()
-    y0, ye, d = back_cone_start()[0], back_end_y(), 0.5
-    vol = my = 0.0
-    y = y0 + d / 2
-    while y < ye:
-        r, r1 = max(head_outer_r(y), SEAT_OUT_R) + d / 2, back_r(y)
-        while r < r1:
-            if r > rb_[-1]:
-                old = (y - cy) ** 2 + (r - cr) ** 2 <= LIP * LIP
-            else:
-                i = min(max(bisect.bisect_right(rb_, r) - 1, 0), len(rb_) - 2)
-                old = y <= lerp(yb_[i], yb_[i + 1], (r - rb_[i]) / (rb_[i + 1] - rb_[i]))
-            if not old:
-                dv = 2 * pi * r * d * d
-                vol += dv; my += dv * y
-            r += d
-        y += d
+    """volume (mm3) and centroid y of the space between a bare flare of WALL and the real back, which is printed as infill"""
+    d, vol, my = 1.0, 0.0, 0.0
+    rs = np.arange(SEAT_OUT_R + d / 2, RIM_HI, d)
+    for th in np.radians(np.arange(0.5, 45.0, 1.0)):                     # one eighth of the turn; the rest is its mirror image
+        q = rs[rs < float(rim_r(th))]; t = np.full(len(q), th)
+        f0 = front_y(q, t); sl = (front_y(q + 0.01, t) - front_y(q - 0.01, t)) / 0.02
+        bare, back = f0 + WALL * np.sqrt(1 + np.minimum(sl * sl, 4.0)), back_y(q, t)
+        for r, y0, y1 in zip(q, bare, back):
+            y = y0 + d / 2
+            while y < y1:
+                if y < Y_SEAT or r > head_outer_r(y):
+                    dv = 8.0 * radians(1.0) * r * d * d
+                    vol += dv; my += dv * y
+                y += d
     return vol, my / vol
 
 
@@ -659,13 +715,24 @@ def collar_cone_y():
     return (lo + hi) / 2
 
 
-def head_profile():
-    """closed wall profile [(y, r, kind)]"""
-    P = []
-    rs = [R_TRIM - (R_TRIM - WG_START_R) * i / 59 for i in range(60)]
-    A = [flare_point(r) for r in rs]
-    P += [(y, r, 'x') for (y, r) in A]                                   # acoustic surface, rim -> throat
-    P += [(Y_SEAT, RECESS_R, 'x')] + [(yy, rr, 'x') for (yy, rr) in seat_round()]   # seat face, then the round
+def head_column(th):
+    """closed wall outline [(y, r, kind)] of the head at azimuth th; the same number of points everywhere"""
+    R = float(rim_r(th))
+    rs = np.linspace(R, WG_START_R, FRONT_N)
+    P = [(float(y), float(r), 'front') for y, r in zip(front_y(rs, np.full(FRONT_N, th)), rs)]      # acoustic surface, outline -> throat
+    P += HEAD_INSIDE()
+    P += [(v, w, k) for v, w, k in back_path(th)]
+    return P
+
+
+_INSIDE = []
+
+
+def HEAD_INSIDE():
+    """the part of the outline that is the same all round: seat, bulb inside, rear collar, bulb outside as far forward as Y_FIX"""
+    if _INSIDE:
+        return _INSIDE
+    P = [(Y_SEAT, RECESS_R, 'x')] + [(yy, rr, 'x') for (yy, rr) in seat_round()]    # seat face, then the round
     y = BULB[0][0]                                                        # the round ends where the bulb starts
     ys = []
     while y < YJ - 1e-6:
@@ -673,30 +740,11 @@ def head_profile():
     ys.append(YJ)
     P += [(yy, bulb_r(yy), 'in') for yy in ys]                            # bulb, inside
     P += [(YJ, COLLAR_R, 'collar'), (COLLAR_Y0 - COLLAR_BAND, COLLAR_R, 'collar')]   # rear collar, its rim carried forward
-    yh, ye = collar_cone_y(), back_end_y()
+    yh = collar_cone_y()
     P += [(yh, bulb_out_r(yh), 'out')]                                    # 45-degree ring from the rim down to the bulb
-    yo = [yy for yy in reversed(ys) if ye + 0.5 <= yy <= yh - 0.5]
-    P += [(yy, bulb_out_r(yy), 'out') for yy in yo]                       # bulb, outside: WALL square to the inside
-    # behind the flare: the bulb runs into a 45-degree cone that ends tangent on the lip's round (see BACK_FILL)
-    y0, r0 = back_cone_start()
-    yc, y = [], ye
-    while y > y0 + 0.5:
-        yc.append(y)
-        y -= 2.0 if (r0 - (y - y0)) - head_outer_r(y) < BACK_BLEND + 4.0 else 6.0
-    for yy in yc:                                                         # 'x' points are not trimmed towards the body
-        if yy >= Y_CLIP0 and abs(head_rho(yy, bulb_out_r(yy), 'out', 0.0) - bulb_out_r(yy)) > 0.05:   # 0.05: the follow table is read between 1 mm steps
-            raise RuntimeError('cone behind the flare: the head is trimmed towards the body at y %.1f, where the cone joins it' % yy)
-    back = [(yy, back_r(yy)) for yy in yc] + [(y0, r0)]
-    for (ya, ra), (yb, rb) in zip(back, back[1:]):
-        if rb - ra > (ya - yb) * 1.0005 + 1e-6:
-            raise RuntimeError('cone behind the flare: more than 45 degrees between y %.1f and %.1f' % (ya, yb))
-    P += [(yy, rr, 'x') for (yy, rr) in back]
-    (cy, cr), (ny, nr), (ty, tr) = lip_round()                            # rounded lip, from the cone round the outside
-    ph0 = atan2(ty + tr, ny + nr)
-    for i in range(1, 7):
-        ph = ph0 + (pi - ph0) * i / 7
-        P.append((cy + LIP * (cos(ph) * ny + sin(ph) * ty), cr + LIP * (cos(ph) * nr + sin(ph) * tr), 'x'))
-    return P
+    P += [(yy, bulb_out_r(yy), 'out') for yy in reversed(ys) if Y_FIX + 0.5 <= yy <= yh - 0.5]      # bulb, outside: WALL square to the inside
+    _INSIDE.extend(P)
+    return _INSIDE
 
 
 # ============================== mesh helpers ==============================
@@ -734,35 +782,45 @@ def box_mesh(name, lo, hi):
     return sweep_mesh(name, [[(x, lo[1], lo[2]), (x, hi[1], lo[2]), (x, hi[1], hi[2]), (x, lo[1], hi[2])] for x in (lo[0], hi[0])])
 
 
-def revolve_mesh(name, prof, z0, toward=-1.0, rho_fn=None, thetas=None, ridge=()):
-    """closed profile [(y, r, kind)] revolved about the axis (x = 0, z = z0); theta = 0 points to z0 + toward.
-    With thetas (ascending, one turn) the result is a polygon with a corner at each of them, straight between.
-    ridge: profile kinds whose faces are split along the diagonal that stands further out. Where the radius is the lesser of
-    two surfaces their edge runs slantwise across the faces; a fixed diagonal left it as a row of teeth (2026-12-12)."""
+def column_mesh(name, cols_, ths, z0, toward=-1.0, ridge=(), field=None):
+    """closed outlines [(y, r, kind)], one for each azimuth in ths (ascending, one turn, same number of points), joined into a skin.
+    ridge: see revolve_mesh. field: {kind: function (r, th) -> y}: faces of that kind are split along the diagonal whose middle lies
+    nearer to the surface the function describes, so that creases which run slantwise stay clean."""
     bm = bmesh.new()
-    cols = []
-    ths = THETAS if thetas is None else thetas
-    nth = len(ths)
-    for j in range(nth):
-        th = ths[j]
-        col = []
-        for (y, r, kind) in prof:
-            rho = rho_fn(y, r, kind, th) if rho_fn else r
-            col.append(bm.verts.new((rho * sin(th), y, z0 + toward * rho * cos(th))))
-        cols.append(col)
-    n = len(prof)
+    cols = [[bm.verts.new((r * sin(th), y, z0 + toward * r * cos(th))) for (y, r, _) in col] for th, col in zip(ths, cols_)]
+    n, nth, jobs = len(cols_[0]), len(ths), {}
     for j in range(nth):
         j2 = (j + 1) % nth
         for k in range(n):
             k2 = (k + 1) % n
             f = bm.faces.new((cols[j][k], cols[j][k2], cols[j2][k2], cols[j2][k]))
-            if prof[k][2] in ridge and prof[k2][2] in ridge:
+            ka, kb = cols_[j][k][2], cols_[j][k2][2]
+            if ka in ridge and kb in ridge:
                 a, b, c, d = f.verts[:]
                 out = lambda p, q: math.hypot(p.co.x + q.co.x, p.co.z + q.co.z - 2.0 * z0) / 2.0
                 da, db = out(a, c), out(b, d)
                 if abs(da - db) > 0.02:
                     bmesh.utils.face_split(f, *((a, c) if da > db else (b, d)))
+            elif field and ka == kb and ka in field:
+                jobs.setdefault(ka, []).append(f)
+    for kind, fs in jobs.items():
+        mids = np.array([[((f.verts[i].co + f.verts[i + 2].co) / 2)[:] for i in (0, 1)] for f in fs])      # both diagonals' middles
+        want = field[kind](np.hypot(mids[..., 0], mids[..., 2] - z0), np.arctan2(mids[..., 0], toward * (mids[..., 2] - z0)))
+        miss = np.abs(mids[..., 1] - want)
+        for f, (ma, mb) in zip(fs, miss):
+            a, b, c, d = f.verts[:]
+            bmesh.utils.face_split(f, *((a, c) if ma <= mb else (b, d)))
     return new_object(name, bm)
+
+
+def revolve_mesh(name, prof, z0, toward=-1.0, rho_fn=None, thetas=None, ridge=()):
+    """closed profile [(y, r, kind)] revolved about the axis (x = 0, z = z0); theta = 0 points to z0 + toward.
+    With thetas (ascending, one turn) the result is a polygon with a corner at each of them, straight between.
+    ridge: profile kinds whose faces are split along the diagonal that stands further out. Where the radius is the lesser of
+    two surfaces their edge runs slantwise across the faces; a fixed diagonal left it as a row of teeth (2026-12-12)."""
+    ths = THETAS if thetas is None else thetas
+    cols = [[(y, rho_fn(y, r, kind, th) if rho_fn else r, kind) for (y, r, kind) in prof] for th in ths]
+    return column_mesh(name, cols, ths, z0, toward, ridge)
 
 
 def plate_mesh(name, poly, origin, U, V, W, t):
@@ -1429,9 +1487,9 @@ def check_seat_pattern():
     wall = min(seg_dist(p_, inner[i], inner[i + 1]) for p_ in box for i in range(len(inner) - 1))
     if wall < HOLE_WALL_MIN:
         raise RuntimeError('insert holes leave only %.2f mm to the inside (need %.1f)' % (wall, HOLE_WALL_MIN))
-    return wall
     if abs(flare_point(WG_START_R)[0] - RECESS_FRONT) > 1e-6 or abs(flare_point(WG_START_R)[1] - RECESS_R) > 1e-6:
         raise RuntimeError('the waveguide does not start on the recess edge: %s vs (%.2f, %.2f)' % (flare_point(WG_START_R), RECESS_FRONT, RECESS_R))
+    return wall
 
 
 # ============================== build ==============================
@@ -2105,8 +2163,11 @@ def check_fill(before, after, added_cm3):
 def build_head():
     hole_wall = check_seat_pattern()
     check_bolt_stack()
-    prof = head_profile()
-    head = revolve_mesh('TL2_Head', prof, Z4, -1.0, head_rho, ridge=('in', 'out'))
+    fine = [q * 90 + 45 + e * 0.2 for q in range(4) for e in range(-25, 26)]         # close steps where the point of each rib runs into the bulb
+    ths = sorted({round(t, 9) for t in THETAS} | {round(radians(q), 9) for q in list(range(360)) + fine})
+    ths = [t for i, t in enumerate(ths) if i == 0 or t - ths[i - 1] > 1e-4]
+    cols = [[(y, head_rho(y, r, k, th), k) for y, r, k in head_column(th)] for th in ths]
+    head = column_mesh('TL2_Head', cols, ths, Z4, -1.0, ridge=('in', 'out'), field=dict(front=front_y, back=back_y))
     print('head shell: non-manifold', nonmanifold(head), 'volume cm3', round(volume(head) / 1000, 1))
     org = (0.0, 0.0, Z4)
 
@@ -2205,7 +2266,7 @@ def build_head():
     for k in range(len(HEAD_PADS)):              # the head's seat over each gel pad
         boolean(head, pad_solid(k, PAD_T - PAD_POCKET - PAD_SQUEEZE, PAD_BOSS_TOP, 'padseat%d' % k), 'UNION')
     vw, yw = back_fill_props()
-    back = dict(cone_deg=45.0, cone_from_yr=[round(v, 2) for v in back_cone_start()], runs_out_at_y=round(back_end_y(), 1),
+    back = dict(cone_deg=45.0, rim_r=[RIM_LO, RIM_HI], rim_bend=[RIM_BEND_W, RIM_BEND_R], rib_foot_yr=list(RIB_FOOT),
                 space_cm3=round(vw / 1000.0, 1), space_centroid_y=round(yw, 1), counted_as_plastic=BACK_FILL)
     return head, dict(hole_wall_mm=hole_wall, behind_flare=back, ribs=len(rib_az), bars=len(bar_az), hooks=len(bar_az), hoops=len(HOOP_FR),
                       hoop_spans_mm=[round(2 * r * sin(pi / len(strut_az)), 1) for (_, r) in hoops])
@@ -2796,18 +2857,19 @@ def self_crossings(bm):
 
 
 # ============================== driver protector and its magnets (decision 45, 2026-12-10) ==============================
-# A removable guard in front of the driver, three arms with a round foot each (after SB Acoustics' Satori tweeter
+# A removable guard in front of the driver, four arms (three before the petal rim, 2026-12-13) with a round foot each (after SB Acoustics' Satori tweeter
 # guard); it keeps a hand off, not a finger. It is held by magnets 20 x 6 that are glued, after printing, into pockets
 # bored from the outside behind the flare, at most 3 mm from its surface. The feet carry a steel disc or a second
 # magnet in direct contact with the waveguide's surface; which of the two, an experiment decides.
 # Prior art checked: the Satori guard (shape only); magnet pockets in printed parts (maker guides: pocket = magnet
 # + 0.2 to 0.4 mm, test print first); magnetic speaker grilles with magnets on one side and steel on the other
 # (US 7,856,114). Nothing to reuse as code.
-GUARD_AZ = (0.0, 120.0, 240.0)   # seats: degrees from straight up, positive towards +x
+GUARD_AZ = (20.0, 110.0, 200.0, 290.0)   # seats: degrees from straight up, positive towards +x. One on the flank of each petal, 25 degrees
+                                 # beside its rib: there the back is nearer, so a magnet goes 39 to 54 mm deep instead of over 70 (2026-12-13)
 GUARD_R = 107.0                  # seat centre on the waveguide. The magnet's rim then stays 10.7 mm outside the driver
                                  # recess (r 88) and the magnet about 80 mm from the driver's ferrite, 105 mm from its gap
 MAG_D, MAG_T = 20.0, 6.0         # the magnets
-MAG_POCKET_D = 20.5              # pocket in the head, 42 mm deep on a slant: 0.25 mm play all round
+MAG_POCKET_D = 20.5              # pocket in the head, on a slant: 0.25 mm play all round
 MAG_SKIN, MAG_SKIN_MAX = 2.0, 3.0  # plastic left between the pocket's end and the waveguide: thinnest, and the limit
 GUARD_PROUD = 0.5                # the glued piece stands this far out of the foot, so only it touches the waveguide
 GUARD_FOOT_D, GUARD_FOOT_BASE = 25.0, 2.5   # foot: pocket for the piece with 2.25 mm of wall, 2.5 mm under it
@@ -2852,7 +2914,7 @@ def tilted_cylinder(name, C, axis, e1, e2, r, s0, s1, n=48):
 
 
 def magnet_pockets(head):
-    """bore the three magnet pockets into the head, each square to the waveguide at its seat, from the outside
+    """bore the magnet pockets into the head, each square to the waveguide at its seat, from the outside
     behind the flare to MAG_SKIN short of the waveguide. The waveguide's surface is not touched. Raises if the skin
     would pass the 3 mm limit anywhere, if a pocket comes near anything but the surface it aims at and the outside
     it starts from, or if it does not open to the outside."""
@@ -2964,7 +3026,7 @@ def build_guard(head):
     bb = bbox(guard)
     vol = volume(guard) / 1000.0
     guard.color = (0.95, 0.5, 0.1, 1.0); guard.hide_render = True
-    return guard, dict(feet=feet, front_face_y=round(yf, 2), front_face_behind_mouth_edge_mm=round(yf - (YM + zprof(R_TRIM)), 1),
+    return guard, dict(feet=feet, front_face_y=round(yf, 2), front_face_behind_head_front_mm=round(yf - bbox(head)[2], 1),
                        arms_in_front_of_flange_mm=round(RECESS_FRONT - (yf + H), 1), nearest_to_head_mm=round(near, 2),
                        flattest_face_in_print_deg=round(steep, 1), plastic_cm3=round(vol, 1), grams=round(vol * PETG * 1e6),
                        size_xz_mm=[round(bb[1] - bb[0], 1), round(bb[5] - bb[4], 1)], height_in_print_mm=round(bb[3] - bb[2], 1),
@@ -2972,20 +3034,20 @@ def build_guard(head):
 
 
 def guard_extras(head):
-    """two small things to print for the experiment: three spacers that go under steel discs in the feet (the feet's
-    pockets are as deep as a magnet), and a piece of the head round the top seat, with its pocket, to try magnets
+    """two small things to print for the experiment: spacers that go under steel discs in the feet (the feet's
+    pockets are as deep as a magnet), and a piece of the head round the first seat, with its pocket, to try magnets
     and discs on before the head is printed. Both hidden; exported by analysis/export_stl.py."""
     P, n, t, ec, er = guard_frame(GUARD_AZ[0])
     test = bpy.data.objects.new('TL2_MagnetTest', head.data.copy()); bpy.context.scene.collection.objects.link(test)
-    box = sweep_mesh('magtestbox', [[(x, y, z) for (x, z) in ((-20.0, Z4 + 92.0), (20.0, Z4 + 92.0), (20.0, Z4 + 142.0), (-20.0, Z4 + 142.0))]
+    box = sweep_mesh('magtestbox', [[tuple(Vector((0.0, y, Z4)) + ec * c + er * r) for (c, r) in ((-20.0, 92.0), (20.0, 92.0), (20.0, 142.0), (-20.0, 142.0))]
                                     for y in (P.y - 26.0, P.y + 33.0)])
     boolean(test, box, 'INTERSECT')
     if nonmanifold(test) or volume(test) < 20000.0:
         raise RuntimeError('magnet test piece: not a closed solid (%s open edges, %.1f cm3)' % (nonmanifold(test), volume(test) / 1000.0))
     spacers = None
-    for k in range(3):
+    for k in range(len(GUARD_AZ)):
         c = sweep_mesh('TL2_GuardSpacers' if k == 0 else 'spacer%d' % k,
-                       [[(30.0 * (k - 1) + (MAG_D / 2 - 0.1) * cos(2 * pi * j / 48), y, Z4 - 150.0 + (MAG_D / 2 - 0.1) * sin(2 * pi * j / 48))
+                       [[(30.0 * (k - (len(GUARD_AZ) - 1) / 2) + (MAG_D / 2 - 0.1) * cos(2 * pi * j / 48), y, Z4 - 150.0 + (MAG_D / 2 - 0.1) * sin(2 * pi * j / 48))
                          for j in range(48)] for y in (P.y, P.y + MAG_T - GUARD_DISC_T)])
         if spacers is None:
             spacers = c
@@ -2995,7 +3057,7 @@ def guard_extras(head):
     for ob in (test, spacers):
         ob.hide_render = True; ob.hide_viewport = True
     return dict(test_piece_cm3=round(volume(test) / 1000.0, 1), test_piece_bbox=[round(c, 1) for c in bbox(test)],
-                spacers=dict(count=3, d_mm=MAG_D - 0.2, t_mm=MAG_T - GUARD_DISC_T, for_discs_mm=[MAG_D, GUARD_DISC_T]))
+                spacers=dict(count=len(GUARD_AZ), d_mm=MAG_D - 0.2, t_mm=MAG_T - GUARD_DISC_T, for_discs_mm=[MAG_D, GUARD_DISC_T]))
 
 
 def clean(ob):
@@ -3167,7 +3229,7 @@ def main():
     report = dict(
         blender=bpy.app.version_string,
         params=dict(Z3=Z3, Z4=Z4, ZMID=ZMID, YF=YF, YR=YR, YT=YT, YM=YM, YJ=YJ, YJC=YJC, B1=B1, B2=B2, BM=BM, D_AX=D_AX,
-                    PVF_Z=PVF_Z, PVR_Z=PVR_Z, WALL=WALL, FLOOR=FLOOR, R_TRIM=R_TRIM, part_radius=R_TRIM + LIP, YMB=YMB, REAR_SHIFT=REAR_SHIFT, MOUTH_RECESS=MOUTH_RECESS,
+                    PVF_Z=PVF_Z, PVR_Z=PVR_Z, WALL=WALL, FLOOR=FLOOR, RIM_LO=RIM_LO, RIM_HI=RIM_HI, RIM_BEND_W=RIM_BEND_W, RIM_BEND_R=RIM_BEND_R, YMB=YMB, REAR_SHIFT=REAR_SHIFT, MOUTH_RECESS=MOUTH_RECESS,
                     TRAY_RIM=TRAY_RIM, TRAY_YR=TRAY_YR, TRAY_END=TRAY_END, BOARD_Y=BOARD_Y, BOARD_Z=BOARD_Z, POD_X=POD_X, POD_Y=list(POD_Y),
                     mouth_inner_w=2 * A_MOUTH, A_W=A_W, A_REAR=A_REAR, A_MOUTH=A_MOUTH, RIB_X=list(RIB_X), FIN_X=list(FIN_X), mouth_inner_h=2 * BM),
         lengths=LENGTHS, line_length=line_len, line_length_from_frames=path_len_frames, head_info=head_info,

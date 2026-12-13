@@ -1,48 +1,48 @@
 {
  "file": "head.gcode",
  "slicer_totals": {
-  "filament used [mm]": "988495.34",
-  "filament used [cm3]": "2377.61",
-  "filament used [g]": "3019.56",
-  "total filament used [g]": "3019.56",
-  "estimated printing time (normal mode)": "10d 3h 59m 25s"
+  "filament used [mm]": "1111319.82",
+  "filament used [cm3]": "2673.04",
+  "filament used [g]": "3394.76",
+  "total filament used [g]": "3394.76",
+  "estimated printing time (normal mode)": "10d 23h 39m 14s"
  },
- "layers": 1945,
- "top_z": 389.0,
+ "layers": 1940,
+ "top_z": 388.0,
  "cm3_by_type": {
-  "Perimeter": 933.31,
-  "Internal infill": 736.08,
-  "Solid infill": 375.75,
-  "External perimeter": 326.23,
-  "Bridge infill": 3.55,
-  "Top solid infill": 1.82,
+  "Internal infill": 1029.14,
+  "Perimeter": 945.61,
+  "Solid infill": 359.93,
+  "External perimeter": 330.42,
+  "Bridge infill": 4.74,
+  "Top solid infill": 2.32,
   "Overhang perimeter": 0.88
  },
- "cm3_total": 2377.6,
+ "cm3_total": 2673.0,
  "z_range_by_type": {
   "Perimeter": [
    0.2,
-   389.0
+   388.0
   ],
   "External perimeter": [
    0.2,
-   389.0
+   388.0
   ],
   "Solid infill": [
    0.2,
-   388.6
+   387.8
   ],
   "Internal infill": [
    1.0,
-   387.6
+   386.8
   ],
   "Bridge infill": [
    8.8,
-   346.4
+   387.0
   ],
   "Top solid infill": [
    9.8,
-   321.0
+   388.0
   ],
   "Overhang perimeter": [
    15.4,
@@ -51,46 +51,46 @@
  },
  "xy_box_by_type": {
   "Perimeter": [
-   2.0,
-   418.0,
-   2.0,
-   418.0
+   20.0,
+   400.0,
+   20.0,
+   400.0
   ],
   "External perimeter": [
-   1.6,
-   418.4,
-   1.6,
-   418.4
+   19.6,
+   400.4,
+   19.6,
+   400.4
   ],
   "Solid infill": [
-   3.2,
-   416.8,
-   3.2,
-   416.8
+   21.1,
+   398.9,
+   21.1,
+   398.9
   ],
   "Internal infill": [
-   3.1,
-   416.9,
-   3.2,
-   416.6
+   21.1,
+   398.9,
+   21.1,
+   398.9
   ],
   "Bridge infill": [
-   99.5,
-   320.4,
-   116.6,
-   328.4
+   48.8,
+   371.0,
+   48.6,
+   370.9
   ],
   "Top solid infill": [
-   99.6,
-   320.3,
-   120.5,
-   322.3
+   51.5,
+   368.5,
+   51.6,
+   368.6
   ],
   "Overhang perimeter": [
    98.4,
-   319.9,
-   106.8,
-   326.3
+   320.9,
+   78.1,
+   323.8
   ]
  }
 }

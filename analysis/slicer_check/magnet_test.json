@@ -1,43 +1,43 @@
 {
  "file": "magnet_test.gcode",
  "slicer_totals": {
-  "filament used [mm]": "11662.58",
-  "filament used [cm3]": "28.05",
-  "filament used [g]": "35.63",
-  "total filament used [g]": "35.63",
-  "estimated printing time (normal mode)": "2h 39m 14s"
+  "filament used [mm]": "11835.58",
+  "filament used [cm3]": "28.47",
+  "filament used [g]": "36.15",
+  "total filament used [g]": "36.15",
+  "estimated printing time (normal mode)": "2h 42m 44s"
  },
  "layers": 279,
  "top_z": 55.8,
  "cm3_by_type": {
-  "Perimeter": 12.47,
-  "Internal infill": 7.9,
-  "External perimeter": 4.28,
-  "Solid infill": 3.39,
+  "Perimeter": 12.67,
+  "Internal infill": 8.08,
+  "External perimeter": 4.34,
+  "Solid infill": 3.37,
   "Bridge infill": 0.01,
   "Overhang perimeter": 0.0
  },
- "cm3_total": 28.1,
+ "cm3_total": 28.5,
  "z_range_by_type": {
-  "Perimeter": [
-   0.2,
-   55.2
-  ],
   "External perimeter": [
    0.2,
    55.8
+  ],
+  "Perimeter": [
+   0.2,
+   55.2
   ],
   "Solid infill": [
    0.2,
    53.6
   ],
+  "Overhang perimeter": [
+   0.8,
+   37.2
+  ],
   "Internal infill": [
    1.0,
-   52.6
-  ],
-  "Overhang perimeter": [
-   37.0,
-   37.2
+   52.0
   ],
   "Bridge infill": [
    37.4,
@@ -45,41 +45,41 @@
   ]
  },
  "xy_box_by_type": {
-  "Perimeter": [
-   190.6,
-   229.4,
-   185.6,
-   234.5
-  ],
   "External perimeter": [
-   190.2,
-   229.8,
-   185.2,
-   234.9
+   182.9,
+   237.2,
+   179.9,
+   240.0
+  ],
+  "Perimeter": [
+   183.4,
+   236.6,
+   180.4,
+   239.5
   ],
   "Solid infill": [
-   191.5,
-   228.5,
-   186.5,
-   233.3
-  ],
-  "Internal infill": [
-   191.8,
-   228.2,
-   186.8,
-   233.2
+   184.7,
+   235.4,
+   181.8,
+   238.2
   ],
   "Overhang perimeter": [
-   206.7,
-   213.3,
-   209.0,
-   209.4
+   206.6,
+   212.8,
+   208.0,
+   232.7
+  ],
+  "Internal infill": [
+   184.9,
+   235.1,
+   181.9,
+   238.1
   ],
   "Bridge infill": [
    206.0,
-   214.0,
-   207.8,
-   211.4
+   213.8,
+   206.8,
+   211.9
   ]
  }
 }

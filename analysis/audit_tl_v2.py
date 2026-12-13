@@ -232,32 +232,47 @@ for a, b in (('head', 'body'), ('head', 'cap'), ('body', 'cap')):
         audit['problems'].append('%s and %s intersect (%d face pairs)' % (a, b, ov))
 
 # ---- waveguide: nothing may stand in front of the documented acoustic surface.
-# Rays from in front of the mouth, every 0.5 mm in radius and every 0.5 deg round the axis: the first hit must
+# Rays from in front of the mouth, every 1 mm in radius and every 1 deg round the axis, out to 1 mm inside the outline: the first hit must
 # be the surface itself (a fin outline once cut 2.2 mm in front of it at 12 azimuths; 32 probe points missed it).
 WG_YM, WG_R_TH, WG_RUN, WG_DEPTH = rep['params']['YM'], 93.5, 130.0, 60.0   # documented profile (build_tl_v2.py)
-WG_Z4, WG_R_TRIM = rep['params']['Z4'], rep['params']['R_TRIM']
+WG_Z4 = rep['params']['Z4']
+# petal rim (2026-12-13), written here a second time and not taken from the build script: outline between two radii, highest on the
+# diagonals; from WG_BW inside it the surface bends back on a circle of radius WG_BR
+WG_LO, WG_HI, WG_BW, WG_BR = (rep['params'][k] for k in ('RIM_LO', 'RIM_HI', 'RIM_BEND_W', 'RIM_BEND_R'))
+WG_OUT = [WG_LO + (WG_HI - WG_LO) * (1 - math.cos(4 * 2 * pi * k / 2880)) / 2 for k in range(2880)]        # radius every 1/8 degree
+WG_PTS = [(r * sin(2 * pi * k / 2880), r * cos(2 * pi * k / 2880)) for k, r in enumerate(WG_OUT)]
+
+
+def wg_to_edge(x, z, k):
+    """distance from (x, z) to the outline: the nearest of its points within 60 degrees of index k (0.5 mm apart)"""
+    return math.sqrt(min((WG_PTS[(k + i) % 2880][0] - x) ** 2 + (WG_PTS[(k + i) % 2880][1] - z) ** 2 for i in range(-480, 481, 2)))
 
 
 def wg_z(r):
-    u = (r - WG_R_TH) / WG_RUN
+    u = min((r - WG_R_TH) / WG_RUN, 1.0)
     return WG_DEPTH * (1 - u) ** 1.45 * math.exp(-0.25 * u)
 
 
 wg_rays = wg_proud = wg_sunk = 0; wg_worst = (0.0, None, None); wg_deep = (0.0, None, None)
 WG_START = 88.5                    # the curve now starts on the recess edge, r = 88 (2026-12-07)
-for ir in range(int((WG_R_TRIM - WG_START) / 0.5) + 1):
-    r = WG_START + 0.5 * ir
-    for k in range(720):
-        th = 2 * pi * k / 720
+for ir in range(int(WG_HI - WG_START) + 1):
+    r = WG_START + ir
+    for k in range(360):
+        th = 2 * pi * k / 360
+        if r > WG_OUT[8 * k] - 1.0:
+            continue
         h = bvh['head'].ray_cast(Vector((r * sin(th), WG_YM - 50.0, WG_Z4 - r * cos(th))), Vector((0.0, 1.0, 0.0)))
         if h[0] is None:
             continue
         wg_rays += 1
-        d = (WG_YM + wg_z(r)) - h[0].y           # > 0: something in front of the surface
+        e = WG_BW - wg_to_edge(r * sin(th), r * cos(th), 8 * k) if r > WG_LO - WG_BW - 1.0 else 0.0
+        back = WG_BR - math.sqrt(WG_BR ** 2 - e * e) if e > 0 else 0.0
+        d = (WG_YM + wg_z(r) + back) - h[0].y    # > 0: something in front of the surface
         if d > 0.05:
             wg_proud += 1
             if d > wg_worst[0]:
                 wg_worst = (round(d, 2), r, round(math.degrees(th), 1))
+        d *= abs(h[1].y)                          # square to the surface: the bent edge is up to 64 degrees steep
         if -d > 0.3:                              # behind the curve by more than the facets explain (about 0.1 mm)
             wg_sunk += 1
         if -d > wg_deep[0]:
@@ -395,15 +410,16 @@ if guard is not None:
     shoot('36_magnet_pockets_from_behind', (0.35, 1, 0.9), scale=520.0, target=Vector((0.0, -60.0, z4)))
     obs['head'].hide_render = True; guard.hide_render = False
     shoot('36_guard_alone_from_behind', (0.5, 1, 0.5), scale=300.0, target=Vector((0.0, -145.0, z4)))
-    halves = []                                   # cut through the top seat: pocket, skin, foot
+    halves = []                                   # cut through the first seat: pocket, skin, foot
+    sa = math.radians(rep['guard']['pockets'][0]['azimuth_deg']); sr, sn = Vector((sin(sa), 0, cos(sa))), Vector((cos(sa), 0, -sin(sa)))
     for ob in (obs['head'], guard):
         bm = bm_of(ob)
-        bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0.05, 0, 0), plane_no=(1, 0, 0), clear_outer=True)
+        bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=Vector((0, 0, z4)) + sn * 0.05, plane_no=sn, clear_outer=True)
         me = bpy.data.meshes.new('sec3'); bm.to_mesh(me); bm.free()
         h = bpy.data.objects.new('sec3_' + ob.name, me); sc.collection.objects.link(h); h.color = ob.color
         halves.append(h)
     guard.hide_render = True
-    shoot('36_magnet_pocket_section', (1, 0, 0), scale=120.0, res=(1000, 1000), target=Vector((0.0, -128.0, z4 + 112.0)))
+    shoot('36_magnet_pocket_section', sn, scale=140.0, res=(1000, 1000), target=Vector((0.0, -122.0, z4)) + sr * 118.0)
     for h in halves:
         bpy.data.objects.remove(h)
     for ob in obs.values():

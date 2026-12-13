@@ -4,8 +4,8 @@
   "empty": {
    "no filling": {
     "level_rms_difference_db": 0.17,
-    "level_largest_difference_db": 0.3,
-    "at_hz": 37,
+    "level_largest_difference_db": 0.29,
+    "at_hz": 38,
     "largest_travel_mm": {
      "hornresp": 5.78,
      "this_repo": 5.78
@@ -19,7 +19,7 @@
   "half": {
    "rigid": {
     "level_rms_difference_db": 0.85,
-    "level_largest_difference_db": 3.13,
+    "level_largest_difference_db": 3.12,
     "at_hz": 249,
     "largest_travel_mm": {
      "hornresp": 4.57,
@@ -61,7 +61,7 @@
    "miki": {
     "level_rms_difference_db": 0.37,
     "level_largest_difference_db": 0.8,
-    "at_hz": 139,
+    "at_hz": 137,
     "largest_travel_mm": {
      "hornresp": 4.69,
      "this_repo": 4.62
@@ -75,7 +75,7 @@
   "double": {
    "rigid": {
     "level_rms_difference_db": 0.71,
-    "level_largest_difference_db": 1.61,
+    "level_largest_difference_db": 1.6,
     "at_hz": 234,
     "largest_travel_mm": {
      "hornresp": 5.25,
@@ -88,7 +88,7 @@
    },
    "miki": {
     "level_rms_difference_db": 0.34,
-    "level_largest_difference_db": 0.56,
+    "level_largest_difference_db": 0.55,
     "at_hz": 30,
     "largest_travel_mm": {
      "hornresp": 5.25,
