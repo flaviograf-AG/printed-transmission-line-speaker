@@ -41,8 +41,8 @@ Everything inside goes in while the rear cap is off. The cap goes on last.
 11. **Cable pipes.** [Close the gap round both cables with silicone](sealing.md#2-the-gap-round-the-speaker-cables). Wait 24 hours.
 
 12. **Amplifier board.**
-    - Slide it in from the right, raised by 10 mm so that it passes over the rib on the floor and over the pins, power socket to the rear. Lower it onto the two front pins.
-    - Two M3 screws from above into the rear posts, with a screwdriver whose shaft is at least 50 mm long.
+    - Slide it in from the right, raised by 10 mm so that it passes over the rib on the floor and over the pins, power socket to the rear. Lower it onto the two front pins. (Pins and not screws, because the pipe hangs 48 mm above them: no screwdriver gets in there.) Put a pea of the silicone on each front post first. It keeps the board's front edge from buzzing, and it peels off again.
+    - Two M3 screws from above into the rear posts. A guard bar passes right above each screw, so the tool has to lean by about 7°. Best is a hex screw with a ball-end key. A screwdriver needs a thin shaft, at least 50 mm long.
     - The design allows 3 mm for solder joints under the board: trim longer leads.
     - The cables hang free for about 16 cm and reach the speaker terminals through the open right side.
     - Solder the 47 µF capacitor into the tweeter's plus lead near the board and insulate it.
