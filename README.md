@@ -452,12 +452,12 @@ The difference the waveguide with its petals makes, compared with the same drive
 
 | Line | What it is |
 |---|---|
-| **Blue, solid, thick:** 20° beside the axis | about where you should sit |
+| **Blue, solid, thick:** 15° beside the axis | where you should sit |
 | **Yellow, solid:** exactly from the front | the speaker points straight at you |
 | **Green, solid:** 30° beside the axis | further to the side than advised |
 | **Grey, dashed:** exactly from the front, with the round edge it had before | an earlier version of this head. It is shown only to explain why the edge now has petals |
 
-**What it says:** at your seat the waveguide makes the woofer 1 to 3 dB louder between about 450 Hz and 1.6 kHz, which the crossover takes off again. From the front the round edge tore a hole of 14 dB into the woofer near 2.3 kHz (grey). With the petals 5 dB are left (yellow), and at your seat 2 dB (blue). The tweeter lacks 5 to 6 dB from the front near 2.8 kHz; at your seat it is 2 to 3 dB. Chart 5 shows what remains when both play together with the filters: about 2 dB either way. Far to the side (green) the woofer loses its upper notes.
+**What it says:** at your seat the waveguide makes the woofer 2 to 3 dB louder between about 450 Hz and 1.6 kHz, which the crossover takes off again. From the front the round edge tore a hole of 14 dB into the woofer near 2.3 kHz (grey). With the petals 5 dB are left (yellow), and at your seat 3 dB (blue). The tweeter lacks 5 to 6 dB from the front near 2.8 kHz; at your seat it is about 3 dB. Chart 5 shows what remains when both play together with the filters: about 2 dB either way. Far to the side (green) the woofer loses its upper notes.
 
 ### More
 

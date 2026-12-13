@@ -86,7 +86,7 @@ fig, ax = plt.subplots(1, 2, figsize=(13, 4.8), sharey=True)
 for a, who in zip(ax, ('woofer', 'tweeter')):
     v = {k: np.array(x[:len(FQ)]) for k, x in res[who]['gain_db'].items()}; m = FQ >= (250 if who == 'woofer' else 1500)
     a.plot(FQ[m], old[who][m, 0], color='#9c9c9c', lw=1.6, ls=(0, (4, 2)), label='exactly from the front, with the round edge it had before')
-    for k, c, w in ((0, '#f2a600', 1.8), (20, '#257de0', 2.4), (30, '#00b894', 1.8)): a.plot(FQ[m], v[k][m], color=c, lw=w, label='%s' % ('exactly from the front' if k == 0 else '%d° beside the axis%s' % (k, ': your seat' if k == 20 else '')))
+    for k, c, w in ((0, '#f2a600', 1.8), (15, '#257de0', 2.4), (30, '#00b894', 1.8)): a.plot(FQ[m], v[k][m], color=c, lw=w, label='%s' % ('exactly from the front' if k == 0 else '%d° beside the axis%s' % (k, ': your seat' if k == 15 else '')))
     a.set_xscale('log'); t = [x for x in (300, 500, 700, 1000, 1500, 2000, 2500, 3000, 4000) if x >= FQ[m][0]]; a.set_xticks(t); a.set_xticklabels([str(x) if x < 1000 else '%gk' % (x / 1000) for x in t]); a.minorticks_off()
     a.axhline(0, color='#bbbbbb', lw=1); a.grid(color='#eeeeee'); a.set_ylim(-18, 8); a.set_title('8  ' + who.capitalize() + ': what the waveguide adds and takes away', loc='left', fontsize=11); a.set_xlabel('frequency (Hz)')
     for s in ('top', 'right'): a.spines[s].set_visible(False)
