@@ -38,24 +38,24 @@
    "level_largest_difference_db": 0.44,
    "level_rms_difference_db": 0.17,
    "largest_travel_mm": {
-    "os_lem": 4.43,
-    "this_repo": 4.4
+    "os_lem": 4.58,
+    "this_repo": 4.56
    },
    "at_hz": {
-    "os_lem": 56,
-    "this_repo": 56
+    "os_lem": 38,
+    "this_repo": 37
    }
   },
   "miki": {
    "level_largest_difference_db": 0.54,
    "level_rms_difference_db": 0.17,
    "largest_travel_mm": {
-    "os_lem": 4.67,
-    "this_repo": 4.62
+    "os_lem": 4.59,
+    "this_repo": 4.55
    },
    "at_hz": {
-    "os_lem": 51,
-    "this_repo": 52
+    "os_lem": 53,
+    "this_repo": 53
    }
   }
  }

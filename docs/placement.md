@@ -40,8 +40,8 @@ From straight in front to 20° beside, the calculated sound is nearly the same. 
 
 | Beside the axis | 0° | 5° | 10° | **15°** | **20°** | 25° | 30° |
 |---|---|---|---|---|---|---|---|
-| Weakest place | −1.8 dB | −1.7 | **−1.5** | **−1.6** | −2.4 | −3.2 | −4.1 |
-| Strongest place | +2.2 dB | +2.1 | **+1.8** | **+1.7** | +1.6 | +1.5 | +1.4 |
+| Weakest place | −1.9 dB | −1.7 | **−1.4** | **−1.6** | −2.4 | −3.2 | −4.1 |
+| Strongest place | +2.1 dB | +2.0 | **+1.9** | **+1.8** | +1.7 | +1.5 | +1.3 |
 
 Beyond 20° the woofer sends less and less to the side from 1.2 kHz up. The treble hardly suffers from sitting at 15°: by SICA's own measurement it is at most 1–2 dB weaker up to 10 kHz.
 

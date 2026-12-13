@@ -149,9 +149,13 @@ BS = BOXES + WG_GAIN                                   # the same for this front
 # Program 1. Values fitted to the estimate at 10 to 25 degrees, with both stuffing models and both estimates of the tweeter, then
 # rounded. Second voicing (2026-12-12): the bass peak sits on the line's tuning and is narrower (45 Hz, Q 1.4 before: it lifted 60 Hz as
 # well and swung the cone), the tweeter goes half way to program 2's treble (-7.5 dB and +3 dB at 9 kHz before). The waveguide lifts the woofer by 2-5 dB from 450 Hz up, on top of the front's own step, so the high shelf is deep.
+# Bass end, 2026-12-13 (35 Hz, peak 43 Hz Q 2 before): between 30 and 45 Hz the cone had up to 0.5 mm left at full power. The new values use it: 4.44 mm
+# at 37 Hz (second stuffing model 4.40 mm at 54 Hz) for the same headroom. +2 dB at 30 Hz, +1.6 dB at 35 Hz, +0.7 dB at 40 Hz, within 0.3 dB from 45 Hz up.
+# The same day a lift of 1.5 dB at 170 Hz: from 100 to 250 Hz the mean deviation falls from 0.95 to 0.6 dB (both stuffing models and Hornresp).
 SHELF = 0.0; OVERTONE = 300.0
-LF = [('high-pass Butterworth 24 dB/oct (two sections)', 'hp', 35.0, 0.0, 0.5412), ('', 'hp', 35.0, 0.0, 1.3066),
-      ('bass peak, where the line is tuned', 'peq', 43.0, 3.0, 2.0), ('low shelf: 0 dB, for adjusting the bass to the room', 'ls', 220.0, SHELF, 0.9),
+LF = [('high-pass Butterworth 24 dB/oct (two sections)', 'hp', 33.0, 0.0, 0.5412), ('', 'hp', 33.0, 0.0, 1.3066),
+      ('bass peak, just below the line\'s tuning', 'peq', 40.0, 3.0, 1.7), ('low shelf: 0 dB, for adjusting the bass to the room', 'ls', 220.0, SHELF, 0.9),
+      ('lift where the mouth works against the cone', 'peq', 170.0, 1.5, 2.0),
       ('cut for the line\'s overtone (mouth in step with the cone near 270 Hz, and the shelf\'s own rise beside it)', 'peq', OVERTONE, -7.0, 3.0),
       ('high shelf: the front, the waveguide and SICA\'s tilt together', 'hs', 450.0, -9.5, 1.2),
       ('lift for the trough that the shelf, the waveguide\'s edge and the low-pass leave at 1.3-3 kHz', 'peq', 3000.0, 5.0, 0.5),
@@ -197,7 +201,7 @@ def shelf_S(g, q):                                     # RBJ shelf slope S equiv
 
 summary = dict(driver='SICA 6.5 C 1.5 CP 8+8 ohm (Z004102)', amplifier_v_rms_max=V_MAX, xmax_mm=XMAX * 1e3, cases={})
 EQ = chain(LF)
-BASS = LF[:5]                                          # high-pass, bass peak, low shelf, cut at 300 Hz: the same in both programs
+BASS = LF[:6]                                          # high-pass, bass peak, low shelf, lift at 170 Hz, cut at 300 Hz: the same in both programs
 check = float(np.max(np.abs(20 * np.log10(np.abs(digital(LF)[f < 2500])) - 20 * np.log10(np.abs(EQ[f < 2500])))))
 print('digital vs analog filters below 2.5 kHz: max difference %.2f dB' % check)
 MIDBAND = 20 * np.log10(rho * DRV['Bl'] * 2.83 * DRV['Sd'] / (2 * np.pi * DRV['Re'] * DRV['Mms']) / 20e-6)
@@ -360,10 +364,10 @@ ax.legend(loc='lower right', frameon=False, fontsize=9); fig.tight_layout(); fig
 fig, ax = plt.subplots(figsize=(9, 4.2))
 xr = simulate(V=V_MAX, **kw)['x'] * np.abs(EQ) * 10 ** (-HEAD / 20) * 1e3
 xm_ = simulate(V=V_MAX, **km)['x'] * np.abs(EQ) * 10 ** (-HEAD / 20) * 1e3
-xn = simulate(V=V_MAX, filt=hp2(35), **kw)['x'] * 1e3
+xn = simulate(V=V_MAX, filt=hp2(33), **kw)['x'] * 1e3
 x0 = simulate(V=V_MAX, **kw)['x'] * 1e3
 ax.plot(f, x0, color=C4, lw=2, ls=(0, (6, 2, 1, 2)), label='full power, no filters at all: never do this')
-ax.plot(f, xn, color=GREY, lw=2, ls=(0, (4, 2)), label='full power, only a 35 Hz high-pass')
+ax.plot(f, xn, color=GREY, lw=2, ls=(0, (4, 2)), label='full power, only a 33 Hz high-pass')
 ax.plot(f, xr, color=C1, lw=2, label='program 1 at full power: as planned')
 ax.plot(f, xm_, color=C2, lw=2, ls=(0, (1, 1.5)), label='as planned, filling worked out a second way')
 for mark, text in ((4.5, '4.5 mm: distortion reaches 10 % (SICA\'s X max)'), (8.0, '8 mm: the driver\'s own outer mark (SICA\'s X var)')):
@@ -538,7 +542,7 @@ for k in ('preset_1', 'preset_1_other_tweeter_estimate', 'preset_1_tweeter_delay
 print('  %-38s' % 'sica published (its own box)', ' ' * 12 + ' '.join('%5.1f' % wr['sica_published_system_re_600_1200_hz'][q] for q in QX if q >= 60))
 print('worst 200-5000 Hz by angle:', wr['worst_200_5000_hz_db'])
 print('preset 2 fit:', summary['dsp_preset_2_sica_copy']['fit_to_sica_network'], 'tweeter level', COPY_T_LEVEL, '| digital vs analog:', summary['digital_vs_analog_1_to_16_khz_max_db'])
-for row in summary['dsp_preset_2_sica_copy']['lf'][5:] + summary['dsp_preset_2_sica_copy']['hf']: print('  ', row['stage'], row['type'], row['f_hz'], row['gain_db'], row['q'])
+for row in summary['dsp_preset_2_sica_copy']['lf'][6:] + summary['dsp_preset_2_sica_copy']['hf']: print('  ', row['stage'], row['type'], row['f_hz'], row['gain_db'], row['q'])
 # 4 filters: both presets against SICA's passive network (electrical)
 fig, ax = plt.subplots(figsize=(9, 4.6)); sel = (f >= 20) & (f <= 20000); seln = (f >= 100) & (f <= 20000)
 ax.plot(f[sel], dBx(P1[0])[sel], color=C1, lw=2, label='woofer, program 1')
