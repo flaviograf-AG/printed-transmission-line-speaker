@@ -62,7 +62,7 @@ The turn is measured from straight ahead and is for a pair as far apart as you s
 
 | | |
 |---|---|
-| Must carry | at least 20 kg for one speaker of about 10 kg |
+| Must carry | at least 20 kg for one speaker of about 11 kg |
 | Flat top | at least 30 cm wide and 50 cm deep. The four pads stand 19 cm apart sideways and 42 cm front to back; the waveguide is 38 cm wide and may overhang |
 | Front edge | flush with the mouth. The bass leaves there, just above the surface: nothing may stand in front of it, and the speaker must not be pushed back on a deep shelf |
 | Not | inside a shelf or cabinet: the rear and the amplifier need air |

@@ -19,7 +19,7 @@
 | Air past the cage | [`analysis/bulb_airflow.py`](../analysis/bulb_airflow.py) | [`airflow.json`](../analysis/padding/airflow.json), [below](#air-past-the-cage) |
 | Height of the stand, turn | [`analysis/placement.py`](../analysis/placement.py) | [`placement.json`](../analysis/placement/placement.json), [guide](placement.md) |
 
-**About the weight.** [`tl_v2_report.json`](../tl_v2_report.json) says 16.0 kg because it counts the plastic as solid (only the space behind the petals at 25 %). Sliced with the recommended settings the plastic weighs 8.4 kg; with a 1.7 kg driver, screws, board and filling that makes about 10.8 kg. The centre of gravity is then about 33 cm above the floor and well inside the four pads, and the speaker tips sideways at about 16°.
+**About the weight.** [`tl_v2_report.json`](../tl_v2_report.json) says 16.0 kg because it counts the plastic as solid (only the space behind the petals at 25 %). Sliced with the recommended settings the plastic weighs 8.4 kg; with a 1.7 kg driver, screws, board and filling that makes about 10.8 kg. The centre of gravity is then about 34 cm above the floor and well inside the four pads, and the speaker tips sideways at about 16°.
 
 > **The eight charts are explained line by line in the [README](../README.md#how-to-read-the-charts).**
 
