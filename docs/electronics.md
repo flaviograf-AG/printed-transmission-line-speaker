@@ -11,7 +11,7 @@ One board per speaker does everything: Bluetooth receiver, signal processor with
 | Amplifier | 2 × TPA3116D2, 4 × 50 W. At 24 V about 30 W per channel into 8 Ω |
 | Signal processor | Analog Devices ADAU1701, 48 kHz, programmed with SigmaStudio (free, Windows) through the USBi programmer |
 | Bluetooth | 5.0: SBC, AAC, aptX, aptX Low Latency. Two boards pair as left and right (TWS) |
-| Inputs | Bluetooth, stereo RCA |
+| Inputs | Bluetooth, stereo RCA. Optional, for purists: [optical, lossless over Wi-Fi](wifi-lossless.md) |
 | Supply | 12–24 V DC, screw terminal or barrel jack |
 | Links | [TinySine](https://www.tinysineaudio.com/products/4-x-50w-bluetooth-dsp-amplifier-board-tsa7804bapt-x) · [Audiophonics](https://www.audiophonics.fr/en/amplifier-boards/tinysine-tsa7804b-p-19161.html) · [programmer](https://www.audiophonics.fr/en/dsp-av-processors/tinysine-usbi-jtag-dsp-sigma-dsp-programmer-p-14836.html) |
 
@@ -138,7 +138,9 @@ The speaker is plastic and the bay is open, so the version with the antenna **on
 
 ### Without Bluetooth's losses
 
-Connect a USB-C audio adapter (a small DAC) to the phone and run a 3.5 mm to 2 × RCA cable from it: the left plug to the left speaker's board, the right plug to the right one's. Check on the bench which RCA input your DSP program listens to. The board turns this signal into 48 kHz digital again, but does not compress it.
+**Digital all the way, optional and for purists:** [lossless over Wi-Fi](wifi-lossless.md), with a streamer and an optical module in each speaker.
+
+**Cheap, but through an analogue cable:** connect a USB-C audio adapter (a small DAC) to the phone and run a 3.5 mm to 2 × RCA cable from it: the left plug to the left speaker's board, the right plug to the right one's. Check on the bench which RCA input your DSP program listens to. The board turns this signal into 48 kHz digital again, but does not compress it.
 
 ## Level: no limiter needed
 

@@ -16,10 +16,10 @@ An active, Bluetooth, 3D-printed loudspeaker: a 6.5-inch coaxial driver in a wav
 - [The idea](#the-idea) · [Key figures](#key-figures) · [3D files](#3d-files)
 - [Printer: size needed, and which ones fit](#printer-size-needed-and-which-ones-fit) · [Print settings](#print-settings)
 - [Screws, nuts and inserts, part by part](#screws-nuts-and-inserts-part-by-part) · [Everything else to buy, with links](#everything-else-to-buy-with-links)
-- [Padding](#padding) · [Sealing](#sealing) · [Amplifier, crossover and Bluetooth](#amplifier-crossover-and-bluetooth) · [How high to place it](#how-high-to-place-it)
+- [Padding](#padding) · [Sealing](#sealing) · [Amplifier, crossover and Bluetooth](#amplifier-crossover-and-bluetooth) · [Option for purists: lossless over Wi-Fi](#option-for-purists-lossless-over-wi-fi) · [How high to place it](#how-high-to-place-it)
 - [Calculations](#calculations), [every chart line by line](#how-to-read-the-charts) · [Open points](#open-points) · [Rebuild the model](#rebuild-the-model) · [Licence](#licence)
 
-Guides: [assembly](docs/assembly.md) · [padding](docs/padding.md) · [sealing](docs/sealing.md) · [electronics and crossover](docs/electronics.md) · [first test](docs/first-test.md) · [placement](docs/placement.md) · [calculations](docs/calculations.md) · [why it is shaped this way](docs/design-decisions.md)
+Guides: [assembly](docs/assembly.md) · [padding](docs/padding.md) · [sealing](docs/sealing.md) · [electronics and crossover](docs/electronics.md) · [option for purists: lossless over Wi-Fi](docs/wifi-lossless.md) · [first test](docs/first-test.md) · [placement](docs/placement.md) · [calculations](docs/calculations.md) · [why it is shaped this way](docs/design-decisions.md)
 
 ## The idea
 
@@ -243,6 +243,8 @@ Links were opened in December 2026 unless marked †; those shops refuse automat
 | **M5 × 30 screws, M5 lock nuts** | 14 each | [Horst M5 × 30 A2](https://www.ehorst.de/en/Linsenschraube-ISO-7380-1-M-5x30-mm-Edelstahl-A2-1163333.html) · [lock nuts M5 A2](https://www.hornbach.at/p/sechskant-sicherungsmutter-selbstsichernd-reyher-din-985-m5-edelstahl-a2-100-stueck/10317052/). Standard parts: any screw shop has them, and the M4, M3 and washers too |
 | Two-part epoxy, for the magnets only | a little | any |
 
+**Optional, for purists only:** a Wi-Fi streamer and digital optical inputs instead of Bluetooth. Their parts are not in this table; they have [their own list](docs/wifi-lossless.md#parts).
+
 SICA's data sheets and TinySine's drawing are linked or named, not copied here: they belong to their makers.
 
 ## Padding
@@ -298,6 +300,22 @@ A transmission line with a leak loses bass and hisses. Full guide: **[docs/seali
 - **Films and games:** aptX Low Latency needs a USB-C transmitter that really has it, such as the Creative BT-W3. The BT-W5 does not.
 
 Details, stereo pairing and antenna: [docs/electronics.md](docs/electronics.md#playing-from-an-android-phone).
+
+### Option for purists: lossless over Wi-Fi
+
+**Optional. Only for those who want a lossless source: the standard speaker does not need it.**
+
+A WiiM Pro streamer receives the music over Wi-Fi and sends it through optical cables to both speakers. In each one a small optical module takes the place of the board's Bluetooth module. No Bluetooth compression, no analogue input.
+
+| | |
+|---|---|
+| Extra cost | about 210 (CHF, EUR or USD) for a **pair**: 1 streamer, 2 modules, 1 splitter, 2 cables, 2 knobs |
+| What changes | the module on the board, the input in the crossover program, one thin guard bar to cut out. No new prints |
+| Bit-perfect | up to the speaker's optical input. There the module converts the music once to 16 bit / 48 kHz, digitally, for the processor. So CD quality is all it can use: high-resolution files bring nothing more |
+| Bluetooth | still there, through the streamer: you switch in its app |
+| Status | put together from makers' data, fit checked in the model, **not tried** |
+
+Complete parts list, connections, fitting, settings and test: **[docs/wifi-lossless.md](docs/wifi-lossless.md)**.
 
 ### Traced driver data (FRD and ZMA)
 
@@ -495,6 +513,7 @@ blender -b tl_v2.blend --python analysis/print_check.py         # overhangs and 
 blender -b tl_v2.blend --python analysis/export_stl.py          # print_tl_v2/
 blender -b tl_v2.blend --python analysis/export_seat_test.py    # print_tl_v2/TL2_SeatTest.stl
 blender -b tl_v2.blend --python analysis/export_assembly.py     # assembly_tl_v2/
+blender -b tl_v2.blend --python analysis/wifi_fit.py            # only for the Wi-Fi option: does the optical module fit the bay
 blender -b tl_v2.blend --python analysis/section_outline.py     # input for the next three
 python analysis/padding.py                                      # padding amounts, cutting pattern, threads
 python analysis/placement.py                                    # height table and drawing

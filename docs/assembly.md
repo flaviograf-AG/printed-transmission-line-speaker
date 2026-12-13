@@ -48,6 +48,7 @@ Everything inside goes in while the rear cap is off. The cap goes on last.
     - Solder the 47 µF capacitor into the tweeter's plus lead near the board and insulate it.
     - Connect the **woofer only**. Insulate the tweeter's ends until the [crossover is programmed](electronics.md).
     - RCA plugs go in from the left, the power plug from behind.
+    - Only with the optional [Wi-Fi input for purists](wifi-lossless.md#fitting-the-module): cut out one guard bar first, and slide the board in lower.
 
 ## Driver seat test
 
