@@ -8516,7 +8516,7 @@
   "air_volume_l_between_stations": 40.1,
   "line_length_mm": 1500.0,
   "estimate": {
-   "note": "rough 1-D estimate, 30 W, 30 Hz high-pass, dense zone 20000 Pa.s/m3; fill = flow resistivity in bulb rest / rear cap / run 3",
+   "note": "rough 1-D estimate, amplifier's whole 30 W, cone travel as peak, 30 Hz high-pass, dense zone 20000 Pa.s/m3; fill = flow resistivity in bulb rest / rear cap / run 3",
    "cases": [
     {
      "fill": [
@@ -8524,7 +8524,7 @@
       1000,
       1000
      ],
-     "cone_travel_mm": 4.07,
+     "cone_travel_mm": 5.76,
      "level_40_50_60_100": [
       80.3,
       86.1,
@@ -8541,7 +8541,7 @@
       1000,
       0
      ],
-     "cone_travel_mm": 4.25,
+     "cone_travel_mm": 6.02,
      "level_40_50_60_100": [
       82.2,
       88.5,
@@ -8558,7 +8558,7 @@
       500,
       500
      ],
-     "cone_travel_mm": 4.5,
+     "cone_travel_mm": 6.36,
      "level_40_50_60_100": [
       83.0,
       88.7,
@@ -8575,7 +8575,7 @@
       1000,
       2000
      ],
-     "cone_travel_mm": 3.9,
+     "cone_travel_mm": 5.52,
      "level_40_50_60_100": [
       78.6,
       83.9,

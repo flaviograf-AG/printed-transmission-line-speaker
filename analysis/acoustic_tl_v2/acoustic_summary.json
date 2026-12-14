@@ -1,6 +1,7 @@
 {
  "driver": "SICA 6.5 C 1.5 CP 8+8 ohm (Z004102)",
  "amplifier_v_rms_max": 15.5,
+ "full_volume_v_rms": 11.0,
  "xmax_mm": 4.5,
  "cases": {
   "rigid_0_percent": {
@@ -107,10 +108,10 @@
     },
     "flattest_low_shelf_db": -2.0,
     "bass_50_150_above_600_1200_db": 2.8,
-    "cone_travel_at_15_5_v_mm": 6.96,
+    "cone_travel_peak_full_volume_mm": 6.98,
     "at_hz": 35.3,
-    "loudest_45_300_db_1m": 87.6,
-    "mouth_air_speed_full_output_m_s": 6.9,
+    "loudest_45_300_db_1m": 84.9,
+    "mouth_air_speed_peak_full_output_m_s": 7.0,
     "evenness_48_350_hz_db": {
      "lowest": -9.9,
      "highest": 15.8,
@@ -222,10 +223,10 @@
     },
     "flattest_low_shelf_db": -1.0,
     "bass_50_150_above_600_1200_db": 1.9,
-    "cone_travel_at_15_5_v_mm": 5.29,
+    "cone_travel_peak_full_volume_mm": 5.31,
     "at_hz": 34.6,
-    "loudest_45_300_db_1m": 91.9,
-    "mouth_air_speed_full_output_m_s": 4.5,
+    "loudest_45_300_db_1m": 89.1,
+    "mouth_air_speed_peak_full_output_m_s": 4.5,
     "evenness_48_350_hz_db": {
      "lowest": -5.7,
      "highest": 3.9,
@@ -325,10 +326,10 @@
     },
     "flattest_low_shelf_db": -1.0,
     "bass_50_150_above_600_1200_db": 1.5,
-    "cone_travel_at_15_5_v_mm": 4.78,
+    "cone_travel_peak_full_volume_mm": 4.8,
     "at_hz": 34.8,
-    "loudest_45_300_db_1m": 95.0,
-    "mouth_air_speed_full_output_m_s": 3.7,
+    "loudest_45_300_db_1m": 92.3,
+    "mouth_air_speed_peak_full_output_m_s": 3.7,
     "evenness_48_350_hz_db": {
      "lowest": -2.5,
      "highest": 2.4,
@@ -408,10 +409,10 @@
     },
     "flattest_low_shelf_db": -0.5,
     "bass_50_150_above_600_1200_db": 0.7,
-    "cone_travel_at_15_5_v_mm": 4.44,
+    "cone_travel_peak_full_volume_mm": 4.46,
     "at_hz": 37.2,
-    "loudest_45_300_db_1m": 95.3,
-    "mouth_air_speed_full_output_m_s": 2.6,
+    "loudest_45_300_db_1m": 92.3,
+    "mouth_air_speed_peak_full_output_m_s": 2.6,
     "evenness_48_350_hz_db": {
      "lowest": -1.2,
      "highest": 1.6,
@@ -471,10 +472,10 @@
     },
     "flattest_low_shelf_db": 0.0,
     "bass_50_150_above_600_1200_db": -0.2,
-    "cone_travel_at_15_5_v_mm": 4.93,
+    "cone_travel_peak_full_volume_mm": 4.95,
     "at_hz": 40.5,
-    "loudest_45_300_db_1m": 92.6,
-    "mouth_air_speed_full_output_m_s": 1.7,
+    "loudest_45_300_db_1m": 89.6,
+    "mouth_air_speed_peak_full_output_m_s": 1.7,
     "evenness_48_350_hz_db": {
      "lowest": -3.8,
      "highest": 1.3,
@@ -586,10 +587,10 @@
     },
     "flattest_low_shelf_db": -2.0,
     "bass_50_150_above_600_1200_db": 2.8,
-    "cone_travel_at_15_5_v_mm": 6.96,
+    "cone_travel_peak_full_volume_mm": 6.98,
     "at_hz": 35.3,
-    "loudest_45_300_db_1m": 87.6,
-    "mouth_air_speed_full_output_m_s": 6.9,
+    "loudest_45_300_db_1m": 84.9,
+    "mouth_air_speed_peak_full_output_m_s": 7.0,
     "evenness_48_350_hz_db": {
      "lowest": -9.9,
      "highest": 15.8,
@@ -673,10 +674,10 @@
     },
     "flattest_low_shelf_db": -0.5,
     "bass_50_150_above_600_1200_db": 1.3,
-    "cone_travel_at_15_5_v_mm": 4.74,
+    "cone_travel_peak_full_volume_mm": 4.76,
     "at_hz": 33.5,
-    "loudest_45_300_db_1m": 94.2,
-    "mouth_air_speed_full_output_m_s": 3.9,
+    "loudest_45_300_db_1m": 91.6,
+    "mouth_air_speed_peak_full_output_m_s": 3.9,
     "evenness_48_350_hz_db": {
      "lowest": -3.2,
      "highest": 2.7,
@@ -752,10 +753,10 @@
     },
     "flattest_low_shelf_db": -0.5,
     "bass_50_150_above_600_1200_db": 0.9,
-    "cone_travel_at_15_5_v_mm": 4.37,
+    "cone_travel_peak_full_volume_mm": 4.39,
     "at_hz": 55.2,
-    "loudest_45_300_db_1m": 95.7,
-    "mouth_air_speed_full_output_m_s": 3.3,
+    "loudest_45_300_db_1m": 93.1,
+    "mouth_air_speed_peak_full_output_m_s": 3.3,
     "evenness_48_350_hz_db": {
      "lowest": -1.7,
      "highest": 2.1,
@@ -823,10 +824,10 @@
     },
     "flattest_low_shelf_db": 0.0,
     "bass_50_150_above_600_1200_db": 0.2,
-    "cone_travel_at_15_5_v_mm": 4.4,
+    "cone_travel_peak_full_volume_mm": 4.42,
     "at_hz": 53.6,
-    "loudest_45_300_db_1m": 95.6,
-    "mouth_air_speed_full_output_m_s": 2.4,
+    "loudest_45_300_db_1m": 92.6,
+    "mouth_air_speed_peak_full_output_m_s": 2.4,
     "evenness_48_350_hz_db": {
      "lowest": -1.2,
      "highest": 1.8,
@@ -886,10 +887,10 @@
     },
     "flattest_low_shelf_db": 0.0,
     "bass_50_150_above_600_1200_db": -0.6,
-    "cone_travel_at_15_5_v_mm": 4.99,
+    "cone_travel_peak_full_volume_mm": 5.01,
     "at_hz": 40.9,
-    "loudest_45_300_db_1m": 93.4,
-    "mouth_air_speed_full_output_m_s": 1.6,
+    "loudest_45_300_db_1m": 90.4,
+    "mouth_air_speed_peak_full_output_m_s": 1.6,
     "evenness_48_350_hz_db": {
      "lowest": -3.2,
      "highest": 1.9,
@@ -1004,41 +1005,69 @@
    }
   }
  },
- "cone_travel_mm": {
+ "cone_travel_peak_mm": {
   "sica_xmax": 4.5,
   "sica_xvar": 8.0,
-  "full_power_v": 15.5,
+  "full_volume_v": 11.0,
   "program_1": {
-   "rigid_0_percent": 6.96,
-   "rigid_30_percent": 5.29,
-   "rigid_50_percent": 4.78,
-   "rigid_100_percent": 4.44,
-   "rigid_200_percent": 4.93,
-   "miki_0_percent": 6.96,
-   "miki_30_percent": 4.74,
-   "miki_50_percent": 4.37,
-   "miki_100_percent": 4.4,
-   "miki_200_percent": 4.99
+   "rigid_0_percent": 6.98,
+   "rigid_30_percent": 5.31,
+   "rigid_50_percent": 4.8,
+   "rigid_100_percent": 4.46,
+   "rigid_200_percent": 4.95,
+   "miki_0_percent": 6.98,
+   "miki_30_percent": 4.76,
+   "miki_50_percent": 4.39,
+   "miki_100_percent": 4.42,
+   "miki_200_percent": 5.01
   },
-  "program_1_amplifier_clipping": {
-   "rigid_0_percent": 8.86,
-   "rigid_30_percent": 6.74,
-   "rigid_50_percent": 6.09,
-   "rigid_100_percent": 5.65,
-   "rigid_200_percent": 6.28,
-   "miki_0_percent": 8.86,
-   "miki_30_percent": 6.04,
-   "miki_50_percent": 5.56,
-   "miki_100_percent": 5.6,
-   "miki_200_percent": 6.35
+  "level_not_set_amplifier_at_15_5_v": {
+   "rigid_0_percent": 9.84,
+   "rigid_30_percent": 7.48,
+   "rigid_50_percent": 6.76,
+   "rigid_100_percent": 6.28,
+   "rigid_200_percent": 6.98,
+   "miki_0_percent": 9.84,
+   "miki_30_percent": 6.71,
+   "miki_50_percent": 6.19,
+   "miki_100_percent": 6.23,
+   "miki_200_percent": 7.06
   },
-  "no_program_no_high_pass": {
-   "15": 11.9,
-   "20": 10.0,
-   "25": 8.3,
-   "30": 6.8,
-   "40": 4.4,
-   "50": 4.2
+  "level_not_set_amplifier_clipping": {
+   "rigid_0_percent": 12.52,
+   "rigid_30_percent": 9.53,
+   "rigid_50_percent": 8.61,
+   "rigid_100_percent": 8.0,
+   "rigid_200_percent": 8.88,
+   "miki_0_percent": 12.52,
+   "miki_30_percent": 8.54,
+   "miki_50_percent": 7.88,
+   "miki_100_percent": 7.93,
+   "miki_200_percent": 8.99
+  },
+  "no_program_no_level_15_5_v": {
+   "15": 16.8,
+   "20": 14.1,
+   "25": 11.8,
+   "30": 9.6,
+   "33": 8.5,
+   "35": 7.7,
+   "40": 6.2,
+   "50": 6.0
+  },
+  "wool_in_the_cage": {
+   "chosen: wool on the cage hooks, sides open": {
+    "rigid": 4.46,
+    "miki": 4.42
+   },
+   "cage full of wool up to its rim": {
+    "rigid": 4.38,
+    "miki": 4.34
+   },
+   "cage full, and a ring of wool round the magnet": {
+    "rigid": 4.06,
+    "miki": 4.04
+   }
   }
  },
  "sensitivity_2_83v_1m_db": {
@@ -1334,40 +1363,40 @@
  },
  "loudest_level_db_1m": {
   "program_1_rigid": {
-   "30": 77.1,
-   "35": 85.6,
-   "40": 91.5,
-   "45": 95.2,
-   "50": 97.3,
-   "60": 98.8,
-   "80": 98.5,
-   "100": 98.5,
-   "150": 98.0,
-   "200": 97.0
+   "30": 74.1,
+   "35": 82.6,
+   "40": 88.5,
+   "45": 92.2,
+   "50": 94.4,
+   "60": 95.8,
+   "80": 95.6,
+   "100": 95.5,
+   "150": 95.3,
+   "200": 94.5
   },
   "program_1_miki": {
-   "30": 78.3,
-   "35": 86.9,
-   "40": 92.5,
-   "45": 95.5,
-   "50": 97.0,
-   "60": 98.0,
-   "80": 98.3,
-   "100": 98.3,
-   "150": 96.9,
-   "200": 97.5
+   "30": 75.4,
+   "35": 83.9,
+   "40": 89.5,
+   "45": 92.6,
+   "50": 94.0,
+   "60": 95.0,
+   "80": 95.3,
+   "100": 95.3,
+   "150": 94.2,
+   "200": 95.1
   },
-  "limit_of_driver_and_amplifier_rigid": {
-   "30": 79.3,
-   "35": 85.9,
-   "40": 91.7,
-   "45": 95.3,
-   "50": 97.9,
-   "60": 99.3,
-   "80": 100.3,
+  "limit_of_driver_and_amplifier": {
+   "30": 77.8,
+   "35": 84.6,
+   "40": 90.1,
+   "45": 93.5,
+   "50": 95.4,
+   "60": 96.3,
+   "80": 98.5,
    "100": 100.2,
-   "150": 98.7,
-   "200": 98.1
+   "150": 99.0,
+   "200": 99.2
   }
  },
  "cone_and_mouth_program_1_db": {
@@ -1407,32 +1436,32 @@
    "both": 0.7
   },
   "150": {
-   "cone": 0.8,
-   "mouth": -7.6,
-   "both": 0.2
+   "cone": 1.1,
+   "mouth": -7.3,
+   "both": 0.5
   },
   "200": {
-   "cone": 2.2,
-   "mouth": -8.3,
-   "both": -0.8
+   "cone": 2.8,
+   "mouth": -7.8,
+   "both": -0.3
   },
   "250": {
-   "cone": 0.3,
-   "mouth": -8.5,
-   "both": -0.2
+   "cone": 1.1,
+   "mouth": -7.8,
+   "both": 0.5
   },
   "270": {
-   "cone": -1.0,
-   "mouth": -10.1,
-   "both": 0.3
+   "cone": -0.8,
+   "mouth": -9.8,
+   "both": 0.6
   },
   "300": {
-   "cone": -2.7,
-   "mouth": -14.3,
-   "both": -0.8
+   "cone": -2.3,
+   "mouth": -13.9,
+   "both": -0.4
   }
  },
- "tweeter_v_at_full_power": {
+ "tweeter_v_at_full_volume": {
   "sica_crossover_at_120_w": {
    "3000": 10.8,
    "5000": 14.9,
@@ -1440,18 +1469,18 @@
    "20000": 30.2
   },
   "program_1": {
-   "3000": 2.5,
-   "5000": 4.6,
-   "10000": 6.6,
-   "20000": 8.5,
-   "least_margin_to_sica_db": 9.2
+   "3000": 1.8,
+   "5000": 3.2,
+   "10000": 4.7,
+   "20000": 6.0,
+   "least_margin_to_sica_db": 12.1
   },
   "program_2": {
-   "3000": 3.6,
-   "5000": 5.0,
-   "10000": 7.3,
-   "20000": 10.2,
-   "least_margin_to_sica_db": 5.8
+   "3000": 2.5,
+   "5000": 3.6,
+   "10000": 5.2,
+   "20000": 7.3,
+   "least_margin_to_sica_db": 8.8
   }
  },
  "program_1_against_program_2_db": {

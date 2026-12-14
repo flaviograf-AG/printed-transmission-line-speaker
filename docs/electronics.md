@@ -74,7 +74,7 @@ Woofer stages 1–6 are the same as in program 1. Woofer stages 8–10 and the t
 
 The −16.7 dB level and the +16.6 dB shelf belong together: enter both or neither.
 
-**On both channels of both programs:** a common gain of **−2.4 dB**, so that the bass boost does not clip.
+**On both channels of both programs:** a common gain of **−2.4 dB**, so that the bass boost does not clip, and the fixed [level](#level-no-limiter-needed) that makes full volume 11 V.
 
 Coefficients for 48 kHz, if you prefer to type them in, are in [`acoustic_summary.json`](../analysis/acoustic_tl_v2/acoustic_summary.json) under `dsp` and `dsp_preset_2_sica_copy` (a0 = 1; check whether your block wants a1 and a2 with the opposite sign).
 
@@ -119,9 +119,9 @@ The board takes SBC, AAC, aptX and aptX Low Latency. Bluetooth always compresses
 
 **With a volume knob on the board:** set the phone to 90–100 % and use the knob. If the phone turns the signal down itself, some of the 16 bits are lost on the way.
 
-- **Start with the knob at its lowest.** With the phone at 100 % the speaker can play at full power at once. Set the [level](#level-no-limiter-needed) first.
+- **Start with the knob at its lowest.** With the phone at 100 % the speaker can play at full volume at once. Set the [level](#level-no-limiter-needed) first.
 - The knob is a 10 kΩ potentiometer on the board's POT port.
-- **The knob needs a place in your crossover program.** On TinySine's sister board the port leads to an input of the DSP chip (ADC1), and the program does the rest ([TSA7800B manual, 6.5](https://www.tinyosshop.com/datasheet/tsa7800bdatasheet.pdf)). Expect the same here. So add a volume control that reads this input to programs 1 and 2. Without it the knob does nothing.
+- **The knob needs a place in your crossover program.** On TinySine's sister board the port leads to an input of the DSP chip (ADC1), and the program does the rest ([TSA7800B manual, 6.5](https://www.tinyosshop.com/datasheet/tsa7800bdatasheet.pdf)). Expect the same here. So add a volume control that reads this input to programs 1 and 2, with 0 dB as its highest position. Without it the knob does nothing.
 - Each speaker has its own knob: set both alike, or the stereo image moves to one side.
 
 **Without a knob:** use the phone's volume or the board's VOL+ / VOL− buttons, and **do not** leave the phone at 100 %. The loss is small. Android normally sends the music at full level and the volume setting separately, if the receiver can handle that.
@@ -144,26 +144,29 @@ The speaker is plastic and the bay is open, so the version with the antenna **on
 
 ## Level: no limiter needed
 
-**The amplifier runs out of power before driver and tweeter are in danger.** So neither program has a limiter.
+**One fixed level, set once, holds the whole speaker at 11 V at most, about 15 W for the woofer. By calculation the cone then stays within its 4.5 mm, and the sound keeps the same balance at every volume.** It is a constant, not a limiter: it does nothing to the music. Both programs need it.
 
-| At the amplifier's full clean power, 15.5 V | This speaker | What SICA allows |
-|---|---|---|
-| Cone travel, program 1 | 4.4 mm | 4.5 mm: distortion reaches 10 % (*X max*). 8 mm: motor or suspension has lost half its strength (*X var*) |
-| The same with the amplifier badly overdriven (clipping) | 5.6–5.7 mm | 8 mm, as above |
-| Woofer power | about 30 W | 120 W |
-| Voltage at the tweeter, at 5 kHz (at 10 kHz) | 5 V (7 V) | 15 V (21.5 V) from SICA's own crossover at the rated 120 W |
+| With everything turned all the way up | Level set to 11 V | Level not set: the amplifier's whole 15.5 V | What SICA allows |
+|---|---|---|---|
+| Cone travel | **4.5 mm** | 6.3 mm; 8 mm if the amplifier is badly overdriven (clipping) | 4.5 mm: distortion reaches 10 % (*X max*). 8 mm: motor or suspension has lost half its strength (*X var*) |
+| Woofer power | about 15 W | about 30 W | 120 W |
+| Voltage at the tweeter, at 5 kHz (at 10 kHz) | 3 V (5 V) | 5 V (7 V) | 15 V (21.5 V) from SICA's own crossover at the rated 120 W |
 
-**What protects the drivers instead:**
+**How to set it:**
 
-1. **The high-pass filters.** Woofer 33 Hz, tweeter 3 kHz. Without the first one, full power at 25 Hz swings the cone past 8 mm. So never play loud before the program is loaded, and connect the tweeter last.
-2. **The level, set once:**
-   - Bypass all filters, woofer connected, tweeter **not** connected. Play a 100 Hz sine at −20 dBFS and measure the AC voltage **between the two woofer terminals** with a true-RMS meter. Times ten is the board's full-scale voltage, *V*.
-   - Is *V* above 15.5? Then add a fixed level of **20 · log10(15.5 ÷ *V*) dB** to both channels. For 20 V that is −2.2 dB. The loudest signal then just fills the amplifier and does not clip.
-   - Is *V* 15.5 or less? Nothing to do.
-   - Switch the filters back on. Only now connect the tweeter.
-3. **The filling.** With twice the filling the cone travels 4.9–5.0 mm: the bass gets a little dirty, but nothing breaks. With an empty pipe it travels 7 mm, and past SICA's 8 mm if the amplifier is overdriven as well. **Play loud only when the filling is in.**
+1. Bypass all filters, woofer connected, tweeter **not** connected. Turn the volume knob, if there is one, and the phone all the way up. **Play nothing but the test tone in this state, no music.**
+2. Play a 100 Hz sine at −20 dBFS and measure the AC voltage **between the two woofer terminals** with a true-RMS meter. Times ten is the board's full-scale voltage, *V*.
+3. Add a fixed level of **20 · log10(11 ÷ *V*) dB** to both channels. For 20 V that is −5.2 dB, for 15.5 V −3.0 dB. (If *V* is 11 or less, there is nothing to do.)
+4. Check: the same tone must now give **1.1 V**.
+5. Turn the volume down. Switch the filters back on, with their common gain of −2.4 dB. Only now connect the tweeter.
 
-15.5 V belongs to a 24 V supply. If you prefer cleaner bass at full volume, take 1 or 2 dB off the level: every decibel less takes about 0.5 mm off the cone's travel.
+**This level is the ceiling of the volume knob.** The knob carries no sound: the processor reads its position and turns the volume. Make the level a gain block of its own, beside the knob's volume control, and let the knob's control end at 0 dB. A digital signal cannot be louder than full scale. So 11 V is the most there is, with any source, with the phone at 100 % and the knob fully up, and also without a knob.
+
+**What else protects the drivers:**
+
+- **The high-pass filters.** Woofer 33 Hz, tweeter 3 kHz. Without the first one, full volume at 25 Hz swings the cone past 8 mm. So never play loud before the program is loaded, and connect the tweeter last.
+- **The filling.** With twice the filling the cone travels 5.0 mm: the bass gets a little dirty, but nothing breaks. With an empty pipe it travels 7 mm, or nearly 10 mm if the level is not set either. **Play loud only when the filling is in.**
+- **The room knob** (stage 4, 220 Hz): if you turn it above 0 dB, take the same number of dB off the level. Below 0 dB nothing changes.
 
 ## Why these values
 
@@ -172,8 +175,8 @@ The speaker is plastic and the bay is open, so the version with the antenna **on
 - **−7 dB at 300 Hz:** the mouth of the line plays in step with the cone there, and the shelf below adds a little of its own. The [dense filling at the start of the rear cap](padding.md#1-where) takes off part of that peak, this filter the rest.
 - **−9.5 dB above 450 Hz:** without any filter the midrange is about 10 dB louder than the bass. SICA's driver, the narrow front and the waveguide each add their share.
 - **+5 dB at 3 kHz:** it looks like a lot, but it fills what the shelf, the low-pass and the waveguide's edge take away between 1.3 and 3 kHz. The woofer's own low-pass cancels most of it above 3 kHz.
-- **High-pass at 33 Hz, +3 dB at 40 Hz:** the two are set together so that at full power the cone comes close to its 4.5 mm limit near 37 Hz and near 55 Hz, and, by this estimate, stays under it everywhere. The boost sits where the line carries the cone. It is fairly narrow on purpose: a wider one also lifts 60 Hz, where the bass is strong anyway. Below that the line no longer helps and the cone would only swing, so the high-pass starts early. More boost, or a lower high-pass, would take the cone past the limit or lower the maximum loudness.
+- **High-pass at 33 Hz, +3 dB at 40 Hz:** the two are set together so that at full volume (11 V) the cone comes close to its 4.5 mm limit near 37 Hz and near 55 Hz, and, by this estimate, stays under it everywhere. The boost sits where the line carries the cone. It is fairly narrow on purpose: a wider one also lifts 60 Hz, where the bass is strong anyway. Below that the line no longer helps and the cone would only swing, so the high-pass starts early. More boost, or a lower high-pass, would take the cone past the limit or lower the maximum loudness.
 - **Tweeter −7.5 dB, +5 dB above 10 kHz:** this puts the treble half way between SICA's own crossover, which is bright here, and a darker first version of this program. From 5 to 12 kHz the estimate is then centred on the midrange. It is also the easiest thing to set by taste: ± 1 dB at the tweeter's level is clearly audible.
 - **They hold from straight in front to 20° beside the axis** ([placement](placement.md#angle-turn-and-tilt)). Further to the side the range from 1.3 to 3 kHz gets weaker. Do not try to fill that: it would be too loud in front.
-- The loudest steady bass is about 97 dB at 1 m from 50 Hz up, 95 dB at 45 Hz.
+- The loudest steady bass is about 95 dB at 1 m from 50 Hz up, 92 dB at 45 Hz.
 - More in [calculations](calculations.md).

@@ -16,17 +16,17 @@ import json, os
 import numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 HERE = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(HERE, 'hornresp')
 C = json.load(open(os.path.join(HERE, 'acoustic_tl_v2', 'line_curves.json'), encoding='utf-8')); f = np.array(C['freq_hz']); MINE = C['mouth_at_the_cone']
-drive = 10 ** (np.array(C['program_1_db']) / 20) * C['full_power_v'] / 2.83                          # program 1 at the amplifier's full power
+drive = 10 ** (np.array(C['program_1_db']) / 20) * C['full_volume_v'] / 2.83                          # program 1 at full volume
 
 def table(name):
     return np.array([[float(v) for v in l.split('\t') if v.strip()] for l in open(os.path.join(D, name), encoding='cp1252') if l[:1].isdigit()])
 def hornresp(case):
-    """level, ohms and cone travel (rms, as here; Hornresp gives the peak) at the model's frequencies"""
+    """level, ohms and cone travel (peak, as in this repository) at the model's frequencies"""
     if case == 'empty': t = table('result_empty.txt'); cols = [(t[:, 0], t[:, k]) for k in (4, 5, 6)]
     else: cols = [(t[:, 0], t[:, 1]) for t in (table('result_%s_%s.txt' % (case, k)) for k in ('spl', 'ze', 'xd'))]
-    lev, ohm, trav = [np.interp(np.log10(f), np.log10(a), b) for a, b in cols]; return lev, ohm, trav / np.sqrt(2)
+    lev, ohm, trav = [np.interp(np.log10(f), np.log10(a), b) for a, b in cols]; return lev, ohm, trav
 
-res = dict(what='Hornresp 60.00 against this repository, 30-250 Hz (empty pipe: 30-120 Hz, below its narrow spikes), plain 0.44 mH coil; travel: program 1 at the amplifier\'s full %.1f V' % C['full_power_v'], cases={})
+res = dict(what='Hornresp 60.00 against this repository, 30-250 Hz (empty pipe: 30-120 Hz, below its narrow spikes), plain 0.44 mH coil; travel: peak, program 1 at full volume, %.1f V' % C['full_volume_v'], cases={})
 for case in ('empty', 'half', 'filled', 'double'):
     lev, ohm, trav = hornresp(case); res['cases'][case] = {}
     for model in (('rigid',) if case == 'empty' else ('rigid', 'miki')):

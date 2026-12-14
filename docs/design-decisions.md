@@ -3,7 +3,7 @@
 | Decision | Reason |
 |---|---|
 | **Transmission line of 1.50 m** | The first version, 1.93 m without taper, let the cone pass its 4.5 mm limit and put a dip at 136 Hz |
-| **A gentle taper**, Ø175 to 155 cm² at the mouth | It sets the tuning. Narrowed to 79 cm² (version 2) the line was tuned to 38 Hz, below what this driver can play loud. At 155 cm² it is tuned to 43 Hz: 1 to 2 dB louder from 50 Hz up, about the same at 40 and 45 Hz, 2 to 3 dB less at 30–35 Hz. The line stays 1.50 m long |
+| **A gentle taper**, Ø175 to 155 cm² at the mouth | It sets the tuning. Narrowed to 79 cm² (version 2) the line was tuned to 38 Hz, below what this driver can play loud. At 155 cm² it is tuned to 43 Hz: 1 to 2 dB louder from 50 Hz up, the same at 45 Hz, 2 to 4 dB less at 40 Hz and 4 to 5 dB less at 30–35 Hz. The line stays 1.50 m long |
 | **The outside follows the inside** | The lower pipe grows wider from the second bend down to the mouth in one curve, so it reads as a foot, not as a bump |
 | **Bulb, round, on the driver's axis** | It gives the cage room and the cone free air. Where it would touch the pipe below, the bulb gives way, so that the pipe keeps its full bore |
 | **Cage with 5 ribs, 10 bars, 3 hoops** | It holds the rockwool in the middle of the bulb, behind the driver, and leaves the sides open for the air: about 0.9 times the area of the pipe, 1.4 times the mouth. The ribs replace five rods that crossed the air before |

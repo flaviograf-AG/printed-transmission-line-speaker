@@ -24,7 +24,7 @@ def line(L, d_end, law='cone', R0=1000., xe=0.5, n=60, d0=0.1748, hold=0.0, step
 def metrics(els, S_end, V=15.5):
     r = sim(f, els, S_end, filt=HP); x = r['x']*V/2.83*1e3; s = r['spl']
     m = (f >= 30) & (f <= 120); b = (f > 60) & (f < 250)
-    # mouth air speed at 30 W: |U_end|/S_end
+    # mouth air speed at 30 W, peak: |U_end|/S_end
     w = 2*np.pi*f; A, B, C, D = chain(f, els); ka = w/c*np.sqrt(S_end/np.pi)
     Zr = rho*c/S_end*((ka**2)/2 + 1j*0.85*ka); H = 1/(C*Zr + D)
     Ud = DRV['Sd']*r['x']*w*V/2.83

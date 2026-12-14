@@ -88,7 +88,7 @@ If you want to use the volume knob, add one block to each program: TinySine's ow
 
 ## Volume: read this before you switch on
 
-> **"Fixed volume" in the streamer means full volume, always.** Without a working knob on each speaker the first note plays at full power. Switch it on only when the knobs work and are turned down.
+> **"Fixed volume" in the streamer means full volume, always.** Without a working knob on each speaker the first note plays at full volume. Switch it on only when the knobs work and are turned down.
 
 | | A. Knob on each speaker | B. Volume in the app |
 |---|---|---|

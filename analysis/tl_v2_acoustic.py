@@ -40,8 +40,10 @@ ST = REP['audit']['stations']
 L_LINE = REP['audit']['line_length_mm'] / 1000.0
 f = np.logspace(np.log10(10), np.log10(3000), 1200)
 w = 2 * np.pi * f
-V_MAX = 15.5                                 # V rms: about 30 W into 8 ohm, TPA3116D2 at a 24 V supply
-XMAX = 4.5e-3
+V_AMP = 15.5                                 # V rms: about 30 W into 8 ohm, the most the TPA3116D2 gives cleanly at a 24 V supply
+V_MAX = 11.0                                 # V rms at full volume: the fixed level in the board's program holds both channels 3 dB below that, about 15 W. No limiter
+XMAX = 4.5e-3                                # SICA's Xmax, +/-4.5 mm: how far each way, so a peak value. simulate() gives the travel as a peak as well
+                                             # (until 2026-12-15 it gave the rms travel, 1.41 times less, and full power seemed to stay inside Xmax).
 MAG = (0.039, 0.073, np.pi * 0.051 ** 2)      # magnet Ø102 x 34 mm, 45.5-79.5 mm behind the driver's front = s 39-73 mm
 S_DENSE = 0.08                               # where the cage's wool acts: just behind the driver
 FLOW = json.load(open(os.path.join(REPO, 'analysis', 'padding', 'airflow.json')))
@@ -85,7 +87,8 @@ def fill_at(s, part=1.0):
     return next((part * z['pa_s_m2'] for z in FILL if z['s_from_m'] < s <= z['s_to_m']), 0.0)
 
 def simulate(R_dense=R_CAGE, fill=1.0, model='rigid', filt=1.0, V=2.83, fill_map=None, Ze=None, path=DELTA_MOUTH):
-    """fill: share of the planned flow resistivity (1 = as planned); fill_map: optional function s -> sigma instead."""
+    """fill: share of the planned flow resistivity (1 = as planned); fill_map: optional function s -> sigma instead.
+    V in volts rms, levels from rms pressure, as usual. The cone's travel x (m, each way) and the air speed in the mouth are peak values, as in SICA's Xmax and in Hornresp."""
     A = np.ones_like(w, dtype=complex); B = np.zeros_like(A); C = np.zeros_like(A); D = np.ones_like(A)
     dense_done = False
     for sm, l, S in PIECES:
@@ -108,8 +111,8 @@ def simulate(R_dense=R_CAGE, fill=1.0, model='rigid', filt=1.0, V=2.83, fill_map
     p_mouth = -pref * Ud * H * np.exp(-1j * w / c * path) / (1 + path)            # path: extra way from the mouth
     dB = lambda p: 20 * np.log10(np.abs(p) / 20e-6 + 1e-30)
     Zel = Ze + DRV['Bl'] ** 2 / Zm
-    v_mouth = np.abs(Ud * H) / S_end
-    return dict(spl=dB(p_cone + p_mouth), cone=dB(p_cone), mouth=dB(p_mouth), Z=Zel, x=np.abs(u / (1j * w)),
+    v_mouth = np.sqrt(2) * np.abs(Ud * H) / S_end
+    return dict(spl=dB(p_cone + p_mouth), cone=dB(p_cone), mouth=dB(p_mouth), Z=Zel, x=np.sqrt(2) * np.abs(u / (1j * w)),
                 v_mouth=v_mouth, H=H, ph_rel=np.degrees(np.angle(p_mouth / p_cone)))
 
 # ---------- filters (analog prototypes; the ADAU1701 runs them as biquads at 48 kHz, no difference below 3 kHz)
@@ -149,8 +152,8 @@ BS = BOXES + WG_GAIN                                   # the same for this front
 # Program 1. Values fitted to the estimate at 10 to 25 degrees, with both stuffing models and both estimates of the tweeter, then
 # rounded. Second voicing (2026-12-12): the bass peak sits on the line's tuning and is narrower (45 Hz, Q 1.4 before: it lifted 60 Hz as
 # well and swung the cone), the tweeter goes half way to program 2's treble (-7.5 dB and +3 dB at 9 kHz before). The waveguide lifts the woofer by 2-5 dB from 450 Hz up, on top of the front's own step, so the high shelf is deep.
-# Bass end, 2026-12-13 (35 Hz, peak 43 Hz Q 2 before): between 30 and 45 Hz the cone had up to 0.5 mm left at full power. The new values use it: 4.44 mm
-# at 37 Hz (second stuffing model 4.40 mm at 54 Hz) for the same headroom. +2 dB at 30 Hz, +1.6 dB at 35 Hz, +0.7 dB at 40 Hz, within 0.3 dB from 45 Hz up.
+# Bass end, 2026-12-13 (35 Hz, peak 43 Hz Q 2 before): set so that the cone goes equally far near 37 Hz and near 55 Hz, 4.5 mm at full volume (11 V).
+# +2 dB at 30 Hz, +1.6 dB at 35 Hz, +0.7 dB at 40 Hz, within 0.3 dB from 45 Hz up.
 # The same day a lift of 1.5 dB at 170 Hz: from 100 to 250 Hz the mean deviation falls from 0.95 to 0.6 dB (both stuffing models and Hornresp).
 SHELF = 0.0; OVERTONE = 300.0
 LF = [('high-pass Butterworth 24 dB/oct (two sections)', 'hp', 33.0, 0.0, 0.5412), ('', 'hp', 33.0, 0.0, 1.3066),
@@ -199,7 +202,7 @@ def digital(secs, shelf=None):
 def shelf_S(g, q):                                     # RBJ shelf slope S equivalent to Q (some tools ask for S)
     A = 10 ** (g / 40); return 1 / ((1 / q ** 2 - 2) / (A + 1 / A) + 1)
 
-summary = dict(driver='SICA 6.5 C 1.5 CP 8+8 ohm (Z004102)', amplifier_v_rms_max=V_MAX, xmax_mm=XMAX * 1e3, cases={})
+summary = dict(driver='SICA 6.5 C 1.5 CP 8+8 ohm (Z004102)', amplifier_v_rms_max=V_AMP, full_volume_v_rms=V_MAX, xmax_mm=XMAX * 1e3, cases={})
 EQ = chain(LF)
 BASS = LF[:6]                                          # high-pass, bass peak, low shelf, lift at 170 Hz, cut at 300 Hz: the same in both programs
 check = float(np.max(np.abs(20 * np.log10(np.abs(digital(LF)[f < 2500])) - 20 * np.log10(np.abs(EQ[f < 2500])))))
@@ -235,15 +238,15 @@ for model in ('rigid', 'miki'):
         raw = whole(r); y = raw + GAIN; mid = np.mean(band(y, 600, 1200))
         flat = min((float(np.std(band(raw + 20 * np.log10(np.abs(chain(LF, sh))), 60, 1500))), float(sh)) for sh in np.arange(-4, 10.01, 0.5))
         xf = rv['x'] * np.abs(EQ) * 10 ** (-HEAD / 20)
-        lvl = r['spl'] + BS + GAIN + 20 * np.log10(V_MAX / 2.83) - HEAD
+        lvl = r['spl'] + BS + REAL_CONE + GAIN + 20 * np.log10(V_MAX / 2.83) - HEAD
         case['preset'] = dict(headroom_db=round(HEAD, 1),
                               response_re_600_1200_hz={q: round(float(at(y, q) - mid), 1) for q in (30, 35, 40, 45, 50, 60, 80, 100, 150, 200, 300, 500, 800, 1000, 1500)},
                               flattest_low_shelf_db=flat[1],
                               bass_50_150_above_600_1200_db=round(float(np.mean(band(y, 50, 150)) - mid), 1),
-                              cone_travel_at_15_5_v_mm=round(float(band(xf, 10, 300).max() * 1e3), 2),
+                              cone_travel_peak_full_volume_mm=round(float(band(xf, 10, 300).max() * 1e3), 2),
                               at_hz=round(float(f[(f >= 10) & (f <= 300)][band(xf, 10, 300).argmax()]), 1),
                               loudest_45_300_db_1m=round(float(band(lvl, 45, 300).min()), 1),
-                              mouth_air_speed_full_output_m_s=round(float(band(rv['v_mouth'] * np.abs(EQ) * 10 ** (-HEAD / 20), 15, 300).max()), 1))
+                              mouth_air_speed_peak_full_output_m_s=round(float(band(rv['v_mouth'] * np.abs(EQ) * 10 ** (-HEAD / 20), 15, 300).max()), 1))
         _v = np.interp(np.geomspace(48, 350, 300), f, y - mid); case['preset']['evenness_48_350_hz_db'] = dict(lowest=round(float(_v.min()), 1), highest=round(float(_v.max()), 1), rms=round(float(np.sqrt((_v ** 2).mean())), 1))
         summary['cases']['%s_%d_percent' % (model, round(100 * fill))] = case
 # group delay of cone + mouth (complex sum), rigid, filling as planned, preset
@@ -282,13 +285,16 @@ def g_per_l(sigma, denier): d = 10.13e-6 * np.sqrt(denier); return np.sqrt(sigma
 summary['stuffing'] = dict(cage_resistance_pa_s_m3=R_CAGE, cage='rockwool on the cage hooks, air passes at its sides (analysis/padding/airflow.json)',
                            light_fill=FILL,
                            light_fill_g_per_l={'%d denier' % dn: {str(int(s_)): round(float(g_per_l(s_, dn)), 1) for s_ in (500, 1000, 4000)} for dn in (4, 6, 7, 15)})
-# No limiter (2026-12-12): the amplifier's full 15.5 V moves the cone to SICA's Xmax (10 % distortion) and no further. SICA's outer mark is X var,
-# 8 mm: half the force factor or half the compliance left. The worst case is the amplifier driven into a square wave: its first harmonic is 4 / pi higher.
+# No limiter, by choice (2026-12-12 and 2026-12-15): instead the fixed level in the program caps the whole range at 11 V, and the cone stays inside SICA's Xmax (4.5 mm,
+# 10 % distortion). SICA's outer mark is X var, 8 mm: half the force factor or half the compliance left. Without that level the amplifier's 15.5 V moves the cone 6.3 mm;
+# driven into a square wave (first harmonic 4 / pi higher) it reaches X var.
 XVAR = 8.0e-3
-summary['cone_travel_mm'] = dict(sica_xmax=4.5, sica_xvar=8.0, full_power_v=V_MAX,
-    program_1={k: v['preset']['cone_travel_at_15_5_v_mm'] for k, v in summary['cases'].items()},
-    program_1_amplifier_clipping={k: round(v['preset']['cone_travel_at_15_5_v_mm'] * 4 / np.pi, 2) for k, v in summary['cases'].items()},
-    no_program_no_high_pass={q: round(at(simulate(V=V_MAX, **kw)['x'] * 1e3, q), 1) for q in (15, 20, 25, 30, 40, 50)})
+summary['cone_travel_peak_mm'] = dict(sica_xmax=4.5, sica_xvar=8.0, full_volume_v=V_MAX,
+    program_1={k: v['preset']['cone_travel_peak_full_volume_mm'] for k, v in summary['cases'].items()},
+    level_not_set_amplifier_at_15_5_v={k: round(v['preset']['cone_travel_peak_full_volume_mm'] * V_AMP / V_MAX, 2) for k, v in summary['cases'].items()},
+    level_not_set_amplifier_clipping={k: round(v['preset']['cone_travel_peak_full_volume_mm'] * V_AMP / V_MAX * 4 / np.pi, 2) for k, v in summary['cases'].items()},
+    no_program_no_level_15_5_v={q: round(at(simulate(V=V_AMP, **kw)['x'] * 1e3, q), 1) for q in (15, 20, 25, 30, 33, 35, 40, 50)},
+    wool_in_the_cage={k: {n: round(float(band(simulate(V=V_MAX, R_dense=float(v['50 Hz'][0]), model=n)['x'] * np.abs(EQ) * 10 ** (-HEAD / 20) * 1e3, 10, 300).max()), 2) for n in ('rigid', 'miki')} for k, v in FLOW['added_impedance'].items()})
 # where SICA's 91 dB go: levels at 2.83 V, 1 m, averaged over the band (docs/calculations.md)
 _m = lambda y, a, b: round(float(np.mean(band(y, a, b))), 1); _raw = whole(simulate(**kw))
 summary['sensitivity_2_83v_1m_db'] = {n: dict(sica_woofer_curve=_m(W_PUB, a, b), this_speaker_no_filters=_m(_raw, a, b), program_1_filters=_m(GAIN, a, b), this_speaker_program_1=_m(_raw + GAIN, a, b),
@@ -301,7 +307,7 @@ summary['empty_line_plain_inductance_hz'] = dict(peaks=[round(float(f[i]), 1) fo
                                                  dips=[round(float(f[i]), 1) for i in _i if _z[i] < min(_z[i - 1], _z[i + 1]) and f[i] < 420])
 # and its curves, empty and filled, for the same script and for check_hornresp.py
 _q = np.geomspace(25, 300, 160); _at = lambda y, n: [round(float(v), n) for v in np.interp(_q, f, y)]
-_lc = dict(note='line model with SICA\'s plain 0.44 mH, 2.83 V, half space, 1 m: for check_os_lem.py and check_hornresp.py', full_power_v=float(V_MAX), freq_hz=[round(float(q), 3) for q in _q], program_1_db=_at(GAIN - HEAD, 3))
+_lc = dict(note='line model with SICA\'s plain 0.44 mH, 2.83 V rms, half space, 1 m, cone travel as peak: for check_os_lem.py and check_hornresp.py', full_volume_v=float(V_MAX), freq_hz=[round(float(q), 3) for q in _q], program_1_db=_at(GAIN - HEAD, 3))
 for _n, _k in (('empty', dict(fill=0.0)), ('rigid', dict(model='rigid')), ('miki', dict(model='miki'))):
     _r = simulate(Ze=DRV['Re'] + 1j * w * DRV['Le'], **_k); _lc[_n] = dict(level_db=_at(_r['spl'], 2), travel_mm=_at(_r['x'] * 1e3, 4), impedance_ohm=_at(np.abs(_r['Z']), 2))
 # as Hornresp sees it: cone and mouth equally far away; 0, half, planned and double filling
@@ -361,19 +367,19 @@ ax.set_xlabel('frequency (Hz)'); ax.set_ylabel('level against the midrange, 600-
 ax.set_title('1  Woofer and mouth together: how loud each note is (estimate, free-standing)', loc='left', fontsize=11, color=INK)
 ax.legend(loc='lower right', frameon=False, fontsize=9); fig.tight_layout(); fig.savefig(os.path.join(OUT, 'a1_bass_response.png'), dpi=110); plt.close(fig)
 # 2 cone travel at full output
-fig, ax = plt.subplots(figsize=(9, 4.2))
+fig, ax = plt.subplots(figsize=(9, 4.6))
 xr = simulate(V=V_MAX, **kw)['x'] * np.abs(EQ) * 10 ** (-HEAD / 20) * 1e3
 xm_ = simulate(V=V_MAX, **km)['x'] * np.abs(EQ) * 10 ** (-HEAD / 20) * 1e3
-xn = simulate(V=V_MAX, filt=hp2(33), **kw)['x'] * 1e3
-x0 = simulate(V=V_MAX, **kw)['x'] * 1e3
-ax.plot(f, x0, color=C4, lw=2, ls=(0, (6, 2, 1, 2)), label='full power, no filters at all: never do this')
-ax.plot(f, xn, color=GREY, lw=2, ls=(0, (4, 2)), label='full power, only a 33 Hz high-pass')
-ax.plot(f, xr, color=C1, lw=2, label='program 1 at full power: as planned')
+xn = xr * V_AMP / V_MAX
+x0 = simulate(V=V_AMP, **kw)['x'] * 1e3
+ax.plot(f, x0, color=C4, lw=2, ls=(0, (6, 2, 1, 2)), label='the board without its program, 15.5 V: never do this')
+ax.plot(f, xn, color=GREY, lw=2, ls=(0, (4, 2)), label='program 1, but level not set: the amplifier\'s whole 15.5 V')
+ax.plot(f, xr, color=C1, lw=2, label='program 1 at full volume, level set to 11 V: as planned')
 ax.plot(f, xm_, color=C2, lw=2, ls=(0, (1, 1.5)), label='as planned, filling worked out a second way')
 for mark, text in ((4.5, '4.5 mm: distortion reaches 10 % (SICA\'s X max)'), (8.0, '8 mm: the driver\'s own outer mark (SICA\'s X var)')):
     ax.axhline(mark, color=INK2, lw=1, ls='--'); ax.text(490, mark + 0.12, text, color=INK2, fontsize=9, ha='right')
-axlog(ax, 20, 500); ax.set_ylim(0, 12)
-label(ax, 27.5, at(xr, 27.5) - 0.75, 'as planned', C1); label(ax, 20.5, at(xn, 20.5) - 0.7, 'only a high-pass', GREY); label(ax, 25.5, at(x0, 25.5) + 0.4, 'no filters', C4)
+axlog(ax, 20, 500); ax.set_ylim(0, 16)
+label(ax, 42, 2.7, 'as planned', C1); label(ax, 43, 5.0, 'level not set', GREY); label(ax, 25.5, at(x0, 25.5) + 0.5, 'no program', C4)
 ax.set_xlabel('frequency (Hz)'); ax.set_ylabel('cone travel, each way from the middle (mm)')
 ax.set_title('2  How far the cone moves at full volume', loc='left', fontsize=11, color=INK)
 ax.legend(loc='upper right', frameon=False, fontsize=9); fig.tight_layout(); fig.savefig(os.path.join(OUT, 'a2_cone_travel.png'), dpi=110); plt.close(fig)
@@ -391,21 +397,21 @@ ax.set_xlabel('frequency (Hz)'); ax.set_ylabel('woofer impedance |Z| (Ω)')
 ax.set_title('3  Woofer impedance: how to see whether the filling is right', loc='left', fontsize=11, color=INK)
 ax.legend(loc='upper right', frameon=False, fontsize=9); fig.tight_layout(); fig.savefig(os.path.join(OUT, 'a3_impedance.png'), dpi=110); plt.close(fig)
 # 6 the loudest level, and 7 cone and mouth apart: the line model only, so no further up than 300 Hz
-F_IN = np.abs(EQ) * 10 ** (-HEAD / 20); lev = lambda r, v=1.0: r['spl'] + BS + 20 * np.log10(v)
+F_IN = np.abs(EQ) * 10 ** (-HEAD / 20); lev = lambda r, v=1.0: r['spl'] + BS + REAL_CONE + 20 * np.log10(v)
 loud_r, loud_m = lev(simulate(V=V_MAX, **kw), F_IN), lev(simulate(V=V_MAX, **km), F_IN)
-_full = simulate(V=V_MAX, **kw); loud_max = lev(_full, np.minimum(1.0, XMAX / _full['x']))      # every note by itself: 15.5 V or 4.5 mm, whichever comes first
+loud_max = np.maximum(*(lev(r_, np.minimum(1.0, XMAX / r_['x'])) for r_ in (simulate(V=V_AMP, **kw), simulate(V=V_AMP, **km))))      # every note by itself: 15.5 V or 4.5 mm, whichever comes first; the higher of the two filling models
 summary['loudest_level_db_1m'] = {n: {q: round(at(y, q), 1) for q in (30, 35, 40, 45, 50, 60, 80, 100, 150, 200)} for n, y in
-                                  (('program_1_rigid', loud_r), ('program_1_miki', loud_m), ('limit_of_driver_and_amplifier_rigid', loud_max))}
+                                  (('program_1_rigid', loud_r), ('program_1_miki', loud_m), ('limit_of_driver_and_amplifier', loud_max))}
 fig, ax = plt.subplots(figsize=(9, 4.4))
-ax.plot(f, loud_max, color=GREY, lw=2, ls=(0, (4, 2)), label='the most this driver and amplifier can give, whatever the filters')
-ax.plot(f, loud_r, color=C1, lw=2, label='program 1 at full power: as planned')
+ax.plot(f, loud_max, color=GREY, lw=2, ls=(0, (4, 2)), label='the most this driver and amplifier can give cleanly, whatever the filters')
+ax.plot(f, loud_r, color=C1, lw=2, label='program 1 at full volume, level set to 11 V: as planned')
 ax.plot(f, loud_m, color=C2, lw=2, ls=(0, (1, 1.5)), label='as planned, filling worked out a second way')
 axlog(ax, 25, 300); ax.set_ylim(70, 108)
-label(ax, 70, at(loud_max, 70) + 2.4, 'the most possible', GREY); label(ax, 37, at(loud_r, 37) - 2.5, 'as planned', C1)
+label(ax, 54, at(loud_max, 70) + 3.2, 'the most possible', GREY); label(ax, 37, at(loud_r, 37) - 2.5, 'as planned', C1)
 ax.set_xlabel('frequency (Hz)'); ax.set_ylabel('sound level at 1 m (dB)')
 ax.set_title('6  The loudest clean level of one speaker at 1 m (estimate, free-standing)', loc='left', fontsize=11, color=INK)
 ax.legend(loc='lower right', frameon=False, fontsize=9); fig.tight_layout(); fig.savefig(os.path.join(OUT, 'a6_loudest_level.png'), dpi=110); plt.close(fig)
-_r = simulate(**kw); mid1 = float(np.mean(band(RAW_R + GAIN, 600, 1200))); rel = lambda y: y + BS + GAIN - mid1
+_r = simulate(**kw); mid1 = float(np.mean(band(RAW_R + GAIN, 600, 1200))); rel = lambda y: y + BS + REAL_CONE + GAIN - mid1
 summary['cone_and_mouth_program_1_db'] = {q: dict(cone=round(at(rel(_r['cone']), q), 1), mouth=round(at(rel(_r['mouth']), q), 1), both=round(at(rel(_r['spl']), q), 1)) for q in (35, 40, 45, 50, 60, 80, 100, 150, 200, 250, 270, 300)}
 fig, ax = plt.subplots(figsize=(9, 4.4))
 ax.plot(f, rel(_r['cone']), color=C4, lw=2, ls=(0, (6, 2, 1, 2)), label='the front of the cone alone')
@@ -416,7 +422,7 @@ label(ax, 34, at(rel(_r['cone']), 34) - 2.5, 'cone', C4); label(ax, 75, at(rel(_
 ax.set_xlabel('frequency (Hz)'); ax.set_ylabel('level against the midrange, 600-1200 Hz (dB)')
 ax.set_title('7  Who makes the bass: the cone and the mouth of the pipe (program 1)', loc='left', fontsize=11, color=INK)
 ax.legend(loc='lower right', frameon=False, fontsize=9); fig.tight_layout(); fig.savefig(os.path.join(OUT, 'a7_cone_and_mouth.png'), dpi=110); plt.close(fig)
-print('sensitivity:', summary['sensitivity_2_83v_1m_db']); print('cone travel:', summary['cone_travel_mm'])
+print('sensitivity:', summary['sensitivity_2_83v_1m_db']); print('cone travel:', summary['cone_travel_peak_mm'])
 print('cone and mouth:', summary['cone_and_mouth_program_1_db']); print('loudest:', summary['loudest_level_db_1m'])
 print('mouth against cone, degrees:', {q: round(at(_r['ph_rel'], q)) for q in (35, 40, 45, 50, 60, 80, 100, 120, 150, 200, 250, 270, 300)})
 
@@ -473,11 +479,11 @@ rnd = lambda p: [float('%.3g' % v) for v in p]                          # what g
 COPY_W, COPY_T, COPY_T_LEVEL = P2_FRONT + copy_w(rnd(pw)), copy_t(rnd(pt[:6])), round(float(pt[6]) - P2_TWEETER_CUT, 1)
 P1 = (chain(LF), chain(HF) * 10 ** (HF_LEVEL / 20))
 P2 = (chain(BASS + COPY_W), chain(COPY_T) * 10 ** (COPY_T_LEVEL / 20))
-# Does the tweeter need a limiter? Its voltage at the amplifier's full power against what SICA's own crossover gives it at the rated 120 W (31 V).
+# Does the tweeter need a limiter? Its voltage at full volume against what SICA's own crossover gives it at the rated 120 W (31 V).
 _vt = {n: V_MAX * 10 ** (-HEAD / 20) * np.abs(P[1]) for n, P in (('program_1', P1), ('program_2', P2))}; _vs = np.sqrt(120 * 8.0) * np.abs(NET_T); _b = (f >= 700) & (f <= 20000)
-summary['tweeter_v_at_full_power'] = dict(sica_crossover_at_120_w={q: round(at(_vs, q), 1) for q in (3000, 5000, 10000, 20000)},
+summary['tweeter_v_at_full_volume'] = dict(sica_crossover_at_120_w={q: round(at(_vs, q), 1) for q in (3000, 5000, 10000, 20000)},
     **{n: dict({q: round(at(v, q), 1) for q in (3000, 5000, 10000, 20000)}, least_margin_to_sica_db=round(float(20 * np.log10(_vs[_b] / v[_b]).min()), 1)) for n, v in _vt.items()})
-print('tweeter:', summary['tweeter_v_at_full_power'])
+print('tweeter:', summary['tweeter_v_at_full_volume'])
 # the woofer without DSP on this grid: level from whole() below 2.5 kHz and from the published curve above; phase from the published curve
 WX = 10 ** (np.where(f <= 2500, np.interp(f, f_main, RAW_R), dBx(W_pub) + np.interp(f, f_main, WG_GAIN)) / 20) * np.exp(1j * np.angle(W_pub))
 WX_DB = np.interp(f, f_main, WG_GAIN)                                   # WX holds the mean of the LISTEN angles; system() turns it to each angle

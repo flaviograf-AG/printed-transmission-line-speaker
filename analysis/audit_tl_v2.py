@@ -459,7 +459,7 @@ try:
                     level_40_50_60_100=[round(float(np.interp(q, ff, spl)), 1) for q in (40, 50, 60, 100)],
                     spread_60_250_db=round(float(spl[b2].max() - spl[b2].min()), 1),
                     deepest_port_loss_150_250_db=round(float((20 * np.log10(np.abs(1 - H[band]))).min()), 1), air_l=round(vol(els), 1))
-    audit['estimate'] = dict(note='rough 1-D estimate, 30 W, 30 Hz high-pass, dense zone 20000 Pa.s/m3; fill = flow resistivity in bulb rest / rear cap / run 3',
+    audit['estimate'] = dict(note='rough 1-D estimate, amplifier\'s whole 30 W, cone travel as peak, 30 Hz high-pass, dense zone 20000 Pa.s/m3; fill = flow resistivity in bulb rest / rear cap / run 3',
                              cases=[estimate(1000, 1000, 1000), estimate(1000, 1000, 0), estimate(500, 500, 500), estimate(4000, 1000, 2000)])
     for cse in audit['estimate']['cases']:
         print('ESTIMATE', json.dumps(cse))

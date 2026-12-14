@@ -42,7 +42,7 @@ def run(f, filled):
     r = run_simulation(dict(meta=dict(name='tl_v2'), elements=els, observations=obs,
                             driver=dict(id='drv', model='em_explicit', node_front='front', node_rear='rear', **{k: DRV[k] for k in ('Re', 'Le', 'Bl', 'Mms', 'Cms', 'Rms', 'Sd')})), f).series
     w = 2 * np.pi * f; p = 1j * w * RHO0 / (2 * np.pi) * (r['qc'] + r['qm'] * np.exp(-1j * w / C0 * DELTA) / (1 + DELTA))
-    return len(cuts) - 1, np.abs(r['z']), np.abs(r['x']) * 1e3, 20 * np.log10(np.abs(p) / 2e-5)
+    return len(cuts) - 1, np.abs(r['z']), np.sqrt(2) * np.abs(r['x']) * 1e3, 20 * np.log10(np.abs(p) / 2e-5)
 
 def fibre(model):
     """os-lem's section, with the fibre's density and speed of sound instead of a plain loss."""
@@ -63,8 +63,8 @@ res = dict(what='empty line: frequencies of the impedance peaks and dips, Hz', s
 res['largest_difference_percent'] = round(max(abs(a / b - 1) * 100 for k in ('peaks', 'dips') for a, b in zip(res[k]['os_lem'], res[k]['this_repo'])), 1)
 # 2 the filled line
 C = load('analysis', 'acoustic_tl_v2', 'line_curves.json'); f = np.array(C['freq_hz']); m = (f >= 30) & (f <= 250)
-drive = 10 ** (np.array(C['program_1_db']) / 20) * C['full_power_v'] / 2.83                          # program 1 at the amplifier's full power
-res['filled_line'] = dict(what='os-lem\'s solver with the fibre formulas against this repository, 30-250 Hz; cone travel with program 1 at the amplifier\'s full %.1f V' % C['full_power_v'])
+drive = 10 ** (np.array(C['program_1_db']) / 20) * C['full_volume_v'] / 2.83                          # program 1 at full volume
+res['filled_line'] = dict(what='os-lem\'s solver with the fibre formulas against this repository, 30-250 Hz; cone travel (peak) with program 1 at full volume, %.1f V' % C['full_volume_v'])
 plain = os_lem.solve.uniform_segment_admittance
 for model in ('rigid', 'miki'):
     os_lem.solve.uniform_segment_admittance = fibre(model); _, z, x, lev = run(f, True); os_lem.solve.uniform_segment_admittance = plain

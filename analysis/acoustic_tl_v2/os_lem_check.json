@@ -33,13 +33,13 @@
  },
  "largest_difference_percent": 2.0,
  "filled_line": {
-  "what": "os-lem's solver with the fibre formulas against this repository, 30-250 Hz; cone travel with program 1 at the amplifier's full 15.5 V",
+  "what": "os-lem's solver with the fibre formulas against this repository, 30-250 Hz; cone travel (peak) with program 1 at full volume, 11.0 V",
   "rigid": {
    "level_largest_difference_db": 0.44,
    "level_rms_difference_db": 0.17,
    "largest_travel_mm": {
-    "os_lem": 4.58,
-    "this_repo": 4.56
+    "os_lem": 4.59,
+    "this_repo": 4.57
    },
    "at_hz": {
     "os_lem": 38,
@@ -50,8 +50,8 @@
    "level_largest_difference_db": 0.54,
    "level_rms_difference_db": 0.17,
    "largest_travel_mm": {
-    "os_lem": 4.59,
-    "this_repo": 4.55
+    "os_lem": 4.61,
+    "this_repo": 4.57
    },
    "at_hz": {
     "os_lem": 53,

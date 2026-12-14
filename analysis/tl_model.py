@@ -54,7 +54,7 @@ def simulate(f, segs, S_end, V=2.83, closed=False, drv=DRV):
     pref = 1j*w*rho/(2*np.pi*1.0)                       # half space, 1 m
     p_d = pref*Ud; p_t = -pref*Ud*H
     spl = lambda p: 20*np.log10(np.abs(p)/np.sqrt(2)/20e-6 + 1e-12) if False else 20*np.log10(np.abs(p)/20e-6 + 1e-12)
-    return dict(spl=spl(p_d + p_t), spl_d=spl(p_d), spl_t=spl(p_t), z=np.abs(Zel), x=np.abs(u/(1j*w)), H=H)
+    return dict(spl=spl(p_d + p_t), spl_d=spl(p_d), spl_t=spl(p_t), z=np.abs(Zel), x=np.sqrt(2)*np.abs(u/(1j*w)), H=H)      # V in volts rms; x = travel each way, peak, as Xmax
 
 def volume_l(segs):
     return sum(S*l for S, l, R in segs)*1e3

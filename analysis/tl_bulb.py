@@ -27,7 +27,8 @@ def sim(f, els, S_end, V=2.83, drv=DRV, filt=None):
     g = filt if filt is not None else 1.0
     u = g*drv['Bl']*V/Ze/(Zm + drv['Bl']**2/Ze)
     Ud = drv['Sd']*u; pref = 1j*w*rho/(2*np.pi)
-    return dict(spl=20*np.log10(np.abs(pref*Ud*(1-H))/20e-6), x=np.abs(u/(1j*w)), z=np.abs(Ze + drv['Bl']**2/Zm))
+    # V in volts rms; x = travel each way, peak, as Xmax (until 2026-12-15 it was the rms travel)
+    return dict(spl=20*np.log10(np.abs(pref*Ud*(1-H))/20e-6), x=np.sqrt(2)*np.abs(u/(1j*w)), z=np.abs(Ze + drv['Bl']**2/Zm))
 BULB = np.array([240,258,323,429,564,694,778,795,768,713,638,551,465,387,324,277,249])*1e-4
 DL = 0.315/len(BULB)
 def bulb_full(R):                      # whole cross-section stuffed
