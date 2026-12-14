@@ -1,26 +1,26 @@
 {
  "file": "cap.gcode",
  "slicer_totals": {
-  "filament used [mm]": "393796.80",
-  "filament used [cm3]": "947.19",
-  "filament used [g]": "1202.93",
-  "total filament used [g]": "1202.93",
-  "estimated printing time (normal mode)": "4d 1h 10m 26s"
+  "filament used [mm]": "395077.46",
+  "filament used [cm3]": "950.27",
+  "filament used [g]": "1206.85",
+  "total filament used [g]": "1206.85",
+  "estimated printing time (normal mode)": "4d 2h 49m 2s"
  },
  "layers": 937,
  "top_z": 187.4,
  "cm3_by_type": {
-  "Perimeter": 390.19,
-  "Internal infill": 169.59,
-  "Solid infill": 167.89,
-  "External perimeter": 129.88,
-  "Support material": 71.78,
-  "Bridge infill": 10.13,
-  "Top solid infill": 4.85,
+  "Perimeter": 393.58,
+  "Internal infill": 168.44,
+  "Solid infill": 167.6,
+  "External perimeter": 131.57,
+  "Support material": 70.38,
+  "Bridge infill": 10.64,
+  "Top solid infill": 5.19,
   "Overhang perimeter": 2.07,
   "Support material interface": 0.8
  },
- "cm3_total": 947.2,
+ "cm3_total": 950.3,
  "z_range_by_type": {
   "Support material": [
    0.2,
@@ -36,19 +36,19 @@
   ],
   "Solid infill": [
    0.2,
-   187.2
+   186.4
   ],
   "Internal infill": [
    1.0,
-   186.0
+   185.6
   ],
   "Bridge infill": [
    1.6,
-   186.2
+   185.4
   ],
   "Top solid infill": [
    8.0,
-   187.4
+   186.6
   ],
   "Overhang perimeter": [
    19.2,
@@ -63,7 +63,7 @@
   "Support material": [
    166.6,
    260.2,
-   127.6,
+   127.5,
    419.6
   ],
   "Perimeter": [
@@ -91,9 +91,9 @@
    416.2
   ],
   "Bridge infill": [
-   74.8,
+   74.7,
    345.3,
-   3.8,
+   3.7,
    416.2
   ],
   "Top solid infill": [
@@ -111,14 +111,14 @@
   "Support material interface": [
    181.7,
    238.4,
-   163.1,
+   163.6,
    253.9
   ]
  },
  "support_cm3_by_height_band": {
-  "0-50": 8.66,
-  "50-100": 11.05,
-  "100-150": 21.07,
-  "150-200": 32.13
+  "0-50": 7.97,
+  "50-100": 10.42,
+  "100-150": 20.91,
+  "150-200": 32.18
  }
 }

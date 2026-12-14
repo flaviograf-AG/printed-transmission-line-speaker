@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(HERE, 'docs', 'images'); os.makedirs(OUT, exist_ok=True)
 sc = bpy.context.scene
 sc.render.engine = 'BLENDER_WORKBENCH'; sh = sc.display.shading
-sh.light = 'STUDIO'; sh.color_type = 'OBJECT'; sh.show_cavity = True; sh.show_shadows = True; sh.shadow_intensity = 0.35
+sh.light = 'STUDIO'; sh.color_type = 'MATERIAL'; sh.show_cavity = True; sh.show_shadows = True; sh.shadow_intensity = 0.35
 sc.display.render_aa = '16'
 sc.world = bpy.data.worlds.new('w'); sc.world.color = (1, 1, 1); sh.background_type = 'WORLD'
 sc.view_settings.view_transform = 'Standard'; sc.render.film_transparent = False
@@ -22,7 +22,12 @@ for o in sc.objects:
     if o.type == 'MESH':
         o.hide_render = o.name not in COL
         if o.name in COL:
-            o.color = COL[o.name]
+            o.data = o.data.copy()
+            mat = bpy.data.materials.new(o.name); mat.diffuse_color = COL[o.name]
+            if o.data.materials:                    # slot 1, if there is one: the engraved grooves, black as if painted
+                o.data.materials[0] = mat
+            else:
+                o.data.materials.append(mat)
             for p in o.data.polygons:
                 p.use_smooth = False
 
@@ -40,7 +45,13 @@ MID = (0, 100, 340)
 shoot('speaker_front', (-0.75, 1.0, -0.28), (0, 60, 320), 1080)
 shoot('speaker_rear', (-0.8, -1.0, -0.30), (0, 60, 320), 1080)
 shoot('speaker_side', (-1, 0, 0), MID, 900)
+shoot('ornament_stripe', (-0.62, -1.0, -0.55), (0, 120, 400), 620, (1200, 1200))
 D = bpy.data.objects
+for n in ('TL2_Head', 'TL2_RearCap', 'TL2_Guard'):
+    D[n].hide_render = True
+shoot('ornament_base', (0, 0.75, -1.0), (0, -110, 80), 300, (1400, 800))
+for n in ('TL2_Head', 'TL2_RearCap', 'TL2_Guard'):
+    D[n].hide_render = False
 moves = {'TL2_Head': (0, -60, 190), 'TL2_RearCap': (0, 260, 95), 'TL2_Guard': (0, -260, 190)}
 for n, m in moves.items():
     D[n].location = Vector(m)
@@ -55,5 +66,6 @@ for n in ('TL2_Head', 'TL2_Body', 'TL2_RearCap', 'TL2_Guard'):
     lo = [min(p[i] for p in pts) for i in range(3)]; hi = [max(p[i] for p in pts) for i in range(3)]
     o.matrix_world = Matrix.Translation((x - lo[0], -(lo[1] + hi[1]) / 2, -lo[2])) @ R; x += hi[0] - lo[0] + 70
 bed = bpy.data.meshes.new('bed'); bed.from_pydata([(-60, -300, 0), (x + 10, -300, 0), (x + 10, 300, 0), (-60, 300, 0)], [], [(0, 1, 2, 3)])
-b = bpy.data.objects.new('bed', bed); sc.collection.objects.link(b); b.color = (0.93, 0.94, 0.95, 1)
+b = bpy.data.objects.new('bed', bed); sc.collection.objects.link(b)
+bed.materials.append(bpy.data.materials.new('bed')); bed.materials[0].diffuse_color = (0.93, 0.94, 0.95, 1)
 shoot('parts_print_position', (0.0, 1.0, -0.38), (x / 2 - 30, 0, 215), x * 1.08, (2000, 900))

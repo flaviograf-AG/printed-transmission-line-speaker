@@ -31,6 +31,8 @@ from mathutils.geometry import delaunay_2d_cdt
 from mathutils.bvhtree import BVHTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import ornament                                            # noqa: E402  (the engraved pattern)
 
 # ============================== parameters ==============================
 WALL, FLOOR = 6.0, 8.0
@@ -955,7 +957,7 @@ def boolean(target, tool, op, keep_tool=False):
     for solver in ('MANIFOLD', 'EXACT'):
         backup = target.data.copy()
         m = target.modifiers.new('b', 'BOOLEAN')
-        m.operation = op; m.object = tool; m.solver = solver
+        m.operation = op; m.object = tool; m.solver = solver; m.material_mode = 'TRANSFER'     # only the ornament's grooves have a colour
         bpy.context.view_layer.update()
         for o in bpy.context.scene.objects:
             o.select_set(False)
@@ -1443,6 +1445,10 @@ def check_head_wall(head):
         raise RuntimeError('head wall only %.2f mm over the bend at (x, y) %s' % worst)
     # the whole bulb, all the way round: from the outside towards the axis, then square through the wall
     # (the thickness test of Blender's 3D-Print Toolbox: a ray along the inverted face normal)
+    # Not from inside the ornament's grooves: from the side of a groove that ray runs along the surface into the next one, and
+    # the 2 mm of plastic between two grooves passed for the wall. engrave() has measured the wall behind every groove.
+    slots = [m.name if m else '' for m in head.data.materials]
+    grooves = {p.index for p in head.data.polygons if 'groove' in slots and slots[p.material_index] == 'groove'}
     worst2, n2 = (99.0, None), 0
     y = Y_CLIP0 + 2.0
     while y <= collar_cone_y() - 2.0:
@@ -1450,7 +1456,7 @@ def check_head_wall(head):
             a_ = radians(2.5 + 5.0 * j)
             dr = Vector((-sin(a_), 0.0, cos(a_)))
             h = th.ray_cast(Vector((300.0 * sin(a_), y, Z4 - 300.0 * cos(a_))), dr, 400.0)
-            if h[0] is None:
+            if h[0] is None or h[2] in grooves:
                 continue
             nh = Vector(h[1]).normalized()
             if nh.dot(-dr) < 0.5:                            # not the shell (a fin, a seat's side)
@@ -3060,6 +3066,93 @@ def guard_extras(head):
                 spacers=dict(count=len(GUARD_AZ), d_mm=MAG_D - 0.2, t_mm=MAG_T - GUARD_DISC_T, for_discs_mm=[MAG_D, GUARD_DISC_T]))
 
 
+# ============================== ornament (2026-12-14) ==============================
+# A Greek key, engraved: a stripe along the spine (head, rear cap, back of the body) and a ring round the name on the base.
+# Engraved and not raised, because a ledge that stands out in print calls for supports, and the cap has 2 mm to spare on the bed.
+# Only the outside is cut, 1 mm of the 6 mm wall. The drawing and the cutting tools are in ornament.py; leave out of this list
+# what you do not want, or set TL2_ORNAMENT (empty: none).
+ORNAMENT = tuple(k for k in os.environ.get('TL2_ORNAMENT', 'stripe,ring,name').split(',') if k)
+STRIPE_HEAD_Y = (-127.5, 172.6)  # from just behind the waveguide's edge, where its back begins, to the cone under the rear collar
+STRIPE_CAP_DEG = 83.0            # up and down from straight back, seen from the middle of the cap's joint face: short of the flange
+STRIPE_BODY = (125.0, 104.0, 88.0, -29.0, 45.0)   # rear lower bend: centre y and z, start radius (inside the bay's bars), angles
+#                                  from straight back: from the bay's bars up to where the collar covers it
+ORNAMENT_REPORT = {}
+
+
+def engrave(head, body, cap):
+    """cut the ornament into the three parts and check it: depth, wall left behind it, distance to the waveguide's front
+    edge, ring in the middle of the base's flat roof"""
+    def radial(cy, cz, r, a0, a1):
+        return [((0.01, cy + r * cos(a), cz + r * sin(a)), (0.0, -cos(a), -sin(a))) for a in np.radians(np.arange(a0, a1, 0.1))]
+
+    def cut(part, label, made):
+        bm, info, floor = made
+        tool = bpy.data.objects.new('ornament_' + label, bpy.data.meshes.new('ornament_' + label))
+        bm.to_mesh(tool.data); bm.free()
+        bpy.context.scene.collection.objects.link(tool)
+        tool.data.materials.append(groove)         # for pictures only: the grooves as if filled with paint
+        if len(part.data.materials) == 0:
+            part.data.materials.append(plastic)
+        part.data.materials[0] = plastic           # the booleans before this one may have left an empty slot
+        skin = part_bvh(part)
+        # what is cut away, measured by itself. The part's volume before and after says nothing about so little: each boolean splits
+        # the part's slightly twisted faces along other diagonals, which moves the total by more than the letters hold.
+        piece = bpy.data.objects.new('ornament_piece', part.data.copy()); bpy.context.scene.collection.objects.link(piece)
+        boolean(piece, tool, 'INTERSECT', keep_tool=True)
+        removed = volume(piece)
+        me = piece.data; bpy.data.objects.remove(piece); bpy.data.meshes.remove(me)
+        boolean(part, tool, 'DIFFERENCE')
+        now = part_bvh(part)
+        left, deep = 99.0, []
+        for p in floor:
+            near = skin.find_nearest(p)
+            deep.append(near[3])
+            h = now.ray_cast(p - near[1] * 0.05, -near[1], 100.0)
+            if h[0] is not None:
+                left = min(left, h[3] + 0.05)
+        info.update(removed_cm3=round(removed / 1000.0, 2), wall_left_mm=round(left, 2),
+                    floor_below_surface_mm=[round(min(deep), 2), round(max(deep), 2)])
+        share = removed / (info['area_mm2'] * info['depth_mm'])            # below 1: the grooves' walls lean inwards
+        info['area_mm2'] = round(info['area_mm2'], 1)
+        if not 0.6 < share < 1.02 or left < 4.5 or min(deep) < 0.8 * info['depth_mm'] or max(deep) > 1.1 * info['depth_mm']:
+            raise RuntimeError('ornament %s: cut %.2f of its volume, %s' % (label, share, info))
+        ORNAMENT_REPORT[label] = info
+
+    plastic, groove = bpy.data.materials.new('plastic'), bpy.data.materials.new('groove')
+    plastic.diffuse_color, groove.diffuse_color = (0.80, 0.78, 0.74, 1.0), (0.03, 0.03, 0.035, 1.0)
+    if 'stripe' in ORNAMENT:
+        bvh = part_bvh(head)
+        tops = [bvh.ray_cast(Vector((0.01, y, Z4 + 700.0)), Vector((0.0, 0.0, -1.0)))[0] for y in np.arange(YM, -100.0, 0.25)]
+        crest = max((p for p in tops if p is not None), key=lambda p: p.z)          # the waveguide's edge straight above the driver
+        cut(head, 'stripe_head', ornament.stripe(bvh, [((0.01, y, Z4 + 700.0), (0.0, 0.0, -1.0)) for y in np.arange(*STRIPE_HEAD_Y, 0.5)], -1))      # the head prints with -Y up
+        y, z = ORNAMENT_REPORT['stripe_head']['from_yz']
+        gap = hypot(y - crest.y, z - crest.z)
+        ORNAMENT_REPORT['stripe_head']['behind_front_edge_mm'] = round(gap, 1)
+        if gap < 8.0 or y < crest.y:
+            raise RuntimeError('ornament: the stripe comes within %.1f mm of the waveguide' % gap)
+        cut(cap, 'stripe_cap', ornament.stripe(part_bvh(cap), radial(JOINT_Y, ZMID, 400.0, -STRIPE_CAP_DEG, STRIPE_CAP_DEG), 1))
+        cut(body, 'stripe_body', ornament.stripe(part_bvh(body), radial(*STRIPE_BODY), 1))
+    if 'ring' in ORNAMENT or 'name' in ORNAMENT:
+        bvh, z0 = part_bvh(body), FLOOR + 2 * BM + WALL                # before either is cut: both follow the bare roof
+        front, rear = ornament.flat_ends(bvh, YMB + 3.0, z0)
+        yc = (front + rear) / 2
+        for label, make in (('ring', ornament.ring), ('name', ornament.name)):
+            if label in ORNAMENT:
+                cut(body, label, make(bvh, yc, z0))
+        ORNAMENT_REPORT['centre'] = dict(y=round(yc, 1), flat_from_to=[round(front, 1), round(rear, 1)],
+                                         free_in_front_and_behind_mm=[round(yc - ornament.RING_R - front, 1), round(rear - yc - ornament.RING_R, 1)])
+    # No ceilings in the grooves of the two parts that print with supports: the slicer would put trees under them. The head prints
+    # without. Its outside overhangs by itself behind the waveguide (45 degrees) and on the lower bulb (30), so the upper edges of
+    # the keys stay ledges there, 1 mm deep at most: reported, not refused.
+    for part, up in ((head, -1), (body, 1), (cap, 1)):
+        slots = [m.name if m else '' for m in part.data.materials]
+        flat = [p.area for p in part.data.polygons if 'groove' in slots and slots[p.material_index] == 'groove' and -up * p.normal.y > cos(radians(32.0))]
+        ORNAMENT_REPORT.setdefault('ceilings_mm2', {})[part.name] = round(sum(flat), 1)
+        if part is not head and sum(flat) > 3.0:
+            raise RuntimeError('ornament: %.1f mm2 of ceilings in the grooves of %s' % (sum(flat), part.name))
+    print('ORNAMENT', json.dumps(ORNAMENT_REPORT))
+
+
 def clean(ob):
     """merge near-duplicate vertices and drop sliver faces left by the booleans; keep the result only if still closed"""
     backup = ob.data.copy()
@@ -3145,6 +3238,7 @@ def main():
     GUARD_REPORT.update(pockets=magnet_pockets(head))
     body, F = build_body()
     cap, C = build_cap()
+    engrave(head, body, cap)
     if os.environ.get('TL2_PRECLEAN'):            # diagnosis only: the parts as the booleans left them
         bpy.ops.wm.save_as_mainfile(filepath=os.environ['TL2_PRECLEAN'], copy=True)
     for ob in (head, body, cap):
@@ -3239,7 +3333,7 @@ def main():
         rib_holes=dict(rim_mm=RIB_HOLE_RIM, web_mm=RIB_HOLE_WEB, aspect=RIB_HOLE_ASPECT, ribs=RIB_HOLES,
                        count=sum(len(r['holes']) for r in RIB_HOLES),
                        removed_cm3={pt: round(sum(r['removed_cm3'] for r in RIB_HOLES if r['part'] == pt), 1) for pt in ('head', 'body')}),
-        guard=GUARD_REPORT, cage_hooks=HOOK_REPORT,
+        guard=GUARD_REPORT, cage_hooks=HOOK_REPORT, ornament=ORNAMENT_REPORT,
         booleans=dict(total=len(BOOL_LOG), fallbacks=[b for b in BOOL_LOG if b[3] != 'MANIFOLD' or b[4] != 'ok']),
         parts={})
     for ob in (head, body, cap, guard):

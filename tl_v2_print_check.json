@@ -24,16 +24,16 @@
     591.6
    ],
    "cg_x": -0.0,
-   "cg_z": 478.9,
-   "cg_height_mm": 281.1,
+   "cg_z": 478.8,
+   "cg_height_mm": 281.2,
    "cg_outside_footing_mm": 0.0
   },
   "overhangs": {
    "30": {
     "cm2": {
      "from_bed": 7.4,
-     "over_part": 13.4,
-     "bridges": 14.7
+     "over_part": 13.5,
+     "bridges": 17.3
     },
     "support_column_litres": {
      "from_bed": 0.12,
@@ -46,17 +46,17 @@
     "largest_spots": [
      {
       "kind": "over_part",
-      "x": -80,
+      "x": -40,
       "y": 0,
-      "z": 440,
+      "z": 560,
       "cm2": 1.3,
       "support_mm": 194
      },
      {
       "kind": "over_part",
-      "x": -40,
+      "x": -80,
       "y": 0,
-      "z": 560,
+      "z": 440,
       "cm2": 1.3,
       "support_mm": 194
      },
@@ -129,8 +129,8 @@
    "45": {
     "cm2": {
      "from_bed": 223.9,
-     "over_part": 267.8,
-     "bridges": 26.6
+     "over_part": 268.7,
+     "bridges": 31.0
     },
     "support_column_litres": {
      "from_bed": 4.98,
@@ -354,9 +354,9 @@
    },
    "45": {
     "cm2": {
-     "from_bed": 352.7,
+     "from_bed": 352.8,
      "over_part": 319.1,
-     "bridges": 20.6
+     "bridges": 23.5
     },
     "support_column_litres": {
      "from_bed": 2.96,
@@ -477,7 +477,7 @@
    ],
    "cg_x": 0.1,
    "cg_z": 383.4,
-   "cg_height_mm": 60.1,
+   "cg_height_mm": 59.9,
    "cg_outside_footing_mm": 0.0
   },
   "overhangs": {
@@ -582,7 +582,7 @@
     "cm2": {
      "from_bed": 292.3,
      "over_part": 46.2,
-     "bridges": 4.8
+     "bridges": 6.3
     },
     "support_column_litres": {
      "from_bed": 3.59,

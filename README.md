@@ -43,6 +43,9 @@ Guides: [assembly](docs/assembly.md) · [padding](docs/padding.md) · [sealing](
 | **Cable pipes** | Two oval pipes under the rear cap let the two speaker cables in; silicone closes the gap round them. |
 | **Amplifier bay** | The board slides in under the rear bend from the right (seen from the front) behind printed guard bars. Two ribs on its floor carry the weight from the rear pads to the pipe. |
 | **Handles** | One on each side of the rear cap. |
+| **Ornament** | A Greek key, engraved: a stripe along the spine from the waveguide's back to the amplifier bay, and a ring with a name on the base. It is cut 0.5 to 1 mm deep into the outside only, and has no effect on the sound. Black acrylic paint in the grooves makes it stand out ([how](docs/assembly.md#ornament-painting-the-grooves)). To print your own name or none at all, [rebuild the model](#rebuild-the-model). |
+
+![Ring on the base](docs/images/ornament_base.png)
 
 ![Exploded view](docs/images/speaker_exploded.png)
 
@@ -124,7 +127,7 @@ All in millimetres (the GLB is in metres, as its standard asks).
 
 | Use | Files |
 |---|---|
-| **To print**: each part separately, already turned the way it prints | [`print_tl_v2/`](print_tl_v2): [head](print_tl_v2/TL2_Head.stl), [body](print_tl_v2/TL2_Body.stl), [rear cap](print_tl_v2/TL2_RearCap.stl), [driver protector](print_tl_v2/TL2_Guard.stl), [spacers for steel discs](print_tl_v2/TL2_GuardSpacers.stl), [magnet test piece](print_tl_v2/TL2_MagnetTest.stl), [driver seat test ring](print_tl_v2/TL2_SeatTest.stl) |
+| **To print**: each part separately, already turned the way it prints | [`print_tl_v2/`](print_tl_v2): [head](print_tl_v2/TL2_Head.stl), [body](print_tl_v2/TL2_Body.stl), [rear cap](print_tl_v2/TL2_RearCap.stl), [driver protector](print_tl_v2/TL2_Guard.stl), [spacers for steel discs](print_tl_v2/TL2_GuardSpacers.stl), [magnet test piece](print_tl_v2/TL2_MagnetTest.stl), [driver seat test ring](print_tl_v2/TL2_SeatTest.stl), [ornament test plate](print_tl_v2/TL2_OrnamentTest.stl) |
 | **Whole speaker in one file** | [`TL2_Assembly.stl`](assembly_tl_v2/TL2_Assembly.stl) (full detail), [`TL2_Assembly_preview.stl`](assembly_tl_v2/TL2_Assembly_preview.stl) (lighter, opens on GitHub), [`TL2_Assembly.glb`](assembly_tl_v2/TL2_Assembly.glb) (four named, coloured parts you can hide one by one) |
 | **Each part in its place in the speaker** | [`assembly_tl_v2/parts/`](assembly_tl_v2/parts): load all four and they fit together |
 | **Editable model** | [`tl_v2.blend`](tl_v2.blend) (Blender 5.3), built entirely by [`build_tl_v2.py`](build_tl_v2.py) |
@@ -181,18 +184,20 @@ Sizes are from the linked pages and reviews, read in December 2026. (†: the sh
 One speaker takes **8.4 kg**: buy 10 rolls of 1 kg, or 19–20 for a pair.
 
 - **Do not rotate the files.** Load, centre, slice.
-- **The head needs no supports.** Your slicer may mark eight small spots in the grooves behind the petals. Each is about 2 × 3 mm and held from both sides, so it closes by itself.
+- **The head needs no supports.** Your slicer may mark eight small spots in the grooves behind the petals. Each is about 2 × 3 mm and held from both sides, so it closes by itself. It may also mark the ornament's grooves: these are ledges of 1 mm at most, leave them without supports too.
 - **Do not print the head solid.** The thick ribs behind the petals are meant to be infill.
 - **Cut the sliced preview open** and make sure there are no supports inside the body's pipe or inside the head. If there are, the setting is on "everywhere".
 - Twelve loose plates, 0.6 mm thick, print inside the body's mouth. They only keep supports out of the pipe. Throw them away.
 - The body is 494 mm tall on a narrow foot. If your slicer allows it, slow the outer walls and the acceleration for the upper half.
 - The head uses nearly three and a half rolls, the body nearly four: set up the automatic roll change first.
 
-These settings were checked by slicing in PrusaSlicer 2.9.7 (supports: body 85 cm³, none taller than 101 mm; cap 72 cm³; head none). Estimated printing time at the slicer's modest default speeds: head 11 days, body 12 days, cap 4 days. Profiles and results: [`analysis/slicer_check/`](analysis/slicer_check).
+These settings were checked by slicing in PrusaSlicer 2.9.7 (supports: body 85 cm³, none taller than 101 mm; cap 71 cm³; head none). Estimated printing time at the slicer's modest default speeds: head 11 days, body 12 days, cap 4 days. Profiles and results: [`analysis/slicer_check/`](analysis/slicer_check).
 
 **Print these two first:**
 1. [`TL2_MagnetTest.stl`](print_tl_v2/TL2_MagnetTest.stl) and the protector: they decide which magnets to buy before the pockets are fixed in the head ([how](docs/assembly.md#driver-protector-and-magnets)).
 2. [`TL2_SeatTest.stl`](print_tl_v2/TL2_SeatTest.stl), the driver seat cut out of the head as a ring (Ø192 × 31 mm, waveguide side up, no supports). Try an insert and the real driver in it: the driver has to sit flush and its eight holes have to line up.
+
+Before the body, if you care about the look: [`TL2_OrnamentTest.stl`](print_tl_v2/TL2_OrnamentTest.stl), the ring and the name cut out of the base as a plate. Print it upright, as it lies in the file, in the body's settings without supports and with an 8–10 mm brim on both sides. It shows how the engraving comes out and is the place to [try the paint](docs/assembly.md#ornament-painting-the-grooves).
 
 ## Screws, nuts and inserts, part by part
 
@@ -512,6 +517,7 @@ blender -b tl_v2.blend --python analysis/audit_tl_v2.py         # checks the air
 blender -b tl_v2.blend --python analysis/print_check.py         # overhangs and bed fit
 blender -b tl_v2.blend --python analysis/export_stl.py          # print_tl_v2/
 blender -b tl_v2.blend --python analysis/export_seat_test.py    # print_tl_v2/TL2_SeatTest.stl
+blender -b tl_v2.blend --python analysis/export_ornament_test.py  # print_tl_v2/TL2_OrnamentTest.stl
 blender -b tl_v2.blend --python analysis/export_assembly.py     # assembly_tl_v2/
 blender -b tl_v2.blend --python analysis/wifi_fit.py            # only for the Wi-Fi option: does the optical module fit the bay
 blender -b tl_v2.blend --python analysis/section_outline.py     # input for the next three
@@ -528,6 +534,8 @@ Two slower steps are needed only if you change the head's shape or the driver: `
 Rebuilt from a clean copy on 13 December 2026, the model gave the same report values and byte-identical print files.
 
 The cable's size is set by `CABLE_LOBE_D` and `CABLE_PITCH` in `build_tl_v2.py`: change them and rebuild **before** printing the rear cap if your cable is not 4 × 8 mm.
+
+**The ornament** is drawn in `ornament.py`. In `build_tl_v2.py`, the line `ORNAMENT` lists its three pieces, `stripe,ring,name`: leave out what you do not want. For another name, run `python analysis/ornament_letters.py YOURNAME` (needs `fonttools` and `shapely`) and rebuild. The build stops if a letter's lines are too thin to engrave. The name is always fitted to a width of 51 mm, so four to six letters look best.
 
 ## Licence
 

@@ -41,6 +41,9 @@ def stl(obs, path, modifiers=False):
     print('STL %s  %.1f MB' % (os.path.relpath(path, HERE), os.path.getsize(path) / 1e6))
 
 
+paint = bpy.data.materials.new('ornament')          # the engraved grooves, shown as if filled with black paint
+paint.use_nodes = True
+paint.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value = (0.02, 0.02, 0.02, 1)
 copies = []
 for name, colour in PARTS.items():
     me = bpy.data.objects[name].data.copy(); me.name = name + '_mesh'
@@ -51,7 +54,15 @@ for name, colour in PARTS.items():
     mat.use_nodes = True
     bsdf = mat.node_tree.nodes.get('Principled BSDF')
     bsdf.inputs['Base Color'].default_value = colour; bsdf.inputs['Roughness'].default_value = 0.6
+    slots = [m.name if m else '' for m in me.materials]
+    grooves = [p.index for p in me.polygons if 'groove' in slots and slots[p.material_index] == 'groove']
     me.materials.clear(); me.materials.append(mat)
+    for p in me.polygons:
+        p.material_index = 0
+    if grooves:
+        me.materials.append(paint)
+        for i in grooves:
+            me.polygons[i].material_index = 1
     copies.append(ob)
     stl([ob], os.path.join(OUT, 'parts', name + '.stl'))
 stl(copies, os.path.join(OUT, 'TL2_Assembly.stl'))

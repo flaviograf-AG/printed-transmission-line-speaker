@@ -1,27 +1,27 @@
 {
  "file": "body.gcode",
  "slicer_totals": {
-  "filament used [mm]": "1236489.19",
-  "filament used [cm3]": "2974.11",
-  "filament used [g]": "3777.11",
-  "total filament used [g]": "3777.11",
-  "estimated printing time (normal mode)": "11d 22h 42m 9s"
+  "filament used [mm]": "1237485.65",
+  "filament used [cm3]": "2976.50",
+  "filament used [g]": "3780.16",
+  "total filament used [g]": "3780.16",
+  "estimated printing time (normal mode)": "11d 23h 33m 39s"
  },
  "layers": 2470,
  "top_z": 494.0,
  "cm3_by_type": {
-  "Perimeter": 1582.75,
-  "External perimeter": 586.13,
-  "Internal infill": 494.31,
-  "Solid infill": 200.02,
+  "Perimeter": 1584.29,
+  "External perimeter": 586.87,
+  "Internal infill": 494.03,
+  "Solid infill": 200.19,
   "Support material": 82.96,
-  "Bridge infill": 11.39,
-  "Top solid infill": 7.46,
+  "Bridge infill": 11.48,
+  "Top solid infill": 7.59,
   "Overhang perimeter": 6.18,
   "Support material interface": 1.81,
   "Skirt/Brim": 1.1
  },
- "cm3_total": 2974.1,
+ "cm3_total": 2976.5,
  "z_range_by_type": {
   "Skirt/Brim": [
    0.2,
@@ -99,7 +99,7 @@
    70.9,
    349.1,
    19.2,
-   394.0
+   393.9
   ],
   "Internal infill": [
    66.0,
@@ -123,7 +123,7 @@
    88.0,
    326.9,
    19.2,
-   395.2
+   394.5
   ]
  },
  "support_cm3_by_height_band": {

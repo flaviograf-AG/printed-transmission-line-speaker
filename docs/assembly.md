@@ -10,7 +10,7 @@ Everything inside goes in while the rear cap is off. The cap goes on last.
 
 ## Steps
 
-1. **Clean the prints.** Remove the body's supports and brim, and the twelve loose plates in its mouth. Remove the cap's supports through its two openings. Vacuum all the insides.
+1. **Clean the prints.** Remove the body's supports and brim, and the twelve loose plates in its mouth. Remove the cap's supports through its two openings. Vacuum all the insides. If you want the ornament in colour, [paint the grooves](#ornament-painting-the-grooves) now, while the parts are still separate.
 
 2. **Inserts.**
    - Head: eight M4/M6 inserts into the driver seat, square to its face. Screw them in with an insert tool, or with an M4 bolt and a locked nut. Plain inserts need a thread cut first with an M6 × 1.0 tap.
@@ -90,6 +90,20 @@ Too strong: a layer of tape or felt on the disc. Too weak in every combination: 
 Neodymium magnets this size pinch hard and break if they snap together. Keep them away from children, pacemakers and bank cards.
 
 The magnets sit about 80 mm from the driver's own and change the field in its gap by less than 0.1 % (calculated).
+
+## Ornament: painting the grooves
+
+![Stripe along the spine](images/ornament_stripe.png)
+
+Left as printed, the pattern shows only as light and shadow. Filled with black paint it looks like the picture. Nobody has tried this on a printed part yet, so try it first on the test plate, [`TL2_OrnamentTest.stl`](../print_tl_v2/TL2_OrnamentTest.stl).
+
+1. Clean the surface with isopropyl alcohol and let it dry.
+2. On the back of the waveguide and the rear half of the bulb, the grooves may have small strings or drooping edges, because they print in the air there. Scrape them out with the tip of a knife.
+3. Press thick black acrylic paint into the grooves with a small, stiff brush. **Do not thin it:** thin paint creeps sideways along the print's layer lines.
+4. Wipe the surface at once with a barely damp cloth wrapped flat round a card or a wooden block, across the grooves. Wrapped flat, the cloth cannot reach into them.
+5. Let it dry, then repeat where the black is uneven. Remove a thin grey film with a little alcohol on the flat cloth.
+
+Keep paint off the faces of the rear joint and out of the bolt holes: the silicone has to stick to bare plastic.
 
 ## Opening and carrying
 
