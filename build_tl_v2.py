@@ -33,15 +33,17 @@ from mathutils.bvhtree import BVHTree
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import ornament                                            # noqa: E402  (the engraved pattern)
+import es_profile as es                                    # noqa: E402  (the waveguide's curve, 2026-12-17)
 
 # ============================== parameters ==============================
 WALL, FLOOR = 6.0, 8.0
-# waveguide (documented profile, do not change)
-YM = -187.0                      # mouth plane
-R_TH, RUN, DEPTH = 93.5, 130.0, 60.0
+# waveguide (decided 2026-12-17): one ES curve, from the top edge of the driver's frame along the cone's own line and slope, landing
+# flat at the petal tips. Its formula and the driver's numbers are in es_profile.py. From r 75 to the seam at r 95 it is a separate
+# ring (TL2_Ring) that hides the driver's screws; the head carries it from the seam outwards. The seat does not move.
+YM = -187.0                      # mouth plane of the line (unchanged; since 2026-12-17 the flower's tips lie about 25 mm behind it)
 # petal rim (2026-12-13): the round edge sent its echo back all at once, a hole near 2.3 kHz straight in front. Four petals on the
 # diagonals spread the edge's distance from the driver over 80 mm, and the edge is bent back so that the sound leaves it gently
-# (docs/calculations.md, "The waveguide"). The documented curve is unchanged up to RIM_BEND_W inside the outline.
+# (docs/calculations.md, "The waveguide"). The ES curve is unchanged up to RIM_BEND_W inside the outline.
 RIM_LO, RIM_HI = 160.0, 240.0    # outline: radius in the gaps (up, down, left, right) and at the tips of the petals
 RIM_BEND_W, RIM_BEND_R = 45.0, 50.0   # width of the bent edge, square to the outline, and its radius
 RIM_T, RIM_SLOPE = 5.0, 2.0      # thickness of the edge along Y; from there the back falls away this steeply (63 degrees)
@@ -50,11 +52,10 @@ RIM_T, RIM_SLOPE = 5.0, 2.0      # thickness of the edge along Y; from there the
 # 60 deg between pairs (traced on the drawing 2026-12-07)
 RB = 87.5                        # bore radius of the round line
 FLANGE_DEPTH = 6.5               # recess depth = driver front to back of flange, so the driver's front is flush
-RECESS_R = 88.0                  # Ø176: 0.5 mm clearance on the Ø175 flange
-# the documented curve, unchanged, is continued inward from R_TH to the recess edge, so it starts right at the
-# driver's flange with no flat ring in between (2026-12-07). The throat gets 4.4 mm deeper.
-WG_START_R = RECESS_R
-RECESS_FRONT = YM + DEPTH * (1 - (WG_START_R - R_TH) / RUN) ** 1.45 * math.exp(-0.25 * (WG_START_R - R_TH) / RUN)
+RECESS_R = es.LEDGE_R0           # Ø176: 0.5 mm clearance on the Ø175 flange
+# the driver's front, flush with the recess edge (2026-12-07). Since 2026-12-17 the head's surface ends at the seam (es.R_SEAM):
+# a wall goes back from the curve to a flat ledge at the driver's front, and the ring rests on the ledge and the flange.
+RECESS_FRONT = es.DRIVER_FRONT_Y
 Y_SEAT = RECESS_FRONT + FLANGE_DEPTH   # seat face: the back of the flange rests here
 OPEN_R = 72.0                    # Ø144 opening for the Ø142 basket
 # behind the seat face the ring opens into the bulb along a round (2026-12-08: free air flow towards
@@ -72,6 +73,11 @@ HOLE_PCR = 82.1
 # Printed holes come out a little small: test-print the seat and set one insert before printing the head.
 INSERT_OD, HOLE_R, HOLE_DEPTH, HOLE_CHAMFER, HOLE_WALL_MIN = 6.0, 2.5, 14.0, 0.5, 2.0
 HOLE_AZ = (30.0, 60.0, 120.0, 150.0, 210.0, 240.0, 300.0, 330.0)   # deg from "towards body": 60 deg gaps centred
+# seat groove (2026-12-17): the silicone bead goes into a groove in the seat face between the opening and the insert holes,
+# so the flange lands on plastic and the driver's front stays exactly at RECESS_FRONT (docs/sealing.md, section 3)
+SEAT_BEAD_D = 1.5                # the bead, as applied
+SEAT_GROOVE_W, SEAT_GROOVE_DEPTH = 2.5, 1.0     # holds 1.4 times the bead
+SEAT_GROOVE_REPORT = {}
 # bulb: inner radius knots (y, r), from the measured area profile of the old model
 BULB = [(-87.5, 87.5), (-78.0, 90.6), (-59.5, 101.4), (-40.9, 116.9), (-22.4, 134.0), (-3.8, 148.6),
         (14.7, 157.4), (33.3, 159.1), (51.8, 156.4), (70.4, 150.6), (88.9, 142.5), (107.5, 132.4),
@@ -99,12 +105,15 @@ HOOK_REPORT = {}
 # down to the bulb belongs to the solid. Printed mouth-up, nothing behind the flare overhangs more than 45 degrees,
 # so it needs no supports (before: 790 to 1 130 cm2 of flare over supports up to 384 mm tall). The slicer fills
 # the space with sparse infill, which carries the acoustic surface. It replaces the 12 fins of 2026-12-08.
-WAIST_C = 28.7                   # y + r of the cone that widens from the waist, as with the round head
-RIB_FOOT = (-39.0, 125.9)        # (y, r) of the point of the 45-degree cone under each petal: 0.9 mm inside the bulb's skin, so that the rib grows
-                                 # out of it (5 mm outside, as first drawn, each rib would have begun in the air in print)
+# 2026-12-17: the ES flower is shallower, so both cones moved back by as much as the edge above them did (17.6 mm at the gaps,
+# 24.9 at the tips). Each keeps its 2026-12-10 place behind the edge; check_flare_back() holds BACK_WALL_MIN everywhere.
+WAIST_C = 46.3                   # y + r of the cone that widens from the waist, as with the round head (28.7 until 2026-12-16)
+RIB_FOOT = (-14.1, 125.9)        # (y, r) of the point of the 45-degree cone under each petal (-39.0 until 2026-12-16). It lies inside the
+                                 # bulb, so the rib grows out of the bulb's skin (5 mm outside, as first drawn, each rib began in the air in print)
 BACK_SMOOTH, BACK_ROUND = 5.0, 12.0   # rounding between cone, rib and edge slope; length of the round into the bulb on either side
-Y_FIX = -28.0                    # bulb outside: the same points at every azimuth behind this y
+Y_FIX = -3.0                     # bulb outside: the same points at every azimuth behind this y (-28 until 2026-12-16: moved with the ribs)
 FRONT_N, BACK_N = 64, 52         # points from the throat to the outline, and from the bulb to the outline
+BACK_WALL_MIN = 4.0              # least plastic between the flower's surface and its back (2026-12-10 model: 4.07, at the tips' edge)
 BACK_FILL = 0.25                 # share of that space counted as plastic in the mass: 15 % infill plus the cone's skin
 # the head's underside (2026-12-07): the bulb's own round shape, trimmed only where it would come closer than
 # GAP to the body below (run 3, then the front bend), so its underbelly follows the pipe and the rest stays the bulb.
@@ -408,20 +417,6 @@ ZMID = (Z3 + Z4) / 2
 R0C = (D_AX - 2 * RB) / 2        # cap pivot offset (6.5)
 
 
-# ============================== waveguide profile ==============================
-def zprof(r):
-    u = (r - R_TH) / RUN
-    return DEPTH * (1 - u) ** 1.45 * math.exp(-0.25 * u)
-
-
-def flare_point(r, off=0.0):
-    """point (y, r) on the acoustic surface, moved 'off' mm into the wall along the normal"""
-    h = 1e-3
-    dz = (zprof(r + h) - zprof(max(r - h, WG_START_R))) / (r + h - max(r - h, WG_START_R))
-    nl = sqrt(1 + dz * dz)
-    return (YM + zprof(r) + off / nl, r - off * dz / nl)
-
-
 def bulb_r(y):
     """Catmull-Rom through the bulb knots"""
     k = BULB
@@ -573,6 +568,12 @@ def head_follow(y, theta, which):
     return (1 - u) * ((1 - v) * A[k][i] + v * A[k][i + 1]) + u * ((1 - v) * A[k + 1][i] + v * A[k + 1][i + 1])
 
 
+def seat_groove():
+    """the bead's groove in the seat face: centred between the opening and the insert holes"""
+    rm = (OPEN_R + HOLE_PCR - max(HOLE_R + HOLE_CHAMFER, INSERT_OD / 2)) / 2
+    return dict(r_in=rm - SEAT_GROOVE_W / 2, r_out=rm + SEAT_GROOVE_W / 2, depth=SEAT_GROOVE_DEPTH)
+
+
 def seat_round():
     """inside of the driver ring behind the seat face, [(y, r)] from the seat face's inner edge to just before the
     bulb's first knot: arc of SEAT_ROUND_R (tangent to the axis at the seat face) out to 45 degrees, a 45-degree line,
@@ -619,12 +620,11 @@ def rim_dist(r, th):
 
 
 def front_y(r, th):
-    """the waveguide's surface: the documented curve, its edge bent back over RIM_BEND_W along the outline"""
+    """the waveguide's surface: the ES curve (es_profile), its edge bent back over RIM_BEND_W along the outline"""
     r, th = np.broadcast_arrays(np.asarray(r, float), np.asarray(th, float))
-    u = (np.minimum(r, R_TH + RUN) - R_TH) / RUN
-    y = YM + DEPTH * np.maximum(1 - u, 0.0) ** 1.45 * np.exp(-0.25 * u)
+    y = np.asarray(es.surface_y(r), float)
     b = np.clip(RIM_BEND_W - rim_dist(r, th), 0.0, RIM_BEND_W)
-    return y + np.clip((r - WG_START_R) / 20.0, 0.0, 1.0) * (RIM_BEND_R - np.sqrt(RIM_BEND_R ** 2 - b * b))
+    return y + np.clip((r - es.R_S) / 20.0, 0.0, 1.0) * (RIM_BEND_R - np.sqrt(RIM_BEND_R ** 2 - b * b))
 
 
 def smax(a, b, k):
@@ -720,8 +720,9 @@ def collar_cone_y():
 def head_column(th):
     """closed wall outline [(y, r, kind)] of the head at azimuth th; the same number of points everywhere"""
     R = float(rim_r(th))
-    rs = np.linspace(R, WG_START_R, FRONT_N)
-    P = [(float(y), float(r), 'front') for y, r in zip(front_y(rs, np.full(FRONT_N, th)), rs)]      # acoustic surface, outline -> throat
+    rs = np.linspace(R, es.R_SEAM, FRONT_N)
+    P = [(float(y), float(r), 'front') for y, r in zip(front_y(rs, np.full(FRONT_N, th)), rs)]      # acoustic surface, outline -> seam
+    P += [(RECESS_FRONT, es.R_SEAM, 'x'), (RECESS_FRONT, RECESS_R, 'x')]   # the seam wall, the ledge under the ring (2026-12-17)
     P += HEAD_INSIDE()
     P += [(v, w, k) for v, w, k in back_path(th)]
     return P
@@ -734,7 +735,10 @@ def HEAD_INSIDE():
     """the part of the outline that is the same all round: seat, bulb inside, rear collar, bulb outside as far forward as Y_FIX"""
     if _INSIDE:
         return _INSIDE
-    P = [(Y_SEAT, RECESS_R, 'x')] + [(yy, rr, 'x') for (yy, rr) in seat_round()]    # seat face, then the round
+    g = seat_groove()
+    P = [(Y_SEAT, RECESS_R, 'x'), (Y_SEAT, g['r_out'], 'x'), (Y_SEAT + g['depth'], g['r_out'], 'x'),      # seat face with the bead's
+         (Y_SEAT + g['depth'], g['r_in'], 'x'), (Y_SEAT, g['r_in'], 'x')]                                    # groove (2026-12-17)
+    P += [(yy, rr, 'x') for (yy, rr) in seat_round()]                     # then the round
     y = BULB[0][0]                                                        # the round ends where the bulb starts
     ys = []
     while y < YJ - 1e-6:
@@ -1493,9 +1497,42 @@ def check_seat_pattern():
     wall = min(seg_dist(p_, inner[i], inner[i + 1]) for p_ in box for i in range(len(inner) - 1))
     if wall < HOLE_WALL_MIN:
         raise RuntimeError('insert holes leave only %.2f mm to the inside (need %.1f)' % (wall, HOLE_WALL_MIN))
-    if abs(flare_point(WG_START_R)[0] - RECESS_FRONT) > 1e-6 or abs(flare_point(WG_START_R)[1] - RECESS_R) > 1e-6:
-        raise RuntimeError('the waveguide does not start on the recess edge: %s vs (%.2f, %.2f)' % (flare_point(WG_START_R), RECESS_FRONT, RECESS_R))
+    # the head's acoustic surface is the ES curve and ends at the seam with the ring (2026-12-17)
+    if abs(float(front_y(es.R_SEAM, 0.0)) - es.surface_y(es.R_SEAM)) > 1e-6:
+        raise RuntimeError('the head does not meet the ring on the ES curve: Y %.3f at the seam, the curve %.3f'
+                           % (float(front_y(es.R_SEAM, 0.0)), es.surface_y(es.R_SEAM)))
+    fr = [p_ for p_ in head_column(0.0) if p_[2] == 'front']
+    if abs(fr[-1][1] - es.R_SEAM) > 1e-9:
+        raise RuntimeError("the head's acoustic surface ends at r %.2f, not at the seam (%.1f)" % (fr[-1][1], es.R_SEAM))
+    # the groove for the silicone bead in the seat face: plastic on both sides, room for the whole bead
+    g = seat_groove()
+    to_open, to_holes = g['r_in'] - OPEN_R, (HOLE_PCR - max(HOLE_R + HOLE_CHAMFER, INSERT_OD / 2)) - g['r_out']
+    if min(to_open, to_holes) < HOLE_WALL_MIN:
+        raise RuntimeError('seat groove: %.2f mm to the opening, %.2f to the insert holes (need %.1f)' % (to_open, to_holes, HOLE_WALL_MIN))
+    rm = (g['r_in'] + g['r_out']) / 2
+    vol, bead = 2 * pi * rm * (g['r_out'] - g['r_in']) * g['depth'], pi * (SEAT_BEAD_D / 2) ** 2 * 2 * pi * rm
+    if vol < bead:
+        raise RuntimeError('seat groove holds %.0f mm3, the bead is %.0f' % (vol, bead))
+    SEAT_GROOVE_REPORT.update(g, wall_to_inserts_mm=round(to_holes, 2), wall_to_opening_mm=round(to_open, 2), volume_mm3=round(vol),
+                              bead_mm3=round(bead))
     return wall
+
+
+def check_flare_back():
+    """the back of the flower (support cones, thinned edge) must stay BACK_WALL_MIN behind its acoustic surface everywhere
+    from the seam to the outline; one eighth of the turn, the rest is its mirror image"""
+    worst = (99.0, None)
+    for d in np.arange(0.0, 45.01, 0.5):
+        th = radians(d)
+        r = np.arange(es.R_SEAM, float(rim_r(th)) + 1e-9, 0.25)
+        w = back_y(r, np.full(len(r), th)) - front_y(r, np.full(len(r), th))
+        i = int(np.argmin(w))
+        if w[i] < worst[0]:
+            worst = (float(w[i]), (float(d), float(r[i])))
+    if worst[0] < BACK_WALL_MIN:
+        raise RuntimeError('behind the waveguide: only %.2f mm between its surface and its back at %.1f deg, r %.1f (need %.1f)'
+                           % (worst[0], worst[1][0], worst[1][1], BACK_WALL_MIN))
+    return dict(min_mm=round(worst[0], 2), at_deg=worst[1][0], at_r=round(worst[1][1], 1))
 
 
 # ============================== build ==============================
@@ -2168,6 +2205,7 @@ def check_fill(before, after, added_cm3):
 
 def build_head():
     hole_wall = check_seat_pattern()
+    flare_back = check_flare_back()
     check_bolt_stack()
     fine = [q * 90 + 45 + e * 0.2 for q in range(4) for e in range(-25, 26)]         # close steps where the point of each rib runs into the bulb
     ths = sorted({round(t, 9) for t in THETAS} | {round(radians(q), 9) for q in list(range(360)) + fine})
@@ -2274,7 +2312,8 @@ def build_head():
     vw, yw = back_fill_props()
     back = dict(cone_deg=45.0, rim_r=[RIM_LO, RIM_HI], rim_bend=[RIM_BEND_W, RIM_BEND_R], rib_foot_yr=list(RIB_FOOT),
                 space_cm3=round(vw / 1000.0, 1), space_centroid_y=round(yw, 1), counted_as_plastic=BACK_FILL)
-    return head, dict(hole_wall_mm=hole_wall, behind_flare=back, ribs=len(rib_az), bars=len(bar_az), hooks=len(bar_az), hoops=len(HOOP_FR),
+    back['wall_min'] = flare_back
+    return head, dict(hole_wall_mm=hole_wall, seat_groove=dict(SEAT_GROOVE_REPORT), es=dict(es.fit(), seam_r=es.R_SEAM), behind_flare=back, ribs=len(rib_az), bars=len(bar_az), hooks=len(bar_az), hoops=len(HOOP_FR),
                       hoop_spans_mm=[round(2 * r * sin(pi / len(strut_az)), 1) for (_, r) in hoops])
 
 
@@ -2877,6 +2916,9 @@ GUARD_R = 107.0                  # seat centre on the waveguide. The magnet's ri
 MAG_D, MAG_T = 20.0, 6.0         # the magnets
 MAG_POCKET_D = 20.5              # pocket in the head, on a slant: 0.25 mm play all round
 MAG_SKIN, MAG_SKIN_MAX = 2.0, 3.0  # plastic left between the pocket's end and the waveguide: thinnest, and the limit
+MAG_ACCESS_CLEAR = 30.0          # air behind each pocket's opening along its axis, at least: room to set a magnet in and start a rod.
+                                 # The head lies waveguide down and the magnet drops to the end (2026-12-17: channels about 7 cm deep)
+MAG_SEAM_WEB = 2.0               # plastic between a pocket and the ring's seam wall (2026-12-17; the ring lies against that wall)
 GUARD_PROUD = 0.5                # the glued piece stands this far out of the foot, so only it touches the waveguide
 GUARD_FOOT_D, GUARD_FOOT_BASE = 25.0, 2.5   # foot: pocket for the piece with 2.25 mm of wall, 2.5 mm under it
 GUARD_ARM_W, GUARD_ARM_H = 4.0, 12.0   # arm: thin across the sound, deep along it (pressed at the hub with 5 kg it gives about 4 mm)
@@ -2893,9 +2935,9 @@ def guard_frame(az):
     a = radians(az)
     er, ec, ey = Vector((sin(a), 0.0, cos(a))), Vector((cos(a), 0.0, -sin(a))), Vector((0.0, 1.0, 0.0))
     h = 1e-3
-    dz = (zprof(GUARD_R + h) - zprof(GUARD_R - h)) / (2 * h)
+    dz = (es.surface_y(GUARD_R + h) - es.surface_y(GUARD_R - h)) / (2 * h)
     k = sqrt(1 + dz * dz)
-    return Vector((0.0, YM + zprof(GUARD_R), Z4)) + er * GUARD_R, (er * dz - ey) / k, (er + ey * dz) / k, ec, er
+    return Vector((0.0, es.surface_y(GUARD_R), Z4)) + er * GUARD_R, (er * dz - ey) / k, (er + ey * dz) / k, ec, er
 
 
 def seat_height(fr, u, v):
@@ -2905,7 +2947,7 @@ def seat_height(fr, u, v):
     q, hgt = P + t * u + ec * v, 0.0
     for _ in range(12):
         c = q + n * hgt
-        hgt += (c.y - (YM + zprof(hypot(c.x, c.z - Z4)))) * -n.y
+        hgt += (c.y - es.surface_y(hypot(c.x, c.z - Z4))) * -n.y
     return hgt
 
 
@@ -2939,11 +2981,19 @@ def magnet_pockets(head):
             if h[0] is None:
                 raise RuntimeError('magnet pocket %d: no way out behind the flare' % i)
             exits.append(h[3] + 1.0)
-        sa, wall = s_end, 99.0
+        hc = bvh.ray_cast(P + w * 1.0, w, 400.0)     # where the pocket's axis leaves the plastic behind the flare
+        if hc[0] is None:
+            raise RuntimeError('magnet pocket %d: no way out behind the flare' % i)
+        sa, wall, web = s_end, 99.0, 99.0
         while sa <= min(exits) - 8.0:             # nothing but the waveguide in front and the outside behind may be near
             for d in rim:
-                dist = bvh.find_nearest(P + d + w * sa)[3]
-                if dist < min(0.9 * sa, 6.0):
+                q = bvh.find_nearest(P + d + w * sa)
+                dist = q[3]
+                if hypot(q[0].x, q[0].z - Z4) <= es.R_SEAM + 0.05:     # the seam wall or the ledge under the ring
+                    web = min(web, dist)
+                    if dist < MAG_SEAM_WEB:
+                        raise RuntimeError('magnet pocket %d: only %.1f mm of plastic to the ring %.0f mm deep (need %.1f)' % (i, dist, sa, MAG_SEAM_WEB))
+                elif dist < min(0.9 * sa, 6.0):
                     raise RuntimeError('magnet pocket %d: only %.1f mm of plastic beside it %.0f mm deep' % (i, dist, sa))
                 if sa > 8.0:
                     wall = min(wall, dist)
@@ -2952,8 +3002,8 @@ def magnet_pockets(head):
         mc = P + w * (s_end + MAG_T / 2)
         out.append(dict(azimuth_deg=az, seat_xyz=[round(c, 2) for c in P], normal_off_axis_deg=round(math.degrees(math.acos(-n.y)), 1),
                         skin_mm=[round(s_end + lo, 2), round(s_end + hi, 2)], pocket_end_behind_tangent_plane_mm=round(s_end, 2),
-                        pocket_length_mm=[round(min(exits) - s_end, 1), round(max(exits) - s_end, 1)],
-                        plastic_beside_it_mm=round(wall, 1), magnet_centre_r_y=[round(hypot(mc.x, mc.z - Z4), 1), round(mc.y, 1)],
+                        pocket_length_mm=[round(min(exits) - s_end, 1), round(max(exits) - s_end, 1)], channel_mm=round(hc[3] + 1.0 - s_end, 1),
+                        plastic_beside_it_mm=round(wall, 1), web_to_ring_mm=round(web, 2), magnet_centre_r_y=[round(hypot(mc.x, mc.z - Z4), 1), round(mc.y, 1)],
                         magnet_rim_outside_recess_mm=round(GUARD_R - rp * t.dot(er) - RECESS_R, 1)))
     bvh = part_bvh(head)
     for i, az in enumerate(GUARD_AZ):
@@ -2965,8 +3015,13 @@ def magnet_pockets(head):
         s_end = out[i]['pocket_end_behind_tangent_plane_mm']
         if skin[0] is None or abs(skin[3] + 0.01 - s_end) > 0.1:
             raise RuntimeError('magnet pocket %d: skin at the centre %s, meant %.2f' % (i, skin[3], s_end))
-        if bvh.ray_cast(P + w * (s_end + 0.5), w, 400.0)[0] is not None:
-            raise RuntimeError('magnet pocket %d: not open to the outside' % i)
+        # open to the outside, with MAG_ACCESS_CLEAR of air behind the opening (2026-12-17: since the flower is flatter the pockets
+        # point more steeply back, and their axis meets the bulb some way behind the opening)
+        h = bvh.ray_cast(P + w * (s_end + 0.5), w, 400.0)
+        clear = (400.0 if h[0] is None else h[3] + 0.5) - out[i]['channel_mm']
+        if clear < MAG_ACCESS_CLEAR:
+            raise RuntimeError('magnet pocket %d: only %.0f mm clear behind its opening (need %.0f)' % (i, clear, MAG_ACCESS_CLEAR))
+        out[i]['clear_behind_opening_mm'] = round(min(clear, 400.0), 1)
         out[i]['skin_centre_measured_mm'] = round(skin[3] + 0.01, 2)
     return out
 
@@ -3072,7 +3127,11 @@ def guard_extras(head):
 # Only the outside is cut, 1 mm of the 6 mm wall. The drawing and the cutting tools are in ornament.py; leave out of this list
 # what you do not want, or set TL2_ORNAMENT (empty: none).
 ORNAMENT = tuple(k for k in os.environ.get('TL2_ORNAMENT', 'stripe,ring,name').split(',') if k)
-STRIPE_HEAD_Y = (-127.5, 172.6)  # from just behind the waveguide's edge, where its back begins, to the cone under the rear collar
+# from just behind the waveguide's edge, where its back begins, to the cone under the rear collar. The start follows the edge above
+# the driver (2026-12-17). 14.3 mm behind it along Y: the stripe is shorter than on 2026-12-14 (then 12.6, Y -127.5), and at 12.6 its
+# 20 keys stood 4.02 mm apart, more than ornament.STEP; the grooves' lean on the 45-degree cone then folded a line's floor.
+# At 14.3 they stand 3.99 apart.
+STRIPE_HEAD_Y = (float(front_y(RIM_LO, pi)) + 14.3, 172.6)
 STRIPE_CAP_DEG = 83.0            # up and down from straight back, seen from the middle of the cap's joint face: short of the flange
 STRIPE_BODY = (125.0, 104.0, 88.0, -29.0, 45.0)   # rear lower bend: centre y and z, start radius (inside the bay's bars), angles
 #                                  from straight back: from the bay's bars up to where the collar covers it
