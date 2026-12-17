@@ -494,16 +494,18 @@ WX = 10 ** (np.where(f <= 2500, np.interp(f, f_main, RAW_R), dBx(W_pub) + np.int
 WX_DB = np.interp(f, f_main, WG_GAIN)                                   # WX holds the mean of the LISTEN angles; system() turns it to each angle
 G_ANG = {a: (gain('woofer', a, f) / 10 ** (WX_DB / 20), gain('tweeter', a, f)) for a in ('0', '5', '10', '15', '20', '25', '30')}
 QX = (40, 50, 60, 80, 100, 150, 200, 300, 500, 700, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 5000, 6000, 8000, 10000, 12000, 15000)
-def system(preset, T=None, dsp_delay=0.0, angles=LISTEN):
+def system(preset, T=None, dsp_delay=0.0, angles=LISTEN, parts=False):
     """Sum of both channels in front of the speaker (power mean of the angles), relative to its own 600-1200 Hz level at the LISTEN angles.
-    dsp_delay: tweeter delay set in the DSP."""
+    dsp_delay: tweeter delay set in the DSP. parts: also woofer and tweeter apart (dB, same reference) at LISTEN[0], where the
+    two are compared for woofer_equals_tweeter_at_hz."""
     Wc = WX * preset[0]; Tc = (T_pub if T is None else T) * preset[1] * CAP47 * OFF_POL * np.exp(-jwx * (OFF_D + dsp_delay))
     S = power_mean_db([Wc * G_ANG[a][0] + Tc * G_ANG[a][1] for a in angles])
     mid = float(np.mean(power_mean_db([Wc * G_ANG[a][0] + Tc * G_ANG[a][1] for a in LISTEN])[(f >= 600) & (f <= 1200)]))
     a = LISTEN[0]; Wc, Tc = Wc * G_ANG[a][0], Tc * G_ANG[a][1]
     i = np.argmin(np.abs(dBx(Wc) - dBx(Tc)) + 1e3 * ((f < 1200) | (f > 5000)))
-    return dict(level_600_1200_hz_db_2_83v=round(mid, 1), response_re_600_1200_hz={q: round(atx(S, q) - mid, 1) for q in QX},
-                woofer_equals_tweeter_at_hz=int(round(float(f[i]), -1)), phase_apart_deg=int(round(float(np.degrees(np.angle((Tc / Wc)[i])))))), S - mid
+    out = (dict(level_600_1200_hz_db_2_83v=round(mid, 1), response_re_600_1200_hz={q: round(atx(S, q) - mid, 1) for q in QX},
+                woofer_equals_tweeter_at_hz=int(round(float(f[i]), -1)), phase_apart_deg=int(round(float(np.degrees(np.angle((Tc / Wc)[i])))))), S - mid)
+    return out + ((dBx(Wc) - mid, dBx(Tc) - mid),) if parts else out
 # the README's conclusions: program 1 against program 2 at the seat, each note interval counting the same
 def even(y, lo, hi):
     v = np.interp(np.geomspace(lo, hi, 400), f, y); return dict(lowest=round(float(v.min()), 1), highest=round(float(v.max()), 1), rms=round(float(np.sqrt((v ** 2).mean())), 1))
@@ -567,8 +569,8 @@ label(ax, 62, atx(dBx(P1[0]), 62), 'woofer', C1); label(ax, 11000, atx(dBx(P1[1]
 ax.set_xlabel('frequency (Hz)'); ax.set_ylabel('what the filters do to the signal (dB)')
 ax.set_title('4  The crossover filters: what goes to the woofer and to the tweeter', loc='left', fontsize=11, color=INK)
 ax.legend(loc='lower left', frameon=False, fontsize=8.5); fig.tight_layout(); fig.savefig(os.path.join(OUT, 'a4_dsp_filters.png'), dpi=110); plt.close(fig)
-# 5 the whole range: what each setting should give in front of the speaker
-fig, ax = plt.subplots(figsize=(9, 4.8)); sel = (f >= 30) & (f <= 20000)
+# 5 the whole range: what each setting should give in front of the speaker; below it, woofer and tweeter apart (5b)
+fig, (ax, bx) = plt.subplots(2, 1, figsize=(9, 8.8), gridspec_kw=dict(height_ratios=(1, 0.9))); sel = (f >= 30) & (f <= 20000)
 ax.plot(f[sel], system(P1, angles=('0',))[1][sel], color=C4, lw=1.4, label='program 1, heard exactly from the front')
 ax.plot(f[sel], system(P1)[1][sel], color=C1, lw=2.2, label='program 1, 10-20 degrees beside the axis: your seat')
 ax.plot(f[sel], system(P2)[1][sel], color=C3, lw=2, ls=(0, (6, 2, 1, 2)), label='program 2, 10-20 degrees beside the axis')
@@ -578,6 +580,17 @@ label(ax, 8800, -4.4, 'program 1', C1); label(ax, 1150, 3.6, 'exactly from the f
 label(ax, 62, system(P2)[1][np.searchsorted(f, 62)] + 1.2, 'program 2', C3)
 ax.set_xlabel('frequency (Hz)'); ax.set_ylabel('level against the midrange, 600-1200 Hz (dB)')
 ax.set_title('5  The whole speaker, woofer and tweeter together (estimate, free-standing)', loc='left', fontsize=11, color=INK)
-ax.legend(loc='lower center', frameon=False, fontsize=9); fig.tight_layout(); fig.savefig(os.path.join(OUT, 'a5_whole_range.png'), dpi=110); plt.close(fig)
+ax.legend(loc='lower center', frameon=False, fontsize=9)
+r1, s1, (w1, t1) = system(P1, parts=True); x1 = r1['woofer_equals_tweeter_at_hz']; XO = LF[-1][2]   # the low-pass, as the high-pass
+bx.plot(f[sel], s1[sel], color='#c4c4c4', lw=4, label='together: the thick blue line above')
+bx.plot(f[sel], w1[sel], color=C1, lw=1.6, label='woofer alone'); bx.plot(f[sel], t1[sel], color=C2, lw=1.6, label='tweeter alone')
+bx.axvline(XO, color=INK2, lw=0.9, ls=(0, (2, 2))); bx.text(XO * 1.05, -27.5, 'both filters\nset to %.0f kHz' % (XO / 1000), fontsize=8.5, color=INK2)
+bx.plot([x1], [atx(w1, x1)], 'o', color=INK, ms=7, zorder=5)
+bx.annotate('equally loud at %.1f kHz' % (x1 / 1000), (x1, atx(w1, x1)), (x1 / 9, atx(w1, x1) - 9), fontsize=10, color=INK,
+            arrowprops=dict(arrowstyle='-', color=INK, lw=0.8))
+axlog(bx, 30, 20000); bx.set_ylim(-30, 8); bx.axhline(0, color='#bbbbbb', lw=1)
+bx.set_xlabel('frequency (Hz)'); bx.set_ylabel('level against the midrange (dB)')
+bx.set_title('5b  Program 1, %s\u00b0 beside the axis: woofer and tweeter apart, and where they meet' % LISTEN[0], loc='left', fontsize=11, color=INK)
+bx.legend(loc='lower left', frameon=False, fontsize=9); fig.tight_layout(); fig.savefig(os.path.join(OUT, 'a5_whole_range.png'), dpi=110); plt.close(fig)
 f = f_main
 print('charts written to', OUT)

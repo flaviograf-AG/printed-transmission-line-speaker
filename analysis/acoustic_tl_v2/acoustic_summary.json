@@ -10,7 +10,7 @@
    "z_peaks": [
     [
      30.7,
-     77.4
+     77.3
     ],
     [
      68.7,
@@ -489,7 +489,7 @@
    "z_peaks": [
     [
      30.7,
-     77.4
+     77.3
     ],
     [
      68.7,
@@ -963,7 +963,7 @@
  ],
  "midband_sensitivity_2_83V_1m_half_space_db": 91.1,
  "stuffing": {
-  "cage_resistance_pa_s_m3": 117.0,
+  "cage_resistance_pa_s_m3": 118.0,
   "cage": "rockwool on the cage hooks, air passes at its sides (analysis/padding/airflow.json)",
   "light_fill": [
    {
@@ -1065,8 +1065,8 @@
     "miki": 4.34
    },
    "cage full, and a ring of wool round the magnet": {
-    "rigid": 4.06,
-    "miki": 4.04
+    "rigid": 4.05,
+    "miki": 4.03
    }
   }
  },

@@ -57,3 +57,22 @@ def constant_values(path, name):
         if isinstance(node, ast.Assign) and any(getattr(t, 'id', None) == name for t in node.targets):
             return set(ast.literal_eval(node.value).values())
     raise AssertionError('%s: no %s' % (path, name))
+
+
+def test_section_outline_cuts_the_ring():
+    """the cut through the speaker (padding and placement drawings) shows the ring over the driver's frame; the protector is
+    left out: it comes off, and the drawings are about the inside"""
+    tree = ast.parse(open(os.path.join(ROOT, 'analysis/section_outline.py'), encoding='utf-8').read())
+    loops = [n for n in ast.walk(tree) if isinstance(n, ast.For) and isinstance(n.iter, ast.Tuple)
+             and all(isinstance(e, ast.Constant) and str(e.value).startswith('TL2_') for e in n.iter.elts)]
+    assert loops, 'no loop over the parts'
+    assert {e.value for e in loops[0].iter.elts} == ASSEMBLED - {'TL2_Guard'}
+
+
+def test_close_up_cuts_through_a_screw():
+    """the close-up of the ring on the driver's frame must pass through a screw, or it shows no pocket"""
+    def scalar(path, name):
+        for node in ast.parse(open(os.path.join(ROOT, path), encoding='utf-8').read()).body:
+            if isinstance(node, ast.Assign) and any(getattr(t, 'id', None) == name for t in node.targets):
+                return ast.literal_eval(node.value)
+    assert scalar('analysis/section_outline.py', 'SCREW_AZ') in constant('build_tl_v2.py', 'HOLE_AZ')

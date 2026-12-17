@@ -14,7 +14,7 @@ pattern has not been tried on a real speaker.
 
 Prior art checked: nothing to reuse for this shape; numpy and matplotlib do the work.
 """
-import json, math, os
+import json, math, os, sys
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
@@ -22,6 +22,8 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, FancyArrowPatch, Polygon, Rectangle, Wedge
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, HERE)
+import es_profile as es              # the driver's flange, screws and the ring's seam
 OUT = os.path.join(HERE, 'analysis', 'padding')
 REP = json.load(open(os.path.join(HERE, 'tl_v2_report.json'), encoding='utf-8'))
 SEC = json.load(open(os.path.join(OUT, 'section.json')))
@@ -33,10 +35,10 @@ bulb = mean_r(range(15))                             # mean inner radius
 GPL = 18.8                                           # g per litre for 1 000 Pa s/m2 with 6 denier polyester; grows with the square root
 DENSE, LOOSE = 4000.0, 500.0                         # planned flow resistivity, Pa s/m2: first third of the cap; from there to run 3's net
 ANG_1 = 55.0                                         # degrees round the cap's bend: the dome's first pair of hooks, where the dense part ends
-ORANGE, BLUE, DARK, GREY, RED, GREEN = '#d9822b', '#b9d6ee', '#5a97cc', '#5b6168', '#c0392b', '#2e7d4f'
+ORANGE, BLUE, DARK, GREY, RED, GREEN, RING = '#d9822b', '#b9d6ee', '#5a97cc', '#5b6168', '#c0392b', '#2e7d4f', '#7d3c98'
 
 # ---- rockwool in the cage. Driver (SICA drawing): flange front at Y -122.6, basket 45.0 deep, then the magnet, 34 long, dia 102.
-Y_FLANGE = -122.6; Y_MAG0, Y_MAG1, R_MAG = Y_FLANGE + 45.0, Y_FLANGE + 79.0, 51.0
+Y_FLANGE = round(es.DRIVER_FRONT_Y, 1); Y_MAG0, Y_MAG1, R_MAG = Y_FLANGE + 45.0, Y_FLANGE + 79.0, 51.0
 Y_SEAT = Y_FLANGE + 6.5
 HOOKS = REP['cage_hooks']; R_EYE, Y_EYE = HOOKS['hoop_r'], HOOKS['eyes_at_y']
 Y_RIM, Y_TIP = HOOKS['cage_rim_y'], HOOKS['cage_tip_y']     # inner face of the cage: widest end and point
@@ -126,7 +128,7 @@ ax.add_patch(Rectangle((Y_MAG0, Z4 - R_MAG), Y_MAG1 - Y_MAG0, 2 * R_MAG, fc='#b9
 ax.add_patch(Polygon([(Y_FLANGE, Z4 + 87.5), (Y_SEAT, Z4 + 87.5), (Y_SEAT, Z4 + 71), (Y_MAG0, Z4 + 56), (Y_MAG0, Z4 - 56), (Y_SEAT, Z4 - 71), (Y_SEAT, Z4 - 87.5), (Y_FLANGE, Z4 - 87.5)], fc='#dfe2e5', ec='k', lw=1, zorder=3))
 for name, segs in SEC['segments'].items():
     for y0, z0, y1, z1 in segs:
-        ax.plot([y0, y1], [z0, z1], color=GREY, lw=1.0, zorder=4)
+        ax.plot([y0, y1], [z0, z1], color=RING if name == 'TL2_Ring' else GREY, lw=1.8 if name == 'TL2_Ring' else 1.0, zorder=4)
 for s in (1, -1):                                    # the air's way past the cage
     side_hook(ax, Z4 + s * R_EYE, s, zorder=5)
     ax.add_patch(FancyArrowPatch((-70, Z4 + s * 76), (140, Z4 + s * 52), connectionstyle='arc3,rad=%.2f' % (-0.36 if s > 0 else 0.22), arrowstyle='-|>', mutation_scale=20, color='#1f6fb5', lw=2.4, zorder=6))
@@ -157,9 +159,26 @@ note('thread nets in both legs of the cap', (240, Z3 + 20), (430, Z3 - 55))
 note('dome: one thread, laced crosswise\nover five pairs of hooks', (302, ZMID), (430, ZMID - 30))
 note('run 3: the fill ends at this net;\nno fill beyond it', (161, Z3 - 30), (-190, Z3 - 45), ha='right')
 note('both lower bends and the wide\nduct to the mouth: EMPTY', (110, 120), (250, 130))
+note('purple: the ring, lying on the driver\'s\nframe; close-up bottom left', (-128, Z4 + 88), (-190, Z4 + 150), ha='right')
 ax.set_xlim(-440, 700); ax.set_ylim(-15, 775); ax.set_aspect('equal'); ax.axis('off')
 ax.set_title('Where the absorbing material goes (speaker cut in half, front on the left)', fontsize=14, loc='left')
-fig.tight_layout(); fig.savefig(os.path.join(OUT, 'padding_1_where.png'), dpi=110); plt.close(fig)
+fig.tight_layout()
+# close-up, cut through the axis and one of the eight screws (section.json 'rim'): what holds the driver, and what covers it
+ai = fig.add_axes((0.005, 0.01, 0.29, 0.32)); ai.set_anchor('SW')
+for name, fc, ec, z in (('TL2_Head', '#eceef0', GREY, 2), ('TL2_Ring', '#e6d6f0', RING, 4)):
+    for loop in SEC['rim']['loops'][name]:
+        ai.add_patch(Polygon(loop, fc=fc, ec=ec, lw=1.8 if name == 'TL2_Ring' else 1.1, zorder=z))
+ai.add_patch(Polygon([(Y_FLANGE, 87.5), (Y_SEAT, 87.5), (Y_SEAT, 71), (Y_FLANGE, 71)], fc='#c9cdd2', ec='k', lw=1, zorder=3))
+sr, sh = es.SCREW['d'] / 2, es.SCREW['h']               # button head on the frame's front, shank through the frame
+ai.add_patch(Polygon([(Y_FLANGE - sh * math.sqrt(max(0.0, 1 - (t / sr) ** 2)), es.HOLE_PCR + t) for t in np.linspace(-sr, sr, 25)], fc='#6f757b', ec='k', lw=0.8, zorder=3.5))
+ai.add_patch(Rectangle((Y_FLANGE, es.HOLE_PCR - 2.0), Y_SEAT - Y_FLANGE, 4.0, fc='#6f757b', ec='k', lw=0.8, zorder=3.5))
+for text, xy, at, k in (('ring', (-126.5, 89.0), (-147.0, 91.0), {}), ('screw head, under a\npocket in the ring', (Y_FLANGE - 1.1, es.HOLE_PCR), (-149.0, 75.0), {}),
+                        ("driver's frame", (-119.5, 73.0), (-119.0, 64.0), dict(ha='center'))):
+    ai.annotate(text, xy, at, fontsize=9.5, va='center', zorder=9, arrowprops=dict(arrowstyle='-', color='k', lw=0.7), **k)
+ai.text(-117.0, 99.0, 'head', fontsize=10, color=GREY, va='center', zorder=9)
+ai.text(0.03, 0.97, 'Close-up through\none of the eight\nscrews', transform=ai.transAxes, fontsize=10.5, va='top', zorder=9)
+ai.set_xlim(-150, -104); ai.set_ylim(60, 106); ai.set_aspect('equal'); ai.set_xticks([]); ai.set_yticks([])
+fig.savefig(os.path.join(OUT, 'padding_1_where.png'), dpi=110); plt.close(fig)
 
 # ---- drawing 2: hooks and threads
 fig, axs = plt.subplots(2, 3, figsize=(19.5, 13.2))

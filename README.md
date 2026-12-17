@@ -448,8 +448,11 @@ Woofer and tweeter together over the whole range of hearing, waveguide included.
 | **Yellow, solid, thin:** program 1, exactly from the front | the same, if the speaker points straight at you |
 | **Green, dash-dot:** program 2, 10–20° beside the axis | the second program at the same seat |
 | **Thin dark dots:** SICA's crossover in SICA's test box | measured by SICA: the only line here that is not a simulation. It shows how even the maker's own version is |
+| **Lower panel (5b):** program 1 at 10° beside the axis, woofer (blue) and tweeter (orange) apart; grey: the two together | where the two hand over. The dot marks where they are equally loud |
 
 **What it says:** at your seat the blue line stays within about 2 dB of the midrange from 48 Hz to 5 kHz. So does the thin yellow line, with the speaker pointing straight at you: with a round waveguide it fell into a hole of more than 6 dB near 2.3 kHz; the petals and the curve that starts at the cone leave almost nothing of it. Program 2 is about as strong in the bass and 1 to 2 dB stronger in the treble. The small teeth above 5 kHz come from SICA's own curve of the tweeter.
+
+**Where woofer and tweeter meet (5b):** both crossover filters are set to 3 kHz (chart 4), but at your seat the two are equally loud at 2.3 kHz. The filters set only the signal; what comes out also depends on the drivers and the waveguide. With the previous head the two met at 3.2 kHz. They meet lower now for two reasons: the tweeter no longer loses 2 to 6 dB between 2.3 and 3 kHz (chart 8, dotted line), and program 1's lift for the woofer moved from 3 kHz to 1.8 kHz to suit. Program 2's two meet at 2.1 kHz (2.0 kHz before).
 
 ### Chart 6: how loud it can play
 
@@ -490,9 +493,10 @@ The difference the waveguide with its petals makes, compared with the same drive
 | **Blue, solid, thick:** 15° beside the axis | where you should sit |
 | **Yellow, solid:** exactly from the front | the speaker points straight at you |
 | **Green, solid:** 30° beside the axis | further to the side than advised |
-| **Grey, dashed:** exactly from the front, with the round edge it had before | an earlier version of this head. It is shown only to explain why the edge now has petals |
+| **Dark, dotted:** the previous head (until 17 Dec 2026), exactly from the front | the head before this one: petals already, but the earlier, deeper curve. Shown so you can see what the present curve changed |
+| **Grey, dashed:** an older head with a round edge, exactly from the front | an earlier version of this head. It is shown only to explain why the edge now has petals |
 
-**What it says:** at your seat the waveguide makes the woofer 1.5 to 2.3 dB louder between about 450 Hz and 1.3 kHz, which the crossover takes off again. From the front the round edge tore a hole of 14 dB into the woofer near 2.3 kHz (grey). The petals on the earlier, deeper curve left 5 dB of it; with the curve that starts at the cone less than 1 dB is left, from the front (yellow) and at your seat (blue). The tweeter is about 2 dB weaker from 3 to 4 kHz at every angle up to 30°. Chart 5 shows what remains when both play together with the filters: about 2 dB either way. Far to the side (green) the woofer loses its upper notes.
+**What it says:** at your seat the waveguide makes the woofer 1.5 to 2.3 dB louder between about 450 Hz and 1.3 kHz, which the crossover takes off again. From the front the round edge tore a hole of 14 dB into the woofer near 2.3 kHz (grey). The petals on the earlier, deeper curve left 5 dB of it; with the curve that starts at the cone less than 1 dB is left, from the front (yellow) and at your seat (blue). The tweeter changed as much: with the previous head it lost 2 to 6 dB between 2.3 and 3 kHz from the front (dotted, deepest at 2.8 kHz); now it loses at most 1.6 dB there. The tweeter is about 2 dB weaker from 3 to 4 kHz at every angle up to 30°. Chart 5 shows what remains when both play together with the filters: about 2 dB either way. Far to the side (green) the woofer loses its upper notes.
 
 ### More
 
