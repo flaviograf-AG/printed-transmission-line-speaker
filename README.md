@@ -127,9 +127,9 @@ All in millimetres (the GLB is in metres, as its standard asks).
 
 | Use | Files |
 |---|---|
-| **To print**: each part separately, already turned the way it prints | [`print_tl_v2/`](print_tl_v2): [head](print_tl_v2/TL2_Head.stl), [body](print_tl_v2/TL2_Body.stl), [rear cap](print_tl_v2/TL2_RearCap.stl), [driver protector](print_tl_v2/TL2_Guard.stl), [spacers for steel discs](print_tl_v2/TL2_GuardSpacers.stl), [magnet test piece](print_tl_v2/TL2_MagnetTest.stl), [driver seat test ring](print_tl_v2/TL2_SeatTest.stl), [ornament test plate](print_tl_v2/TL2_OrnamentTest.stl) |
-| **Whole speaker in one file** | [`TL2_Assembly.stl`](assembly_tl_v2/TL2_Assembly.stl) (full detail), [`TL2_Assembly_preview.stl`](assembly_tl_v2/TL2_Assembly_preview.stl) (lighter, opens on GitHub), [`TL2_Assembly.glb`](assembly_tl_v2/TL2_Assembly.glb) (four named, coloured parts you can hide one by one) |
-| **Each part in its place in the speaker** | [`assembly_tl_v2/parts/`](assembly_tl_v2/parts): load all four and they fit together |
+| **To print**: each part separately, already turned the way it prints | [`print_tl_v2/`](print_tl_v2): [head](print_tl_v2/TL2_Head.stl), [ring round the driver](print_tl_v2/TL2_Ring.stl), [body](print_tl_v2/TL2_Body.stl), [rear cap](print_tl_v2/TL2_RearCap.stl), [driver protector](print_tl_v2/TL2_Guard.stl), [spacers for steel discs](print_tl_v2/TL2_GuardSpacers.stl), [magnet test piece](print_tl_v2/TL2_MagnetTest.stl), [driver seat test ring](print_tl_v2/TL2_SeatTest.stl), [ornament test plate](print_tl_v2/TL2_OrnamentTest.stl) |
+| **Whole speaker in one file** | [`TL2_Assembly.stl`](assembly_tl_v2/TL2_Assembly.stl) (full detail), [`TL2_Assembly_preview.stl`](assembly_tl_v2/TL2_Assembly_preview.stl) (lighter, opens on GitHub), [`TL2_Assembly.glb`](assembly_tl_v2/TL2_Assembly.glb) (five named, coloured parts you can hide one by one) |
+| **Each part in its place in the speaker** | [`assembly_tl_v2/parts/`](assembly_tl_v2/parts): load all five and they fit together |
 | **Editable model** | [`tl_v2.blend`](tl_v2.blend) (Blender 5.3), built entirely by [`build_tl_v2.py`](build_tl_v2.py) |
 
 ![Parts as they print](docs/images/parts_print_position.png)
@@ -179,7 +179,10 @@ Sizes are from the linked pages and reviews, read in December 2026. (†: the sh
 | Head | its rear joint face, waveguide up | **off** | none | 3.39 kg |
 | Body | its mouth | **on build plate only**, tree type. They carry the part while it grows: do not switch them off | 8–10 mm, outside only | 3.78 kg |
 | Rear cap | its joint face | **on build plate only** | none | 1.20 kg |
+| Ring round the driver | its back, curve up | off | none | about 0.08 kg (from the model, not sliced) |
 | Protector, spacers, test piece | as in the file | off | none | 0.08 kg |
+
+The head's figures were sliced for the head of 2026-12-13; the head on the new curve will be sliced again before it is printed.
 
 One speaker takes **8.4 kg**: buy 10 rolls of 1 kg, or 19–20 for a pair.
 
@@ -195,7 +198,7 @@ These settings were checked by slicing in PrusaSlicer 2.9.7 (supports: body 85 c
 
 **Print these two first:**
 1. [`TL2_MagnetTest.stl`](print_tl_v2/TL2_MagnetTest.stl) and the protector: they decide which magnets to buy before the pockets are fixed in the head ([how](docs/assembly.md#driver-protector-and-magnets)).
-2. [`TL2_SeatTest.stl`](print_tl_v2/TL2_SeatTest.stl), the driver seat cut out of the head as a ring (Ø192 × 31 mm, waveguide side up, no supports). Try an insert and the real driver in it: the driver has to sit flush and its eight holes have to line up.
+2. [`TL2_SeatTest.stl`](print_tl_v2/TL2_SeatTest.stl), the driver seat cut out of the head as a ring (Ø200 × 36 mm, waveguide side up, no supports). Try an insert, the real driver and the ring in it: the driver has to sit flush, its eight holes have to line up, and the ring has to go on one way only ([what to check](docs/assembly.md#driver-seat-test)). Print the head and the ring only after this test.
 
 Before the body, if you care about the look: [`TL2_OrnamentTest.stl`](print_tl_v2/TL2_OrnamentTest.stl), the ring and the name cut out of the base as a plate. Print it upright, as it lies in the file, in the body's settings without supports and with an 8–10 mm brim on both sides. It shows how the engraving comes out and is the place to [try the paint](docs/assembly.md#ornament-painting-the-grooves).
 
