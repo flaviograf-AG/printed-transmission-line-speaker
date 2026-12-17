@@ -23,6 +23,7 @@ sys.path.insert(0, HERE)
 import build_tl_v2 as T                                    # noqa: E402  (parameters and helpers only)
 
 PARTS = ('TL2_Head', 'TL2_Body', 'TL2_RearCap')
+PICTURE_PARTS = PARTS + ('TL2_Ring',)   # the ring is checked with the build (check_ring); here it is only shown
 THIN, THIN_NOTE, THICK, GAP_MIN = 1.6, 2.2, 12.0, 1.0      # mm
 VOX = 1.0                                                  # voxel edge (mm)
 OUT = os.path.join(HERE, 'renders_tl_v2')
@@ -284,7 +285,7 @@ def main():
     sc.display.shading.light = 'STUDIO'; sc.display.shading.color_type = 'VERTEX'
     sc.render.resolution_x = sc.render.resolution_y = 1000
     for o in sc.objects:
-        o.hide_render = o.name not in PARTS
+        o.hide_render = o.name not in PICTURE_PARTS
     for ob in obs:
         colour_faces(ob, *per[ob.name])
     cd = bpy.data.cameras.new('audit_cam'); cd.type = 'ORTHO'; cd.clip_start = 1.0; cd.clip_end = 20000.0

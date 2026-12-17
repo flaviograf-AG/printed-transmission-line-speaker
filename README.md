@@ -29,7 +29,7 @@ Guides: [assembly](docs/assembly.md) · [padding](docs/padding.md) · [sealing](
 - **Bulb and cage.** Directly behind the driver the pipe widens into a bulb. In its middle, behind the driver, stands a printed cage filled with rockwool, which soaks up sound that would come back through the cone. The air passes freely at the sides.
 - **Taper.** From the third run on, the pipe narrows gently, from Ø175 to the area of a Ø140 pipe at the mouth. That shortens the line needed. How much it narrows also sets the tuning: this taper puts the line's support at 43 Hz and above, where this driver can use it ([why](docs/design-decisions.md)).
 - **Coaxial driver.** The tweeter sits in the middle of the woofer, so both sound from one point.
-- **Waveguide with petals.** The flare keeps the woofer's sound pointed forward from about 600 Hz, so less of it hits floor and side walls. It follows one curve from where the cone ends, at the cone's own angle, out to the petal tips; a separate ring over the driver's frame carries its first part and hides the screws. Its edge is cut into four petals and bent back. A round edge, equally far from the driver all the way round, would send its echo back all at once and leave a hole near 2.3 kHz ([how much the petals and the curve help](docs/calculations.md#the-waveguide)).
+- **Waveguide with petals.** The flare keeps the woofer's sound pointed forward from about 600 Hz, so less of it hits floor and side walls. It starts at the edge of the driver's frame, in line with the cone and at the cone's own angle, and follows one curve out to the petal tips; a separate ring over the driver's frame carries its first part and hides the screws. Its edge is cut into four petals and bent back. A round edge, equally far from the driver all the way round, would send its echo back all at once and leave a hole near 2.3 kHz ([how much the petals and the curve help](docs/calculations.md#the-waveguide)).
 - **Active crossover.** There is no passive network. The amplifier board's signal processor splits the sound and corrects it; one amplifier channel drives the woofer, another the tweeter.
 
 ### The add-ons
@@ -184,10 +184,10 @@ Sizes are from the linked pages and reviews, read in December 2026. (†: the sh
 
 The head's figures were sliced for the head of 2026-12-13; the head on the new curve will be sliced again before it is printed.
 
-One speaker takes **8.4 kg**: buy 10 rolls of 1 kg, or 19–20 for a pair.
+One speaker takes about **8.5 kg**: buy 10 rolls of 1 kg, or 19–20 for a pair.
 
 - **Do not rotate the files.** Load, centre, slice.
-- **The head needs no supports.** Your slicer may mark eight small spots in the grooves behind the petals. Each is about 2 × 3 mm and held from both sides, so it closes by itself. It may also mark the ornament's grooves: these are ledges of 1 mm at most, leave them without supports too.
+- **The head needs no supports** (sliced for the head of 2026-12-13: slice the new one and look inside the four magnet pockets, whose ends now face the bed at a flatter angle). Your slicer may mark eight small spots in the grooves behind the petals. Each is about 2 × 3 mm and held from both sides, so it closes by itself. It may also mark the ornament's grooves: these are ledges of 1 mm at most, leave them without supports too.
 - **Do not print the head solid.** The thick ribs behind the petals are meant to be infill.
 - **Cut the sliced preview open** and make sure there are no supports inside the body's pipe or inside the head. If there are, the setting is on "everywhere".
 - Twelve loose plates, 0.6 mm thick, print inside the body's mouth. They only keep supports out of the pipe. Throw them away.
@@ -198,7 +198,7 @@ These settings were checked by slicing in PrusaSlicer 2.9.7 (supports: body 85 c
 
 **Print these two first:**
 1. [`TL2_MagnetTest.stl`](print_tl_v2/TL2_MagnetTest.stl) and the protector: they decide which magnets to buy before the pockets are fixed in the head ([how](docs/assembly.md#driver-protector-and-magnets)).
-2. [`TL2_SeatTest.stl`](print_tl_v2/TL2_SeatTest.stl), the driver seat cut out of the head as a ring (Ø200 × 36 mm, waveguide side up, no supports). Try an insert, the real driver and the ring in it: the driver has to sit flush, its eight holes have to line up, and the ring has to go on one way only ([what to check](docs/assembly.md#driver-seat-test)). Print the head and the ring only after this test.
+2. [`TL2_SeatTest.stl`](print_tl_v2/TL2_SeatTest.stl), the driver seat cut out of the head as a ring (Ø200 × 36 mm, waveguide side up, no supports). Try an insert, the real driver and the ring in it: the driver has to sit flush, its eight holes have to line up, and the ring has to go on one way only ([what to check](docs/assembly.md#driver-seat-test)). Print the head and the ring only after this test, and only from a model rebuilt with your driver's measurements ([measure the driver first](docs/assembly.md#measure-the-driver-first)).
 
 Before the body, if you care about the look: [`TL2_OrnamentTest.stl`](print_tl_v2/TL2_OrnamentTest.stl), the ring and the name cut out of the base as a plate. Print it upright, as it lies in the file, in the body's settings without supports and with an 8–10 mm brim on both sides. It shows how the engraving comes out and is the place to [try the paint](docs/assembly.md#ornament-painting-the-grooves).
 
@@ -281,7 +281,7 @@ A transmission line with a leak loses bass and hisses. Full guide: **[docs/seali
 |---|---|---|
 | **Groove in the rear cap's face** (two rings, 3.0 wide × 1.5 deep, 609 mm each) | neutral-cure (oxime) RTV silicone, sold as *flange sealant* or *liquid gasket* | a bead 2–2.5 mm thick, unbroken, standing proud of the face; bolt up while wet; 24 h |
 | **Round each speaker cable**, in the two pipes under the cap | the same silicone | push it up the pipe from below until it fills the 0.35 mm gap all round, then a collar round the cable |
-| **Driver flange** | the same silicone, or a flat gasket of at most 0.5 mm | a thin bead inside the ring of screw holes |
+| **Driver flange** | the same silicone | a bead about 1.5 mm thick into the seat's groove, the driver in at once while it is wet. No flat gasket: it would lift the driver, and the ring would rest on the screw heads |
 
 **Do not use** silicone that smells of vinegar (acetoxy): it corrodes copper and solder. Do not use super glue (brittle, does not fill gaps). Epoxy is for the magnets only, because it never comes off again.
 
@@ -506,7 +506,7 @@ Method, assumptions, weak points and all results: **[docs/calculations.md](docs/
 4. The peak near 270 Hz and the trough at 1.3–2 kHz are corrected by filling and filters **on paper only**. The waveguide's share is computed, with the driver's sideways spread as SICA measured it, and is uncertain by 1–3 dB around 2–3 kHz. Measure both places and adjust ([first test](docs/first-test.md)).
 5. The delay between woofer and tweeter can only be set by measurement.
 6. The size of the board's power jack, which side each board plays in stereo pairing, and the volume knob's input to the processor have to be checked on the real board.
-7. The driver seat has no groove for a gasket.
+7. The ring and the first part of the waveguide follow the driver's frame and cone, whose numbers were read off a photograph. **Measure your driver and rebuild the model before you print the head or the ring** ([how](docs/assembly.md#measure-the-driver-first)).
 
 If you build one, please open an issue with what you found, above all if something does not fit.
 
@@ -530,6 +530,10 @@ python analysis/bulb_airflow.py                                 # how freely the
 python analysis/waveguide_gain.py                               # what the waveguide adds, at each angle
 python analysis/tl_v2_acoustic.py                               # acoustic estimate and crossover programs
 python analysis/check_hornresp.py                               # compares it with Hornresp's results
+blender -b tl_v2.blend --python analysis/render_readme.py       # the pictures in docs/images/
+blender -b tl_v2.blend --python analysis/audit_shape.py         # shape check, pictures 30-32
+blender -b tl_v2.blend --python analysis/render_rib_slices.py   # pictures 24-25
+blender -b tl_v2.blend --python analysis/render_wool.py         # pictures 26-28 and 37-39
 ```
 
 Two slower steps are needed only if you change the head's shape or the driver: `analysis/waveguide_bem.py` (boundary-element simulation of the head, some hours, own Python environment) and `analysis/sica_polar.py` (reads SICA's data sheet). Their results are included.

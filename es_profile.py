@@ -31,6 +31,7 @@ DRIVER_FRONT_Y = -187.0 + 60.0 * (1 + 5.5 / 130) ** 1.45 * math.exp(0.25 * 5.5 /
 CONE_EDGE = (55.0, -5.0)          # (r, height) of the cone's outer edge, from the photograph
 CONE_SLOPE = 0.38                 # the cone's slope there (20.8 degrees)
 SCREW = dict(d=7.6, h=2.2)        # M4 button head, ISO 7380
+HOLE_PCR = 164.2 / 2              # the 8 screws' circle (SICA's drawing)
 # the curve
 R_S = 75.0                        # start: the frame's top edge
 R_LAND = 240.0                    # lands flat here: the petal tips
@@ -40,6 +41,8 @@ R_SEAM = 95.0                     # ring | head
 LEDGE_R0 = 88.0                   # the head's ledge under the ring runs from here (the recess edge) to R_SEAM
 POCKET = dict(d=7.9, depth=2.5)   # over each screw head, in the ring's back
 COVER_MIN = 1.2                   # least plastic over a pocket, square to the surface
+BACK_CHAMFER = 0.4                # 45-degree chamfer on every edge of the ring's back: the first layers spread on the bed
+LIP_WALL_MIN = 0.9                # least plastic between a pocket and the inner lip: two printed lines
 
 
 def z_start():
@@ -79,9 +82,10 @@ def surface_y(r):
     return _out(r, DRIVER_FRONT_Y - np.asarray(height(r)))
 
 
-def pocket_cover(r_pcr=82.1):
+def pocket_cover(r_pcr=None):
     """least plastic over a screw pocket, square to the surface: the pocket's disc (POCKET d) sampled about every
     0.25 mm, at each point (height - pocket depth) * cos(atan(slope))"""
+    r_pcr = HOLE_PCR if r_pcr is None else r_pcr
     rad = POCKET['d'] / 2
     n = int(math.ceil(rad / 0.25))
     pts = [(0.0, 0.0)]
@@ -93,3 +97,8 @@ def pocket_cover(r_pcr=82.1):
     x, y = np.array(pts).T
     r = np.hypot(r_pcr + x, y)
     return float(((height(r) - POCKET['depth']) * np.cos(np.arctan(slope(r)))).min())
+
+
+def lip_wall():
+    """least plastic between a screw pocket and the ring's inner lip: at the back face, where both are chamfered"""
+    return HOLE_PCR - POCKET['d'] / 2 - R_S - 2 * BACK_CHAMFER

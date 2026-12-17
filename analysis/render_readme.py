@@ -17,7 +17,14 @@ sc.world = bpy.data.worlds.new('w'); sc.world.color = (1, 1, 1); sh.background_t
 sc.view_settings.view_transform = 'Standard'; sc.render.film_transparent = False
 cd = bpy.data.cameras.new('c'); cam = bpy.data.objects.new('c', cd); sc.collection.objects.link(cam); sc.camera = cam
 cd.clip_start = 1; cd.clip_end = 20000
-COL = {'TL2_Head': (0.80, 0.78, 0.74, 1), 'TL2_Body': (0.30, 0.42, 0.52, 1), 'TL2_RearCap': (0.72, 0.52, 0.30, 1), 'TL2_Guard': (0.90, 0.45, 0.08, 1)}
+COL = {'TL2_Head': (0.80, 0.78, 0.74, 1), 'TL2_Body': (0.30, 0.42, 0.52, 1), 'TL2_RearCap': (0.72, 0.52, 0.30, 1), 'TL2_Guard': (0.90, 0.45, 0.08, 1),
+       'TL2_Ring': (0.62, 0.60, 0.56, 1)}         # the ring a shade darker than the head, so it reads as its own piece
+ABOVE_BASE = ('TL2_Head', 'TL2_RearCap', 'TL2_Guard', 'TL2_Ring')                     # hidden to show the base
+MOVES = {'TL2_Head': (0, -60, 190), 'TL2_RearCap': (0, 260, 95), 'TL2_Guard': (0, -260, 190), 'TL2_Ring': (0, -160, 190)}
+LAYOUT = ('TL2_Head', 'TL2_Body', 'TL2_RearCap', 'TL2_Guard', 'TL2_Ring')            # left to right on the bed
+TURN = {'TL2_Head': Matrix(((1, 0, 0), (0, 0, 1), (0, -1, 0))), 'TL2_Body': Matrix(((1, 0, 0), (0, 0, -1), (0, 1, 0))),
+        'TL2_RearCap': Matrix(((1, 0, 0), (0, 0, -1), (0, 1, 0))), 'TL2_Guard': Matrix(((1, 0, 0), (0, 0, -1), (0, 1, 0))),
+        'TL2_Ring': Matrix(((1, 0, 0), (0, 0, 1), (0, -1, 0)))}                         # the ring prints on its back, as the head
 for o in sc.objects:
     if o.type == 'MESH':
         o.hide_render = o.name not in COL
@@ -47,22 +54,19 @@ shoot('speaker_rear', (-0.8, -1.0, -0.30), (0, 60, 320), 1080)
 shoot('speaker_side', (-1, 0, 0), MID, 900)
 shoot('ornament_stripe', (-0.62, -1.0, -0.55), (0, 120, 400), 620, (1200, 1200))
 D = bpy.data.objects
-for n in ('TL2_Head', 'TL2_RearCap', 'TL2_Guard'):
+for n in ABOVE_BASE:
     D[n].hide_render = True
 shoot('ornament_base', (0, 0.75, -1.0), (0, -110, 80), 300, (1400, 800))
-for n in ('TL2_Head', 'TL2_RearCap', 'TL2_Guard'):
+for n in ABOVE_BASE:
     D[n].hide_render = False
-moves = {'TL2_Head': (0, -60, 190), 'TL2_RearCap': (0, 260, 95), 'TL2_Guard': (0, -260, 190)}
-for n, m in moves.items():
+for n, m in MOVES.items():
     D[n].location = Vector(m)
 shoot('speaker_exploded', (-1.0, 0.62, -0.28), (0, 130, 440), 1250, (1600, 1250))
-for n in moves:
+for n in MOVES:
     D[n].location = (0, 0, 0)
-turn = {'TL2_Head': Matrix(((1, 0, 0), (0, 0, 1), (0, -1, 0))), 'TL2_Body': Matrix(((1, 0, 0), (0, 0, -1), (0, 1, 0))),
-        'TL2_RearCap': Matrix(((1, 0, 0), (0, 0, -1), (0, 1, 0))), 'TL2_Guard': Matrix(((1, 0, 0), (0, 0, -1), (0, 1, 0)))}
 x = 0.0
-for n in ('TL2_Head', 'TL2_Body', 'TL2_RearCap', 'TL2_Guard'):
-    o = D[n]; R = turn[n].to_4x4(); pts = [R @ v.co for v in o.data.vertices]
+for n in LAYOUT:
+    o = D[n]; R = TURN[n].to_4x4(); pts = [R @ v.co for v in o.data.vertices]
     lo = [min(p[i] for p in pts) for i in range(3)]; hi = [max(p[i] for p in pts) for i in range(3)]
     o.matrix_world = Matrix.Translation((x - lo[0], -(lo[1] + hi[1]) / 2, -lo[2])) @ R; x += hi[0] - lo[0] + 70
 bed = bpy.data.meshes.new('bed'); bed.from_pydata([(-60, -300, 0), (x + 10, -300, 0), (x + 10, 300, 0), (-60, 300, 0)], [], [(0, 1, 2, 3)])

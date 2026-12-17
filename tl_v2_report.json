@@ -6805,7 +6805,18 @@
   "seam_step_at_minus_0_2_mm": 0.12,
   "inner_r": 75.0,
   "guard_clear_mm": 0.85,
-  "mass_g": 83.8
+  "back": {
+   "chamfer_mm": 0.4,
+   "chamfer_found_mm": {
+    "inner_lip": 0.35,
+    "pocket_mouths": 0.358,
+    "outer_rim": 0.35,
+    "slot_sides": 0.35,
+    "slot_ends": 0.35
+   },
+   "pocket_to_lip_wall_mm": 2.442
+  },
+  "mass_g": 83.7
  },
  "cage_hooks": {
   "count": 10,
@@ -6940,7 +6951,7 @@
   }
  },
  "booleans": {
-  "total": 324,
+  "total": 327,
   "fallbacks": []
  },
  "parts": {
@@ -7002,7 +7013,7 @@
   },
   "TL2_Ring": {
    "nonmanifold": 0,
-   "plastic_cm3": 66.02078469503928,
+   "plastic_cm3": 65.91707752977933,
    "bbox": [
     -94.80000305175781,
     94.80000305175781,
@@ -7011,8 +7022,8 @@
     382.8013000488281,
     572.4013061523438
    ],
-   "verts": 30409,
-   "faces": 30332
+   "verts": 31582,
+   "faces": 31479
   }
  },
  "mass": {
@@ -7037,9 +7048,9 @@
    },
    {
     "name": "TL2_Ring",
-    "kg": 0.08383284001948907,
-    "y": -126.16766135454812,
-    "z": 477.64570371707725
+    "kg": 0.083696700324096,
+    "y": -126.17485679230894,
+    "z": 477.65211593514715
    },
    {
     "name": "driver",
@@ -7084,22 +7095,22 @@
     "z": 28.0
    }
   ],
-  "total_kg": 16.264871404382355,
-  "cg_y": 38.79652058212193,
-  "cg_z": 329.46109857018064,
+  "total_kg": 16.26473526468696,
+  "cg_y": 38.797864344484246,
+  "cg_z": 329.4598912264894,
   "base_flat": [
    -157.0,
    262.0
   ],
   "base_flat_mid": 52.5,
   "base_flat_len": 419.0,
-  "offset_mm": -13.703479417878071,
-  "offset_pct_of_base": -3.2705201474649335,
+  "offset_mm": -13.702135655515754,
+  "offset_pct_of_base": -3.2701994404572203,
   "body_extent_y": [
    -187.0,
    307.0284423828125
   ],
-  "tip_sideways_deg": 17.918411513073284,
+  "tip_sideways_deg": 17.918472424017025,
   "assumptions": "PETG 1.27 g/cm3 solid, except the space behind the flare, counted at 25 % (sparse infill); driver 1.7 kg with its centre of gravity 45 mm behind the seat face; wool, fill, fasteners and the board estimated"
  },
  "audit": {

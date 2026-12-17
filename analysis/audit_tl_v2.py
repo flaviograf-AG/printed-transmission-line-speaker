@@ -24,6 +24,7 @@ rep = json.load(open(REP))
 BED = (420.0, 420.0, 500.0)
 MAXFOOT, MAXH = 418.0, 495.0
 PARTS = {'head': 'TL2_Head', 'body': 'TL2_Body', 'cap': 'TL2_RearCap'}
+ON_HEAD = ('TL2_Ring',)          # pictures only: shown, hidden and cut together with the head
 LONG_T = 2.5
 
 
@@ -311,9 +312,18 @@ sc = bpy.context.scene
 sc.render.engine = 'BLENDER_WORKBENCH'
 sh = sc.display.shading
 sh.light = 'STUDIO'; sh.color_type = 'OBJECT'; sh.show_xray = False
-cols = {'head': (0.80, 0.80, 0.84, 1), 'body': (0.62, 0.70, 0.80, 1), 'cap': (0.85, 0.72, 0.55, 1)}
-for k, ob in obs.items():
+cols = {'head': (0.80, 0.80, 0.84, 1), 'body': (0.62, 0.70, 0.80, 1), 'cap': (0.85, 0.72, 0.55, 1), 'TL2_Ring': (0.62, 0.64, 0.72, 1)}
+riders = [bpy.data.objects[n] for n in ON_HEAD]
+pics = dict(obs, **{o.name: o for o in riders})   # everything the pictures show
+for k, ob in pics.items():
     ob.color = cols[k]
+
+
+def show_head(on):
+    for o in [obs['head']] + riders:
+        o.hide_render = not on
+
+
 cam_d = bpy.data.cameras.new('audit_cam'); cam = bpy.data.objects.new('audit_cam', cam_d); sc.collection.objects.link(cam)
 cam_d.type = 'ORTHO'; cam_d.clip_start = 1.0; cam_d.clip_end = 20000.0
 sc.camera = cam
@@ -341,7 +351,7 @@ shoot('05_three_quarter_rear', (1, 1.2, 0.5), scale=1000.0)
 shoot('06_top', (0, 0, 1))
 # section: keep the -X half of copies, look from +X
 halves = []
-for k, ob in obs.items():
+for k, ob in pics.items():
     bm = bm_of(ob)
     bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0.6, 0, 0), plane_no=(1, 0, 0), clear_outer=True)
     me = bpy.data.meshes.new('sec_' + k); bm.to_mesh(me); bm.free()
@@ -354,7 +364,7 @@ shoot('10_section_mouth_zoom', (1, -0.6, 0.3), scale=420.0, res=(1100, 900), tar
 for h in halves:
     bpy.data.objects.remove(h)
 halves = []
-for k, ob in obs.items():                         # second section, between the ribs (x = 26)
+for k, ob in pics.items():                        # second section, between the ribs (x = 26)
     bm = bm_of(ob)
     bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(26.0, 0, 0), plane_no=(1, 0, 0), clear_outer=True)
     me = bpy.data.meshes.new('sec2_' + k); bm.to_mesh(me); bm.free()
@@ -363,17 +373,20 @@ for k, ob in obs.items():                         # second section, between the 
 shoot('12_section_x26', (1, 0, 0), res=(1100, 1100))
 for h in halves:
     bpy.data.objects.remove(h)
-for ob in obs.values():
+for ob in pics.values():
     ob.hide_render = False
-# single parts in their print orientation is the same as the model's Y axis; show each alone
+# single parts in their print orientation is the same as the model's Y axis; show each alone (the head with its ring)
 for k, ob in obs.items():
-    for o in obs.values():
-        o.hide_render = o is not ob
+    for o in pics.values():
+        o.hide_render = o is not ob and not (k == 'head' and o in riders)
     shoot('11_part_%s' % k, (-1, -1.1, 0.7), scale=760.0)
     if k == 'body':
         shoot('13_body_from_above_front', (-0.5, -1.0, 1.4), scale=620.0, target=Vector((0.0, 0.0, 150.0)))
         shoot('14_body_from_below_rear', (0.6, 1.0, -0.8), scale=620.0, target=Vector((0.0, 0.0, 150.0)))
-for o in obs.values():
+for o in pics.values():
+    o.hide_render = o not in riders
+shoot('11_part_ring', (-0.35, -1.0, 0.55), scale=230.0, target=Vector((0.0, -125.0, rep['params']['Z4'])))     # the ring alone, in place
+for o in pics.values():
     o.hide_render = False
 # base, board bay and handles (2026-12-07); the board is shown as boxes from its STEP model, not printed
 proxy = bpy.data.objects.get('TL2_BoardProxy')
@@ -385,9 +398,9 @@ shoot('16_board_bay_rear', (0.9, 1.3, 0.75), scale=330.0, target=Vector((0.0, 23
 # guard bars (2026-12-10): the closed left side, straight from behind, and from above with the head hidden too
 shoot('29_bay_bars_left_rear', (-0.9, 1.3, 0.75), scale=330.0, target=Vector((0.0, 230.0, 40.0)))
 shoot('29_bay_bars_from_behind', (0, 1, 0.12), scale=300.0, target=Vector((0.0, 230.0, 45.0)))
-obs['head'].hide_render = True
+show_head(False)
 shoot('29_bay_bars_from_above', (0, 0.35, 1), scale=300.0, target=Vector((0.0, 240.0, 40.0)))
-obs['head'].hide_render = False
+show_head(True)
 shoot('17_base_side', (-1, 0, 0.05), scale=380.0, target=Vector((0.0, 140.0, 60.0)))
 obs['cap'].hide_render = False
 if proxy is not None:
@@ -395,10 +408,10 @@ if proxy is not None:
 shoot('18_handle_from_behind', (0.25, 1, 0.15), scale=300.0, target=Vector((140.0, 230.0, rep['params']['ZMID'])))
 shoot('19_handle_three_quarter', (0.9, 1.0, 0.35), scale=320.0, target=Vector((140.0, 230.0, rep['params']['ZMID'])))
 shoot('20_handle_front_left', (-1, -0.7, 0.25), scale=340.0, target=Vector((-140.0, 210.0, rep['params']['ZMID'])))
-obs['head'].hide_render = True                  # the fills in both bends' slits (2026-12-08)
+show_head(False)                                # the fills in both bends' slits (2026-12-08)
 shoot('21_bend_fills_side', (-1, 0.05, -0.12), scale=560.0, target=Vector((0.0, 40.0, 140.0)))
 shoot('22_bend_fills_low_front', (-0.8, -0.6, -0.25), scale=420.0, target=Vector((0.0, 30.0, 130.0)))
-obs['head'].hide_render = False
+show_head(True)
 shoot('23_driver_ring_from_front', (-0.3, -1, 0.15), scale=240.0, target=Vector((0.0, -105.0, rep['params']['Z4'])))
 # print redesign (2026-12-10): the cone behind the flare, and the 45-degree rings under the rear collars with their nut slots
 shoot('33_head_cone_from_rear_side', (1, 0.9, 0.35), scale=640.0, target=Vector((0.0, -40.0, rep['params']['Z4'])))
@@ -410,9 +423,9 @@ obs['cap'].hide_render = False
 film = bpy.data.objects.get('TL2_PrintFilm')     # the loose plates printed inside the mouth, and the fins standing on the bed
 if film is not None:
     film.hide_render = False; film.color = (0.9, 0.45, 0.1, 1.0)
-    obs['head'].hide_render = True
+    show_head(False)
     shoot('35_mouth_on_the_bed_with_print_film', (0.25, -1, 0.3), scale=260.0, target=Vector((0.0, -187.0, 34.0)))
-    obs['head'].hide_render = False
+    show_head(True)
     film.hide_render = True
 guard = bpy.data.objects.get('TL2_Guard')        # driver protector and its magnet pockets (decision 45, 2026-12-10)
 if guard is not None:
@@ -422,11 +435,11 @@ if guard is not None:
     shoot('36_guard_three_quarter', (-0.8, -1, 0.45), scale=330.0, target=Vector((0.0, -140.0, z4)))
     obs['body'].hide_render = True; obs['cap'].hide_render = True; guard.hide_render = True
     shoot('36_magnet_pockets_from_behind', (0.35, 1, 0.9), scale=520.0, target=Vector((0.0, -60.0, z4)))
-    obs['head'].hide_render = True; guard.hide_render = False
+    show_head(False); guard.hide_render = False
     shoot('36_guard_alone_from_behind', (0.5, 1, 0.5), scale=300.0, target=Vector((0.0, -145.0, z4)))
     halves = []                                   # cut through the first seat: pocket, skin, foot
     sa = math.radians(rep['guard']['pockets'][0]['azimuth_deg']); sr, sn = Vector((sin(sa), 0, cos(sa))), Vector((cos(sa), 0, -sin(sa)))
-    for ob in (obs['head'], guard):
+    for ob in [obs['head'], guard] + riders:
         bm = bm_of(ob)
         bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=Vector((0, 0, z4)) + sn * 0.05, plane_no=sn, clear_outer=True)
         me = bpy.data.meshes.new('sec3'); bm.to_mesh(me); bm.free()
@@ -436,7 +449,7 @@ if guard is not None:
     shoot('36_magnet_pocket_section', sn, scale=140.0, res=(1000, 1000), target=Vector((0.0, -122.0, z4)) + sr * 118.0)
     for h in halves:
         bpy.data.objects.remove(h)
-    for ob in obs.values():
+    for ob in pics.values():
         ob.hide_render = False
 
 # ---- acoustic re-check with the as-built areas (same rough 1-D model as analysis/tl_bulb.py; estimate only)

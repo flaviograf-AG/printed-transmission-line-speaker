@@ -28,8 +28,8 @@ Everything inside goes in while the rear cap is off. The cap goes on last.
    - Woofer cable to the two larger terminals on the frame. Tweeter cable, through 15 cm of thin lead and two 2.8 mm receptacles, to the small tabs in the middle of the magnet's back. Mark plus and minus.
    - [Seal the flange](sealing.md#3-the-driver-flange): a bead of silicone into the groove of the seat. Eight M4 × 16 **button-head** screws (ISO 7380), crosswise, gently: the inserts sit in plastic. Button heads, because the ring goes over them.
    - **Ring**, dry first. Turn it until its mark meets the mark on the head beside the seam: only then do the three keys on the head enter its three slots, and it drops onto the driver's flange.
-   - **Battery test.** Hold three AA cells in series (4.5 V) to the woofer's two terminals for two seconds, then the other way round for two seconds. The cone moves out, then in. Look at the ring's inner edge: there must be a visible gap between it and the rubber surround both times. If the surround touches the ring, stop and do not glue the ring on.
-   - Lift the ring off, put a few dots of the same silicone on the head's ledge, not on the driver, and set the ring back by its mark. The silicone only holds it: the seal is the bead under the driver.
+   - **Battery test.** Hold three fresh AA cells in series (4.5 V) to the far ends of the woofer's cable, never to the tweeter's pair, for two seconds, then the other way round for two seconds. The cone moves out, then in. Look at the ring's inner edge: there must be a visible gap between it and the rubber surround both times. If the surround touches the ring, stop and do not glue the ring on.
+   - Lift the ring off, put a small dot of the same silicone on top of each of the head's three keys, and set the ring back by its mark. Press it down and hold it with two strips of masking tape until the silicone has set, about a day. Keep silicone off the ledge and the flange: the ring must rest on them, not on silicone. The silicone only holds it: the seal is the bead under the driver.
 
 7. **Light filling and nets** in the neck of the bulb, run 3 and the cap; the rest of the bulb stays empty: [padding, part 5](padding.md#5-light-filling-and-its-nets).
 
@@ -53,6 +53,15 @@ Everything inside goes in while the rear cap is off. The cap goes on last.
     - RCA plugs go in from the left, the power plug from behind.
     - Only with the optional [Wi-Fi input for purists](wifi-lossless.md#fitting-the-module): cut out one guard bar first, and slide the board in lower.
 
+## Measure the driver first
+
+The ring and the start of the waveguide follow the driver's frame and cone. Their numbers were read off a photograph. Before you print the head or the ring:
+
+1. Press a profile gauge across the frame, from the cone's edge to the outer rim, and photograph it on squared paper. Read the radius of the frame's top edge (in the model 75 mm from the axis) and any step under the ring of screws.
+2. Read the cone's slope next to its edge: two depths at two radii (in the model 0.38, that is 21°).
+3. Measure a head of the screws you will use: diameter and height (in the model 7.6 × 2.2 mm, ISO 7380).
+4. Enter them in [`es_profile.py`](../es_profile.py) (`R_S`, `CONE_EDGE`, `CONE_SLOPE`, `SCREW`) and rebuild ([how](../README.md#rebuild-the-model)). The build stops if the ring would then leave too little plastic over a screw or beside its inner edge. If the frame has a step under the screws, the ring's back has to follow it: please open an issue.
+
 ## Driver seat test
 
 ![Seat test ring](images/seat_test.png)
@@ -63,7 +72,7 @@ Print [`TL2_SeatTest.stl`](../print_tl_v2/TL2_SeatTest.stl) in the head's settin
 - The driver drops into the recess (Ø176 × 6.5 mm) and sits flush with the ledge round it.
 - Its eight holes line up with the inserts.
 
-Then print [`TL2_Ring.stl`](../print_tl_v2/TL2_Ring.stl), on its back as it comes, and set it on the test piece with the driver screwed in:
+Then print [`TL2_Ring.stl`](../print_tl_v2/TL2_Ring.stl) from the model rebuilt with your measurements, on its back as it comes, and set it on the test piece with the driver screwed in:
 
 - It goes on one way only, by its mark, and sits on the flange and the ledge without rocking.
 - No screw head touches it: it does not rise when you press its edge.

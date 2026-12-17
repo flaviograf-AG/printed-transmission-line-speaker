@@ -56,14 +56,14 @@ To change a cable later, cut the collar off, push a thin blade along the cable a
 
 ## 3. The driver flange
 
-The seat is 6.5 mm deep, so that the driver's front ends up level with the ledge the ring sits on. A groove 2.5 mm wide and 1 mm deep runs round the seat, between the opening and the ring of screw holes. Lay a **bead of the same silicone, about 1.5 mm thick**, into the groove, unbroken. Set the driver in, and tighten the eight M4 screws crosswise and gently. Keep silicone away from the rubber surround.
+The seat is 6.5 mm deep, so that the driver's front ends up level with the ledge the ring sits on. A groove 2.5 mm wide and 1 mm deep runs round the seat, between the opening and the ring of screw holes. Lay a **bead of the same silicone, about 1.5 mm thick**, into the groove, unbroken. Set the driver in at once, while the bead is wet, and tighten the eight M4 screws crosswise and gently. **No flat gasket:** it would lift the driver, and the ring would rest on the screw heads. Keep silicone away from the rubber surround.
 
 ## What needs no sealing
 
 - The **gel pads** between head and body: the two parts do not share an air space there. The rear cap connects them.
 - The **bolt holes and nut slots** of the rear joint: they lie outside the grooves.
 - The **magnet pockets** and the **insert holes**: they end in solid plastic.
-- The **ring** round the driver: it sits in front of the seal. A few dots of silicone only hold it.
+- The **ring** round the driver: it sits in front of the seal. A dot of silicone on each of its three keys only holds it.
 - The **mouth**: it must stay open.
 
 ## Test it

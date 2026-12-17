@@ -63,3 +63,27 @@ def test_fit_holds_for_measured_ranges(monkeypatch, r_s, s_c):
     assert es.height(r_s) == pytest.approx(-5.0 + s_c * (r_s - 55.0), abs=1e-9)
     assert es.slope(r_s + 1e-6) == pytest.approx(s_c, abs=1e-4)
     assert abs(es.slope(240.0 - 1e-6)) < 1e-3
+
+
+def test_screw_circle_is_the_drivers():
+    # the driver's 8 screws sit on a 164.2 mm circle; the pocket check reads it from here, not from a copy
+    assert es.HOLE_PCR == pytest.approx(164.2 / 2)
+    assert es.pocket_cover() == pytest.approx(es.pocket_cover(es.HOLE_PCR))
+
+
+def test_lip_wall_today():
+    # pocket's inner edge 82.1 - 3.95 = 78.15, chamfered 0.4 at the back; lip at r 75, chamfered 0.4: 2.35 mm between
+    assert es.lip_wall() == pytest.approx(82.1 - 3.95 - 75.0 - 0.8, abs=1e-9)
+    assert es.lip_wall() >= es.LIP_WALL_MIN
+
+
+def test_lip_wall_stops_a_wider_frame(monkeypatch):
+    # r_s 78 is inside the measuring range: the pocket would break through beside the surround, so the gate must stop it
+    monkeypatch.setattr(es, 'R_S', 78.0)
+    assert es.lip_wall() < es.LIP_WALL_MIN
+
+
+def test_pocket_cover_stops_a_flatter_cone(monkeypatch):
+    # cone slope 0.33: the ring starts lower and leaves less than 1.2 mm over the screws: the gate must stop it
+    monkeypatch.setattr(es, 'CONE_SLOPE', 0.33)
+    assert es.pocket_cover() < es.COVER_MIN

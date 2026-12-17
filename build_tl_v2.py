@@ -66,7 +66,7 @@ OPEN_R = 72.0                    # Ø144 opening for the Ø142 basket
 # It replaces a 12 mm cylinder at Ø144 and a 43-degree chamfer.
 SEAT_ROUND_R = 30.0
 SEAT_OUT_R = 102.0
-HOLE_PCR = 82.1
+HOLE_PCR = es.HOLE_PCR
 # blind holes for self-tapping threaded inserts, M4 inside and M6 outside, for M4 screws (2026-12-08; SICA's 2023 sheet gives the driver's
 # holes as Ø4.2, which an M5 screw does not pass). Hole Ø5.0: the 5 mm drill, the standard tap drill for M6 x 1.0.
 # Replaces M5/M8 x 1.25 inserts in Ø7.3 holes (2026-12-07). At least 10 deep; 14 leaves room below the insert.
@@ -3029,7 +3029,7 @@ def magnet_pockets(head):
 # ============================== ring (2026-12-17) ==============================
 # A separate ring carries the ES curve from the top edge of the driver's frame (es.R_S) to the seam (es.R_SEAM) and hides the
 # driver's 8 screws. It rests on the flange and on the head's ledge. Three keys on the head's seam wall, unevenly spaced, let it in
-# one way only; a few dots of neutral silicone keep it. It prints on its back: the slots over the keys have 45-degree roofs.
+# one way only; a dot of neutral silicone on each key keeps it. It prints on its back: the slots over the keys have 45-degree roofs.
 KEY_AZ = (0.0, 100.0, 230.0)     # deg from "towards body", as HOLE_AZ
 KEY_W, KEY_DEPTH = 6.0, 3.0      # across, and in from the seam wall
 KEY_TOP_BELOW_SURFACE = 1.5      # the slots' roofs stay this far under the ring's surface
@@ -3083,9 +3083,12 @@ def build_ring(head):
     """TL2_Ring, revolved: lip at es.R_S from the flange up to the curve, the ES curve out to the seam less the play, the outer
     wall down to the driver's front plane, the back face on the flange and the ledge. Then 8 pockets over the screw heads,
     3 slots over the head's keys, the keys on the head's seam wall, and a mark on both. Returns the ring."""
-    ro = es.R_SEAM - RING_PLAY
+    ro, cb = es.R_SEAM - RING_PLAY, es.BACK_CHAMFER
+    if es.height(es.R_S) < cb + 0.5:
+        raise RuntimeError('ring: the lip is only %.2f mm tall, too little for its %.1f mm chamfer' % (es.height(es.R_S), cb))
     rs = np.linspace(ro, es.R_S, int(round((ro - es.R_S) / 0.25)) + 1)
-    prof = [(RECESS_FRONT, es.R_S, 'x'), (RECESS_FRONT, ro, 'x')] + [(float(es.surface_y(r)), float(r), 'f') for r in rs]
+    prof = [(RECESS_FRONT - cb, es.R_S, 'x'), (RECESS_FRONT, es.R_S + cb, 'x'), (RECESS_FRONT, ro - cb, 'x'), (RECESS_FRONT - cb, ro, 'x')] + \
+           [(float(es.surface_y(r)), float(r), 'f') for r in rs]           # back edges chamfered: the first layers spread
     ring = revolve_mesh('TL2_Ring', prof, Z4, -1.0, thetas=[2 * pi * k / RING_N for k in range(RING_N)])
     if volume(ring) <= 0.0:
         raise RuntimeError('ring: the revolved outline is inside out')
@@ -3093,15 +3096,18 @@ def build_ring(head):
     rad = es.POCKET['d'] / 2 / cos(pi / 48)       # 48 sides drawn round the circle, so the pocket is never smaller than its diameter
     for k, az in enumerate(HOLE_AZ):
         c, er, ec = az_frame(az, HOLE_PCR)
-        rings = [[(c.x + rad * cos(2 * pi * i / 48), y, c.z + rad * sin(2 * pi * i / 48)) for i in range(48)]
-                 for y in (RECESS_FRONT - es.POCKET['depth'], RECESS_FRONT + 1.0)]
-        boolean(ring, sweep_mesh('ringpocket%d' % k, rings), 'DIFFERENCE')
+        rings = [[(c.x + q * cos(2 * pi * i / 48), y, c.z + q * sin(2 * pi * i / 48)) for i in range(48)]
+                 for y, q in ((RECESS_FRONT - es.POCKET['depth'], rad), (RECESS_FRONT - cb, rad), (RECESS_FRONT + 1.0, rad + cb + 1.0))]
+        boolean(ring, sweep_mesh('ringpocket%d' % k, rings), 'DIFFERENCE')        # 45-degree mouth
     d = ring_slot_dims()
     r_out = es.R_SEAM + 1.0
     for k, az in enumerate(KEY_AZ):
         c, er, ec = az_frame(az, (d['r_in'] + r_out) / 2)
-        slot = [(-d['half'], -1.0), (d['half'], -1.0), (d['half'], d['eave']), (0.0, d['peak']), (-d['half'], d['eave'])]
+        h = d['half']
+        slot = [(-h - cb - 1.0, -1.0), (h + cb + 1.0, -1.0), (h, cb), (h, d['eave']), (0.0, d['peak']), (-h, d['eave']), (-h, cb)]
         boolean(ring, plate_mesh('ringslot%d' % k, slot, c, ec, up, er, r_out - d['r_in']), 'DIFFERENCE')
+        c0, er, ec = az_frame(az, d['r_in'])     # the slot's inner end gets the same 45-degree mouth
+        boolean(ring, plate_mesh('ringslotend%d' % k, [(-cb - 1.0, -1.0), (1.0, -1.0), (1.0, cb), (0.0, cb)], c0, er, up, ec, 2 * (h + cb)), 'DIFFERENCE')
         c, er, ec = az_frame(az, es.R_SEAM - KEY_DEPTH / 2 + 0.25)
         h, t = KEY_W / 2, d['key_top']
         key = [(-h, -1.0), (h, -1.0), (h, t - KEY_LEAD), (h - KEY_LEAD, t), (-h + KEY_LEAD, t), (-h, t - KEY_LEAD)]
@@ -3114,6 +3120,46 @@ def build_ring(head):
         boolean(ob, plate_mesh('ringmark', mark, c, er, up, -ec, RING_MARK_W), 'DIFFERENCE')
     ring.color = (0.75, 0.75, 0.8, 1.0)
     return ring
+
+
+def check_ring_back(ring):
+    """the ring prints on its back, and the first layers spread on the bed: every edge of the back (inner lip, outer rim, the
+    pockets' and the slots' mouths) is chamfered es.BACK_CHAMFER at 45 degrees. Rays 0.05 mm in front of the back find each
+    edge cut back by the chamfer, and the plastic between a pocket and the lip there is at least es.LIP_WALL_MIN."""
+    t, c, y0 = part_bvh(ring), es.BACK_CHAMFER, RECESS_FRONT - 0.05
+    want, tol = c - 0.05, 0.1                     # the chamfer's width 0.05 mm in front of the back, and the facets' error
+    ro, d = es.R_SEAM - RING_PLAY, ring_slot_dims()
+    rad = es.POCKET['d'] / 2
+
+    def hit(o, v):
+        o = Vector((o.x, y0, o.z))
+        h = t.ray_cast(o, v, 300.0)
+        if h[0] is None:
+            raise RuntimeError('ring back: a ray from %s found no plastic' % tuple(round(q, 1) for q in o))
+        return h[3]
+    lip, mouth, walls, outer, sides, ends = [], [], [], [], [], []
+    for az in HOLE_AZ:
+        o, er, ec = az_frame(az)
+        r_lip = hit(o, er); lip.append(r_lip - es.R_S)
+        o, er, ec = az_frame(az, HOLE_PCR)
+        ds = [hit(o, er * cos(2 * pi * i / 8) + ec * sin(2 * pi * i / 8)) for i in range(8)]
+        mouth.append(min(ds) - rad)
+        walls.append(HOLE_PCR - ds[4] - r_lip)    # direction 4 points to the axis
+    for az in (45.0, 135.0, 195.0, 315.0):        # clear of the slots (0, 100, 230) and the mark (15)
+        o, er, ec = az_frame(az, ro + 5.0)
+        outer.append(ro - (ro + 5.0 - hit(o, -er)))
+    for az in KEY_AZ:
+        o, er, ec = az_frame(az, (d['r_in'] + ro) / 2)
+        sides += [hit(o, ec) - d['half'], hit(o, -ec) - d['half']]
+        ends.append(d['r_in'] - ((d['r_in'] + ro) / 2 - hit(o, -er)))
+    got = dict(inner_lip=min(lip), pocket_mouths=min(mouth), outer_rim=min(outer), slot_sides=min(sides), slot_ends=min(ends))
+    short = {k: round(v, 3) for k, v in got.items() if v < want - tol}
+    if short:
+        raise RuntimeError('ring back: edges not chamfered %.2f mm: %s' % (c, short))
+    wall = min(walls)
+    if wall < es.LIP_WALL_MIN:
+        raise RuntimeError('ring back: only %.2f mm between a screw pocket and the inner lip (%.1f needed)' % (wall, es.LIP_WALL_MIN))
+    return dict(chamfer_mm=c, chamfer_found_mm=dict((k, round(v, 3)) for k, v in got.items()), pocket_to_lip_wall_mm=round(wall, 3))
 
 
 def check_ring(head, ring):
@@ -3202,10 +3248,11 @@ def check_ring(head, ring):
     web = min(p['web_to_ring_mm'] for p in GUARD_REPORT['pockets'])
     if web < MAG_SEAM_WEB:
         raise RuntimeError('ring: %.2f mm between the seam wall and a magnet pocket' % web)
+    back = check_ring_back(ring)
     return dict(seam_step_mm=round(step, 3), magnet_web_mm=web, pocket_cover_mm=round(cover, 3), fits_at_deg=fits,
                 key_engage_before_pockets_mm=round(engage, 2), key_top_mm=round(min(tops), 2), slot=dict((k, round(v, 2)) for k, v in d.items()),
                 fit_at_plus_minus_0_2=plus_minus, seam_step_at_minus_0_2_mm=round(tight, 3), inner_r=round(inner, 2), guard_clear_mm=round(gclear, 2),
-                mass_g=round(volume(ring) * PETG * 1000.0, 1))
+                back=back, mass_g=round(volume(ring) * PETG * 1000.0, 1))
 
 
 def hull_object(name, pts):

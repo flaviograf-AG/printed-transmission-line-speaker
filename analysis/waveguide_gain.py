@@ -24,7 +24,8 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = os.pat
 B = json.load(open(os.path.join(OUT, 'waveguide_bem.json'))); POL = json.load(open(os.path.join(HERE, 'analysis', 'sica_z004102', 'polar.json')))
 FQ, ANG, N = np.array(B['freq_hz']), np.array(B['angles_deg']), len(B['ring_radii_mm'])
 P = {k: np.array(v['re']) + 1j * np.array(v['im']) for k, v in B['result'].items()}                    # [frequency][ring][angle]
-BOXES = [k for k in P if k.startswith('box')]; HEAD, OLD = (sys.argv[1:] or ['es240'])[0], 'round edge'; HOLDS = ('one piece', 6.0, 12.0, 20.0); C = 343.0
+BOXES = [k for k in P if k.startswith('box')]; HEAD, OLD = (sys.argv[1:] or ['es240'])[0], 'round edge'; PREV = 'petals'   # PREV: the head before the ES curve (until 2026-12-17)
+HOLDS = ('one piece', 6.0, 12.0, 20.0); C = 343.0
 DEPTH = np.array([27, 24, 17.5, 13.5, 10, 6.5, 2]) / 1000                                                  # m, middle of each ring behind the front
 FIT = {'woofer': 600.0, 'tweeter': 1200.0}; SEEN = ANG <= 75; db = lambda z: 20 * np.log10(np.abs(z) + 1e-12)
 
@@ -56,9 +57,9 @@ def weights(who, i, box, hold):
     return w, float(np.sqrt(np.mean((y - y[0] - t)[SEEN] ** 2)))
 
 
-res, old, hi = {}, {}, [5000.0, 6300.0, 8000.0, 10000.0, 12500.0, 16000.0, 19000.0]
+res, old, prev, hi = {}, {}, {}, [5000.0, 6300.0, 8000.0, 10000.0, 12500.0, 16000.0, 19000.0]
 for who in ('woofer', 'tweeter'):
-    errs, runs = [], {HEAD: [], OLD: []}
+    errs, runs = [], {h: [] for h in (HEAD, OLD, PREV)}
     for box in BOXES:
         for hold in HOLDS:
             W = [weights(who, i, box, hold) for i in range(len(FQ))]; errs.append([e for _, e in W])
@@ -73,8 +74,9 @@ for who in ('woofer', 'tweeter'):
                     box_level_db=np.round(np.mean([[db((start('woofer', f, 0.0) @ P[b][i])[0]) for i, f in enumerate(FQ)] for b in BOXES], axis=0), 2).tolist(),
                     beam_fit_rms_db=np.round(np.mean([e for k, e in enumerate(errs) if k % len(HOLDS)], 0), 2).tolist(), beam_off_rms_db_one_piece=np.round(np.mean(errs[::len(HOLDS)], 0), 2).tolist(), spread_db={int(a): np.round(np.ptp(lev[HEAD][:, :, j], axis=0), 1).tolist() for j, a in enumerate(ANG) if a in (0, 10, 15, 20, 30)},
                     with_round_edge_db={int(a): np.round(lev[OLD].mean(0)[:, j], 2).tolist() for j, a in enumerate(ANG) if a <= 60},
-                    with_round_edge_spread_db={int(a): np.round(np.ptp(lev[OLD][:, :, j], axis=0), 1).tolist() for j, a in enumerate(ANG) if a in (0, 20)})
-    old[who] = lev[OLD].mean(0)
+                    with_round_edge_spread_db={int(a): np.round(np.ptp(lev[OLD][:, :, j], axis=0), 1).tolist() for j, a in enumerate(ANG) if a in (0, 20)},
+                    with_earlier_curve_db={int(a): np.round(lev[PREV].mean(0)[:, j], 2).tolist() for j, a in enumerate(ANG) if a <= 60})
+    old[who], prev[who] = lev[OLD].mean(0), lev[PREV].mean(0)
     print('\n' + who, 'gain of the head over SICA\'s curve, dB'); print('   Hz          ', ' '.join('%5d' % f for f in FQ))
     for a in (0, 5, 10, 15, 20, 25, 30, 45, 60): print('   %2d deg       ' % a, ' '.join('%5.1f' % v for v in lev[HEAD].mean(0)[:, list(ANG).index(a)]))
     for a in (0, 15, 20, 30): print('   spread %2d    ' % a, ' '.join('%5.1f' % v for v in res[who]['spread_db'][a]))
@@ -86,9 +88,11 @@ json.dump(dict(note='gain_db[angle]: level in front of the printed head at this 
 fig, ax = plt.subplots(1, 2, figsize=(13, 4.8), sharey=True)
 for a, who in zip(ax, ('woofer', 'tweeter')):
     v = {k: np.array(x[:len(FQ)]) for k, x in res[who]['gain_db'].items()}; m = FQ >= (250 if who == 'woofer' else 1500)
-    a.plot(FQ[m], old[who][m, 0], color='#9c9c9c', lw=1.6, ls=(0, (4, 2)), label='exactly from the front, with the round edge it had before')
+    a.plot(FQ[m], old[who][m, 0], color='#9c9c9c', lw=1.6, ls=(0, (4, 2)), label='exactly from the front, with the round edge of an earlier version')
+    if HEAD != PREV:
+        a.plot(FQ[m], prev[who][m, 0], color='#444444', lw=1.6, ls=(0, (1, 1.6)), label='exactly from the front, with the earlier curve (until 2026-12-17)')
     for k, c, w in ((0, '#f2a600', 1.8), (15, '#257de0', 2.4), (30, '#00b894', 1.8)): a.plot(FQ[m], v[k][m], color=c, lw=w, label='%s' % ('exactly from the front' if k == 0 else '%d° beside the axis%s' % (k, ': your seat' if k == 15 else '')))
     a.set_xscale('log'); t = [x for x in (300, 500, 700, 1000, 1500, 2000, 2500, 3000, 4000) if x >= FQ[m][0]]; a.set_xticks(t); a.set_xticklabels([str(x) if x < 1000 else '%gk' % (x / 1000) for x in t]); a.minorticks_off()
     a.axhline(0, color='#bbbbbb', lw=1); a.grid(color='#eeeeee'); a.set_ylim(-18, 8); a.set_title('8  ' + who.capitalize() + ': what the waveguide adds and takes away', loc='left', fontsize=11); a.set_xlabel('frequency (Hz)')
     for s in ('top', 'right'): a.spines[s].set_visible(False)
-ax[0].set_ylabel('change against SICA\'s plain test box (dB)'); fig.tight_layout(rect=(0, 0.06, 1, 1)); fig.legend(*ax[0].get_legend_handles_labels(), loc='lower center', ncol=4, frameon=False, fontsize=10); fig.savefig(os.path.join(OUT, 'w1_rim_and_beam.png'), dpi=110)
+ax[0].set_ylabel('change against SICA\'s plain test box (dB)'); fig.tight_layout(rect=(0, 0.1, 1, 1)); fig.legend(*ax[0].get_legend_handles_labels(), loc='lower center', ncol=3, frameon=False, fontsize=10); fig.savefig(os.path.join(OUT, 'w1_rim_and_beam.png'), dpi=110)

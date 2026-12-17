@@ -19,7 +19,7 @@
 | Air past the cage | [`analysis/bulb_airflow.py`](../analysis/bulb_airflow.py) | [`airflow.json`](../analysis/padding/airflow.json), [below](#air-past-the-cage) |
 | Height of the stand, turn | [`analysis/placement.py`](../analysis/placement.py) | [`placement.json`](../analysis/placement/placement.json), [guide](placement.md) |
 
-**About the weight.** [`tl_v2_report.json`](../tl_v2_report.json) says 16.0 kg because it counts the plastic as solid (only the space behind the petals at 25 %). Sliced with the recommended settings the plastic weighs 8.4 kg; with a 1.7 kg driver, screws, board and filling that makes about 10.8 kg. The centre of gravity is then about 34 cm above the floor and well inside the four pads, and the speaker tips sideways at about 16°.
+**About the weight.** [`tl_v2_report.json`](../tl_v2_report.json) says 16.3 kg because it counts the plastic as solid (only the space behind the petals at 25 %). Sliced with the recommended settings the plastic weighed 8.4 kg, with the head of 13 December. The new head and the ring add about 0.1 kg (from the model, not sliced), so about 8.5 kg; with a 1.7 kg driver, screws, board and filling that makes about 10.9 kg. The centre of gravity is then about 34 cm above the floor and well inside the four pads, and the speaker tips sideways at about 16°.
 
 > **The eight charts are explained line by line in the [README](../README.md#how-to-read-the-charts).**
 
@@ -189,7 +189,7 @@ Simulated with the boundary-element method ([bempp-cl](https://github.com/bempp/
 
 **Why petals.** Part of the sound runs along the waveguide to its edge, and the edge sends it out again a little later, like an echo. If the edge is round, every point of it is equally far from the driver. Straight in front all echoes then arrive together, and near 2.3 kHz they cancel the woofer. With four petals the edge lies 160 to 240 mm away: the echoes arrive one after the other and no longer cancel anything completely. The edge is also bent back, which makes each echo weaker.
 
-**Why one curve from the cone.** On the earlier curve the sound first crossed the flat ring of the driver's frame, 13 mm wide, and then met a corner. Now the waveguide begins where the cone ends, at the cone's own angle, and follows one curve, an exponential spiral ([`es_profile.py`](../es_profile.py)), out to the petal tips, where it runs out flat. A separate ring over the frame carries the first part of the curve and hides the driver's screws. The new curve is shallower: the tips stand 40 mm in front of the driver instead of 64 mm.
+**Why one curve from the cone.** On the earlier curve the sound first crossed the flat ring of the driver's frame, 13 mm wide, and then met a corner. Now the waveguide begins at the frame's edge, in line with the cone and at the cone's own angle, and follows one curve, an exponential spiral ([`es_profile.py`](../es_profile.py)), out to the petal tips, where it runs out flat. A separate ring over the frame carries the first part of the curve and hides the driver's screws. The new curve is shallower: the tips stand 40 mm in front of the driver instead of 64 mm.
 
 Three heads through program 1, straight in front against the seat at 15–20°, from 1.2 to 3.6 kHz:
 
