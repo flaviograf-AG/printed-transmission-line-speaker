@@ -3106,7 +3106,9 @@ def build_ring(head):
         h, t = KEY_W / 2, d['key_top']
         key = [(-h, -1.0), (h, -1.0), (h, t - KEY_LEAD), (h - KEY_LEAD, t), (-h + KEY_LEAD, t), (-h, t - KEY_LEAD)]
         boolean(head, plate_mesh('ringkey%d' % k, key, c, ec, up, er, KEY_DEPTH + 0.5), 'UNION')    # 0.5 into the seam wall
+    RING_REPORT['marks'] = []                     # grooves on purpose: the audit leaves them out of its surface check
     for ob, r0, r1 in ((ring, ro - 2.3, ro - 0.5), (head, es.R_SEAM + 0.5, es.R_SEAM + 2.5)):
+        RING_REPORT['marks'].append(dict(part=ob.name, az=RING_MARK_AZ, w=RING_MARK_W, depth=RING_MARK_D, r=[round(r0, 2), round(r1, 2)]))
         c, er, ec = az_frame(RING_MARK_AZ)
         mark = [(r0, es.height(r0) - RING_MARK_D), (r1, es.height(r1) - RING_MARK_D), (r1, es.height(r1) + 3.0), (r0, es.height(r0) + 3.0)]
         boolean(ob, plate_mesh('ringmark', mark, c, er, up, -ec, RING_MARK_W), 'DIFFERENCE')

@@ -26,7 +26,10 @@ Everything inside goes in while the rear cap is off. The cap goes on last.
 6. **Driver.**
    - Dry fit: nothing may touch the cone or block the frame's openings.
    - Woofer cable to the two larger terminals on the frame. Tweeter cable, through 15 cm of thin lead and two 2.8 mm receptacles, to the small tabs in the middle of the magnet's back. Mark plus and minus.
-   - [Seal the flange](sealing.md#3-the-driver-flange). Eight M4 × 16 screws, crosswise, gently: the inserts sit in plastic.
+   - [Seal the flange](sealing.md#3-the-driver-flange): a bead of silicone into the groove of the seat. Eight M4 × 16 **button-head** screws (ISO 7380), crosswise, gently: the inserts sit in plastic. Button heads, because the ring goes over them.
+   - **Ring**, dry first. Turn it until its mark meets the mark on the head beside the seam: only then do the three keys on the head enter its three slots, and it drops onto the driver's flange.
+   - **Battery test.** Hold three AA cells in series (4.5 V) to the woofer's two terminals for two seconds, then the other way round for two seconds. The cone moves out, then in. Look at the ring's inner edge: there must be a visible gap between it and the rubber surround both times. If the surround touches the ring, stop and do not glue the ring on.
+   - Lift the ring off, put a few dots of the same silicone on the head's ledge, not on the driver, and set the ring back by its mark. The silicone only holds it: the seal is the bead under the driver.
 
 7. **Light filling and nets** in the neck of the bulb, run 3 and the cap; the rest of the bulb stays empty: [padding, part 5](padding.md#5-light-filling-and-its-nets).
 
@@ -54,11 +57,18 @@ Everything inside goes in while the rear cap is off. The cap goes on last.
 
 ![Seat test ring](images/seat_test.png)
 
-Print [`TL2_SeatTest.stl`](../print_tl_v2/TL2_SeatTest.stl) in the head's settings, with the filament you will use. Check:
+Print [`TL2_SeatTest.stl`](../print_tl_v2/TL2_SeatTest.stl) in the head's settings, with the filament you will use. The four notches near its top edge are the protector's magnet pockets, cut open by the edge of the piece. Check:
 
 - An insert grips in its Ø5.0 hole without splitting the plastic. Makers often ask for a larger hole in plastics (5.3–5.5 mm). If it is too tight, drill to that size.
-- The driver drops into the recess (Ø176 × 6.5 mm) and sits flush.
+- The driver drops into the recess (Ø176 × 6.5 mm) and sits flush with the ledge round it.
 - Its eight holes line up with the inserts.
+
+Then print [`TL2_Ring.stl`](../print_tl_v2/TL2_Ring.stl), on its back as it comes, and set it on the test piece with the driver screwed in:
+
+- It goes on one way only, by its mark, and sits on the flange and the ledge without rocking.
+- No screw head touches it: it does not rise when you press its edge.
+- Its outer edge meets the surface of the test piece without a step you can feel with a fingernail.
+- The battery test from step 6 shows a gap at its inner edge both ways.
 
 ## Driver protector and magnets
 
@@ -82,7 +92,7 @@ Too strong: a layer of tape or felt on the disc. Too weak in every combination: 
 
 **Fitting**
 
-- **Head:** push a magnet into each of the four round holes behind the petals, 4 to 6 cm deep, with a wooden rod until it stops, with a little two-part epoxy. With magnets in the feet too, all four must show **the same pole** to the waveguide: mark them first.
+- **Head:** lay the head waveguide side down. Put a little two-part epoxy into each of the four round holes behind the petals and drop a magnet in: it falls about 7 cm to the end. Press it home with a wooden rod. With magnets in the feet too, all four must show **the same pole** to the waveguide: mark them first.
 - **Feet, steel discs:** glue in the spacer, then the disc on top. **Feet, magnets:** glue them in with the attracting pole outwards. Either way the piece stands 0.5 mm out of the foot, so that only it touches the waveguide.
 - **Setting it on:** the arms do not point straight up and sideways. Seen from the front, the upper arm leans to the right, halfway between 12 and 1 o'clock or a little more (20°). Any of the four arms can be the upper one. Turn it slowly until it snaps into place.
 - **Taking it off:** lift one foot first, then the next. All four together hold hard, and the arms would bend.

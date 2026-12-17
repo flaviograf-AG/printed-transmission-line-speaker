@@ -6,10 +6,10 @@ Run headless, from the project folder (reads the .blend, writes assembly_tl_v2/*
 
 Coordinates are the model's own: X to the right seen from the front, Y from the waveguide's mouth to the rear, Z up from the
 underside of the floor; millimetres in the STL files, metres in the GLB (the glTF standard asks for metres).
-  parts/TL2_<Part>.stl        one part, full detail, in its place in the speaker (load all four and they fit together)
-  TL2_Assembly.stl            all four parts in one file, full detail
+  parts/TL2_<Part>.stl        one part, full detail, in its place in the speaker (load all five and they fit together)
+  TL2_Assembly.stl            all five parts in one file, full detail
   TL2_Assembly_preview.stl    the same, with fewer triangles, small enough for GitHub's built-in 3D viewer
-  TL2_Assembly.glb            all four parts in one file as named, coloured objects that can be switched on and off
+  TL2_Assembly.glb            all five parts in one file as named, coloured objects that can be switched on and off
 To PRINT, use the files in print_tl_v2/: those are turned the way they print.
 
 Prior art checked: Blender's own STL and glTF exporters and its Decimate modifier do all the work.
@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(HERE, 'assembly_tl_v2')
 os.makedirs(os.path.join(OUT, 'parts'), exist_ok=True)
 PARTS = {'TL2_Head': (0.80, 0.79, 0.76, 1), 'TL2_Body': (0.36, 0.45, 0.52, 1), 'TL2_RearCap': (0.70, 0.55, 0.36, 1),
-         'TL2_Guard': (0.85, 0.48, 0.10, 1)}
+         'TL2_Guard': (0.85, 0.48, 0.10, 1), 'TL2_Ring': (0.80, 0.79, 0.76, 1)}
 PREVIEW_MB = 9.0                 # GitHub's viewer takes STL files up to 10 MB
 sc = bpy.context.scene
 

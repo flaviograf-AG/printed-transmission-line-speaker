@@ -7,7 +7,7 @@ Reads tl_v2_report.json (written by build_tl_v2.py), adds an "audit" block to it
 pictures into renders_tl_v2/.
 Checks: closed meshes, bed fit per print orientation, air-path area at every station against the
 target, ray audit (air gap and wall thickness), clearance between the parts, and nothing in front of
-the documented waveguide surface (rays every 0.5 mm and 0.5 deg).
+the documented waveguide surface, head and ring together (rays every 1 mm and 1 deg).
 """
 import bpy, bmesh, sys, os, json, math
 from math import pi, sin, cos, sqrt, radians
@@ -15,6 +15,8 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, HERE)
+import es_profile as es             # the waveguide's curve: the one definition the build also reads
 REP = os.path.join(HERE, 'tl_v2_report.json')
 OUT = os.path.join(HERE, 'renders_tl_v2')
 os.makedirs(OUT, exist_ok=True)
@@ -232,9 +234,9 @@ for a, b in (('head', 'body'), ('head', 'cap'), ('body', 'cap')):
         audit['problems'].append('%s and %s intersect (%d face pairs)' % (a, b, ov))
 
 # ---- waveguide: nothing may stand in front of the documented acoustic surface.
-# Rays from in front of the mouth, every 1 mm in radius and every 1 deg round the axis, out to 1 mm inside the outline: the first hit must
-# be the surface itself (a fin outline once cut 2.2 mm in front of it at 12 azimuths; 32 probe points missed it).
-WG_YM, WG_R_TH, WG_RUN, WG_DEPTH = rep['params']['YM'], 93.5, 130.0, 60.0   # documented profile (build_tl_v2.py)
+# Rays from in front of the mouth, every 1 mm in radius and every 1 deg round the axis, out to 1 mm inside the outline: the first hit,
+# on the head or on the ring round the driver, must be the surface itself (a fin outline once cut 2.2 mm in front of it at
+# 12 azimuths; 32 probe points missed it). The two alignment marks are grooves on purpose: rays into them are counted apart.
 WG_Z4 = rep['params']['Z4']
 # petal rim (2026-12-13), written here a second time and not taken from the build script: outline between two radii, highest on the
 # diagonals; from WG_BW inside it the surface bends back on a circle of radius WG_BR
@@ -248,26 +250,38 @@ def wg_to_edge(x, z, k):
     return math.sqrt(min((WG_PTS[(k + i) % 2880][0] - x) ** 2 + (WG_PTS[(k + i) % 2880][1] - z) ** 2 for i in range(-480, 481, 2)))
 
 
-def wg_z(r):
-    u = min((r - WG_R_TH) / WG_RUN, 1.0)
-    return WG_DEPTH * (1 - u) ** 1.45 * math.exp(-0.25 * u)
+def in_mark(r, th):
+    """does (r, th) fall in one of the alignment marks the build reports (0.1 mm margin)?"""
+    for m in WG_MARKS:
+        off = abs((math.degrees(th) - m['az'] + 180.0) % 360.0 - 180.0) * pi / 180.0 * r
+        if m['r'][0] - 0.1 <= r <= m['r'][1] + 0.1 and off <= m['w'] / 2 + 0.1:
+            return True
+    return False
 
 
-wg_rays = wg_proud = wg_sunk = 0; wg_worst = (0.0, None, None); wg_deep = (0.0, None, None)
-WG_START = 88.5                    # the curve now starts on the recess edge, r = 88 (2026-12-07)
+bm = bm_of(bpy.data.objects['TL2_Ring']); WG_RING = BVHTree.FromBMesh(bm); bm.free()
+WG_MARKS = rep['ring']['marks']
+wg_rays = wg_proud = wg_sunk = wg_marked = 0; wg_worst = (0.0, None, None); wg_deep = (0.0, None, None)
+WG_START = es.R_S + 0.5            # the ring carries the curve from the driver frame's top edge, r = es.R_S (2026-12-17)
+WG_Y0 = float(es.surface_y(es.R_LAND)) - 50.0
 for ir in range(int(WG_HI - WG_START) + 1):
     r = WG_START + ir
     for k in range(360):
         th = 2 * pi * k / 360
         if r > WG_OUT[8 * k] - 1.0:
             continue
-        h = bvh['head'].ray_cast(Vector((r * sin(th), WG_YM - 50.0, WG_Z4 - r * cos(th))), Vector((0.0, 1.0, 0.0)))
-        if h[0] is None:
+        if in_mark(r, th):
+            wg_marked += 1
             continue
+        o = Vector((r * sin(th), WG_Y0, WG_Z4 - r * cos(th)))
+        hits = [h for h in (t.ray_cast(o, Vector((0.0, 1.0, 0.0))) for t in (bvh['head'], WG_RING)) if h[0] is not None]
+        if not hits:
+            continue
+        h = min(hits, key=lambda h: h[3])
         wg_rays += 1
         e = WG_BW - wg_to_edge(r * sin(th), r * cos(th), 8 * k) if r > WG_LO - WG_BW - 1.0 else 0.0
         back = WG_BR - math.sqrt(WG_BR ** 2 - e * e) if e > 0 else 0.0
-        d = (WG_YM + wg_z(r) + back) - h[0].y    # > 0: something in front of the surface
+        d = (float(es.surface_y(r)) + back) - h[0].y    # > 0: something in front of the surface
         if d > 0.05:
             wg_proud += 1
             if d > wg_worst[0]:
@@ -277,7 +291,7 @@ for ir in range(int(WG_HI - WG_START) + 1):
             wg_sunk += 1
         if -d > wg_deep[0]:
             wg_deep = (round(-d, 3), r, round(math.degrees(th), 1))
-audit['waveguide'] = dict(rays=wg_rays, start_r=WG_START, proud_over_0_05mm=wg_proud, worst_mm=wg_worst[0], worst_r=wg_worst[1],
+audit['waveguide'] = dict(rays=wg_rays, start_r=WG_START, in_marks=wg_marked, proud_over_0_05mm=wg_proud, worst_mm=wg_worst[0], worst_r=wg_worst[1],
                          worst_azimuth_deg=wg_worst[2], behind_over_0_3mm=wg_sunk, deepest_behind_mm=wg_deep[0], deepest_r=wg_deep[1])
 if wg_sunk:
     audit['problems'].append('waveguide: %d rays find the surface more than 0.3 mm behind the curve (deepest %.2f mm at r=%.1f)'

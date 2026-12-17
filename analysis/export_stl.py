@@ -10,6 +10,7 @@ In each file Z is up as printed, the part stands on Z = 0 and is centred on X = 
   TL2_Guard.stl         the driver protector, on its front face (feet and their pockets up)
   TL2_GuardSpacers.stl  three discs that go under steel discs in the protector's feet (not needed with magnets there)
   TL2_MagnetTest.stl    a piece of the head round one magnet pocket, to try magnets and discs before printing the head
+  TL2_Ring.stl          the ring round the driver, on its back (pockets and key slots down, ES curve up)
 
 Prior art checked: Blender's own STL exporter (bpy.ops.wm.stl_export) does the writing; only the turning is here.
 """
@@ -23,7 +24,7 @@ os.makedirs(OUT, exist_ok=True)
 UP_MINUS_Y = Matrix(((1, 0, 0), (0, 0, 1), (0, -1, 0)))     # head: z' = -y
 UP_PLUS_Y = Matrix(((1, 0, 0), (0, 0, -1), (0, 1, 0)))      # body, cap: z' = +y
 PARTS = (('TL2_Head', UP_MINUS_Y, ()), ('TL2_Body', UP_PLUS_Y, ('TL2_PrintFilm',)), ('TL2_RearCap', UP_PLUS_Y, ()),
-         ('TL2_Guard', UP_PLUS_Y, ()), ('TL2_GuardSpacers', UP_PLUS_Y, ()), ('TL2_MagnetTest', UP_MINUS_Y, ()))
+         ('TL2_Guard', UP_PLUS_Y, ()), ('TL2_GuardSpacers', UP_PLUS_Y, ()), ('TL2_MagnetTest', UP_MINUS_Y, ()), ('TL2_Ring', UP_MINUS_Y, ()))
 
 for name, R, extra in PARTS:
     bm = bmesh.new()

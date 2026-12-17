@@ -4,8 +4,9 @@ before the head is printed.
 Run headless, from the project folder (reads the .blend, writes print_tl_v2/TL2_SeatTest.stl, changes nothing else):
   "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b tl_v2.blend --python analysis/export_seat_test.py
 
-The ring is the head's own geometry between the waveguide's first millimetres and 4 mm below the insert holes, out to
-a radius of 96 mm. It prints the way the head does: waveguide side up, no supports.
+The piece is the head's own geometry between the waveguide's first millimetres and 4 mm below the insert holes, out to
+a radius of 100 mm: the seat, the ledge, the seam wall and the three keys for the ring. It prints the way the head does:
+waveguide side up, no supports. The ring that goes on it is print_tl_v2/TL2_Ring.stl, written by export_stl.py.
 
 Prior art checked: Blender's own boolean (EXACT) and STL exporter.
 """
@@ -14,7 +15,7 @@ from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 Z4 = json.load(open(os.path.join(HERE, 'tl_v2_report.json')))['params']['Z4']
-R, Y0, Y1 = 96.0, -135.0, -98.0
+R, Y0, Y1 = 100.0, -135.0, -98.0
 bm = bmesh.new()
 bmesh.ops.create_cone(bm, cap_ends=True, segments=180, radius1=R, radius2=R, depth=Y1 - Y0,
                       matrix=Matrix.Translation((0, (Y0 + Y1) / 2, Z4)) @ Matrix.Rotation(1.5707963267948966, 4, 'X'))

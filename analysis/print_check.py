@@ -4,7 +4,7 @@ Run headless, from the project folder (reads the .blend, writes tl_v2_print_chec
   "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b tl_v2.blend --python analysis/print_check.py
 
 Each part is looked at in its print position (see PARTS): head on its rear joint face with the waveguide up, body on
-its mouth, rear cap on its joint face.
+its mouth, rear cap on its joint face, the ring round the driver on its back.
 
 Prior art checked: the overhang test is the one slicers and Blender's 3D-Print Toolbox use (a face whose normal
 points down within a threshold angle of straight down). Thresholds: 30 degrees from level, the default of
@@ -33,7 +33,8 @@ PARTS = (('head', 'TL2_Head', Vector((0, -1, 0)), ()),
          ('body', 'TL2_Body', Vector((0, 1, 0)), ('TL2_PrintFilm',)),
          ('cap', 'TL2_RearCap', Vector((0, 1, 0)), ()),
          ('guard', 'TL2_Guard', Vector((0, 1, 0)), ()),             # driver protector: front face on the bed
-         ('magnet_test', 'TL2_MagnetTest', Vector((0, -1, 0)), ()))  # piece of the head round one magnet pocket, as the head prints
+         ('magnet_test', 'TL2_MagnetTest', Vector((0, -1, 0)), ()),  # piece of the head round one magnet pocket, as the head prints
+         ('ring', 'TL2_Ring', Vector((0, -1, 0)), ()))             # ring round the driver: back on the bed, ES curve up
 
 
 def load(names):
