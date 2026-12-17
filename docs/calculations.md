@@ -138,9 +138,9 @@ Between about 145 and 255 Hz the mouth works a little against the cone, and the 
 
 A real room makes dips of its own in this range, often deeper ones, through floor and walls. This filter is not for those ([first test](first-test.md)).
 
-## The trough at 1.3–2.5 kHz
+## The trough at 1.3–2 kHz
 
-It has three causes: SICA's woofer itself is 1–2 dB weaker around 1.5 kHz, the crossover's low-pass already takes some level away, and the echo from the waveguide's edge takes away a little near 2.3 kHz. The wide +5 dB filter at 3 kHz fills it. From 200 Hz to 5 kHz the estimate then stays between −1.6 and +1.8 dB at 15° beside the axis, between −2.4 and +1.7 dB at 20°, and between −1.9 and +2.1 dB straight in front. With the round edge of an earlier version there was a hole of more than 7 dB straight in front, which no filter can fill: more level there only makes a louder echo.
+It has two causes: SICA's woofer itself is 1–2 dB weaker around 1.5 kHz, and the crossover's low-pass already takes some level away. The echo from the waveguide's edge, which used to take away a little more near 2.3 kHz, is almost gone since the curve starts at the cone ([the waveguide](#the-waveguide)). A filter of +4 dB at 1.8 kHz fills the trough. From 200 Hz to 5 kHz the estimate then stays between −2.1 and +1.7 dB at 15° beside the axis, between −2.3 and +1.3 dB at 20°, and between −1.9 and +2.2 dB straight in front. With the round edge of an earlier version there was a hole of more than 6 dB straight in front, which no filter can fill: more level there only makes a louder echo.
 
 ## What to expect
 
@@ -159,7 +159,7 @@ With the planned filling, program 1, and a seat 10–20° beside the axis:
 | Air speed in the mouth | 2.4–2.6 m/s at its peak, at full volume; noise starts near 10 m/s |
 | Delay of the bass | 23–27 ms at 35–45 Hz, 20 ms at 50 Hz, 13 ms at 60 Hz, 4 ms at 100 Hz |
 | Woofer impedance | lowest 6.1 Ω near 310 Hz; dip at 43–46 Hz between a low hump near 30 Hz and a tall peak near 68 Hz |
-| Crossover, equally loud | near 3.2 kHz (program 2: 2.0 kHz) |
+| Crossover, equally loud | near 2.3 kHz (program 2: 2.1 kHz); the filters cross at 3 kHz |
 
 ## Sensitivity: why 85 dB when SICA says 91
 
@@ -168,16 +168,16 @@ With the planned filling, program 1, and a seat 10–20° beside the axis:
 | At 2.83 V and 1 m | Bass, 60–200 Hz | Midrange, 600–1200 Hz |
 |---|---|---|
 | SICA's woofer in SICA's test box, no crossover (measured by SICA) | 87.3 dB | 92.1 dB |
-| This speaker, no filters | 84.9 dB | 94.7 dB |
-| What program 1 adds or takes away | +1.1 dB | −9.3 dB |
-| **This speaker with program 1** | **86.0 dB** | **85.4 dB** |
+| This speaker, no filters | 84.8 dB | 94.2 dB |
+| What program 1 adds or takes away | +1.0 dB | −8.9 dB |
+| **This speaker with program 1** | **85.8 dB** | **85.2 dB** |
 | SICA's crossover in SICA's test box (measured by SICA) | 87.0 dB | 86.5 dB |
 
 Where the 6 dB go:
 
 1. **A box is not a wall.** The 91 dB hold for a driver in an endless wall. Around a free-standing box the low notes also run off to the back, and 4 to 5 dB of bass are lost in front. SICA's own curve shows the same: 87 dB in the bass.
-2. **The front lifts the midrange,** and the waveguide lifts it further, to 95 dB.
-3. **The two must be made equal.** The bass cannot be raised by 10 dB, because the cone would leave its limit. So the filters turn the midrange down to the bass.
+2. **The front lifts the midrange,** and the waveguide lifts it further, to 94 dB.
+3. **The two must be made equal.** The bass cannot be raised by 9 dB, because the cone would leave its limit. So the filters turn the midrange down to the bass.
 
 Also worth knowing: SICA's "1 W" means 2.83 V, which is 1 W into 8 Ω. The coil has 5.1 Ω, so it really draws about 1.6 W. At exactly 1 W the woofer gives 89 dB.
 
@@ -185,20 +185,23 @@ Also worth knowing: SICA's "1 W" means 2.83 V, which is 1 W into 8 Ω. The coil 
 
 ## The waveguide
 
-Simulated with the boundary-element method ([bempp-cl](https://github.com/bempp/bempp-cl)): the head as it is printed, with petals, ribs and bulb, against a plain box like SICA's. The program was first checked on a sphere, where the exact answer is known (within 0.3 %), and the simulated shape against the print file (the front agrees within 0.1 mm).
+Simulated with the boundary-element method ([bempp-cl](https://github.com/bempp/bempp-cl)): the head as it is printed, with the ring round the driver, petals, ribs and bulb, against a plain box like SICA's. The program was first checked on a sphere, where the exact answer is known (within 0.3 %), and the simulated shape against the print files of head and ring (the front agrees within 0.05 mm).
 
 **Why petals.** Part of the sound runs along the waveguide to its edge, and the edge sends it out again a little later, like an echo. If the edge is round, every point of it is equally far from the driver. Straight in front all echoes then arrive together, and near 2.3 kHz they cancel the woofer. With four petals the edge lies 160 to 240 mm away: the echoes arrive one after the other and no longer cancel anything completely. The edge is also bent back, which makes each echo weaker.
 
-Both heads through program 1, straight in front against the seat at 15–20°, from 1.2 to 3.6 kHz:
+**Why one curve from the cone.** On the earlier curve the sound first crossed the flat ring of the driver's frame, 13 mm wide, and then met a corner. Now the waveguide begins where the cone ends, at the cone's own angle, and follows one curve, an exponential spiral ([`es_profile.py`](../es_profile.py)), out to the petal tips, where it runs out flat. A separate ring over the frame carries the first part of the curve and hides the driver's screws. The new curve is shallower: the tips stand 40 mm in front of the driver instead of 64 mm.
 
-| Edge | Deepest dip straight in front | Same, from best to worst case | Dip 10° beside the axis | Unevenness from 0 to 20° (root mean square) |
+Three heads through program 1, straight in front against the seat at 15–20°, from 1.2 to 3.6 kHz:
+
+| Waveguide | Deepest dip straight in front | Same, from best to worst case | Dip 10° beside the axis | Unevenness from 0 to 20° (root mean square) |
 |---|---|---|---|---|
-| Round, Ø410 (earlier version) | −7.2 dB | −0.9 to −19.7 dB | −3.5 dB | 2.6 dB |
-| **Four petals, edge bent back** | **−1.7 dB** | **+0.8 to −3.4 dB** | **−0.9 dB** | **1.0 dB** |
+| Round edge, Ø410 (earlier version) | −6.5 dB | −0.9 to −13.1 dB | −3.2 dB | 2.4 dB |
+| Four petals, on the earlier curve from the frame | −1.4 dB | +1.2 to −3.7 dB | −0.8 dB | 1.0 dB |
+| **Four petals, on one curve from the cone (printed)** | **−0.1 dB** | **+0.1 to −0.7 dB** | **0.0 dB** | **0.3 dB** |
 
 **Best and worst case** come from the driver. Nobody has measured how the parts of this cone move against each other above 2 kHz, so it was described in eight ways: in two likely test boxes, once as one stiff piece and three times as seven rings fitted until their sound was as narrow as [SICA measured it](../analysis/sica_z004102/polar.json). The fit is within 0.5 dB for the tweeter, and for the woofer within about 1 dB up to 2 kHz and 1.5 to 3 dB above. The stiff piece sends up to 7 dB too much to the sides above 2.5 kHz; it is the pessimistic end. Cone, dust cap and surround have the shape in SICA's drawing. All figures on this page are the mean of the eight.
 
-**At the seat itself** petals and round edge are about equally even. What the petals bring is freedom: the sound hardly changes from straight in front to 20° beside the axis, so a second listener and a speaker that is not turned exactly do no harm.
+**At the seat itself** all three are about equally even. What the petals and the curve bring is freedom: the sound hardly changes from straight in front to 20° beside the axis, so a second listener and a speaker that is not turned exactly do no harm.
 
 ![What the waveguide changes](../analysis/waveguide/w1_rim_and_beam.png)
 
@@ -206,19 +209,20 @@ Both heads through program 1, straight in front against the seat at 15–20°, f
 
 | Added by the head, dB | 250 Hz | 450 Hz | 550 Hz | 950 Hz | 1.5 kHz | 2.3 kHz | 2.8 kHz | 3 kHz | 4 kHz |
 |---|---|---|---|---|---|---|---|---|---|
-| **Woofer**, on the axis | +0.2 | +2.8 | +3.8 | +3.0 | +3.0 | −5.2 | 0.0 | +1.1 | −1.5 |
-| 15° | +0.1 | +2.5 | +3.4 | +2.3 | +1.9 | −2.7 | −1.3 | −0.8 | −1.9 |
-| 20° | 0.0 | +2.3 | +3.2 | +1.8 | +1.2 | −1.7 | −2.1 | −2.0 | −2.8 |
-| 30° | −0.2 | +1.7 | +2.4 | +0.3 | −0.6 | −1.0 | −4.1 | −5.0 | −7.3 |
-| **Tweeter**, on the axis |  |  |  |  | +3.3 | −2.0 | −5.9 | −4.8 | +1.1 |
-| 15° |  |  |  |  | +2.0 | −1.2 | −3.2 | −3.4 | −1.4 |
-| 20° |  |  |  |  | +1.1 | −0.8 | −2.4 | −2.6 | −1.7 |
-| 30° |  |  |  |  | −1.2 | −0.5 | −1.9 | −2.0 | −1.6 |
+| **Woofer**, on the axis | −0.1 | +1.8 | +2.5 | +2.6 | +1.1 | −0.6 | 0.0 | +0.5 | +0.5 |
+| 15° | −0.2 | +1.5 | +2.1 | +2.1 | +0.8 | −0.7 | −1.1 | −0.8 | −1.6 |
+| 20° | −0.3 | +1.3 | +1.9 | +1.6 | +0.5 | −0.8 | −1.9 | −1.8 | −3.2 |
+| 30° | −0.5 | +0.8 | +1.2 | +0.5 | −0.2 | −1.4 | −4.0 | −4.5 | −8.6 |
+| **Tweeter**, on the axis |  |  |  |  | +1.5 | +0.2 | −0.8 | −1.6 | −2.1 |
+| 15° |  |  |  |  | +0.9 | +0.1 | −1.2 | −1.9 | −1.8 |
+| 20° |  |  |  |  | +0.5 | −0.1 | −1.5 | −2.0 | −1.8 |
+| 30° |  |  |  |  | −0.7 | −0.9 | −2.2 | −2.5 | −2.2 |
 
 All values are against SICA's curve on the axis, so they hold the driver's own narrowing as well. Upwards and diagonally the results are the same as to the side, within 0.5 dB up to 20°.
 
-- **The waveguide lifts the woofer** by 1 to 4 dB between 450 Hz and 1.6 kHz. The crossover program takes that off again.
-- **What is left of the edge's echo** costs the woofer about 5 dB near 2.3 kHz straight in front and the tweeter about 6 dB near 2.8 kHz. The two dips do not lie on top of each other, so each driver fills part of the other's.
+- **The waveguide lifts the woofer** by 1.5 to 2.5 dB between 450 Hz and 1.2 kHz, about 1 dB less than the earlier, deeper curve. The crossover program takes that off again.
+- **Almost nothing is left of the edge's echo:** straight in front the woofer loses 0.6 dB near 2.3 kHz and the tweeter 0.8 dB near 2.8 kHz. On the earlier curve it was about 5 and 6 dB.
+- **The tweeter** is about 2 dB weaker from 3 to 4 kHz at every angle up to 30°. The crossover estimate includes this.
 - **Above 4 kHz** the edge gets hardly any sound, and only SICA's measured beam was used.
 
 ## Weak points
@@ -226,7 +230,7 @@ All values are against SICA's curve on the axis, so they hold the driver's own n
 - One-dimensional: bends count as straight pipe.
 - The filling's resistance to the air is calculated from its weight and fibre size, not measured, and the fleece is not in it at all.
 - 250–450 Hz is the least certain part of the bass: the line's overtones are least damped there, and model and SICA's curve are joined there. The 300 Hz filter must be set by measurement.
-- The waveguide: the body under it was left out, and how the parts of the cone move against each other is not known. The eight descriptions of the driver differ by up to 6 dB for the woofer near 2.3 kHz straight in front and by up to 3 dB at the seat. For the tweeter they differ by more below 3 kHz, but there the crossover has already turned it down.
+- The waveguide: the body under it was left out, and how the parts of the cone move against each other is not known. The eight descriptions of the driver differ by up to 2.5 dB for the woofer straight in front and by up to 2 dB at the seat. For the tweeter they differ by more below 3 kHz, but there the crossover has already turned it down.
 - What the rockwool does above the bass has not been calculated.
 - SICA's two data-sheet pages differ by 4–6 dB on the tweeter at 1.5–2.5 kHz. Both versions were carried through.
 - The room changes everything below 200 Hz by 5–10 dB.

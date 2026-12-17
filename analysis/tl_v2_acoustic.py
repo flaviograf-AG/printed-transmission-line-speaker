@@ -151,23 +151,28 @@ BS = BOXES + WG_GAIN                                   # the same for this front
 # ---------- the first-test DSP presets (woofer channel = LF, tweeter channel = HF); free-standing, 0.5 m or more from any wall
 # Program 1. Values fitted to the estimate at 10 to 25 degrees, with both stuffing models and both estimates of the tweeter, then
 # rounded. Second voicing (2026-12-12): the bass peak sits on the line's tuning and is narrower (45 Hz, Q 1.4 before: it lifted 60 Hz as
-# well and swung the cone), the tweeter goes half way to program 2's treble (-7.5 dB and +3 dB at 9 kHz before). The waveguide lifts the woofer by 2-5 dB from 450 Hz up, on top of the front's own step, so the high shelf is deep.
+# well and swung the cone), the tweeter goes half way to program 2's treble (-7.5 dB and +3 dB at 9 kHz before). The waveguide lifts the woofer by 2-5 dB from 450 Hz up, on top of the front's own step, so the high shelf is deep (1-3 dB since 2026-12-17).
 # Bass end, 2026-12-13 (35 Hz, peak 43 Hz Q 2 before): set so that the cone goes equally far near 37 Hz and near 55 Hz, 4.5 mm at full volume (11 V).
 # +2 dB at 30 Hz, +1.6 dB at 35 Hz, +0.7 dB at 40 Hz, within 0.3 dB from 45 Hz up.
 # The same day a lift of 1.5 dB at 170 Hz: from 100 to 250 Hz the mean deviation falls from 0.95 to 0.6 dB (both stuffing models and Hornresp).
+# Head on the ES curve, 2026-12-17: it lifts the woofer about 1 dB less at 450-550 Hz and 2 dB less at 1.5 kHz, and its edge no longer takes
+# level away near 2.3 kHz straight in front, so the woofer and the tweeter would meet near 2.35 kHz instead of 3.2 kHz. Shelf -8.5 dB
+# (-9.5 before); the lift moves from 3 kHz (+5 dB, Q 0.5) to 1.8 kHz (+4 dB, Q 1.4), where the trough now is. Found on a grid of the shelf's
+# gain and the lift's frequency, gain and Q, on the same weighing of seat, angles, both tweeter estimates and +-0.05 ms; on the head before,
+# the same grid kept the lift at 3 kHz and +5 dB.
 SHELF = 0.0; OVERTONE = 300.0
 LF = [('high-pass Butterworth 24 dB/oct (two sections)', 'hp', 33.0, 0.0, 0.5412), ('', 'hp', 33.0, 0.0, 1.3066),
       ('bass peak, just below the line\'s tuning', 'peq', 40.0, 3.0, 1.7), ('low shelf: 0 dB, for adjusting the bass to the room', 'ls', 220.0, SHELF, 0.9),
       ('lift where the mouth works against the cone', 'peq', 170.0, 1.5, 2.0),
       ('cut for the line\'s overtone (mouth in step with the cone near 270 Hz, and the shelf\'s own rise beside it)', 'peq', OVERTONE, -7.0, 3.0),
-      ('high shelf: the front, the waveguide and SICA\'s tilt together', 'hs', 450.0, -9.5, 1.2),
-      ('lift for the trough that the shelf, the waveguide\'s edge and the low-pass leave at 1.3-3 kHz', 'peq', 3000.0, 5.0, 0.5),
+      ('high shelf: the front, the waveguide and SICA\'s tilt together', 'hs', 450.0, -8.5, 1.2),
+      ('lift for the trough that SICA\'s woofer and the low-pass leave at 1.3-2 kHz', 'peq', 1800.0, 4.0, 1.4),
       ('low-pass Linkwitz-Riley 24 dB/oct (two sections)', 'lp', 3000.0, 0.0, 0.7071), ('', 'lp', 3000.0, 0.0, 0.7071)]
 HF = [('high-pass Linkwitz-Riley 24 dB/oct (two sections)', 'hp', 3000.0, 0.0, 0.7071), ('', 'hp', 3000.0, 0.0, 0.7071),
       ('top lift (SICA\'s tweeter falls 5-6 dB from 4 to 10 kHz on its axis)', 'hs', 10000.0, 5.0, 0.7)]
 HF_LEVEL = -7.5
 # Program 2 is SICA's network in DSP form. SICA made it for a plain box, so it needs the waveguide's share taken off as well.
-P2_FRONT = [('high shelf: what this front and the waveguide add', 'hs', 450.0, -4.5, 1.2)]
+P2_FRONT = [('high shelf: what this front and the waveguide add', 'hs', 450.0, -4.0, 1.2)]     # -4.5 until 2026-12-17 (head before the ES curve)
 P2_TWEETER_CUT = 1.0
 def analog(sec, shelf=None):
     _, t, f0, g, q = sec

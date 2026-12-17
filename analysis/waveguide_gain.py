@@ -1,6 +1,7 @@
 """waveguide_gain.py - what the printed head adds to SICA's published curves, for woofer and tweeter, at 0-60 degrees.
 
-Run after waveguide_bem.py and sica_polar.py (their results are included):  python analysis/waveguide_gain.py
+Run after waveguide_bem.py and sica_polar.py (their results are included):  python analysis/waveguide_gain.py [head]
+head: a case of waveguide_bem.json, es240 (the printed head since 2026-12-17) unless given; petals is the head of 2026-12-13.
 Writes analysis/waveguide/gain.json, which tl_v2_acoustic.py reads, and the chart waveguide/w1_rim_and_beam.png.
 
 A cone that moves as one piece, or a bare dome, sends more sound sideways above 2 kHz than SICA measured on the real driver, and it is this
@@ -13,7 +14,7 @@ move as one piece. Above 4 kHz the edge gets hardly any sound, and only the driv
 Prior art checked: this is the equivalent-source method (near-field data replaced by a set of simple sources fitted to a measurement),
 standard in acoustics; scipy's least squares does the fitting. Importing a measured source into ABEC / AKABAK would do the same.
 """
-import json, os
+import json, os, sys
 import numpy as np
 from scipy.optimize import least_squares
 import matplotlib; matplotlib.use('Agg')
@@ -23,7 +24,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = os.pat
 B = json.load(open(os.path.join(OUT, 'waveguide_bem.json'))); POL = json.load(open(os.path.join(HERE, 'analysis', 'sica_z004102', 'polar.json')))
 FQ, ANG, N = np.array(B['freq_hz']), np.array(B['angles_deg']), len(B['ring_radii_mm'])
 P = {k: np.array(v['re']) + 1j * np.array(v['im']) for k, v in B['result'].items()}                    # [frequency][ring][angle]
-BOXES = [k for k in P if k.startswith('box')]; HEAD, OLD = 'petals', 'round edge'; HOLDS = ('one piece', 6.0, 12.0, 20.0); C = 343.0
+BOXES = [k for k in P if k.startswith('box')]; HEAD, OLD = (sys.argv[1:] or ['es240'])[0], 'round edge'; HOLDS = ('one piece', 6.0, 12.0, 20.0); C = 343.0
 DEPTH = np.array([27, 24, 17.5, 13.5, 10, 6.5, 2]) / 1000                                                  # m, middle of each ring behind the front
 FIT = {'woofer': 600.0, 'tweeter': 1200.0}; SEEN = ANG <= 75; db = lambda z: 20 * np.log10(np.abs(z) + 1e-12)
 
@@ -80,7 +81,7 @@ for who in ('woofer', 'tweeter'):
     for a in (0, 10, 20): print('   round edge %2d' % a, ' '.join('%5.1f' % v for v in old[who][:, list(ANG).index(a)]))
     print('   beam fit rms ', ' '.join('%5.2f' % v for v in res[who]['beam_fit_rms_db'])); print('   one piece rms', ' '.join('%5.2f' % v for v in res[who]['beam_off_rms_db_one_piece']))
 json.dump(dict(note='gain_db[angle]: level in front of the printed head at this angle minus SICA\'s curve (on axis, in its box); later_deg: phase, positive = later. Mean of eight descriptions of the driver; spread_db: their range. with_round_edge_db: the same head with the round edge it had before the petals',
-               **res), open(os.path.join(OUT, 'gain.json'), 'w'), indent=1)
+               head=HEAD, **res), open(os.path.join(OUT, 'gain.json'), 'w'), indent=1)
 
 fig, ax = plt.subplots(1, 2, figsize=(13, 4.8), sharey=True)
 for a, who in zip(ax, ('woofer', 'tweeter')):

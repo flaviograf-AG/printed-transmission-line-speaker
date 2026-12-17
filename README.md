@@ -29,7 +29,7 @@ Guides: [assembly](docs/assembly.md) · [padding](docs/padding.md) · [sealing](
 - **Bulb and cage.** Directly behind the driver the pipe widens into a bulb. In its middle, behind the driver, stands a printed cage filled with rockwool, which soaks up sound that would come back through the cone. The air passes freely at the sides.
 - **Taper.** From the third run on, the pipe narrows gently, from Ø175 to the area of a Ø140 pipe at the mouth. That shortens the line needed. How much it narrows also sets the tuning: this taper puts the line's support at 43 Hz and above, where this driver can use it ([why](docs/design-decisions.md)).
 - **Coaxial driver.** The tweeter sits in the middle of the woofer, so both sound from one point.
-- **Waveguide with petals.** The flare keeps the woofer's sound pointed forward from about 600 Hz, so less of it hits floor and side walls. Its edge is cut into four petals and bent back. A round edge, equally far from the driver all the way round, would send its echo back all at once and leave a hole near 2.3 kHz ([how much the petals help](docs/calculations.md#the-waveguide)).
+- **Waveguide with petals.** The flare keeps the woofer's sound pointed forward from about 600 Hz, so less of it hits floor and side walls. It follows one curve from where the cone ends, at the cone's own angle, out to the petal tips; a separate ring over the driver's frame carries its first part and hides the screws. Its edge is cut into four petals and bent back. A round edge, equally far from the driver all the way round, would send its echo back all at once and leave a hole near 2.3 kHz ([how much the petals and the curve help](docs/calculations.md#the-waveguide)).
 - **Active crossover.** There is no passive network. The amplifier board's signal processor splits the sound and corrects it; one amplifier channel drives the woofer, another the tweeter.
 
 ### The add-ons
@@ -85,16 +85,16 @@ Program 1 was made for this speaker. Program 2 starts from the crossover that SI
 
 | | Program 1 | Program 2 |
 |---|---|---|
-| 48 Hz to 5 kHz | **−2 to +2 dB**, 0.7 dB on average | −3 to +3 dB, 1.1 dB on average |
+| 48 Hz to 5 kHz | **−2 to +2 dB**, 0.8 dB on average | −3 to +2 dB, 1.1 dB on average |
 | Treble, 5 to 15 kHz | **−2 to +3 dB**, centred | 0 to +4 dB: bright |
-| If SICA's other published tweeter curve is the right one | **−2 to +2 dB** | −6 to +2 dB, with a hole near 2.6 kHz |
-| Straight in front of the speaker | **−2 to +2 dB** | −4 to +6 dB |
-| Woofer and tweeter equally loud at | **3.2–3.6 kHz** | 2.0–2.2 kHz, lower than the 3 kHz that SICA recommends for this tweeter |
+| If SICA's other published tweeter curve is the right one | **−2.5 to +2 dB** | −4 to +1 dB, with a dip near 3.1 kHz |
+| Straight in front of the speaker | **−2 to +2 dB** | −2.5 to +2.5 dB |
+| Woofer and tweeter equally loud at | **2.3–2.6 kHz**; the filters cross at 3 kHz | 2.1–2.4 kHz |
 | Cone travel at full volume | 4.5 mm | the same: both use the same bass filters |
 
 (Up to 5 kHz, where not stated otherwise. "On average" is the root mean square.)
 
-**Be fair to program 2:** program 1 was fitted to this same estimate, so it is bound to look good in it. Program 2 rests on a crossover that SICA built and measured, though in a plain box. That is why it stays as the control: [measure both](docs/first-test.md), and if the microphone prefers program 2, believe the microphone. One weak spot of program 1: if the tweeter plays 0.05 ms too early, a dip of 4 dB appears near 3.6 kHz. Setting the delay (step 5 of the first test) removes it.
+**Be fair to program 2:** program 1 was fitted to this same estimate, so it is bound to look good in it. Program 2 rests on a crossover that SICA built and measured, though in a plain box. That is why it stays as the control: [measure both](docs/first-test.md), and if the microphone prefers program 2, believe the microphone. One weak spot of program 1: if the tweeter plays 0.05 ms too early, a dip of nearly 5 dB appears near 2.2 kHz. Setting the delay (step 5 of the first test) removes it.
 
 ### Why this amount of filling
 
@@ -422,7 +422,7 @@ This is not sound. It is what the signal processor does to the music before it r
 | **Orange, dashed** | program 2, signal for the tweeter |
 | **Thin dark dots** (two lines) | SICA's own crossover, made of coils and capacitors for a plain box: the starting point for program 2 |
 
-**What it says,** from left to right along the blue line: steeply down below 33 Hz, to protect the cone; a small boost at 40 Hz, where the pipe helps; a slight lift at 170 Hz, where it works a little against the cone; a notch at 300 Hz against the pipe's own overtone; then about 5–10 dB down, because the midrange is too loud by nature; and out above 3 kHz, where the tweeter takes over. The two lines cross near 3.2 kHz: there both drivers get the same share of the signal. Program 2 sends less to the woofer between about 1 and 4 kHz and a little more to the tweeter.
+**What it says,** from left to right along the blue line: steeply down below 33 Hz, to protect the cone; a small boost at 40 Hz, where the pipe helps; a slight lift at 170 Hz, where it works a little against the cone; a notch at 300 Hz against the pipe's own overtone; then about 5–10 dB down, because the midrange is too loud by nature, with a small hump near 1.8 kHz, where the woofer itself is weak; and out above 3 kHz, where the tweeter takes over. The two lines cross near 3 kHz: there both drivers get the same share of the signal. Program 2 sends less to the woofer between about 1 and 4 kHz and a little more to the tweeter.
 
 **Why the dashed lines do not lie on the dots:** program 2 is a copy of SICA's crossover (within 0.4 dB over the range that matters) **plus** what this speaker needs on top:
 
@@ -446,7 +446,7 @@ Woofer and tweeter together over the whole range of hearing, waveguide included.
 | **Green, dash-dot:** program 2, 10–20° beside the axis | the second program at the same seat |
 | **Thin dark dots:** SICA's crossover in SICA's test box | measured by SICA: the only line here that is not a simulation. It shows how even the maker's own version is |
 
-**What it says:** at your seat the blue line stays within about 2 dB of the midrange from 48 Hz to 5 kHz. So does the thin yellow line, with the speaker pointing straight at you: with a round waveguide it fell into a hole of more than 7 dB near 2.3 kHz, and the petals fill that hole. Program 2 is about as strong in the bass and 1 to 2 dB stronger in the treble. The small teeth above 5 kHz come from SICA's own curve of the tweeter.
+**What it says:** at your seat the blue line stays within about 2 dB of the midrange from 48 Hz to 5 kHz. So does the thin yellow line, with the speaker pointing straight at you: with a round waveguide it fell into a hole of more than 6 dB near 2.3 kHz; the petals and the curve that starts at the cone leave almost nothing of it. Program 2 is about as strong in the bass and 1 to 2 dB stronger in the treble. The small teeth above 5 kHz come from SICA's own curve of the tweeter.
 
 ### Chart 6: how loud it can play
 
@@ -489,7 +489,7 @@ The difference the waveguide with its petals makes, compared with the same drive
 | **Green, solid:** 30° beside the axis | further to the side than advised |
 | **Grey, dashed:** exactly from the front, with the round edge it had before | an earlier version of this head. It is shown only to explain why the edge now has petals |
 
-**What it says:** at your seat the waveguide makes the woofer 2 to 3 dB louder between about 450 Hz and 1.6 kHz, which the crossover takes off again. From the front the round edge tore a hole of 14 dB into the woofer near 2.3 kHz (grey). With the petals 5 dB are left (yellow), and at your seat 3 dB (blue). The tweeter lacks 5 to 6 dB from the front near 2.8 kHz; at your seat it is about 3 dB. Chart 5 shows what remains when both play together with the filters: about 2 dB either way. Far to the side (green) the woofer loses its upper notes.
+**What it says:** at your seat the waveguide makes the woofer 1.5 to 2.3 dB louder between about 450 Hz and 1.3 kHz, which the crossover takes off again. From the front the round edge tore a hole of 14 dB into the woofer near 2.3 kHz (grey). The petals on the earlier, deeper curve left 5 dB of it; with the curve that starts at the cone less than 1 dB is left, from the front (yellow) and at your seat (blue). The tweeter is about 2 dB weaker from 3 to 4 kHz at every angle up to 30°. Chart 5 shows what remains when both play together with the filters: about 2 dB either way. Far to the side (green) the woofer loses its upper notes.
 
 ### More
 
@@ -500,7 +500,7 @@ Method, assumptions, weak points and all results: **[docs/calculations.md](docs/
 1. Nothing has been printed, assembled or measured.
 2. Magnets or steel discs in the protector's feet: the test piece decides.
 3. The padding's cutting pattern is worked out from the model and has not been tried.
-4. The peak near 270 Hz and the trough at 1.3–2.5 kHz are corrected by filling and filters **on paper only**. The waveguide's share is computed, with the driver's sideways spread as SICA measured it, and is uncertain by 1–3 dB around 2–3 kHz. Measure both places and adjust ([first test](docs/first-test.md)).
+4. The peak near 270 Hz and the trough at 1.3–2 kHz are corrected by filling and filters **on paper only**. The waveguide's share is computed, with the driver's sideways spread as SICA measured it, and is uncertain by 1–3 dB around 2–3 kHz. Measure both places and adjust ([first test](docs/first-test.md)).
 5. The delay between woofer and tweeter can only be set by measurement.
 6. The size of the board's power jack, which side each board plays in stereo pairing, and the volume knob's input to the processor have to be checked on the real board.
 7. The driver seat has no groove for a gasket.

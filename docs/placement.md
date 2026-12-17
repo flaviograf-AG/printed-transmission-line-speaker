@@ -36,12 +36,12 @@ How far the ears are above (+) or below (−) the driver's axis, for ears at 1.0
 
 **Your ear should be within 20° of the direction the driver points in. About 15° is a good aim.** Height, turn and tilt all count towards this one angle.
 
-From straight in front to 20° beside, the calculated sound is nearly the same. The waveguide's petals do that: with a round edge there was [a deep dip straight in front](calculations.md#the-waveguide). Program 1, 200 Hz to 5 kHz, against an even speaker:
+From straight in front to 20° beside, the calculated sound is nearly the same. The waveguide's petals and its curve do that: with a round edge there was [a deep dip straight in front](calculations.md#the-waveguide). Program 1, 200 Hz to 5 kHz, against an even speaker:
 
 | Beside the axis | 0° | 5° | 10° | **15°** | **20°** | 25° | 30° |
 |---|---|---|---|---|---|---|---|
-| Weakest place | −1.9 dB | −1.7 | **−1.4** | **−1.6** | −2.4 | −3.2 | −4.1 |
-| Strongest place | +2.1 dB | +2.0 | **+1.9** | **+1.8** | +1.7 | +1.5 | +1.3 |
+| Weakest place | −1.9 dB | −1.9 | **−2.0** | **−2.1** | −2.3 | −2.5 | −2.7 |
+| Strongest place | +2.2 dB | +2.1 | **+2.0** | **+1.7** | +1.3 | +1.1 | +0.9 |
 
 Beyond 20° the woofer sends less and less to the side from 1.2 kHz up. The treble hardly suffers from sitting at 15°: by SICA's own measurement it is at most 1–2 dB weaker up to 10 kHz.
 
