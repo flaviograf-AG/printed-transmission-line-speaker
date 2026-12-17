@@ -6763,6 +6763,28 @@
    ]
   }
  },
+ "ring": {
+  "seam_step_mm": 0.103,
+  "magnet_web_mm": 3.48,
+  "pocket_cover_mm": 1.203,
+  "fits_at_deg": [
+   0.0
+  ],
+  "key_engage_before_pockets_mm": 1.61,
+  "key_top_mm": 3.81,
+  "slot": {
+   "r_in": 91.8,
+   "half": 3.2,
+   "eave": 4.01,
+   "peak": 7.21,
+   "key_top": 3.81
+  },
+  "fit_at_plus_minus_0_2": true,
+  "seam_step_at_minus_0_2_mm": 0.12,
+  "inner_r": 75.0,
+  "guard_clear_mm": 0.85,
+  "mass_g": 83.8
+ },
  "cage_hooks": {
   "count": 10,
   "size_mm": [
@@ -6896,13 +6918,13 @@
   }
  },
  "booleans": {
-  "total": 308,
+  "total": 324,
   "fallbacks": []
  },
  "parts": {
   "TL2_Head": {
    "nonmanifold": 0,
-   "plastic_cm3": 8670.555544634159,
+   "plastic_cm3": 8670.756824523445,
    "bbox": [
     -190.60633850097656,
     190.60633850097656,
@@ -6911,8 +6933,8 @@
     286.9945068359375,
     668.2076416015625
    ],
-   "verts": 298067,
-   "faces": 376911
+   "verts": 298142,
+   "faces": 376947
   },
   "TL2_Body": {
    "nonmanifold": 0,
@@ -6955,15 +6977,29 @@
    ],
    "verts": 1012,
    "faces": 1222
+  },
+  "TL2_Ring": {
+   "nonmanifold": 0,
+   "plastic_cm3": 66.02078469503928,
+   "bbox": [
+    -94.80000305175781,
+    94.80000305175781,
+    -132.3528289794922,
+    -122.60697174072266,
+    382.8013000488281,
+    572.4013061523438
+   ],
+   "verts": 30409,
+   "faces": 30332
   }
  },
  "mass": {
   "items": [
    {
     "name": "TL2_Head",
-    "kg": 5.739102855540247,
-    "y": -30.38918015911769,
-    "z": 479.83631550910417
+    "kg": 5.739359896780663,
+    "y": -30.393381582220748,
+    "z": 479.835959322894
    },
    {
     "name": "TL2_Body",
@@ -6976,6 +7012,12 @@
     "kg": 1.9714579613477516,
     "y": 265.0186002825641,
     "z": 383.46164180425757
+   },
+   {
+    "name": "TL2_Ring",
+    "kg": 0.08383284001948907,
+    "y": -126.16766135454812,
+    "z": 477.64570371707725
    },
    {
     "name": "driver",
@@ -7020,22 +7062,22 @@
     "z": 28.0
    }
   ],
-  "total_kg": 16.180781523122448,
-  "cg_y": 39.653791469255864,
-  "cg_z": 328.6910897402446,
+  "total_kg": 16.264871404382355,
+  "cg_y": 38.79652058212193,
+  "cg_z": 329.46109857018064,
   "base_flat": [
    -157.0,
    262.0
   ],
   "base_flat_mid": 52.5,
   "base_flat_len": 419.0,
-  "offset_mm": -12.846208530744136,
-  "offset_pct_of_base": -3.065920890392395,
+  "offset_mm": -13.703479417878071,
+  "offset_pct_of_base": -3.2705201474649335,
   "body_extent_y": [
    -187.0,
    307.0284423828125
   ],
-  "tip_sideways_deg": 17.957340242627794,
+  "tip_sideways_deg": 17.918411513073284,
   "assumptions": "PETG 1.27 g/cm3 solid, except the space behind the flare, counted at 25 % (sparse infill); driver 1.7 kg with its centre of gravity 45 mm behind the seat face; wool, fill, fasteners and the board estimated"
  }
 }

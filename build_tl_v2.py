@@ -3026,6 +3026,186 @@ def magnet_pockets(head):
     return out
 
 
+# ============================== ring (2026-12-17) ==============================
+# A separate ring carries the ES curve from the top edge of the driver's frame (es.R_S) to the seam (es.R_SEAM) and hides the
+# driver's 8 screws. It rests on the flange and on the head's ledge. Three keys on the head's seam wall, unevenly spaced, let it in
+# one way only; a few dots of neutral silicone keep it. It prints on its back: the slots over the keys have 45-degree roofs.
+KEY_AZ = (0.0, 100.0, 230.0)     # deg from "towards body", as HOLE_AZ
+KEY_W, KEY_DEPTH = 6.0, 3.0      # across, and in from the seam wall
+KEY_TOP_BELOW_SURFACE = 1.5      # the slots' roofs stay this far under the ring's surface
+KEY_LEAD = 0.5                   # 45-degree lead-in on each key's top corners
+RING_PLAY = 0.2                  # on the seam radius and round each key
+RING_MARK_AZ, RING_MARK_W, RING_MARK_D = 15.0, 1.0, 0.5    # a groove on the ring's rim and one in the seam wall, beside key 0
+RING_N = 360                     # straight pieces round the ring
+RING_REPORT = {}
+
+
+def ring_slot_dims():
+    """slot over each key, in the ring's back: inner radius, half width, eave and peak heights above the driver's front plane;
+    and the key's top"""
+    r_in = es.R_SEAM - KEY_DEPTH - RING_PLAY
+    half = KEY_W / 2 + RING_PLAY
+    peak = es.height(r_in) - KEY_TOP_BELOW_SURFACE       # the surface rises outwards: lowest over the slot's inner end
+    eave = peak - half                                   # 45-degree roof from both sides
+    return dict(r_in=r_in, half=half, eave=eave, peak=peak, key_top=eave - RING_PLAY)
+
+
+def az_frame(az, r=0.0):
+    """azimuth az (deg from towards the body, as HOLE_AZ): point at radius r on the driver's front plane, radial unit, unit round the axis"""
+    a = radians(az)
+    er, ec = Vector((sin(a), 0.0, -cos(a))), Vector((cos(a), 0.0, sin(a)))
+    return Vector((0.0, RECESS_FRONT, Z4)) + er * r, er, ec
+
+
+def ring_screws():
+    """the driver's 8 screw heads on its flange (es.SCREW), for the fit checks only"""
+    out = []
+    for k, az in enumerate(HOLE_AZ):
+        c, er, ec = az_frame(az, HOLE_PCR)
+        d = es.SCREW['d'] / 2
+        out.append(sweep_mesh('screwhead%d' % k, [[tuple(c + Vector((0.0, -h, 0.0)) + er * (d * cos(2 * pi * i / 32)) + ec * (d * sin(2 * pi * i / 32)))
+                                                   for i in range(32)] for h in (0.0, es.SCREW['h'])]))
+    return out
+
+
+def ring_bvh(ring, rot=0.0, lift=0.0):
+    """the ring's BVH turned by rot degrees about the axis and moved lift mm forward"""
+    a = radians(rot)
+    bm = bmesh.new(); bm.from_mesh(ring.data)
+    for v in bm.verts:
+        x, z = v.co.x, v.co.z - Z4
+        v.co.x, v.co.z, v.co.y = x * cos(a) - z * sin(a), Z4 + z * cos(a) + x * sin(a), v.co.y - lift
+    t = BVHTree.FromBMesh(bm); bm.free()
+    return t
+
+
+def build_ring(head):
+    """TL2_Ring, revolved: lip at es.R_S from the flange up to the curve, the ES curve out to the seam less the play, the outer
+    wall down to the driver's front plane, the back face on the flange and the ledge. Then 8 pockets over the screw heads,
+    3 slots over the head's keys, the keys on the head's seam wall, and a mark on both. Returns the ring."""
+    ro = es.R_SEAM - RING_PLAY
+    rs = np.linspace(ro, es.R_S, int(round((ro - es.R_S) / 0.25)) + 1)
+    prof = [(RECESS_FRONT, es.R_S, 'x'), (RECESS_FRONT, ro, 'x')] + [(float(es.surface_y(r)), float(r), 'f') for r in rs]
+    ring = revolve_mesh('TL2_Ring', prof, Z4, -1.0, thetas=[2 * pi * k / RING_N for k in range(RING_N)])
+    if volume(ring) <= 0.0:
+        raise RuntimeError('ring: the revolved outline is inside out')
+    up = Vector((0.0, -1.0, 0.0))                 # "height": forward, out of the driver's front plane
+    rad = es.POCKET['d'] / 2 / cos(pi / 48)       # 48 sides drawn round the circle, so the pocket is never smaller than its diameter
+    for k, az in enumerate(HOLE_AZ):
+        c, er, ec = az_frame(az, HOLE_PCR)
+        rings = [[(c.x + rad * cos(2 * pi * i / 48), y, c.z + rad * sin(2 * pi * i / 48)) for i in range(48)]
+                 for y in (RECESS_FRONT - es.POCKET['depth'], RECESS_FRONT + 1.0)]
+        boolean(ring, sweep_mesh('ringpocket%d' % k, rings), 'DIFFERENCE')
+    d = ring_slot_dims()
+    r_out = es.R_SEAM + 1.0
+    for k, az in enumerate(KEY_AZ):
+        c, er, ec = az_frame(az, (d['r_in'] + r_out) / 2)
+        slot = [(-d['half'], -1.0), (d['half'], -1.0), (d['half'], d['eave']), (0.0, d['peak']), (-d['half'], d['eave'])]
+        boolean(ring, plate_mesh('ringslot%d' % k, slot, c, ec, up, er, r_out - d['r_in']), 'DIFFERENCE')
+        c, er, ec = az_frame(az, es.R_SEAM - KEY_DEPTH / 2 + 0.25)
+        h, t = KEY_W / 2, d['key_top']
+        key = [(-h, -1.0), (h, -1.0), (h, t - KEY_LEAD), (h - KEY_LEAD, t), (-h + KEY_LEAD, t), (-h, t - KEY_LEAD)]
+        boolean(head, plate_mesh('ringkey%d' % k, key, c, ec, up, er, KEY_DEPTH + 0.5), 'UNION')    # 0.5 into the seam wall
+    for ob, r0, r1 in ((ring, ro - 2.3, ro - 0.5), (head, es.R_SEAM + 0.5, es.R_SEAM + 2.5)):
+        c, er, ec = az_frame(RING_MARK_AZ)
+        mark = [(r0, es.height(r0) - RING_MARK_D), (r1, es.height(r1) - RING_MARK_D), (r1, es.height(r1) + 3.0), (r0, es.height(r0) + 3.0)]
+        boolean(ob, plate_mesh('ringmark', mark, c, er, up, -ec, RING_MARK_W), 'DIFFERENCE')
+    ring.color = (0.75, 0.75, 0.8, 1.0)
+    return ring
+
+
+def check_ring(head, ring):
+    """the ring against the head and the driver: seam step, plastic over the screw pockets, one way in, keys engaged before the
+    pockets reach the screws, the seam with the ring 0.2 mm over or under size, the surround, the magnets' web, its mass"""
+    if ring is None:
+        raise RuntimeError('ring missing')
+    d = ring_slot_dims()
+    rb, hb = part_bvh(ring), part_bvh(head)
+    # seam step, every degree: the ring's surface at its edge against the head's just outside the gap
+    step = 0.0
+    for k in range(360):
+        p_r, er, _ = az_frame(k, es.R_SEAM - RING_PLAY - 0.05)
+        p_h = Vector((p_r.x, p_r.y, p_r.z)) + er * (RING_PLAY + 0.1)
+        a, b = rb.ray_cast(p_r - Vector((0.0, 60.0, 0.0)), Vector((0.0, 1.0, 0.0)), 80.0), hb.ray_cast(p_h - Vector((0.0, 60.0, 0.0)), Vector((0.0, 1.0, 0.0)), 80.0)
+        if a[0] is None or b[0] is None:
+            raise RuntimeError('ring: no surface at the seam at %d deg' % k)
+        step = max(step, abs(a[0].y - b[0].y))
+    if step > 0.3:
+        raise RuntimeError('ring: the seam steps %.2f mm (0.3 allowed)' % step)
+    # plastic over the screw pockets, square to the surface: from the pockets' ceilings to the ring's front faces
+    bm = bmesh.new(); bm.from_mesh(ring.data)
+    front = [f for f in bm.faces if f.normal.y < -0.3 and es.R_S + 0.3 < hypot(f.calc_center_median().x, f.calc_center_median().z - Z4) < es.R_SEAM - RING_PLAY - 0.3]
+    ceil = {v.index: v.co.copy() for f in bm.faces if f.normal.y > 0.99 and f.calc_center_median().y < RECESS_FRONT - 0.5 for v in f.verts}
+    fb = bmesh.new()
+    vm = {}
+    for f in front:
+        fb.faces.new([vm.setdefault(v.index, fb.verts.new(v.co)) for v in f.verts])
+    ft = BVHTree.FromBMesh(fb); fb.free(); bm.free()
+    if len(ceil) < 8 * 48:
+        raise RuntimeError('ring: found %d pocket ceiling corners, 8 x 48 expected' % len(ceil))
+    cover = min(ft.find_nearest(p)[3] for p in ceil.values())          # flat ceiling under a gentle slope: thinnest at a corner
+    if cover < es.COVER_MIN:
+        raise RuntimeError('ring: only %.2f mm of plastic over a screw (%.1f needed)' % (cover, es.COVER_MIN))
+    # one way in: turned to each angle, lifted 0.05 mm off the ledge, does it run into a key or a screw head?
+    screws = ring_screws()
+    sb = [part_bvh(o) for o in screws]
+    for o in screws:
+        bpy.data.objects.remove(o, do_unlink=True)
+    fits = []
+    for rot in (0.0, 1.0, -1.0, 90.0, 180.0, 270.0):
+        t = ring_bvh(ring, rot, 0.05)
+        if not t.overlap(hb) and not any(t.overlap(o) for o in sb):
+            fits.append(rot)
+    if fits != [0.0]:
+        raise RuntimeError('ring: it fits at %s degrees, only 0 wanted' % fits)
+    # the keys engage before the ring's pockets reach the screw heads
+    tops = []
+    for az in KEY_AZ:
+        c, er, ec = az_frame(az, es.R_SEAM - KEY_DEPTH / 2)
+        h = hb.ray_cast(c - Vector((0.0, 40.0, 0.0)), Vector((0.0, 1.0, 0.0)), 60.0)
+        if h[0] is None or not (RECESS_FRONT - 20.0 < h[0].y < RECESS_FRONT - 0.5):
+            raise RuntimeError('ring: no key at %.0f degrees' % az)
+        tops.append(RECESS_FRONT - h[0].y)
+    engage = min(tops) - es.SCREW['h']
+    if engage < 1.0:
+        raise RuntimeError('ring: the keys engage only %.2f mm before the screws (1.0 wanted)' % engage)
+    # printed 0.2 mm too big across (0.1 on the radius): still goes in at 0 degrees; 0.2 too small: the seam steps at most 0.3 mm
+    def scaled(dr):
+        f = (es.R_SEAM - RING_PLAY + dr) / (es.R_SEAM - RING_PLAY)
+        bm = bmesh.new(); bm.from_mesh(ring.data)
+        for v in bm.verts:
+            v.co.x, v.co.z, v.co.y = v.co.x * f, Z4 + (v.co.z - Z4) * f, v.co.y - 0.05
+        t = BVHTree.FromBMesh(bm); bm.free()
+        return t
+    big_in = not scaled(0.1).overlap(hb) and not any(scaled(0.1).overlap(o) for o in sb)
+    small = scaled(-0.1)
+    tight = 0.0
+    for k in range(360):
+        p_r, er, _ = az_frame(k, es.R_SEAM - RING_PLAY - 0.15)
+        a, b = small.ray_cast(p_r - Vector((0.0, 60.0, 0.0)), Vector((0.0, 1.0, 0.0)), 80.0), hb.ray_cast(p_r + er * (RING_PLAY + 0.25) - Vector((0.0, 60.0, 0.0)), Vector((0.0, 1.0, 0.0)), 80.0)
+        tight = max(tight, abs(a[0].y + 0.05 - b[0].y))
+    plus_minus = big_in and tight <= 0.3
+    if not plus_minus:
+        raise RuntimeError('ring: 0.2 mm too big it goes in: %s; 0.2 mm too small the seam steps %.2f mm' % (big_in, tight))
+    guard = bpy.data.objects.get('TL2_Guard')
+    if guard is None:
+        raise RuntimeError('ring: build the guard first, it stands in front of the ring')
+    gclear = min(rb.find_nearest(v.co)[3] for v in guard.data.vertices)
+    if gclear < 0.15:                             # as for the head (build_guard)
+        raise RuntimeError('ring: the guard comes within %.2f mm of it' % gclear)
+    # the surround: nothing of the ring inside the frame's edge
+    inner = min(hypot(v.co.x, v.co.z - Z4) for v in ring.data.vertices)
+    if inner < es.R_S - 0.01:
+        raise RuntimeError('ring: reaches r %.2f, inside the frame edge %.1f' % (inner, es.R_S))
+    web = min(p['web_to_ring_mm'] for p in GUARD_REPORT['pockets'])
+    if web < MAG_SEAM_WEB:
+        raise RuntimeError('ring: %.2f mm between the seam wall and a magnet pocket' % web)
+    return dict(seam_step_mm=round(step, 3), magnet_web_mm=web, pocket_cover_mm=round(cover, 3), fits_at_deg=fits,
+                key_engage_before_pockets_mm=round(engage, 2), key_top_mm=round(min(tops), 2), slot=dict((k, round(v, 2)) for k, v in d.items()),
+                fit_at_plus_minus_0_2=plus_minus, seam_step_at_minus_0_2_mm=round(tight, 3), inner_r=round(inner, 2), guard_clear_mm=round(gclear, 2),
+                mass_g=round(volume(ring) * PETG * 1000.0, 1))
+
+
 def hull_object(name, pts):
     bm = bmesh.new()
     for c in pts:
@@ -3306,6 +3486,10 @@ def main():
     clean(guard)
     GUARD_REPORT.update(guard=ginfo, **guard_extras(head))
     print('GUARD', json.dumps(GUARD_REPORT))
+    ring = build_ring(head)
+    clean(ring); clean(head)
+    RING_REPORT.update(check_ring(head, ring))
+    print('RING', json.dumps(RING_REPORT))
     fm, e = F[-1], lip_e(YMB + PRINT_FILM_T) - PRINT_FILM_GAP          # the loose plate inside the mouth, for printing only
     film = sweep_mesh('TL2_PrintFilm', [se_ring(dict(fm, c=(y, fm['c'][1])), da=e, dt=e, db=e) for y in (YMB, YMB + PRINT_FILM_T)])
     for k, x0 in enumerate(RIB_X + FIN_X):       # the ribs and fins stand on the bed too: the plate leaves them room
@@ -3392,17 +3576,17 @@ def main():
         rib_holes=dict(rim_mm=RIB_HOLE_RIM, web_mm=RIB_HOLE_WEB, aspect=RIB_HOLE_ASPECT, ribs=RIB_HOLES,
                        count=sum(len(r['holes']) for r in RIB_HOLES),
                        removed_cm3={pt: round(sum(r['removed_cm3'] for r in RIB_HOLES if r['part'] == pt), 1) for pt in ('head', 'body')}),
-        guard=GUARD_REPORT, cage_hooks=HOOK_REPORT, ornament=ORNAMENT_REPORT,
+        guard=GUARD_REPORT, ring=RING_REPORT, cage_hooks=HOOK_REPORT, ornament=ORNAMENT_REPORT,
         booleans=dict(total=len(BOOL_LOG), fallbacks=[b for b in BOOL_LOG if b[3] != 'MANIFOLD' or b[4] != 'ok']),
         parts={})
-    for ob in (head, body, cap, guard):
+    for ob in (head, body, cap, guard, ring):
         report['parts'][ob.name] = dict(nonmanifold=nonmanifold(ob), plastic_cm3=volume(ob) / 1000.0, bbox=bbox(ob),
                                         verts=len(ob.data.vertices), faces=len(ob.data.polygons))
         print(ob.name, json.dumps(report['parts'][ob.name]))
     # ---- mass and centre of gravity (longitudinal = Y)
     items = []
     vw, yw = back_fill_props()
-    for ob in (head, body, cap):
+    for ob in (head, body, cap, ring):
         v, cg = mass_props(ob)
         v, cy_, cz_ = abs(v), cg[1], cg[2]
         if ob is head:                            # the space behind the flare is infill, not solid plastic
