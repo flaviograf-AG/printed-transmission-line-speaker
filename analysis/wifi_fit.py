@@ -3,19 +3,26 @@
 Run from the project folder:
   blender -b tl_v2.blend --python analysis/wifi_fit.py
 
-TinySine's TOSLINKBee takes the Bluetooth module's place on the board (docs/wifi-lossless.md). Its socket looks out to
-the left, between the two RCA sockets, where the bay has its middle guard bar. This script puts the module, its socket
-and the plug into the bay as boxes and tests them against the body's surface, with that bar in place and cut out, and
-draws docs/images/wifi_module_fit.png.
-Module: 40 x 35 x 20 mm (TinySine). How high it sits above the board is not published, so three heights are tried.
+TinySine's TOSLINKBee takes the Bluetooth module's place on the board (docs/wifi-lossless.md), the TSA7802B
+(board_tsa7802.py). Its socket looks out to the left, where the bay has its middle guard bar. This script puts the
+module, its socket and the plug into the bay as boxes and tests them against the body's surface, with that bar in place
+and cut out, and draws docs/images/wifi_module_fit.png.
+Module: 40 x 35 x 20 mm (TinySine). It stands in the Bluetooth module's two header rows, centred on them as it was on
+the TSA7804's header J1; every box below is placed from that centre.
+How high it sits above the board is not published, so three heights are tried.
 Prior art checked: the checks in build_tl_v2.py (BOARD_PARTS, BOARD_ACCESS) cover the board as sold; this adds the option.
 """
-import bpy, bmesh, os
+import bpy, bmesh, json, os, sys
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-U0, BY, ZT = -12.5, 238.0, 19.7                    # BOARD_U0, BOARD_Y, BOARD_Z + BOARD_T of build_tl_v2.py
+sys.path.insert(0, HERE)
+import board_tsa7802 as amp                         # noqa: E402
+U0, BY = amp.U0, amp.Y                              # BOARD_U0, BOARD_Y of build_tl_v2.py
+ZT = json.load(open(os.path.join(HERE, 'tl_v2_report.json'), encoding='utf-8'))['params']['BOARD_Z'] + amp.T   # the board's top face
+HDR = (-45.1, -25.1)                                # u of the Bluetooth module's two header rows (datasheet p. 10)
+A = (HDR[0] + HDR[1]) / 2 - 17.0                    # u of the optical module's left edge, the side its socket faces
 CUT = (-72.6, -67.4, 224.0, 251.5, 15.0, 46.9)     # the middle guard bar, from the floor to the side rail
 HIGH, LOW, TURN = 10.0, 6.0, 110                   # mm: raised HIGH at the edge of the bay, LOW from TURN mm before its place
 SIDES = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
@@ -56,12 +63,14 @@ free = lambda t, b: not t.overlap(BVHTree.FromPolygons(corners(b), SIDES))
 ok = True
 for w in (5.5, 7.0, 9.0):
     s = w + 1.6                                     # the socket stands on the module's own board
-    tests = [('module', on_board(-80, -46, -17.5, 17.5, w, w + 4)), ('socket', on_board(-86, -76, -5, 5, s, s + 10)),
-             ('plug, axis 4.5 up', on_board(-121, -86, -6, 6, s - 1.5, s + 10.5)), ('plug, axis 6.5 up', on_board(-121, -86, -6, 6, s + 0.5, s + 12.5)),
-             ('module, the way in, raised %g' % HIGH, on_board(-76 + TURN, 200, -17.5, 17.5, w, s + 10, HIGH)),
-             ('module, the rest, raised %g' % LOW, on_board(-76, TURN, -17.5, 17.5, w, s + 10, LOW)),
-             ('socket, the way in, raised %g' % HIGH, on_board(-86 + TURN, 200, -5, 5, s, s + 10, HIGH)),
-             ('socket, the rest, raised %g' % LOW, on_board(-86, TURN, -5, 5, s, s + 10, LOW)), ('cable', (-175, -109, 230, 246, 26, 46))]
+    xe = A - 41 - U0                                # the plug's far end, where the cable leaves it
+    tests = [('module', on_board(A, A + 34, -17.5, 17.5, w, w + 4)), ('socket', on_board(A - 6, A + 4, -5, 5, s, s + 10)),
+             ('plug, axis 4.5 up', on_board(A - 41, A - 6, -6, 6, s - 1.5, s + 10.5)), ('plug, axis 6.5 up', on_board(A - 41, A - 6, -6, 6, s + 0.5, s + 12.5)),
+             ('module, the way in, raised %g' % HIGH, on_board(A + 4 + TURN, A + 280, -17.5, 17.5, w, s + 10, HIGH)),
+             ('module, the rest, raised %g' % LOW, on_board(A + 4, A + 190, -17.5, 17.5, w, s + 10, LOW)),
+             ('socket, the way in, raised %g' % HIGH, on_board(A - 6 + TURN, A + 280, -5, 5, s, s + 10, HIGH)),
+             ('socket, the rest, raised %g' % LOW, on_board(A - 6, A + 190, -5, 5, s, s + 10, LOW)),
+             ('cable', (xe - 66, xe, BY - 8, BY + 8, ZT + 6.3, ZT + 26.3))]
     for name, b in tests:
         a, c = free(whole, b), free(cut, b); ok &= c
         print('module %.1f mm above the board: %-42s bar in place: %-7s bar cut out: %s' % (w, name, 'clear' if a else 'TOUCHES', 'clear' if c else 'TOUCHES'))
@@ -87,17 +96,17 @@ body.color, bpy.data.objects['TL2_BoardProxy'].color = (0.62, 0.66, 0.70, 1), (0
 bar = bpy.data.objects.new('wifi_bar', body.data.copy()); sc.collection.objects.link(bar); bar.color = (0.85, 0.10, 0.08, 1)
 m2 = bar.modifiers.new('bar', 'BOOLEAN'); m2.operation, m2.object, m2.solver = 'INTERSECT', knife, 'EXACT'
 w = 7.0
-add_box('wifi_module', on_board(-80, -46, -13.5, 13.5, w, w + 1.6), (0.10, 0.25, 0.75, 1))
-add_box('wifi_socket', on_board(-86, -72, -5, 5, w + 1.6, w + 11.6), (0.10, 0.25, 0.75, 1))
-add_box('wifi_plug', on_board(-106, -86, -4.5, 4.5, w + 2.6, w + 11.6), (0.95, 0.60, 0.10, 1))
-add_box('wifi_cable', on_board(-150, -106, -1.5, 1.5, w + 5.6, w + 8.6), (0.95, 0.60, 0.10, 1))
+add_box('wifi_module', on_board(A, A + 34, -13.5, 13.5, w, w + 1.6), (0.10, 0.25, 0.75, 1))
+add_box('wifi_socket', on_board(A - 6, A + 8, -5, 5, w + 1.6, w + 11.6), (0.10, 0.25, 0.75, 1))
+add_box('wifi_plug', on_board(A - 26, A - 6, -4.5, 4.5, w + 2.6, w + 11.6), (0.95, 0.60, 0.10, 1))
+add_box('wifi_cable', on_board(A - 70, A - 26, -1.5, 1.5, w + 5.6, w + 8.6), (0.95, 0.60, 0.10, 1))
 for o in list(sc.objects):
     if o.type in ('CAMERA', 'LIGHT'):
         bpy.data.objects.remove(o)
 cam_d = bpy.data.cameras.new('wifi'); cam = bpy.data.objects.new('wifi', cam_d); sc.collection.objects.link(cam); sc.camera = cam
 cam_d.type, cam_d.ortho_scale, cam_d.clip_end = 'ORTHO', 215.0, 10000.0
 d = Vector((-1.0, 0.62, 0.42)).normalized()
-cam.location = Vector((-62.0, 238.0, 42.0)) + d * 4000.0; cam.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler()
+cam.location = Vector((A - U0 + 5.5, BY, 42.0)) + d * 4000.0; cam.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler()
 sc.render.engine = 'BLENDER_WORKBENCH'
 sh = sc.display.shading; sh.light, sh.color_type, sh.show_cavity, sh.show_shadows = 'STUDIO', 'OBJECT', True, False
 sc.world = sc.world or bpy.data.worlds.new('wifi'); sc.world.color = (1.0, 1.0, 1.0)
