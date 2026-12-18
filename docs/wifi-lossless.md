@@ -41,7 +41,7 @@ For a **pair** of speakers, on top of the [standard list](../README.md#everythin
 
 You also need side cutters, and the **USBi programmer** that is already on the standard list.
 
-The amplifier board is the same TSA7804B. Keep its Bluetooth module: with it you can go back at any time. A phone and a Wi-Fi network are assumed, and a music service with lossless sound or your own FLAC files.
+The amplifier board is the same TSA7802B. Keep its Bluetooth module: with it you can go back at any time. A phone and a Wi-Fi network are assumed, and a music service with lossless sound or your own FLAC files.
 
 **The splitter's highest sampling rate is not stated by the seller.** CD quality passes any of them. If the sound drops out with high-resolution music, set the streamer's output to 48 kHz: the speaker loses nothing by it.
 
@@ -59,7 +59,7 @@ Wi-Fi ─► WiiM Pro ─ optical cable ─► splitter ─┬─ optical cable 
 
 ## Fitting the module
 
-The bay was designed for the board with its Bluetooth module. The optical socket looks out to the left, between the two RCA sockets, and **one thin guard bar stands in its way**. Cut that one out. The printed parts stay the same for both versions, so you can decide later.
+The bay was designed for the board with its Bluetooth module. The optical socket looks out to the left, at the board's left edge, and **one thin guard bar stands in its way**. Cut that one out. The printed parts stay the same for both versions, so you can decide later.
 
 ![Bar to cut out](images/wifi_module_fit.png)
 
@@ -67,7 +67,7 @@ The bay was designed for the board with its Bluetooth module. The optical socket
 
 1. **Cut the middle guard bar** with side cutters: once at the floor, once just under the long horizontal bar. It is 3.5 mm thick. Leave everything above the horizontal bar. Smooth the two stumps.
 2. **Power off.** Photograph the Bluetooth module on the board. In the maker's photos it stands in two black socket strips and pulls straight up. If yours is soldered, stop: this option does not suit that board.
-3. **Press the optical module into the same two strips**, its optical socket towards the two RCA sockets. Both rows of ten pins must sit in their strip, none beside it. Check twice: turned round or shifted by one pin, it could be damaged.
+3. **Press the optical module into the same two strips**, its optical socket towards the board's left edge, the side of the line-in jack. Both rows of ten pins must sit in their strip, none beside it. Check twice: turned round or shifted by one pin, it could be damaged.
 4. **Slide the board in from the right** as in the [assembly guide](assembly.md#steps), step 12, with one difference. Raise it by 10 mm for the first 6 cm, then **by only 6 mm for the rest of the way**. Higher up, the optical socket would hit the horizontal bar. Then lower it onto its pins.
 5. Take the dust plug out of the socket, if it has one, and push in the optical cable until it clicks. It fits only one way up.
 
@@ -82,9 +82,9 @@ The filters of [program 1 and program 2](electronics.md#two-crossover-programs) 
 | **Left** | input **2** (digital, "I2S left") only |
 | **Right** | input **3** (digital, "I2S right") only |
 
-Leave out inputs 0 and 1, the RCA sockets. TinySine's own program mixes them in, which adds the noise of an unused analogue input. These numbers come from the program TinySine offers for this board; [test them with a left/right track](#first-test).
+Leave out inputs 0 and 1, the 3.5 mm line-in. TinySine's own program switches to them whenever the digital input is silent, which would bring in the noise of an unused analogue input. These numbers come from the program TinySine offers for this board; [test them with a left/right track](#first-test).
 
-If you want to use the volume knob, add one block to each program: TinySine's own program reads the knob's port as **AUX_ADC_1** and passes it to an **external volume control** (`SingleSWExtVol` in the project file). Put it right behind the input, before the filters, with both the woofer's and the tweeter's path behind it.
+If you want to use the volume knob, add one block to each program: TinySine's program "with external POTs" reads the knob's pin, **ADC0**, the main volume, and passes it to an **external volume control** (`ExtSWGainDB` in the project file). Put it right behind the input, before the filters, with both the woofer's and the tweeter's path behind it.
 
 ## Volume: read this before you switch on
 
@@ -156,7 +156,7 @@ Only for those who want to play by Bluetooth with the **streamer switched off**.
 
 | Idea | Why not |
 |---|---|
-| RCA cables from a streamer or a separate DAC | the music would become analogue and then digital again before the crossover |
+| An analogue cable from a streamer or a separate DAC to the line-in jack | the music would become analogue and then digital again before the crossover |
 | A streamer with a built-in amplifier | WiiM's can only split off a subwoofer. They cannot drive woofer and tweeter separately with this crossover |
 | Hypex FA122 amplifier modules with digital input | about €430 each, mains voltage inside, and 315 × 120 mm: too big for the bay |
 | HiFiBerry Beocreate with a Raspberry Pi in each speaker | 18 × 14 cm, too big for the bay. How two of them keep left and right in step is not documented |

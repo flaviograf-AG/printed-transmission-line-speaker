@@ -2944,8 +2944,14 @@ def self_crossings(bm):
 # ============================== driver protector and its magnets (decision 45, 2026-12-10) ==============================
 # A removable guard in front of the driver, four arms (three before the petal rim, 2026-12-13) with a round foot each (after SB Acoustics' Satori tweeter
 # guard); it keeps a hand off, not a finger. It is held by magnets 20 x 6 that are glued, after printing, into pockets
-# bored from the outside behind the flare, at most 3 mm from its surface. The feet carry a steel disc or a second
-# magnet in direct contact with the waveguide's surface; which of the two, an experiment decides.
+# bored from the outside behind the flare, at most 3 mm from its surface. Since 2026-12-18 each foot carries a steel
+# disc 20 x 2, and no glue (it holds poorly on PETG): a lip round the pocket's mouth takes the magnet's pull, the disc
+# goes in from behind through the foot, and a printed plug closes the foot again. The protector will be pulled off by
+# its middle, all four feet at once, so the hold must stay well under what the arms take: a beam estimate gives about
+# 12.5 kg at the hub for printed PETG at 40 MPa along its lines. The lip's thickness sets the gap and so the hold: at
+# 2.5 mm (a gap of about 4.8 mm, foot resting on the waveguide) an N42 magnet in the head pulls a 2 mm disc with about
+# 0.8 kg (charge model, scaled to a thin disc), at most 1.2 kg on thick steel: 3.3 to 4.9 kg for the four feet. Magnets
+# in the feet would hold about 11 kg: not offered.
 # Prior art checked: the Satori guard (shape only); magnet pockets in printed parts (maker guides: pocket = magnet
 # + 0.2 to 0.4 mm, test print first); magnetic speaker grilles with magnets on one side and steel on the other
 # (US 7,856,114). Nothing to reuse as code.
@@ -2959,13 +2965,17 @@ MAG_SKIN, MAG_SKIN_MAX = 2.0, 3.0  # plastic left between the pocket's end and t
 MAG_ACCESS_CLEAR = 30.0          # air behind each pocket's opening along its axis, at least: room to set a magnet in and start a rod.
                                  # The head lies waveguide down and the magnet drops to the end (2026-12-17: channels about 7 cm deep)
 MAG_SEAM_WEB = 2.0               # plastic between a pocket and the ring's seam wall (2026-12-17; the ring lies against that wall)
-GUARD_PROUD = 0.5                # the glued piece stands this far out of the foot, so only it touches the waveguide
-GUARD_FOOT_D, GUARD_FOOT_BASE = 25.0, 2.5   # foot: pocket for the piece with 2.25 mm of wall, 2.5 mm under it
+GUARD_FACE_GAP = 0.25            # the foot's face stands this far off the waveguide's highest point under it (in the model; the magnet closes it)
+GUARD_LIP_T, GUARD_LIP_D = 2.5, 19.0   # the disc's face behind the foot's face (sets the hold, see above), and the lip's opening (0.5 mm over the disc's edge)
+GUARD_SEAT_SLOPE = 65.0          # the lip's underside, where the disc's edge rests, is a cone this steep against the pocket's cross-section: in
+                                 # print the pocket leans 18 degrees, so it stays 47 degrees from level and needs no support (a flat one did)
+GUARD_PLUG_D, GUARD_PLUG_PLAY = MAG_POCKET_D - 0.2, 0.1   # plug that closes a foot behind its piece: diameter, and axial play to the piece
+GUARD_FOOT_D, GUARD_FOOT_T = 25.0, 8.0     # foot: a round pocket with 2.25 mm of wall; from its face to its back
 GUARD_ARM_W, GUARD_ARM_H = 4.0, 12.0   # arm: thin across the sound, deep along it (pressed at the hub with 5 kg it gives about 4 mm)
 GUARD_CLEAR = 22.0               # the arms pass this far in front of the driver's flange face (cone travel 5.7 mm, surround)
 GUARD_HUB_R = 6.0
 GUARD_PAD = (10.0, 16.0)         # each arm ends in a pad this wide and long on the bed; the foot rises from it at 45 degrees or steeper
-GUARD_DISC_T = 2.0               # steel discs 20 x 2 instead of magnets in the feet: a printed spacer goes under each
+GUARD_DISC_T = 2.0               # the steel discs in the feet, 20 x 2
 GUARD_REPORT = {}
 
 
@@ -3308,39 +3318,70 @@ def hull_object(name, pts):
 
 def build_guard(head):
     """the driver protector, in place on the waveguide. Printed with its front face on the bed (print-up = +y), so
-    every face that looks towards the front must rise at 45 degrees or steeper; checked. Raises if it touches the
-    head, comes nearer the driver than GUARD_CLEAR, or a foot's rim would touch the waveguide before the glued
-    piece does."""
+    every face that looks towards the front must rise at 45 degrees or steeper and nothing may start in the air; checked.
+    Raises if it touches the head, comes nearer the driver than GUARD_CLEAR, or a foot has no lip in front of its disc
+    or no way in from behind.
+    Returns the guard and its report; makes the plugs that close the feet (guard_plugs)."""
     H, W = GUARD_ARM_H, GUARD_ARM_W
     yf = RECESS_FRONT - GUARD_CLEAR - H           # front face: the bed
     sec = [(-W / 2, 0.0), (W / 2, 0.0), (W / 2, H - 2.5), (W / 2 - 1.2, H), (-W / 2 + 1.2, H), (-W / 2, H - 2.5)]   # (round the axis, depth)
     ax = Vector((0.0, 0.0, Z4))
     guard = sweep_mesh('TL2_Guard', [[(GUARD_HUB_R * q * cos(2 * pi * k / 24), yf + dy, Z4 + GUARD_HUB_R * q * sin(2 * pi * k / 24))
                                       for k in range(24)] for dy, q in ((0.0, 1.0), (H - 2.5, 1.0), (H, 0.8))])
-    rf, rp, feet, steep = GUARD_FOOT_D / 2, MAG_POCKET_D / 2, [], 90.0
+    rf, rp, feet, steep, seats = GUARD_FOOT_D / 2, MAG_POCKET_D / 2, [], 90.0, []
     for i, az in enumerate(GUARD_AZ):
         fr = guard_frame(az); P, n, t, ec, er = fr
-        d0 = seat_extremes(fr, MAG_D / 2)[1]      # a flat piece rests on the two points where the funnel rises most under it
-        rim, floor, back = d0 + GUARD_PROUD, d0 + MAG_T, d0 + MAG_T + GUARD_FOOT_BASE
-        if seat_extremes(fr, rf)[1] > rim - 0.15:
-            raise RuntimeError('guard foot %d: its rim would touch the waveguide before the glued piece' % i)
+        rim = seat_extremes(fr, rf)[1] + GUARD_FACE_GAP   # the foot's face, resting on the highest points of the waveguide under it
+        face, back = rim + GUARD_LIP_T, rim + GUARD_FOOT_T   # the piece's face, behind the lip; the foot's back
         puck = [P + n * o + t * (rf * cos(2 * pi * k / 40)) + ec * (rf * sin(2 * pi * k / 40)) for o in (rim, back) for k in range(40)]
         low = min(puck, key=lambda c: c.y)        # the foot's corner nearest the bed
         r_end = hypot(low.x, low.z - Z4) - 0.8 * (low.y - yf)
         pad = [ax + er * r + ec * c + Vector((0.0, yf + d, 0.0)) for r in (r_end - GUARD_PAD[1], r_end)
                for c in (-GUARD_PAD[0] / 2, GUARD_PAD[0] / 2) for d in (0.0, 1.0)]
-        foot = hull_object('guardfoot%d' % i, puck + pad)
+        ring = [t * cos(2 * pi * k / 40) + ec * sin(2 * pi * k / 40) for k in range(40)]   # the foot's tube, along its pocket down to the bed,
+        bed = [P + u * rf + n * ((yf - (P + u * rf).y) / n.y) for u in ring]   # so the pocket comes out on the bed and no sliver of it starts in the air
+        foot = hull_object('guardfoot%d' % i, puck + pad + bed)
         for f in foot.data.polygons:              # printed front face down: no face may hang flatter than 45 degrees
             if f.normal.y < -1e-4 and max(foot.data.vertices[v].co.y for v in f.vertices) > yf + 1e-3:
                 steep = min(steep, math.degrees(math.acos(min(1.0, -f.normal.y))))
+        a = math.radians(GUARD_SEAT_SLOPE)        # the lip's underside: its face looks into the pocket, n cos a - (radial) sin a
+        under = min(math.degrees(math.acos(min(1.0, -g.y))) for g in
+                    (n * cos(a) - (t * cos(2 * pi * k / 360) + ec * sin(2 * pi * k / 360)) * sin(a) for k in range(360)) if g.y < -1e-4)
+        if under < 44.5:
+            raise RuntimeError('guard foot %d: the lip under its disc hangs at %.1f degrees from level in print' % (i, under))
+        steep = min(steep, under)
         boolean(guard, foot, 'UNION')
         arm = sweep_mesh('guardarm%d' % i, [[tuple(ax + er * r + ec * c + Vector((0.0, yf + d, 0.0))) for (c, d) in sec] for r in (1.0, r_end)])
         boolean(guard, arm, 'UNION')
-        boolean(guard, tilted_cylinder('guardpocket%d' % i, P, n, t, ec, rp, rim - 3.0, floor), 'DIFFERENCE')
-        feet.append(dict(azimuth_deg=az, piece_face_above_tangent_plane_mm=round(d0, 2), arm_end_r=round(r_end, 1),
-                         pocket_depth_mm=round(floor - rim, 2)))
+        seats.append((fr, rim, face))
+        feet.append(dict(azimuth_deg=az, foot_face_above_tangent_plane_mm=round(rim, 2), arm_end_r=round(r_end, 1)))
     if steep < 44.5:
         raise RuntimeError('guard: a foot hangs at %.1f degrees from level in print' % steep)
+    whole = bpy.data.objects.new('guard_whole', guard.data.copy()); bpy.context.scene.collection.objects.link(whole)
+    plugs = guard_plugs(whole, seats[0])          # the four seats are alike (90 degrees apart on a waveguide with four petals)
+    bpy.data.objects.remove(whole)
+    ts = math.tan(math.radians(GUARD_SEAT_SLOPE))
+    for i, (fr, rim, face) in enumerate(seats):   # the lip's opening, the cone under it, then the pocket right through the foot
+        P, n, t, ec, er = fr
+        top = face - (MAG_D - GUARD_LIP_D) / 2 * ts   # the cone meets the disc's edge exactly at its face
+        prof = [(rim - 3.0, GUARD_LIP_D / 2), (top, GUARD_LIP_D / 2), (top + (rp - GUARD_LIP_D / 2) * ts, rp), (face + 60.0, rp)]
+        boolean(guard, sweep_mesh('guardpocket%d' % i, [[tuple(P + n * so + t * (r * cos(2 * pi * k / 96)) + ec * (r * sin(2 * pi * k / 96)))
+                                                        for k in range(96)] for so, r in prof]), 'DIFFERENCE')
+    bm = bmesh.new(); bm.from_mesh(guard.data)    # printed front face down: nothing may start in the air, whatever its slope
+    lows = [v.co.copy() for v in bm.verts if v.co.y > yf + 0.05 and v.link_edges and all(e.other_vert(v).co.y > v.co.y + 1e-4 for e in v.link_edges)]
+    bm.free()
+    if lows:
+        raise RuntimeError('guard: %d points start in the air in print, the first %.1f mm above the bed' % (len(lows), min(c.y for c in lows) - yf))
+    gt = part_bvh(guard)
+    for i, (fr, rim, face) in enumerate(seats):
+        P, n, t, ec, er = fr
+        if gt.ray_cast(P + n * (face + 1.0), n, 100.0)[0] is not None:
+            raise RuntimeError('guard foot %d: its pocket does not open behind' % i)
+        for k in range(8):                        # the lip must stand in front of the disc's edge all round, where the disc's face is
+            edge = P + n * (face + 1.0) + (t * cos(k * pi / 4) + ec * sin(k * pi / 4)) * (MAG_D / 2 - 0.02)
+            h = gt.ray_cast(edge, -n, 3.0)
+            if h[0] is None or abs(h[3] - 1.0 - 0.02 * ts) > 0.05:
+                raise RuntimeError('guard foot %d: no lip in front of the piece\'s edge at %d degrees' % (i, k * 45))
     hb, gb = part_bvh(head), part_bvh(guard)
     if hb.overlap(gb):
         raise RuntimeError('guard: it cuts into the head')
@@ -3360,13 +3401,45 @@ def build_guard(head):
                        arms_in_front_of_flange_mm=round(RECESS_FRONT - (yf + H), 1), nearest_to_head_mm=round(near, 2),
                        flattest_face_in_print_deg=round(steep, 1), plastic_cm3=round(vol, 1), grams=round(vol * PETG * 1e6),
                        size_xz_mm=[round(bb[1] - bb[0], 1), round(bb[5] - bb[4], 1)], height_in_print_mm=round(bb[3] - bb[2], 1),
-                       magnet_to_piece_gap_mm=round(MAG_SKIN - seat_extremes(guard_frame(0.0), MAG_POCKET_D / 2)[0] + feet[0]['piece_face_above_tangent_plane_mm'], 2))
+                       lip=dict(disc_face_behind_foot_face_mm=GUARD_LIP_T, opening_d_mm=GUARD_LIP_D, over_disc_edge_mm=round((MAG_D - GUARD_LIP_D) / 2, 2),
+                                underside_cone_deg=GUARD_SEAT_SLOPE),
+                       pocket=dict(d_mm=MAG_POCKET_D, through=True), plugs=plugs,
+                       magnet_to_piece_gap_mm=round(MAG_SKIN - seat_extremes(seats[0][0], MAG_POCKET_D / 2)[0] + seats[0][2], 2))
+
+
+def guard_plugs(whole, seat):
+    """what the pocket takes out of a foot behind its disc, as plugs that close the foot again, flush with its
+    outside: four in a row, turned to stand on their flat end in print (print-up = +y, like the guard); hidden;
+    exported by analysis/export_stl.py. A plug carries only the disc's weight: a snug fit or a dab of silicone holds it."""
+    fr, rim, face = seat; P, n, t, ec, er = fr
+    R = n.rotation_difference(Vector((0.0, 1.0, 0.0))).to_matrix()
+    s0 = face + GUARD_DISC_T + GUARD_PLUG_PLAY
+    src = bpy.data.objects.new('plugsrc', whole.data.copy()); bpy.context.scene.collection.objects.link(src)
+    boolean(src, tilted_cylinder('plugcyl', P, n, t, ec, GUARD_PLUG_D / 2, s0, face + 60.0), 'INTERSECT')
+    if nonmanifold(src) or volume(src) < 100.0:
+        raise RuntimeError('guard plug: not a closed solid (%s open edges)' % nonmanifold(src))
+    one = [R @ (v.co - (P + n * s0)) for v in src.data.vertices]
+    bm = bmesh.new()                              # the boolean's faces are copied as they are, not triangulated again
+    for k in range(len(GUARD_AZ)):
+        off = Vector((30.0 * (k - (len(GUARD_AZ) - 1) / 2), 0.0, Z4 - 150.0))
+        part = bmesh.new(); part.from_mesh(src.data)
+        for v, c in zip(part.verts, one):
+            v.co = c + off
+        me = bpy.data.meshes.new('plugpart'); part.to_mesh(me); part.free(); bm.from_mesh(me); bpy.data.meshes.remove(me)
+    me = bpy.data.meshes.new('TL2_GuardPlugs'); bm.to_mesh(me); bm.free()
+    ob = bpy.data.objects.new('TL2_GuardPlugs', me); bpy.context.scene.collection.objects.link(ob)
+    if nonmanifold(ob):
+        raise RuntimeError('guard plugs: %d open edges' % nonmanifold(ob))
+    ob.hide_render = True; ob.hide_viewport = True
+    out = dict(count=len(GUARD_AZ), d_mm=GUARD_PLUG_D, length_mm=round(max(c.y for c in one), 1), cm3_each=round(volume(src) / 1000.0, 2),
+               behind_disc_mm=[MAG_D, GUARD_DISC_T])
+    bpy.data.objects.remove(src)
+    return out
 
 
 def guard_extras(head):
-    """two small things to print for the experiment: spacers that go under steel discs in the feet (the feet's
-    pockets are as deep as a magnet), and a piece of the head round the first seat, with its pocket, to try magnets
-    and discs on before the head is printed. Both hidden; exported by analysis/export_stl.py."""
+    """a piece of the head round the first seat, with its pocket, to try magnets and discs on before the head is
+    printed. Hidden; exported by analysis/export_stl.py."""
     P, n, t, ec, er = guard_frame(GUARD_AZ[0])
     test = bpy.data.objects.new('TL2_MagnetTest', head.data.copy()); bpy.context.scene.collection.objects.link(test)
     box = sweep_mesh('magtestbox', [[tuple(Vector((0.0, y, Z4)) + ec * c + er * r) for (c, r) in ((-20.0, 92.0), (20.0, 92.0), (20.0, 142.0), (-20.0, 142.0))]
@@ -3374,20 +3447,8 @@ def guard_extras(head):
     boolean(test, box, 'INTERSECT')
     if nonmanifold(test) or volume(test) < 20000.0:
         raise RuntimeError('magnet test piece: not a closed solid (%s open edges, %.1f cm3)' % (nonmanifold(test), volume(test) / 1000.0))
-    spacers = None
-    for k in range(len(GUARD_AZ)):
-        c = sweep_mesh('TL2_GuardSpacers' if k == 0 else 'spacer%d' % k,
-                       [[(30.0 * (k - (len(GUARD_AZ) - 1) / 2) + (MAG_D / 2 - 0.1) * cos(2 * pi * j / 48), y, Z4 - 150.0 + (MAG_D / 2 - 0.1) * sin(2 * pi * j / 48))
-                         for j in range(48)] for y in (P.y, P.y + MAG_T - GUARD_DISC_T)])
-        if spacers is None:
-            spacers = c
-        else:
-            bm = bmesh.new(); bm.from_mesh(spacers.data); bm.from_mesh(c.data); bm.to_mesh(spacers.data); bm.free()
-            bpy.data.objects.remove(c)
-    for ob in (test, spacers):
-        ob.hide_render = True; ob.hide_viewport = True
-    return dict(test_piece_cm3=round(volume(test) / 1000.0, 1), test_piece_bbox=[round(c, 1) for c in bbox(test)],
-                spacers=dict(count=len(GUARD_AZ), d_mm=MAG_D - 0.2, t_mm=MAG_T - GUARD_DISC_T, for_discs_mm=[MAG_D, GUARD_DISC_T]))
+    test.hide_render = True; test.hide_viewport = True
+    return dict(test_piece_cm3=round(volume(test) / 1000.0, 1), test_piece_bbox=[round(c, 1) for c in bbox(test)])
 
 
 # ============================== ornament (2026-12-14) ==============================

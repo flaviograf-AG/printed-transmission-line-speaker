@@ -1,6 +1,8 @@
 # Printed transmission-line speaker
 
-An active, Bluetooth, 3D-printed loudspeaker: a 6.5-inch coaxial driver in a waveguide with four petals, a filled bulb behind it, and a 1.5 m folded, tapering pipe that ends in a finned mouth at the floor. It prints in three large parts, bolts together without permanent glue, and holds its own amplifier, crossover and Bluetooth receiver.
+A do-it-yourself hi-fi loudspeaker, 3D-printed and active. It aims to get as much deep, low-distortion bass as it can out of a small driver, and gives up loudness for it: about 95 dB at most. It is made for careful listening at home, not for parties ([key figures](#key-figures)). It is meant to play FLAC files, not MP3, straight from a phone over Bluetooth with aptX. aptX compresses the music again on the way, but loses little; an MP3 would be compressed twice. For no loss at all there is a [Wi-Fi option](#option-for-purists-lossless-over-wi-fi).
+
+All the sound comes from one point: a 6.5-inch coaxial driver, its tweeter in the middle of the woofer, set in a waveguide with four petals. Behind the driver a bulb with a padded cage opens into a 1.5 m folded pipe that narrows towards a finned mouth at the speaker's base. One board in each speaker is amplifier, crossover and Bluetooth receiver at once: no separate amplifier is needed. The speaker prints in three large parts and a ring round the driver, and bolts together without permanent glue.
 
 > **Status: design complete, never built.** No part of this speaker has been printed, assembled or measured yet. The geometry has been checked in the model and in a slicer. Every acoustic figure here is an **estimate** from a simulation and from the driver maker's published curves. Print the two small test pieces before you commit more than 8 kg of filament.
 
@@ -37,7 +39,7 @@ Guides: [assembly](docs/assembly.md) · [padding](docs/padding.md) · [sealing](
 | Add-on | What it is for |
 |---|---|
 | **Gel pads** (7 per speaker) | Four under the body keep vibration out of the floor and stop it sliding. **Three between head and body** (the top and the middle part) stop vibration passing from one to the other and keep them from buzzing against each other: at the front the two parts touch only through the pads. At the rear the cap bolts both together, so the separation is not complete. The pads sit in printed pockets 1 mm deep and stand 1 mm proud. |
-| **Magnets and driver protector** | A removable four-arm guard keeps a hand off the cone, with one foot on each petal. Four magnets hide in the head, behind 2.0–2.4 mm of plastic; the guard's feet carry steel discs or a second set of magnets. Nothing shows when it is off. |
+| **Magnets and driver protector** | A removable four-arm guard keeps a hand off the cone, with one foot on each petal. Four magnets hide in the head, behind 2.0–2.4 mm of plastic; the guard's feet carry steel discs, held by a lip in each foot, without glue. Nothing shows when it is off. |
 | **Hooks for the padding** | Ten hooks on the cage and 29 hooked fins in the neck of the bulb, the rear cap and run 3, each with a hole; and two plain thread eyes on the outer wall of the rear cap's dome. All padding is held twice: by the hooks, and by nylon thread laced through the holes. |
 | **Liquid-gasket grooves** | A groove round each opening of the rear joint takes a bead of silicone, so the joint is airtight and can still be opened. |
 | **Cable pipes** | Two oval pipes under the rear cap let the two speaker cables in; silicone closes the gap round them. |
@@ -62,6 +64,8 @@ Guides: [assembly](docs/assembly.md) · [padding](docs/padding.md) · [sealing](
 | Loudness (estimate) | about 95 dB at 1 m from 50 Hz up, 92 dB at 45 Hz, 89 dB at 40 Hz, at full volume (11 V, about 15 W). The cone then just reaches its ±4.5 mm |
 | Placement | free-standing, at least 0.5 m from any wall; top of the furniture or stand at **50–65 cm** |
 
+**Not a loud speaker.** About 95 dB at 1 m from one speaker is all it plays, by calculation, and it never goes beyond that. This is a speaker for listening closely at home, at normal levels, where an even and clean sound matters most. It is not made for parties or for filling a large room. The design puts its effort into accuracy, not loudness: one fixed level holds the whole range, from the deepest note to the highest, so the balance stays the same up to full volume ([chart 6](#chart-6-how-loud-it-can-play)).
+
 ## Conclusions: the recommended setup
 
 **Load program 1, fill the pipe exactly as planned, set the level once, use no limiter, and put each speaker on a 60 cm stand, upright, turned half way towards you (about 15°) and 0.5 m or more from any wall.** On paper that gives an even sound from about 48 Hz up, and about 95 dB at 1 m per speaker, with the same even sound at every volume.
@@ -73,7 +77,7 @@ Guides: [assembly](docs/assembly.md) · [padding](docs/padding.md) · [sealing](
 | **Limiter** | [none](docs/electronics.md#level-no-limiter-needed) | the level in the next line already keeps the cone within its 4.5 mm, the mark where SICA's distortion reaches 10 %. A limiter would change the music; a fixed level does not |
 | **Level** | **set once, so that full volume is 11 V** | about 15 W for the woofer, half of what the amplifier can give. It is also the ceiling of the volume knob. **Do not skip it:** with the amplifier's whole 15.5 V the cone would travel 6.3 mm |
 | **High-pass at 33 Hz** | always on | this is what protects the cone. Without it the deepest notes swing it past 8 mm |
-| **Amplifier and supply** | TinySine TSA7804B with **24 V**, one per speaker | it could give the woofer 30 W; the level uses half of that, so the amplifier never comes near its own limit |
+| **Amplifier and supply** | TinySine TSA7802B with **24 V**, one per speaker | it could give the woofer 30 W; the level uses half of that, so the amplifier never comes near its own limit |
 | **Height** | stand or furniture **60 cm** high (50–65 cm) | puts the driver level with the ears of an adult in an armchair |
 | **Direction** | upright, turned **half way towards you**, about 15° | no need to be exact: from pointing straight at you to 20° past you the sound is nearly the same. The waveguide's petals do that |
 | **Distance to walls** | 0.5 m or more | nearer to a wall the bass gets too strong |
@@ -127,7 +131,7 @@ All in millimetres (the GLB is in metres, as its standard asks).
 
 | Use | Files |
 |---|---|
-| **To print**: each part separately, already turned the way it prints | [`print_tl_v2/`](print_tl_v2): [head](print_tl_v2/TL2_Head.stl), [ring round the driver](print_tl_v2/TL2_Ring.stl), [body](print_tl_v2/TL2_Body.stl), [rear cap](print_tl_v2/TL2_RearCap.stl), [driver protector](print_tl_v2/TL2_Guard.stl), [spacers for steel discs](print_tl_v2/TL2_GuardSpacers.stl), [magnet test piece](print_tl_v2/TL2_MagnetTest.stl), [driver seat test ring](print_tl_v2/TL2_SeatTest.stl), [ornament test plate](print_tl_v2/TL2_OrnamentTest.stl) |
+| **To print**: each part separately, already turned the way it prints | [`print_tl_v2/`](print_tl_v2): [head](print_tl_v2/TL2_Head.stl), [ring round the driver](print_tl_v2/TL2_Ring.stl), [body](print_tl_v2/TL2_Body.stl), [rear cap](print_tl_v2/TL2_RearCap.stl), [driver protector](print_tl_v2/TL2_Guard.stl), [plugs that close its feet](print_tl_v2/TL2_GuardPlugs.stl), [magnet test piece](print_tl_v2/TL2_MagnetTest.stl), [driver seat test ring](print_tl_v2/TL2_SeatTest.stl), [ornament test plate](print_tl_v2/TL2_OrnamentTest.stl) |
 | **Whole speaker in one file** | [`TL2_Assembly.stl`](assembly_tl_v2/TL2_Assembly.stl) (full detail), [`TL2_Assembly_preview.stl`](assembly_tl_v2/TL2_Assembly_preview.stl) (lighter, opens on GitHub), [`TL2_Assembly.glb`](assembly_tl_v2/TL2_Assembly.glb) (five named, coloured parts you can hide one by one) |
 | **Each part in its place in the speaker** | [`assembly_tl_v2/parts/`](assembly_tl_v2/parts): load all five and they fit together |
 | **Editable model** | [`tl_v2.blend`](tl_v2.blend) (Blender 5.3), built entirely by [`build_tl_v2.py`](build_tl_v2.py) |
@@ -180,7 +184,7 @@ Sizes are from the linked pages and reviews, read in December 2026. (†: the sh
 | Body | its mouth | **on build plate only**, tree type. They carry the part while it grows: do not switch them off | 8–10 mm, outside only | 3.78 kg |
 | Rear cap | its joint face | **on build plate only** | none | 1.20 kg |
 | Ring round the driver | its back, curve up | off | none | about 0.08 kg (from the model, not sliced) |
-| Protector, spacers, test piece | as in the file | off | none | 0.08 kg |
+| Protector, plugs, test piece | as in the file | off | none | 0.08 kg |
 
 The head's figures were sliced for the head of 2026-12-13; the head on the new curve will be sliced again before it is printed.
 
@@ -219,7 +223,7 @@ Quantities are for **one** speaker. Double them for a pair.
 | **Body** underside | Gel pad, oval 32 × 25 × 2 mm | 4 | pockets in the four feet |
 | **Head** on **body** | Gel pad, oval 32 × 25 × 2 mm, against vibration between the two | 3 | pockets on top of the body: two at the front, one at the rear |
 | **Head**, behind the petals | Magnet Ø20 × 6 mm | 4 | round pockets, glued with epoxy |
-| **Protector** feet | Steel disc Ø20 × 2 mm on a printed spacer, **or** a second magnet Ø20 × 6 mm | 4 | pockets in the feet, glued with epoxy |
+| **Protector** feet | Steel disc Ø20 × 2 mm | 4 | into the feet from the protector's front, onto a lip; a printed plug closes each foot. No glue |
 
 **Total: 14 × M5 × 30, 14 × M5 washers, 14 × M5 lock nuts, 8 × M4 × 16, 8 × M4/M6 inserts, 2 × M3 inserts, 2 × M3 screws.**
 
@@ -232,14 +236,14 @@ Links were opened in December 2026 unless marked †; those shops refuse automat
 | Item | Per speaker | Link |
 |---|---|---|
 | **Driver**: SICA 6,5 C 1,5 CP, 8 + 8 Ω, code **Z004102** | 1 | [SICA product page](https://sica.it/prodotto/6-5-c-1-5-cp/) · [data sheet 2023](https://sica.it/wp-content/uploads/2023/12/Z004102.pdf) · shops: [Uraltone](https://en.uraltone.com/sica-6-5-c-1-5-cp-8-ohm-6-5-8ohm-6-5-speaker.html), [BS Acoustic](https://www.bsacoustic.com/wide-range-hifi-speakers/65c15cp/), [SoundImports](https://www.soundimports.eu/en/sica-65-c-15-cp.html) (sold out when checked) · [SICA distributors](https://sica.it/distributors/) |
-| **Amplifier + crossover + Bluetooth**: TinySine **TSA7804B** | 1 | [TinySine](https://www.tinysineaudio.com/products/4-x-50w-bluetooth-dsp-amplifier-board-tsa7804bapt-x)† · [Audiophonics](https://www.audiophonics.fr/en/amplifier-boards/tinysine-tsa7804b-p-19161.html) |
+| **Amplifier + crossover + Bluetooth**: TinySine **TSA7802B** | 1 | [TinySine](https://www.tinysineaudio.com/products/2-x-50w-bluetooth-dsp-audio-amplifier-board-tsa7802bapt-x)† · [Audiophonics](https://www.audiophonics.fr/en/amplifier-boards/tinysine-tsa7802b-p-18865.html) |
 | **Programmer** for the board's DSP: TinySine USBi | 1 per pair | [Audiophonics](https://www.audiophonics.fr/en/dsp-av-processors/tinysine-usbi-jtag-dsp-sigma-dsp-programmer-p-14836.html) |
-| **Power supply** 24 V DC, 3–5 A | 1 | [Mean Well GST120A24](https://www.meanwell.com/webapp/product/search.aspx?prod=GST120A) (-P1M has a 5.5 × 2.5 mm plug). The board's jack size is not published: measure it first |
+| **Power supply** 24 V DC, 3–5 A | 1 | [Mean Well GST120A24](https://www.meanwell.com/webapp/product/search.aspx?prod=GST120A) (-P1M has a 5.5 × 2.5 mm plug). The board's jack has a 2.5 mm centre pin, plus in the centre; its outer size is not published: check that the plug fits |
 | **Cable**: flat twin 14 AWG / 2 × 2.5 mm², **4 × 8 mm outside** | 2 × 1.1 m | [Adam Hall KLS 225 FLB](https://www.adamhall.com/shop/en/kls-225-flb-kls225flb) (4 × 8 mm ± 0.2; the maker now sells a successor) · [Southwire 14-2 zip](https://www.southwire.com/wire-cable/networking-audio-and-video/flat-speaker-wire-cl3/p/946146618) |
 | **Capacitor** 47 µF, non-polarised, at least 63 V; protects the tweeter | 1 | [SoundImports](https://www.soundimports.eu/en/027-352.html) · [Mundorf E-Cap](https://www.audiophonics.fr/en/mundorf-ecap/mundorf-e-cap-ecap100-br100-raw-capacitor-100vdc-32vac-47f-p-4267.html) |
 | **Faston receptacles** 2.8 mm and 30 cm of thin lead, for the tweeter | 2 | [RS 613-9817](https://uk.rs-online.com/web/p/products/6139817)† |
-| **Magnets** Ø20 × 6 mm | 4 (or 8) | [neodymium N42](https://www.supermagnete.de/eng/disc-magnets-neodymium/disc-magnet-20mm-6mm_S-20-06-N). Much weaker: [ferrite Ø20 × 5](https://www.supermagnete.de/eng/disc-magnets-ferrite/disc-magnet-20mm-5mm_FE-S-20-05) (no 6 mm one was found) |
-| **Steel discs** Ø20 × 2 mm | 4 (instead of the second 4 magnets) | [supermagnete PAS-20](https://www.supermagnete.de/eng/self-adhesive-metal-discs/metal-discs-self-adhesive-20mm_PAS-20) |
+| **Magnets** Ø20 × 6 mm | 4 | [neodymium N42](https://www.supermagnete.de/eng/disc-magnets-neodymium/disc-magnet-20mm-6mm_S-20-06-N). Much weaker: [ferrite Ø20 × 5](https://www.supermagnete.de/eng/disc-magnets-ferrite/disc-magnet-20mm-5mm_FE-S-20-05) (no 6 mm one was found) |
+| **Steel discs** Ø20 × 2 mm | 4 | [supermagnete PAS-20](https://www.supermagnete.de/eng/self-adhesive-metal-discs/metal-discs-self-adhesive-20mm_PAS-20) |
 | **Gel pads**, oval 32 × 25 × 2 mm | 7 (14 for a pair) | [AliExpress, silicone drum-damper pads, 6 / 12 / 24 pieces](https://de.aliexpress.com/item/1005008231862037.html). **Choose blue** (32 × 25 mm in the seller's picture) or transparent (33 × 25); black and green are 34 × 26–27 and too big for the pockets (32.5 × 25.5). The seller gives no thickness: measure it. Between head and body it must be 2 mm, under the feet a little more does no harm. Otherwise cut them from [Sorbothane sheet 0.08" = 2.03 mm](https://www.dawkes.co.uk/musicmedic-sorbothane-254mm-strips/21032) (choose the 0.08" sheet). A [2.5 mm sheet](https://www.musicdirect.com/equipment/accessories/audioquest-sorbothane-6-x-6-self-stick-sheet-ea/) will do under the feet, but is too thick between head and body |
 | **Rockwool**: Sonorock 035, 60 mm thick | a piece 20 × 30 cm | [Rockwool product page](https://www.rockwool.com/at/produkte/sonorock-035/) · [data sheet](https://www.rockwool.com/syssiteassets/rw-d/datenblatter/leichte-trennwand/db-sonorock-035-rockwool.pdf) |
 | **Fleece to wrap the rockwool**: non-woven polypropylene landscaping fabric (Unkrautvlies, garden fleece), **50 g/m²** | 0.55 × 1.3 m | [Hornbach, Floordirekt 1.5 × 2.5 m](https://www.hornbach.de/p/floordirekt-unkrautvlies-ground-control-schwarz-verrottungsfester-unkrautschutz-rollenware-50-g-m-1-5-x-2-5-m/12344611/) · [Hornbach, 1.5 × 50 m](https://www.hornbach.de/p/unkrautvlies-1-5-x-50-m/6011756/) |
@@ -287,16 +291,16 @@ A transmission line with a leak loses bass and hisses. Full guide: **[docs/seali
 
 ## Amplifier, crossover and Bluetooth
 
-**One board does all three: the TinySine TSA7804B**, one per speaker.
+**One board does all three: the TinySine TSA7802B**, one per speaker.
 
 | | |
 |---|---|
-| Amplifier | 4 × 50 W class D (TPA3116D2). One channel drives the woofer, one the tweeter, two stay free |
+| Amplifier | 2 × 50 W class D (TPA3116D2). One channel drives the woofer, the other the tweeter |
 | Crossover | in the board's signal processor (Analog Devices **ADAU1701**). Crossover filters at 3 kHz, 24 dB per octave |
-| Bluetooth | 5.0 with SBC, AAC, aptX and aptX Low Latency; two boards pair as left and right (TWS) |
-| Other input | stereo RCA |
+| Bluetooth | 5.1 with SBC, AAC, aptX and aptX Low Latency; two boards pair as left and right (TWS) |
+| Other input | stereo 3.5 mm jack (line in) |
 | Supply | 12–24 V DC; this design assumes 24 V |
-| Size | 135 × 92 mm, holes 125 × 82 mm: the bay is made for it |
+| Size | 105 × 75 mm, holes 95 × 65 mm. The bay was first drawn for the larger four-channel version and keeps that shape; its pins and screw posts sit under this board's holes |
 
 **The crossover must be programmed before the tweeter is connected.** As delivered, the board sends full bass to every output, which destroys a tweeter. The two ready-made programs, the wiring and the level setting are in **[docs/electronics.md](docs/electronics.md)**.
 
@@ -496,7 +500,13 @@ The difference the waveguide with its petals makes, compared with the same drive
 | **Dark, dotted:** the previous head (until 17 Dec 2026), exactly from the front | the head before this one: petals already, but the earlier, deeper curve. Shown so you can see what the present curve changed |
 | **Grey, dashed:** an older head with a round edge, exactly from the front | an earlier version of this head. It is shown only to explain why the edge now has petals |
 
-**What it says:** at your seat the waveguide makes the woofer 1.5 to 2.3 dB louder between about 450 Hz and 1.3 kHz, which the crossover takes off again. From the front the round edge tore a hole of 14 dB into the woofer near 2.3 kHz (grey). The petals on the earlier, deeper curve left 5 dB of it; with the curve that starts at the cone less than 1 dB is left, from the front (yellow) and at your seat (blue). The tweeter changed as much: with the previous head it lost 2 to 6 dB between 2.3 and 3 kHz from the front (dotted, deepest at 2.8 kHz); now it loses at most 1.6 dB there. The tweeter is about 2 dB weaker from 3 to 4 kHz at every angle up to 30°. Chart 5 shows what remains when both play together with the filters: about 2 dB either way. Far to the side (green) the woofer loses its upper notes.
+**What it says:**
+
+- **Woofer, at your seat (blue):** the waveguide makes it 1.5 to 2.3 dB louder from about 450 Hz to 1.3 kHz. The crossover takes this off again.
+- **Woofer, the dip near 2.3 kHz:** from the front, an older head with a round edge cut 14 dB out of the woofer there (grey). The previous head's petals reduced the dip to 5 dB (dotted). The present head's curve starts right at the cone and leaves about 1 dB, from the front (yellow) and at your seat (blue).
+- **Tweeter:** from the front, the previous head took 2 to 6 dB from it between 2.3 and 3 kHz, most at 2.8 kHz (dotted). The present head takes at most 1.6 dB there. From 3 to 4 kHz the tweeter is 2 to 3 dB weaker at every angle up to 30°.
+- **Far to the side (green):** the woofer loses its upper notes.
+- **With the filters**, woofer and tweeter together stay within about 2 dB either way ([chart 5](#chart-5-the-whole-speaker)).
 
 ### More
 
@@ -505,11 +515,11 @@ Method, assumptions, weak points and all results: **[docs/calculations.md](docs/
 ## Open points
 
 1. Nothing has been printed, assembled or measured.
-2. Magnets or steel discs in the protector's feet: the test piece decides.
+2. How firmly the protector holds is calculated, not measured: the magnet test piece shows it before the head is printed ([how](docs/assembly.md#driver-protector-and-magnets)).
 3. The padding's cutting pattern is worked out from the model and has not been tried.
 4. The peak near 270 Hz and the trough at 1.3–2 kHz are corrected by filling and filters **on paper only**. The waveguide's share is computed, with the driver's sideways spread as SICA measured it, and is uncertain by 1–3 dB around 2–3 kHz. Measure both places and adjust ([first test](docs/first-test.md)).
 5. The delay between woofer and tweeter can only be set by measurement.
-6. The size of the board's power jack, which side each board plays in stereo pairing, and the volume knob's input to the processor have to be checked on the real board.
+6. The outer size of the board's power jack, which side each board plays in stereo pairing, and the parts' heights on the board (taken from the data sheet's drawing and photos) have to be checked on the real board.
 7. The ring and the first part of the waveguide follow the driver's frame and cone, whose numbers were read off a photograph. **Measure your driver and rebuild the model before you print the head or the ring** ([how](docs/assembly.md#measure-the-driver-first)).
 
 If you build one, please open an issue with what you found, above all if something does not fit.

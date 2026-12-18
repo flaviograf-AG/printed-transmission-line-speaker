@@ -6727,42 +6727,58 @@
    "feet": [
     {
      "azimuth_deg": 20.0,
-     "piece_face_above_tangent_plane_mm": 0.14,
-     "arm_end_r": 109.7,
-     "pocket_depth_mm": 5.5
+     "foot_face_above_tangent_plane_mm": 0.47,
+     "arm_end_r": 109.7
     },
     {
      "azimuth_deg": 110.0,
-     "piece_face_above_tangent_plane_mm": 0.14,
-     "arm_end_r": 109.7,
-     "pocket_depth_mm": 5.5
+     "foot_face_above_tangent_plane_mm": 0.47,
+     "arm_end_r": 109.7
     },
     {
      "azimuth_deg": 200.0,
-     "piece_face_above_tangent_plane_mm": 0.14,
-     "arm_end_r": 109.7,
-     "pocket_depth_mm": 5.5
+     "foot_face_above_tangent_plane_mm": 0.47,
+     "arm_end_r": 109.7
     },
     {
      "azimuth_deg": 290.0,
-     "piece_face_above_tangent_plane_mm": 0.14,
-     "arm_end_r": 109.7,
-     "pocket_depth_mm": 5.5
+     "foot_face_above_tangent_plane_mm": 0.47,
+     "arm_end_r": 109.7
     }
    ],
    "front_face_y": -156.61,
    "front_face_behind_head_front_mm": 1.4,
    "arms_in_front_of_flange_mm": 22.0,
-   "nearest_to_head_mm": 0.42,
-   "flattest_face_in_print_deg": 51.3,
-   "plastic_cm3": 41.3,
-   "grams": 52,
+   "nearest_to_head_mm": 0.25,
+   "flattest_face_in_print_deg": 47.3,
+   "plastic_cm3": 29.9,
+   "grams": 38,
    "size_xz_mm": [
-    224.7,
-    224.7
+    224.8,
+    224.8
    ],
-   "height_in_print_mm": 23.4,
-   "magnet_to_piece_gap_mm": 2.22
+   "height_in_print_mm": 23.6,
+   "lip": {
+    "disc_face_behind_foot_face_mm": 2.5,
+    "opening_d_mm": 19.0,
+    "over_disc_edge_mm": 0.5,
+    "underside_cone_deg": 65.0
+   },
+   "pocket": {
+    "d_mm": 20.5,
+    "through": true
+   },
+   "plugs": {
+    "count": 4,
+    "d_mm": 20.3,
+    "length_mm": 19.4,
+    "cm3_each": 5.21,
+    "behind_disc_mm": [
+     20.0,
+     2.0
+    ]
+   },
+   "magnet_to_piece_gap_mm": 5.06
   },
   "test_piece_cm3": 60.3,
   "test_piece_bbox": [
@@ -6772,16 +6788,7 @@
    -103.4,
    557.2,
    617.9
-  ],
-  "spacers": {
-   "count": 4,
-   "d_mm": 19.8,
-   "t_mm": 4.0,
-   "for_discs_mm": [
-    20.0,
-    2.0
-   ]
-  }
+  ]
  },
  "ring": {
   "marks": [
@@ -6824,7 +6831,7 @@
   "fit_at_plus_minus_0_2": true,
   "seam_step_at_minus_0_2_mm": 0.12,
   "inner_r": 75.0,
-  "guard_clear_mm": 0.85,
+  "guard_clear_mm": 0.7,
   "back": {
    "chamfer_mm": 0.4,
    "chamfer_found_mm": {
@@ -6971,7 +6978,7 @@
   }
  },
  "booleans": {
-  "total": 327,
+  "total": 328,
   "fallbacks": []
  },
  "parts": {
@@ -7019,17 +7026,17 @@
   },
   "TL2_Guard": {
    "nonmanifold": 0,
-   "plastic_cm3": 41.25797444563923,
+   "plastic_cm3": 29.945029971586976,
    "bbox": [
-    -112.32723236083984,
-    112.32723236083984,
+    -112.3759994506836,
+    112.3759994506836,
     -156.60696411132812,
-    -133.19618225097656,
-    365.2740783691406,
-    589.9285278320312
+    -133.03358459472656,
+    365.2253112792969,
+    589.977294921875
    ],
-   "verts": 1012,
-   "faces": 1222
+   "verts": 2381,
+   "faces": 2174
   },
   "TL2_Ring": {
    "nonmanifold": 0,
@@ -7132,5 +7139,1589 @@
   ],
   "tip_sideways_deg": 17.918501211096228,
   "assumptions": "PETG 1.27 g/cm3 solid, except the space behind the flare, counted at 25 % (sparse infill); driver 1.7 kg with its centre of gravity 45 mm behind the seat face; wool, fill, fasteners and the board estimated"
+ },
+ "audit": {
+  "parts": {
+   "head": {
+    "object": "TL2_Head",
+    "nonmanifold": 0,
+    "plastic_cm3": 8670.8,
+    "extent_x": 381.2,
+    "extent_y": 362.9,
+    "extent_z": 381.2,
+    "print": "Y vertical: footprint X x Z, height Y",
+    "fits_bed": true,
+    "bbox": [
+     -190.6,
+     190.6,
+     -158.0,
+     204.9,
+     287.0,
+     668.2
+    ]
+   },
+   "body": {
+    "object": "TL2_Body",
+    "nonmanifold": 0,
+    "plastic_cm3": 4834.3,
+    "extent_x": 291.6,
+    "extent_y": 494.0,
+    "extent_z": 385.1,
+    "print": "Y vertical: footprint X x Z, height Y",
+    "fits_bed": true,
+    "bbox": [
+     -145.8,
+     145.8,
+     -187.0,
+     307.0,
+     -2.0,
+     383.1
+    ]
+   },
+   "cap": {
+    "object": "TL2_RearCap",
+    "nonmanifold": 0,
+    "plastic_cm3": 1552.4,
+    "extent_x": 360.0,
+    "extent_y": 187.5,
+    "extent_z": 416.0,
+    "print": "Y vertical: footprint X x Z, height Y",
+    "fits_bed": true,
+    "bbox": [
+     -180.0,
+     180.0,
+     205.1,
+     392.6,
+     175.6,
+     591.6
+    ]
+   }
+  },
+  "stations": [
+   {
+    "part": "head",
+    "seg": "bulb",
+    "s": 28.6,
+    "y": -87.5,
+    "z": 477.6,
+    "target_cm2": 240.7,
+    "target_net_cm2": 240.7,
+    "measured_cm2": 241.3,
+    "dev_pct": 0.23,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 175.3,
+    "gap_expected": null,
+    "walls": [
+     47.1,
+     46.6
+    ]
+   },
+   {
+    "part": "head",
+    "seg": "bulb",
+    "s": 40.6,
+    "y": -75.5,
+    "z": 477.6,
+    "target_cm2": 265.1,
+    "target_net_cm2": 265.1,
+    "measured_cm2": 266.2,
+    "dev_pct": 0.42,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 184.1,
+    "gap_expected": null,
+    "walls": [
+     29.3,
+     29.3
+    ]
+   },
+   {
+    "part": "head",
+    "seg": "bulb",
+    "s": 52.6,
+    "y": -63.5,
+    "z": 477.6,
+    "target_cm2": 306.0,
+    "target_net_cm2": 306.0,
+    "measured_cm2": 307.5,
+    "dev_pct": 0.49,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 197.9,
+    "gap_expected": null,
+    "walls": [
+     12.9,
+     12.9
+    ]
+   },
+   {
+    "part": "head",
+    "seg": "bulb",
+    "s": 64.6,
+    "y": -51.5,
+    "z": 477.6,
+    "target_cm2": 364.1,
+    "target_net_cm2": 364.1,
+    "measured_cm2": 366.2,
+    "dev_pct": 0.58,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 216.0,
+    "gap_expected": null,
+    "walls": [
+     7.9,
+     7.9
+    ]
+   },
+   {
+    "part": "head",
+    "seg": "bulb",
+    "s": 76.6,
+    "y": -39.5,
+    "z": 477.6,
+    "target_cm2": 437.0,
+    "target_net_cm2": 437.0,
+    "measured_cm2": 439.3,
+    "dev_pct": 0.51,
+    "loops": 1,
+    "cage_zone": true,
+    "gap": 235.7,
+    "gap_expected": null,
+    "walls": [
+     8.2,
+     8.0
+    ]
+   },
+   {
+    "part": "head",
+    "seg": "bulb",
+    "s": 88.6,
+    "y": -27.5,
+    "z": 477.6,
+    "target_cm2": 511.3,
+    "target_net_cm2": 511.3,
+    "measured_cm2": 509.6,
+    "dev_pct": -0.32,
+    "loops": 1,
+    "cage_zone": true,
+    "gap": 239.5,
+    "gap_expected": null,
+    "walls": [
+     8.1,
+     9.5
+    ]
+   },
+   {
+    "part": "head",
+    "seg": "bulb",
+    "s": 100.6,
+    "y": -15.5,
+    "z": 477.6,
+    "target_cm2": 580.9,
+    "target_net_cm2": 580.9,
+    "measured_cm2": 576.0,
+    "dev_pct": -0.84,
+    "loops": 1,
+    "cage_zone": true,
+    "gap": 227.9,
+    "gap_expected": null,
+    "walls": [
+     7.7,
+     6.7
+    ]
+   },
+   {
+    "part": "head",
+    "seg": "bulb",
+    "s": 112.6,
+    "y": -3.5,
+    "z": 477.6,
+    "target_cm2": 642.7,
+    "target_net_cm2": 642.7,
+    "measured_cm2": 638.6,
+    "dev_pct": -0.65,
+    "loops": 1,
+    "cage_zone": true,
+    "gap": 237.0,
+    "gap_expected": null,
+    "walls": [
+     7.0,
+     5.0
+    ]
+   },
+   {
+    "part": "head",
+    "seg": "bulb",
+    "s": 124.6,
+    "y": 8.5,
+    "z": 477.6,
+    "target_cm2": 688.0,
+    "target_net_cm2": 688.0,
+    "measured_cm2": 681.8,
+    "dev_pct": -0.9,
+    "loops": 1,
+    "cage_zone": true,
+    "gap": 232.5,
+    "gap_expected": null,
+    "walls": [
+     6.4,
+     5.0
+    ]
+   },
+   {
+    "part": "head",
+    "seg": "bulb",
+    "s": 136.6,
+    "y": 20.5,
+    "z": 477.6,
+    "target_cm2": 711.2,
+    "target_net_cm2": 711.2,
+    "measured_cm2": 703.2,
+    "dev_pct": -1.14,
+    "loops": 1,
+    "cage_zone": true,
+    "gap": 224.9,
+    "gap_expected": null,
+    "walls": [
+     6.0,
+     5.0
+    ]
+   },
+   {
+    "part": "head",
+    "seg": "bulb",
+    "s": 148.6,
+    "y": 32.5,
+    "z": 477.6,
+    "target_cm2": 712.5,
+    "target_net_cm2": 712.5,
+    "measured_cm2": 703.8,
+    "dev_pct": -1.23,
+    "loops": 1,
+    "cage_zone": true,
+    "gap": 214.5,
+    "gap_expected": null,
+    "walls": [
+     6.0,
+     5.0
+    ]
+   },
+   {
+    "part": "head",
+    "seg": "bulb",
+    "s": 160.6,
+    "y": 44.5,
+    "z": 477.6,
+    "target_cm2": 701.2,
+    "target_net_cm2": 701.2,
+    "measured_cm2": 689.5,
+    "dev_pct": -1.67,
+    "loops": 1,
+    "cage_zone": true,
+    "gap": 202.4,
+    "gap_expected": null,
+    "walls": [
+     6.1,
+     5.0
+    ]
+   },
+   {
+    "part": "head",
+    "seg": "bulb",
+    "s": 172.6,
+    "y": 56.5,
+    "z": 477.6,
+    "target_cm2": 678.9,
+    "target_net_cm2": 678.9,
+    "measured_cm2": 668.3,
+    "dev_pct": -1.57,
+    "loops": 1,
+    "cage_zone": true,
+    "gap": 188.8,
+    "gap_expected": null,
+    "walls": [
+     6.2,
+     5.0
+    ]
+   },
+   {
+    "part": "head",
+    "seg": "bulb",
+    "s": 184.6,
+    "y": 68.5,
+    "z": 477.6,
+    "target_cm2": 648.1,
+    "target_net_cm2": 648.1,
+    "measured_cm2": 637.7,
+    "dev_pct": -1.6,
+    "loops": 1,
+    "cage_zone": true,
+    "gap": 174.0,
+    "gap_expected": null,
+    "walls": [
+     6.4,
+     5.0
+    ]
+   },
+   {
+    "part": "head",
+    "seg": "bulb",
+    "s": 196.6,
+    "y": 80.5,
+    "z": 477.6,
+    "target_cm2": 610.7,
+    "target_net_cm2": 610.7,
+    "measured_cm2": 599.2,
+    "dev_pct": -1.89,
+    "loops": 1,
+    "cage_zone": true,
+    "gap": 158.3,
+    "gap_expected": null,
+    "walls": [
+     6.6,
+     5.0
+    ]
+   },
+   {
+    "part": "head",
+    "seg": "bulb",
+    "s": 208.6,
+    "y": 92.5,
+    "z": 477.6,
+    "target_cm2": 567.9,
+    "target_net_cm2": 567.9,
+    "measured_cm2": 556.4,
+    "dev_pct": -2.02,
+    "loops": 1,
+    "cage_zone": true,
+    "gap": 12.4,
+    "gap_expected": null,
+    "walls": [
+     134.2,
+     85.0
+    ]
+   },
+   {
+    "part": "head",
+    "seg": "bulb",
+    "s": 220.6,
+    "y": 104.5,
+    "z": 477.6,
+    "target_cm2": 520.9,
+    "target_net_cm2": 520.9,
+    "measured_cm2": 508.3,
+    "dev_pct": -2.41,
+    "loops": 1,
+    "cage_zone": true,
+    "gap": 11.9,
+    "gap_expected": null,
+    "walls": [
+     127.9,
+     85.2
+    ]
+   },
+   {
+    "part": "head",
+    "seg": "bulb",
+    "s": 232.6,
+    "y": 116.5,
+    "z": 477.6,
+    "target_cm2": 474.1,
+    "target_net_cm2": 474.1,
+    "measured_cm2": 462.7,
+    "dev_pct": -2.42,
+    "loops": 1,
+    "cage_zone": true,
+    "gap": 218.1,
+    "gap_expected": null,
+    "walls": [
+     6.9,
+     6.5
+    ]
+   },
+   {
+    "part": "head",
+    "seg": "bulb",
+    "s": 244.6,
+    "y": 128.5,
+    "z": 477.6,
+    "target_cm2": 428.7,
+    "target_net_cm2": 428.7,
+    "measured_cm2": 418.8,
+    "dev_pct": -2.31,
+    "loops": 1,
+    "cage_zone": true,
+    "gap": 211.2,
+    "gap_expected": null,
+    "walls": [
+     6.9,
+     6.5
+    ]
+   },
+   {
+    "part": "head",
+    "seg": "bulb",
+    "s": 256.6,
+    "y": 140.5,
+    "z": 477.6,
+    "target_cm2": 385.4,
+    "target_net_cm2": 385.4,
+    "measured_cm2": 378.2,
+    "dev_pct": -1.86,
+    "loops": 1,
+    "cage_zone": true,
+    "gap": 204.2,
+    "gap_expected": null,
+    "walls": [
+     6.9,
+     6.5
+    ]
+   },
+   {
+    "part": "head",
+    "seg": "bulb",
+    "s": 268.6,
+    "y": 152.5,
+    "z": 477.6,
+    "target_cm2": 347.6,
+    "target_net_cm2": 347.6,
+    "measured_cm2": 336.8,
+    "dev_pct": -3.12,
+    "loops": 1,
+    "cage_zone": true,
+    "gap": 197.9,
+    "gap_expected": null,
+    "walls": [
+     6.7,
+     6.5
+    ]
+   },
+   {
+    "part": "head",
+    "seg": "bulb",
+    "s": 280.6,
+    "y": 164.5,
+    "z": 477.6,
+    "target_cm2": 313.0,
+    "target_net_cm2": 313.0,
+    "measured_cm2": 305.3,
+    "dev_pct": -2.44,
+    "loops": 1,
+    "cage_zone": true,
+    "gap": 191.8,
+    "gap_expected": null,
+    "walls": [
+     6.8,
+     6.5
+    ]
+   },
+   {
+    "part": "head",
+    "seg": "bulb",
+    "s": 292.6,
+    "y": 176.5,
+    "z": 477.6,
+    "target_cm2": 276.6,
+    "target_net_cm2": 276.6,
+    "measured_cm2": 272.7,
+    "dev_pct": -1.43,
+    "loops": 1,
+    "cage_zone": true,
+    "gap": 184.8,
+    "gap_expected": null,
+    "walls": [
+     8.5,
+     6.6
+    ]
+   },
+   {
+    "part": "head",
+    "seg": "bulb",
+    "s": 304.6,
+    "y": 188.5,
+    "z": 477.6,
+    "target_cm2": 247.3,
+    "target_net_cm2": 247.3,
+    "measured_cm2": 246.3,
+    "dev_pct": -0.39,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 176.8,
+    "gap_expected": null,
+    "walls": [
+     25.3,
+     7.3
+    ]
+   },
+   {
+    "part": "head",
+    "seg": "bulb",
+    "s": 316.6,
+    "y": 200.5,
+    "z": 477.6,
+    "target_cm2": 239.8,
+    "target_net_cm2": 239.8,
+    "measured_cm2": 239.8,
+    "dev_pct": 0.01,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 174.7,
+    "gap_expected": null,
+    "walls": [
+     26.6,
+     8.3
+    ]
+   },
+   {
+    "part": "cap",
+    "seg": "cap",
+    "s": 336.0,
+    "y": 219.8,
+    "z": 476.4,
+    "target_cm2": 240.5,
+    "target_net_cm2": 240.5,
+    "measured_cm2": 241.9,
+    "dev_pct": 0.58,
+    "loops": 2,
+    "cage_zone": false,
+    "gap": 174.0,
+    "gap_expected": 174.1,
+    "walls": [
+     5.8,
+     2.4
+    ]
+   },
+   {
+    "part": "cap",
+    "seg": "cap",
+    "s": 365.5,
+    "y": 247.8,
+    "z": 467.4,
+    "target_cm2": 240.5,
+    "target_net_cm2": 240.5,
+    "measured_cm2": 239.7,
+    "dev_pct": -0.33,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 174.0,
+    "gap_expected": 174.1,
+    "walls": [
+     5.8,
+     7.8
+    ]
+   },
+   {
+    "part": "cap",
+    "seg": "cap",
+    "s": 395.0,
+    "y": 271.6,
+    "z": 450.1,
+    "target_cm2": 240.5,
+    "target_net_cm2": 240.5,
+    "measured_cm2": 240.4,
+    "dev_pct": -0.07,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 174.0,
+    "gap_expected": 174.1,
+    "walls": [
+     5.8,
+     7.4
+    ]
+   },
+   {
+    "part": "cap",
+    "seg": "cap",
+    "s": 424.5,
+    "y": 288.9,
+    "z": 426.3,
+    "target_cm2": 240.5,
+    "target_net_cm2": 240.5,
+    "measured_cm2": 240.4,
+    "dev_pct": -0.07,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 174.0,
+    "gap_expected": 174.1,
+    "walls": [
+     5.8,
+     7.2
+    ]
+   },
+   {
+    "part": "cap",
+    "seg": "cap",
+    "s": 454.1,
+    "y": 297.9,
+    "z": 398.3,
+    "target_cm2": 240.5,
+    "target_net_cm2": 240.5,
+    "measured_cm2": 240.3,
+    "dev_pct": -0.08,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 174.0,
+    "gap_expected": 174.1,
+    "walls": [
+     5.8,
+     7.0
+    ]
+   },
+   {
+    "part": "cap",
+    "seg": "cap",
+    "s": 483.6,
+    "y": 297.9,
+    "z": 368.9,
+    "target_cm2": 240.5,
+    "target_net_cm2": 240.5,
+    "measured_cm2": 240.4,
+    "dev_pct": -0.07,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 174.0,
+    "gap_expected": 174.1,
+    "walls": [
+     5.8,
+     6.9
+    ]
+   },
+   {
+    "part": "cap",
+    "seg": "cap",
+    "s": 513.1,
+    "y": 288.9,
+    "z": 340.9,
+    "target_cm2": 240.5,
+    "target_net_cm2": 240.5,
+    "measured_cm2": 240.4,
+    "dev_pct": -0.07,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 174.0,
+    "gap_expected": 174.1,
+    "walls": [
+     5.8,
+     6.8
+    ]
+   },
+   {
+    "part": "cap",
+    "seg": "cap",
+    "s": 542.6,
+    "y": 271.6,
+    "z": 317.1,
+    "target_cm2": 240.5,
+    "target_net_cm2": 240.5,
+    "measured_cm2": 240.4,
+    "dev_pct": -0.07,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 174.0,
+    "gap_expected": 174.1,
+    "walls": [
+     5.8,
+     6.6
+    ]
+   },
+   {
+    "part": "cap",
+    "seg": "cap",
+    "s": 572.2,
+    "y": 247.8,
+    "z": 299.8,
+    "target_cm2": 240.5,
+    "target_net_cm2": 240.5,
+    "measured_cm2": 239.7,
+    "dev_pct": -0.33,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 174.0,
+    "gap_expected": 174.1,
+    "walls": [
+     5.8,
+     2.9
+    ]
+   },
+   {
+    "part": "cap",
+    "seg": "cap",
+    "s": 601.7,
+    "y": 219.8,
+    "z": 290.8,
+    "target_cm2": 240.5,
+    "target_net_cm2": 240.5,
+    "measured_cm2": 240.0,
+    "dev_pct": -0.21,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 174.0,
+    "gap_expected": 174.1,
+    "walls": [
+     5.8,
+     2.0
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "run3",
+    "s": 627.0,
+    "y": 194.6,
+    "z": 289.6,
+    "target_cm2": 240.5,
+    "target_net_cm2": 240.5,
+    "measured_cm2": 240.4,
+    "dev_pct": -0.07,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 174.0,
+    "gap_expected": 174.1,
+    "walls": [
+     6.4,
+     26.6
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "run3",
+    "s": 647.6,
+    "y": 173.9,
+    "z": 289.6,
+    "target_cm2": 240.5,
+    "target_net_cm2": 240.5,
+    "measured_cm2": 240.4,
+    "dev_pct": -0.07,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 174.0,
+    "gap_expected": 174.1,
+    "walls": [
+     5.0,
+     39.3
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "run3",
+    "s": 668.2,
+    "y": 153.3,
+    "z": 289.6,
+    "target_cm2": 240.5,
+    "target_net_cm2": 240.5,
+    "measured_cm2": 238.9,
+    "dev_pct": -0.66,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 174.0,
+    "gap_expected": 174.1,
+    "walls": [
+     5.6,
+     21.5
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "run3",
+    "s": 688.9,
+    "y": 132.7,
+    "z": 289.6,
+    "target_cm2": 240.5,
+    "target_net_cm2": 240.5,
+    "measured_cm2": 240.4,
+    "dev_pct": -0.07,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 174.0,
+    "gap_expected": 174.1,
+    "walls": [
+     6.0,
+     11.6
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "run3",
+    "s": 709.5,
+    "y": 112.0,
+    "z": 289.6,
+    "target_cm2": 240.5,
+    "target_net_cm2": 240.5,
+    "measured_cm2": 240.4,
+    "dev_pct": -0.07,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 174.0,
+    "gap_expected": 174.1,
+    "walls": [
+     6.0,
+     7.0
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "run3",
+    "s": 730.1,
+    "y": 91.4,
+    "z": 289.6,
+    "target_cm2": 240.5,
+    "target_net_cm2": 240.5,
+    "measured_cm2": 240.4,
+    "dev_pct": -0.07,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 174.0,
+    "gap_expected": 174.1,
+    "walls": [
+     6.0,
+     6.5
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "run3",
+    "s": 750.8,
+    "y": 70.8,
+    "z": 289.6,
+    "target_cm2": 240.5,
+    "target_net_cm2": 240.5,
+    "measured_cm2": 240.4,
+    "dev_pct": -0.07,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 174.0,
+    "gap_expected": 174.1,
+    "walls": [
+     6.0,
+     6.5
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "front_bend",
+    "s": 795.0,
+    "y": 26.9,
+    "z": 285.9,
+    "target_cm2": 240.7,
+    "target_net_cm2": 231.7,
+    "measured_cm2": 232.9,
+    "dev_pct": 0.53,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 173.0,
+    "gap_expected": 173.0,
+    "walls": [
+     6.0,
+     6.3
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "front_bend",
+    "s": 826.2,
+    "y": -0.3,
+    "z": 271.2,
+    "target_cm2": 241.6,
+    "target_net_cm2": 234.8,
+    "measured_cm2": 235.9,
+    "dev_pct": 0.45,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 169.4,
+    "gap_expected": 169.4,
+    "walls": [
+     6.0,
+     6.6
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "front_bend",
+    "s": 856.5,
+    "y": -19.7,
+    "z": 248.0,
+    "target_cm2": 243.6,
+    "target_net_cm2": 235.3,
+    "measured_cm2": 236.2,
+    "dev_pct": 0.4,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 164.2,
+    "gap_expected": 164.2,
+    "walls": [
+     6.0,
+     7.7
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "front_bend",
+    "s": 885.9,
+    "y": -28.3,
+    "z": 220.1,
+    "target_cm2": 250.8,
+    "target_net_cm2": 244.7,
+    "measured_cm2": 245.5,
+    "dev_pct": 0.3,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 156.3,
+    "gap_expected": 156.4,
+    "walls": [
+     6.0,
+     13.1
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "front_bend",
+    "s": 913.9,
+    "y": -25.1,
+    "z": 192.5,
+    "target_cm2": 254.9,
+    "target_net_cm2": 248.1,
+    "measured_cm2": 248.6,
+    "dev_pct": 0.19,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 145.0,
+    "gap_expected": 145.1,
+    "walls": [
+     6.0,
+     47.7
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "front_bend",
+    "s": 940.0,
+    "y": -12.3,
+    "z": 170.0,
+    "target_cm2": 251.1,
+    "target_net_cm2": 245.2,
+    "measured_cm2": 245.4,
+    "dev_pct": 0.09,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 131.6,
+    "gap_expected": 131.7,
+    "walls": [
+     6.0,
+     12.1
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "front_bend",
+    "s": 963.7,
+    "y": 5.9,
+    "z": 154.9,
+    "target_cm2": 241.5,
+    "target_net_cm2": 237.8,
+    "measured_cm2": 237.8,
+    "dev_pct": 0.0,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 119.0,
+    "gap_expected": 119.1,
+    "walls": [
+     6.0,
+     8.3
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "front_bend",
+    "s": 985.2,
+    "y": 25.6,
+    "z": 146.5,
+    "target_cm2": 232.4,
+    "target_net_cm2": 227.6,
+    "measured_cm2": 227.4,
+    "dev_pct": -0.07,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 110.0,
+    "gap_expected": 110.1,
+    "walls": [
+     14.1,
+     7.0
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "front_bend",
+    "s": 1005.1,
+    "y": 45.2,
+    "z": 143.2,
+    "target_cm2": 228.2,
+    "target_net_cm2": 220.4,
+    "measured_cm2": 220.2,
+    "dev_pct": -0.1,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 106.2,
+    "gap_expected": 106.2,
+    "walls": [
+     6.3,
+     6.5
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "run2",
+    "s": 1030.7,
+    "y": 70.9,
+    "z": 143.1,
+    "target_cm2": 228.0,
+    "target_net_cm2": 228.0,
+    "measured_cm2": 227.8,
+    "dev_pct": -0.09,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 106.0,
+    "gap_expected": 106.0,
+    "walls": [
+     17.6,
+     6.0
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "run2",
+    "s": 1051.5,
+    "y": 91.6,
+    "z": 143.1,
+    "target_cm2": 228.0,
+    "target_net_cm2": 228.0,
+    "measured_cm2": 227.8,
+    "dev_pct": -0.09,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 106.0,
+    "gap_expected": 106.0,
+    "walls": [
+     20.9,
+     6.0
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "rear_bend",
+    "s": 1071.6,
+    "y": 111.7,
+    "z": 142.1,
+    "target_cm2": 227.8,
+    "target_net_cm2": 226.3,
+    "measured_cm2": 226.1,
+    "dev_pct": -0.07,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 105.8,
+    "gap_expected": 105.8,
+    "walls": [
+     5.9,
+     8.6
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "rear_bend",
+    "s": 1091.0,
+    "y": 129.4,
+    "z": 134.6,
+    "target_cm2": 226.3,
+    "target_net_cm2": 223.2,
+    "measured_cm2": 222.4,
+    "dev_pct": -0.37,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 103.8,
+    "gap_expected": 103.8,
+    "walls": [
+     6.2,
+     26.9
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "rear_bend",
+    "s": 1109.9,
+    "y": 142.7,
+    "z": 121.3,
+    "target_cm2": 223.1,
+    "target_net_cm2": 211.4,
+    "measured_cm2": 211.6,
+    "dev_pct": 0.06,
+    "loops": 4,
+    "cage_zone": false,
+    "gap": 100.3,
+    "gap_expected": 100.4,
+    "walls": [
+     7.1,
+     5.8
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "rear_bend",
+    "s": 1128.2,
+    "y": 149.9,
+    "z": 104.5,
+    "target_cm2": 218.2,
+    "target_net_cm2": 210.7,
+    "measured_cm2": 210.8,
+    "dev_pct": 0.01,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 95.9,
+    "gap_expected": 96.0,
+    "walls": [
+     10.6,
+     5.8
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "rear_bend",
+    "s": 1145.8,
+    "y": 150.5,
+    "z": 87.1,
+    "target_cm2": 211.6,
+    "target_net_cm2": 205.8,
+    "measured_cm2": 205.7,
+    "dev_pct": -0.04,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 91.0,
+    "gap_expected": 91.1,
+    "walls": [
+     161.2,
+     5.8
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "rear_bend",
+    "s": 1162.5,
+    "y": 145.2,
+    "z": 71.3,
+    "target_cm2": 204.1,
+    "target_net_cm2": 199.3,
+    "measured_cm2": 199.1,
+    "dev_pct": -0.09,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 86.1,
+    "gap_expected": 86.1,
+    "walls": [
+     12.9,
+     6.0
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "rear_bend",
+    "s": 1178.3,
+    "y": 135.6,
+    "z": 58.9,
+    "target_cm2": 196.6,
+    "target_net_cm2": 191.0,
+    "measured_cm2": 190.8,
+    "dev_pct": -0.12,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 81.7,
+    "gap_expected": 81.7,
+    "walls": [
+     8.1,
+     6.0
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "rear_bend",
+    "s": 1193.4,
+    "y": 123.0,
+    "z": 50.6,
+    "target_cm2": 190.4,
+    "target_net_cm2": 186.1,
+    "measured_cm2": 185.8,
+    "dev_pct": -0.15,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 78.3,
+    "gap_expected": 78.3,
+    "walls": [
+     6.7,
+     19.1
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "rear_bend",
+    "s": 1207.9,
+    "y": 109.1,
+    "z": 46.5,
+    "target_cm2": 186.8,
+    "target_net_cm2": 182.3,
+    "measured_cm2": 182.0,
+    "dev_pct": -0.16,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 76.3,
+    "gap_expected": 76.3,
+    "walls": [
+     6.1,
+     9.0
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "run1",
+    "s": 1223.1,
+    "y": 94.0,
+    "z": 46.0,
+    "target_cm2": 186.3,
+    "target_net_cm2": 181.1,
+    "measured_cm2": 180.8,
+    "dev_pct": -0.17,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 76.1,
+    "gap_expected": 76.1,
+    "walls": [
+     6.0,
+     8.0
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "run1",
+    "s": 1247.1,
+    "y": 70.0,
+    "z": 46.0,
+    "target_cm2": 186.5,
+    "target_net_cm2": 181.6,
+    "measured_cm2": 181.3,
+    "dev_pct": -0.17,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 76.1,
+    "gap_expected": 76.1,
+    "walls": [
+     6.0,
+     8.0
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "run1",
+    "s": 1271.1,
+    "y": 46.0,
+    "z": 46.0,
+    "target_cm2": 187.2,
+    "target_net_cm2": 182.2,
+    "measured_cm2": 181.9,
+    "dev_pct": -0.17,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 76.1,
+    "gap_expected": 76.1,
+    "walls": [
+     6.1,
+     8.0
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "run1",
+    "s": 1295.1,
+    "y": 22.0,
+    "z": 46.0,
+    "target_cm2": 188.2,
+    "target_net_cm2": 182.4,
+    "measured_cm2": 182.1,
+    "dev_pct": -0.17,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 76.1,
+    "gap_expected": 76.1,
+    "walls": [
+     8.3,
+     8.0
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "run1",
+    "s": 1319.1,
+    "y": -2.0,
+    "z": 45.9,
+    "target_cm2": 188.6,
+    "target_net_cm2": 183.5,
+    "measured_cm2": 183.2,
+    "dev_pct": -0.18,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 75.7,
+    "gap_expected": 75.7,
+    "walls": [
+     14.4,
+     8.0
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "run1",
+    "s": 1343.1,
+    "y": -26.0,
+    "z": 45.3,
+    "target_cm2": 187.3,
+    "target_net_cm2": 180.8,
+    "measured_cm2": 180.4,
+    "dev_pct": -0.2,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 74.6,
+    "gap_expected": 74.7,
+    "walls": [
+     14.5,
+     8.0
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "run1",
+    "s": 1367.1,
+    "y": -50.0,
+    "z": 44.6,
+    "target_cm2": 184.8,
+    "target_net_cm2": 181.0,
+    "measured_cm2": 180.6,
+    "dev_pct": -0.2,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 73.1,
+    "gap_expected": 73.1,
+    "walls": [
+     6.0,
+     8.0
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "run1",
+    "s": 1391.1,
+    "y": -74.0,
+    "z": 43.6,
+    "target_cm2": 181.6,
+    "target_net_cm2": 172.5,
+    "measured_cm2": 172.2,
+    "dev_pct": -0.14,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 71.3,
+    "gap_expected": 71.3,
+    "walls": [
+     5.2,
+     8.0
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "run1",
+    "s": 1415.2,
+    "y": -98.0,
+    "z": 42.7,
+    "target_cm2": 178.2,
+    "target_net_cm2": 167.1,
+    "measured_cm2": 166.8,
+    "dev_pct": -0.18,
+    "loops": 1,
+    "cage_zone": false,
+    "gap": 69.3,
+    "gap_expected": 69.4,
+    "walls": [
+     6.0,
+     8.0
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "run1",
+    "s": 1439.2,
+    "y": -122.0,
+    "z": 41.8,
+    "target_cm2": 175.1,
+    "target_net_cm2": 157.0,
+    "measured_cm2": 156.7,
+    "dev_pct": -0.2,
+    "loops": 12,
+    "cage_zone": false,
+    "gap": 67.6,
+    "gap_expected": 67.6,
+    "walls": [
+     6.0,
+     8.0
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "run1",
+    "s": 1463.2,
+    "y": -146.0,
+    "z": 41.1,
+    "target_cm2": 172.9,
+    "target_net_cm2": 155.1,
+    "measured_cm2": 154.9,
+    "dev_pct": -0.11,
+    "loops": 12,
+    "cage_zone": false,
+    "gap": 66.1,
+    "gap_expected": 66.1,
+    "walls": [
+     6.0,
+     8.0
+    ]
+   },
+   {
+    "part": "body",
+    "seg": "run1",
+    "s": 1487.2,
+    "y": -170.0,
+    "z": 40.6,
+    "target_cm2": 172.2,
+    "target_net_cm2": 154.6,
+    "measured_cm2": 154.5,
+    "dev_pct": -0.1,
+    "loops": 12,
+    "cage_zone": false,
+    "gap": 65.2,
+    "gap_expected": 65.2,
+    "walls": [
+     6.0,
+     8.0
+    ]
+   }
+  ],
+  "clearance": {
+   "head-body": {
+    "intersecting_face_pairs": 0,
+    "min_distance": 0.5,
+    "at": [
+     41.8,
+     3.1,
+     366.5
+    ]
+   },
+   "head-cap": {
+    "intersecting_face_pairs": 0,
+    "min_distance": 0.2,
+    "at": [
+     -96.7,
+     204.9,
+     417.2
+    ]
+   },
+   "body-cap": {
+    "intersecting_face_pairs": 0,
+    "min_distance": 0.2,
+    "at": [
+     -50.4,
+     204.9,
+     187.4
+    ]
+   }
+  },
+  "problems": [],
+  "worst_area_dev_pct_outside_cage": 0.66,
+  "waveguide": {
+   "rays": 44635,
+   "start_r": 75.5,
+   "in_marks": 5,
+   "proud_over_0_05mm": 0,
+   "worst_mm": 0.0,
+   "worst_r": null,
+   "worst_azimuth_deg": null,
+   "behind_over_0_3mm": 0,
+   "deepest_behind_mm": 0.185,
+   "deepest_r": 216.5
+  },
+  "air_volume_l_between_stations": 40.1,
+  "line_length_mm": 1500.0,
+  "estimate": {
+   "note": "rough 1-D estimate, amplifier's whole 30 W, cone travel as peak, 30 Hz high-pass, dense zone 20000 Pa.s/m3; fill = flow resistivity in bulb rest / rear cap / run 3",
+   "cases": [
+    {
+     "fill": [
+      1000,
+      1000,
+      1000
+     ],
+     "cone_travel_mm": 5.76,
+     "level_40_50_60_100": [
+      80.3,
+      86.1,
+      88.4,
+      89.2
+     ],
+     "spread_60_250_db": 2.6,
+     "deepest_port_loss_150_250_db": -2.6,
+     "air_l": 40.3
+    },
+    {
+     "fill": [
+      1000,
+      1000,
+      0
+     ],
+     "cone_travel_mm": 6.02,
+     "level_40_50_60_100": [
+      82.2,
+      88.5,
+      89.4,
+      89.4
+     ],
+     "spread_60_250_db": 3.6,
+     "deepest_port_loss_150_250_db": -3.4,
+     "air_l": 40.3
+    },
+    {
+     "fill": [
+      500,
+      500,
+      500
+     ],
+     "cone_travel_mm": 6.36,
+     "level_40_50_60_100": [
+      83.0,
+      88.7,
+      89.3,
+      89.9
+     ],
+     "spread_60_250_db": 6.1,
+     "deepest_port_loss_150_250_db": -4.5,
+     "air_l": 40.3
+    },
+    {
+     "fill": [
+      4000,
+      1000,
+      2000
+     ],
+     "cone_travel_mm": 5.52,
+     "level_40_50_60_100": [
+      78.6,
+      83.9,
+      87.0,
+      87.7
+     ],
+     "spread_60_250_db": 3.2,
+     "deepest_port_loss_150_250_db": -1.7,
+     "air_l": 40.3
+    }
+   ]
+  }
  }
 }

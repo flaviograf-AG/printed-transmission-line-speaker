@@ -2,29 +2,30 @@
 
 > **Program the crossover before you connect the tweeter.** The board is delivered sending the full range to every output. That burns out a tweeter in moments.
 
-## The board: TinySine TSA7804B
+## The board: TinySine TSA7802B
 
 One board per speaker does everything: Bluetooth receiver, signal processor with the crossover, and amplifier.
 
 | | |
 |---|---|
-| Amplifier | 2 × TPA3116D2, 4 × 50 W. At 24 V about 30 W per channel into 8 Ω |
+| Amplifier | TPA3116D2, 2 × 50 W: one channel for the woofer, one for the tweeter. At 24 V about 30 W per channel into 8 Ω |
 | Signal processor | Analog Devices ADAU1701, 48 kHz, programmed with SigmaStudio (free, Windows) through the USBi programmer |
-| Bluetooth | 5.0: SBC, AAC, aptX, aptX Low Latency. Two boards pair as left and right (TWS) |
-| Inputs | Bluetooth, stereo RCA. Optional, for purists: [optical, lossless over Wi-Fi](wifi-lossless.md) |
-| Supply | 12–24 V DC, screw terminal or barrel jack |
-| Links | [TinySine](https://www.tinysineaudio.com/products/4-x-50w-bluetooth-dsp-amplifier-board-tsa7804bapt-x) · [Audiophonics](https://www.audiophonics.fr/en/amplifier-boards/tinysine-tsa7804b-p-19161.html) · [programmer](https://www.audiophonics.fr/en/dsp-av-processors/tinysine-usbi-jtag-dsp-sigma-dsp-programmer-p-14836.html) |
+| Bluetooth | 5.1 (Qualcomm QCC3031): SBC, AAC, aptX, aptX Low Latency. Two boards pair as left and right (TWS) |
+| Inputs | Bluetooth, stereo 3.5 mm jack (line in). TinySine's program plays Bluetooth when it hears it, otherwise the jack. Optional, for purists: [optical, lossless over Wi-Fi](wifi-lossless.md) |
+| Supply | 12–24 V DC, screw terminal or barrel jack (centre pin 2.5 mm, plus in the centre) |
+| Links | [TinySine](https://www.tinysineaudio.com/products/2-x-50w-bluetooth-dsp-audio-amplifier-board-tsa7802bapt-x) · [Audiophonics](https://www.audiophonics.fr/en/amplifier-boards/tinysine-tsa7802b-p-18865.html) · [data sheet](https://www.tinyosshop.com/datasheet/TSA7802bdatasheet.pdf) · [programmer](https://www.audiophonics.fr/en/dsp-av-processors/tinysine-usbi-jtag-dsp-sigma-dsp-programmer-p-14836.html) |
 
-Buy the version that offers TWS pairing. A bay of 135 × 92 mm with holes 125 × 82 mm is printed into the body for it.
+Buy the plain TSA7802B, which pairs as left and right (TWS); Audiophonics also lists a "party mode" version. The board is 105 × 75 mm with holes 95 × 65 mm. Two pins and two screw posts under its holes are printed into the body.
 
 ## Wiring
 
 ```
-24 V DC ─► TSA7804B ─┬─ output 1 ────────────────────────► woofer  (8 Ω)
-Bluetooth ─►         ├─ output 2 ──► 47 µF ──────────────► tweeter (8 Ω)
-RCA ───────►         └─ outputs 3 and 4: free
+24 V DC ────────► TSA7802B ─┬─ output 1 ──────────────────► woofer  (8 Ω)
+Bluetooth ──────►            └─ output 2 ──► 47 µF ────────► tweeter (8 Ω)
+3.5 mm line in ─►
 ```
 
+- **Find out which terminal pair is output 1** before the tweeter is connected: play a test tone with only the woofer connected, once on each pair.
 - **No output terminal is ground.** The outputs are bridged: never join a minus terminal to ground or to another channel's minus.
 - The **47 µF non-polarised capacitor** in the tweeter's plus lead is a safety net against bass and DC. It costs about 0.5 dB at 3 kHz. Fit it before any measurement and leave it in.
 - When two boards are paired, one plays left and the other right ([below](#4-stereo-pairing-tws)). Whether that signal reaches both inputs of the processor or only one is not documented. Check it on the bench with a left/right test track before you write the programs.
@@ -104,7 +105,7 @@ Blue is the woofer, orange the tweeter; solid lines are program 1, dashed ones p
 The board takes SBC, AAC, aptX and aptX Low Latency. Bluetooth always compresses the music again: aptX carries it at 16 bit and about 350 kbit/s. A FLAC file is a clean starting point, but it does not arrive untouched.
 
 - **Nothing to set on most phones.** Android prefers aptX to AAC and SBC when both sides have it ([Android's own order](https://source.android.com/docs/core/connect/bluetooth/services)). Most phones since Android 8 have aptX, but each maker decides.
-- **To check:** Settings → Bluetooth → the gear beside *TSA7804B*. Look for **HD audio: aptX** and switch it on. If that line is missing, look under *Developer options* → *Bluetooth audio codec* ([how](https://www.androidauthority.com/android-hidden-bluetooth-codec-menu-explained-3701480/)).
+- **To check:** Settings → Bluetooth → the gear beside *TSA7802B*. Look for **HD audio: aptX** and switch it on. If that line is missing, look under *Developer options* → *Bluetooth audio codec* ([how](https://www.androidauthority.com/android-hidden-bluetooth-codec-menu-explained-3701480/)).
 - **No aptX on your phone?** AAC is the next best.
 
 **aptX Low Latency is only for films and games.** It sounds the same as aptX. The sound arrives about 0.04 s late instead of roughly 0.15 s. Hardly any current phone has it: newer ones have aptX Adaptive, which this board does not understand, and fall back to plain aptX. If you need it, use a USB-C transmitter that has aptX **Low Latency** by name:
@@ -120,17 +121,17 @@ The board takes SBC, AAC, aptX and aptX Low Latency. Bluetooth always compresses
 **With a volume knob on the board:** set the phone to 90–100 % and use the knob. If the phone turns the signal down itself, some of the 16 bits are lost on the way.
 
 - **Start with the knob at its lowest.** With the phone at 100 % the speaker can play at full volume at once. Set the [level](#level-no-limiter-needed) first.
-- The knob is a 10 kΩ potentiometer on the board's POT port.
-- **The knob needs a place in your crossover program.** On TinySine's sister board the port leads to an input of the DSP chip (ADC1), and the program does the rest ([TSA7800B manual, 6.5](https://www.tinyosshop.com/datasheet/tsa7800bdatasheet.pdf)). Expect the same here. So add a volume control that reads this input to programs 1 and 2, with 0 dB as its highest position. Without it the knob does nothing.
+- The knob is a 10 kΩ potentiometer on the board's POT port (5–20 kΩ fit): its ends on pin 1 (3.3 V) and pin 6 (ground), its middle pin on pin 5, the main volume ([data sheet, 6.5](https://www.tinyosshop.com/datasheet/TSA7802bdatasheet.pdf)).
+- **The knob needs a place in your crossover program.** Pin 5 leads to an input of the DSP chip (ADC0). The board's own program ignores it; TinySine's second program for this board, "with external POTs", reads it as the main volume (the data sheet's word) and sets the total volume at the end, after the filters. Add the same to programs 1 and 2: a volume control that reads ADC0, with 0 dB as its highest position. Without it the knob does nothing.
 - Each speaker has its own knob: set both alike, or the stereo image moves to one side.
 
 **Without a knob:** use the phone's volume or the board's VOL+ / VOL− buttons, and **do not** leave the phone at 100 %. The loss is small. Android normally sends the music at full level and the volume setting separately, if the receiver can handle that.
 
 ### 4. Stereo pairing (TWS)
 
-1. Hold **S1 + S3** for one second on the first board (master), and **S1 + S2** on the second (slave). S2 + S3 ends the pairing.
+1. Hold **S1 + S3** for one second on the first board (master), and **S1 + S2** on the second (slave). S2 + S3 ends the pairing; S1 held for 6 seconds forgets it.
 2. Pair the phone with the **master only**.
-3. In this mode one board plays the left channel and the other the right, according to the sister board's manual. It does not say which is which: play a left/right test track and swap the speakers if needed.
+3. This board's data sheet only says that both then play. That one plays left and the other right is from the manual of TinySine's sister board ([TSA7800B](https://www.tinyosshop.com/datasheet/tsa7800bdatasheet.pdf)). Neither says which is which: play a left/right test track and swap the speakers if needed.
 
 ### 5. Antenna
 
@@ -140,7 +141,7 @@ The speaker is plastic and the bay is open, so the version with the antenna **on
 
 **Digital all the way, optional and for purists:** [lossless over Wi-Fi](wifi-lossless.md), with a streamer and an optical module in each speaker.
 
-**Cheap, but through an analogue cable:** connect a USB-C audio adapter (a small DAC) to the phone and run a 3.5 mm to 2 × RCA cable from it: the left plug to the left speaker's board, the right plug to the right one's. Check on the bench which RCA input your DSP program listens to. The board turns this signal into 48 kHz digital again, but does not compress it.
+**Cheap, but through an analogue cable:** connect a USB-C audio adapter (a small DAC) to the phone, a 3.5 mm splitter (one in, two out) to the adapter, and a 3.5 mm stereo cable from the splitter to each board's line-in jack. Both boards then get left and right: let each speaker's program use only its own side, input 0 or 1 of the DSP chip, and check on the bench which is which. The board turns this signal into 48 kHz digital again, but does not compress it.
 
 ## Level: no limiter needed
 

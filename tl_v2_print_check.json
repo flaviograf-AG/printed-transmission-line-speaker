@@ -263,7 +263,7 @@
     },
     "support_column_litres": {
      "from_bed": 1.5,
-     "over_part": 4.31
+     "over_part": 4.32
     },
     "tallest_mm": {
      "from_bed": 378,
@@ -355,8 +355,8 @@
    "45": {
     "cm2": {
      "from_bed": 352.8,
-     "over_part": 319.1,
-     "bridges": 23.5
+     "over_part": 319.2,
+     "bridges": 23.3
     },
     "support_column_litres": {
      "from_bed": 2.96,
@@ -680,30 +680,30 @@
  "guard": {
   "fit": {
    "footprint_mm": [
-    224.7,
-    224.7
+    224.8,
+    224.8
    ],
-   "height_mm": 23.4,
+   "height_mm": 23.6,
    "spare_each_side_mm": [
-    97.7,
-    97.7
+    97.6,
+    97.6
    ],
-   "spare_height_mm": 476.6,
+   "spare_height_mm": 476.4,
    "fits": true
   },
   "footing": {
-   "on_bed_cm2": 21.6,
+   "on_bed_cm2": 20.9,
    "on_bed_x": [
-    -104.8,
-    104.8
+    -107.5,
+    107.5
    ],
    "on_bed_z": [
-    372.8,
-    582.4
+    370.1,
+    585.1
    ],
    "cg_x": -0.0,
    "cg_z": 477.6,
-   "cg_height_mm": 8.1,
+   "cg_height_mm": 7.8,
    "cg_outside_footing_mm": 0.0
   },
   "overhangs": {
