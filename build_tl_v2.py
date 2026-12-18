@@ -34,6 +34,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import ornament                                            # noqa: E402  (the engraved pattern)
 import es_profile as es                                    # noqa: E402  (the waveguide's curve, 2026-12-17)
+import board_tsa7802 as amp                                # noqa: E402  (the amplifier board, TSA7802B, 2026-12-18)
 
 # ============================== parameters ==============================
 WALL, FLOOR = 6.0, 8.0
@@ -259,17 +260,22 @@ MOUTH_RECESS = float(os.environ.get('TL2_MOUTH_RECESS', 0.0))  # mouth set back 
 TRAY_RIM = 16.0                  # the tray is the pipe's lower curve up to this height; open above, for air and access
 TRAY_YR, TRAY_END, TRAY_PLAN_N = 265.0, 40.0, 4.0   # straight back to TRAY_YR, then rounded off over TRAY_END
 #                                  (265: the edge bridges' rear posts at X +-70 stay inside the rounded corner)
-# TinySine TSA7804 (TSA7804V2r0.step): board 135 x 92 x 1.7, M3 holes 125 x 82 apart, heatsink 29.9 above the board.
-# Board frame (u, v, w) = the STEP model's (x, y, z), w = 0 on the top face. It lies across the speaker, power jack
-# (+v) to the rear, and slides in from the side through the bridges' windows, raised, then drops onto its pins.
-BOARD_U0 = -12.5                 # u of the speaker's centre plane: the holes (u = -75 and 50) land on X = -62.5 and +62.5
-BOARD_Y = 238.0                  # Y of the board's v = 0: far enough back that it clears the rear bend while sliding in
+# The bay's room: TinySine TSA7804 (TSA7804V2r0.step), board 135 x 92 x 1.7, heatsink 29.9 above the board. The bay
+# (windows, arrows, rails, ribs) was built and slice-checked (2026-12-10) round this board's parts, and keeps that shape:
+# since 2026-12-18 the speaker takes the smaller two-channel TSA7802B (BOARD_* below, from board_tsa7802.py), and only
+# the pins and bosses moved to its holes. Room frame (u, v, w) = the STEP model's (x, y, z), w = 0 on the top face.
+ROOM_U0, ROOM_Y, ROOM_T = -12.5, 238.0, 1.7
+# The board: TinySine TSA7802B, 105 x 75 x 1.6, M3 holes 95 x 65 apart. It lies across the speaker, power jack (+v) to
+# the rear, and slides in from the side through the bridges' windows, raised, then drops onto its pins.
+BOARD_U0, BOARD_Y, BOARD_T = amp.U0, amp.Y, amp.T   # X = u - BOARD_U0, Y = BOARD_Y + v: holes on X -59.5 / +35.5, Y 206.5 / 271.5
 BOARD_Z = 18.0                   # Z of the board's underside at rest
-BOARD_T, BOARD_LIFT = 1.7, 10.0  # raised this much while sliding in, to pass over the pins
-BOARD_HOLES = ((-75.0, -41.0), (-75.0, 41.0), (50.0, -41.0), (50.0, 41.0))
-BOARD_HOLE_KEEPOUT = 5.0         # the board has no parts within 5 mm of a hole (its own keep-out circles)
-BOSS_NECK = 2.0                  # the bosses' last 2 mm under the board are a neck Ø7 (the solder side takes 1.3 mm)
-BOARD_PARTS = [                  # (name, u0, u1, v0, v1, w0, w1): bounding boxes from the STEP model. Not used: the model's
+BOARD_LIFT = 10.0                # raised this much while sliding in, to pass over the pins
+BOARD_HOLES = tuple(amp.HOLES)
+BOARD_HOLE_KEEPOUT = 5.0         # nothing of the board's underside this close to a hole but its own ring pad (Ø7, the neck's size):
+#                                  the nearest pins (the input jack's) lie 4.5 mm off, beside the keels (datasheet p. 10)
+BOSS_NECK = 2.0                  # the bosses' last 2 mm under the board are a neck Ø7 (the solder side takes 1.4 mm)
+BOARD_PARTS = amp.PARTS
+BAY_ROOM = [                     # (name, u0, u1, v0, v1, w0, w1): bounding boxes from the STEP model. Not used: the model's
     ('board', -80.0, 55.0, -46.0, 46.0, -1.7, 0.0),          # leads (NTC1, terminal blocks to w -19.8) and J1 (drawn 45 deg
     ('solder side', -80.0, 55.0, -46.0, 46.0, -3.0, -1.7),   # off, to w -16.8) - check those on the real board
     ('heatsink', -15.2, 26.8, -29.1, 29.1, 0.0, 29.9),
@@ -290,7 +296,7 @@ WINDOW_TOP = 63.0                # windows from the floor up to here
 # their load had to cross bare floor. One more bridge stands over each pad, joined to its neighbour by the same arrows, and
 # under it a rib on the floor runs from the bend's leg to the pad; the rib carries the load, the thin bars above mainly guard.
 # The windows stay open: the board slides in over the rib on +X, the RCA plugs go in over the one on -X.
-PAD_RIB_T, PAD_RIB_TOP = 8.0, 18.5   # 1.2 mm under the plugs' room (BOARD_ACCESS), 4.6 mm under the raised board's lowest part
+PAD_RIB_T, PAD_RIB_TOP = 8.0, 18.5   # built under the TSA7804's RCA plugs (1.2 mm) and its raised lowest part (4.6 mm); checked for the TSA7802B
 # guard bars on the bay (2026-12-10): more protection for the board, with one side left
 # fully open so that it can be put in. First built as level bars: a rail across the four rear posts, a rail
 # across the four beams, a rail along the left side (-X, the RCA sockets' side) and a post in the middle of it.
@@ -316,13 +322,9 @@ BAY_INFO = {}
 _ARROW = {}
 BAY_OPEN_SIDE = '+x'             # the board must slide in from here
 BAY_BARS = {}
-# room to plug in and wire up, in the board frame like BOARD_PARTS: (name, u0, u1, v0, v1, w0, w1). Must stay free of
-# the body. Plugs about 13 mm across, 30 mm of reach.
-BOARD_ACCESS = [('power plug, from behind', -51.0, -37.8, 46.1, 76.1, 0.0, 13.0),
-                ('power terminal wires, from behind', -62.8, -52.1, 44.9, 74.9, 0.0, 9.2),
-                ('RCA plugs, from the left', -117.5, -87.5, -32.6, -18.2, 0.0, 15.0),
-                ('RCA plugs, from the left ', -117.5, -87.5, 18.2, 32.6, 0.0, 15.0),
-                ('speaker wires, from the right', 53.2, 83.2, -27.9, 28.5, 0.0, 9.2)]
+# room to plug in, wire up and press the buttons, in the board frame like BOARD_PARTS (board_tsa7802.ACCESS). Must stay
+# free of the body. Plugs about 13 mm across, 30 mm of reach.
+BOARD_ACCESS = amp.ACCESS
 BOARD_PIN_D, BOARD_PIN_H, BOARD_BOSS_D = 2.8, 2.5, 8.0              # front holes drop onto pins (holes are 3.2)
 BOARD_INSERT_D, BOARD_INSERT_DEPTH, BOARD_SCREW_BOSS_D = 4.0, 6.0, 9.0   # rear holes: M3 x 5.7 heat-set inserts
 POD_X, POD_Y = 95.0, (-157.0, 262.0)   # floor pods: a pair just behind the mouth, a pair under the tray (their middle
@@ -1630,8 +1632,8 @@ def rear_arrow():
     whole movement, from its place at rest up to BOARD_LIFT"""
     if 'rear' not in _ARROW:
         boxes = []
-        for part in BOARD_PARTS:
-            lo, hi = board_box(part, 0.0, 0.5), board_box(part, BOARD_LIFT, 0.5)
+        for part in BAY_ROOM:
+            lo, hi = room_box(part, 0.0, 0.5), room_box(part, BOARD_LIFT, 0.5)
             boxes.append((lo[3], lo[4], hi[5]))
         _ARROW['rear'] = arrow_peak(boxes, ARROW_T / sqrt(2.0), FLOOR - 1.0, WINDOW_TOP)
     return _ARROW['rear']
@@ -1641,7 +1643,7 @@ def pad_arrow():
     """peak of the rear arrows over the pads: behind the board as it slides past, raised (it never comes down there). Further
     forward than the others, so they stay inside the tray's rounded corners"""
     if 'pad' not in _ARROW:
-        boxes = [(b[3], b[4], b[5]) for b in (board_box(part, BOARD_LIFT, 0.5) for part in BOARD_PARTS)]
+        boxes = [(b[3], b[4], b[5]) for b in (room_box(part, BOARD_LIFT, 0.5) for part in BAY_ROOM)]
         _ARROW['pad'] = arrow_peak(boxes, ARROW_T / sqrt(2.0), FLOOR - 1.0, WINDOW_TOP)
     return _ARROW['pad']
 
@@ -1652,8 +1654,8 @@ def bridge_outlines(xw=0.0, peak=None):
     2 mm clear of the board in front. Where they meet the bend they reach 2 mm into its wall at lateral position xw
     (the bridge's outer face, where the bend's surface lies furthest in): sized on the centre line they stopped up
     to 0.6 mm short (shape audit, 2026-12-08)."""
-    v0 = min(p[3] for p in BOARD_PARTS); v1 = max(p[4] for p in BOARD_PARTS)
-    y_wf, y_wr = BOARD_Y + v0 - 2.0, BOARD_Y + v1 + 2.0
+    v0 = min(p[3] for p in BAY_ROOM); v1 = max(p[4] for p in BAY_ROOM)
+    y_wf, y_wr = ROOM_Y + v0 - 2.0, ROOM_Y + v1 + 2.0
     zb = FLOOR - 1.0
     tha, thf = bend_th(zb, 1, 2.0, xw), bend_th(y_wf, 0, 2.0, xw)
     leg = [bend_out_point(thf + (tha - thf) * i / 24, 2.0, xw) for i in range(25)] + [(y_wf, zb)]
@@ -1709,7 +1711,7 @@ def bay_bars(body):
                              (-xo + BAY_SIDE_T / 2, 0.0, 0.0), Ux, Vx, Wx, BAY_SIDE_T), 'UNION')
     pts['side rail'] = [(-xo + BAY_SIDE_T / 2, lerp(y_wf, y_end - 1.0, f), (zr0 + zr1) / 2) for f in (0.1, 0.3, 0.5, 0.7, 0.9)]
     # the middle arrow: behind the front RCA socket, its tip under the rear one
-    rca = sorted((board_box(p_, 0.0, 0.5), board_box(p_, BOARD_LIFT, 0.5)) for p_ in BOARD_PARTS if p_[0].startswith('RCA input'))
+    rca = sorted((room_box(p_, 0.0, 0.5), room_box(p_, BOARD_LIFT, 0.5)) for p_ in BAY_ROOM if p_[0].startswith('RCA input'))
     (f_lo, f_hi), (r_lo, _) = rca[0], rca[-1]
     z2 = (zb + WINDOW_TOP) / 2                    # symmetric looks better; give the peak what that costs
     y_min = max(f_lo[3] + ARROW_CLEAR + em + z2 - max(f_lo[4], zb), f_lo[3] + ARROW_CLEAR + em + min(f_hi[5], WINDOW_TOP) - z2)
@@ -1745,6 +1747,14 @@ def board_box(part, lift=0.0, grow=0.0):
 
 def board_holes_xy():
     return [(u - BOARD_U0, BOARD_Y + v) for (u, v) in BOARD_HOLES]
+
+
+def room_box(part, lift=0.0, grow=0.0):
+    """speaker-frame box of one part of the bay's room (BAY_ROOM, the TSA7804 the bay was built round)"""
+    _, u0, u1, v0, v1, w0, w1 = part
+    zt = BOARD_Z + ROOM_T + lift
+    return (u0 - ROOM_U0 - grow, u1 - ROOM_U0 + grow, ROOM_Y + v0 - grow, ROOM_Y + v1 + grow, zt + w0 - grow, zt + w1 + grow)
+
 
 
 def drop_outline(x, y, r, sgn, flat=None, point=None, n=32):
@@ -1808,6 +1818,15 @@ def check_board(body):
     guard bars close the other), if a plug has no room, or if a guard bar is not there."""
     t = part_bvh(body)
     holes = board_holes_xy()
+    supports = []
+    for hx, hy in holes:                          # a pin under each front hole, a boss with its insert's hole under each rear one
+        if hy < BOARD_Y:
+            ok = is_inside(t, Vector((hx, hy, BOARD_Z + BOARD_PIN_H / 2)))
+        else:
+            ok = is_inside(t, Vector((hx + BOARD_INSERT_D / 2 + 1.0, hy, BOARD_Z - 1.0))) and not is_inside(t, Vector((hx, hy, BOARD_Z - 1.0)))
+        if not ok:
+            raise RuntimeError('board: no pin or screw boss under the hole at (%.1f, %.1f)' % (hx, hy))
+        supports.append('pin' if hy < BOARD_Y else 'boss with insert')
 
     def clashes(box, excuse_holes, step=2.5):
         x0, x1, y0, y1, z0, z1 = box
@@ -1846,6 +1865,9 @@ def check_board(body):
         sides[side] = 'clear' if worst is None else 'blocked: ' + worst
     if sides[BAY_OPEN_SIDE] != 'clear':
         raise RuntimeError('the board cannot slide in from the open side (%s): %s' % (BAY_OPEN_SIDE, sides))
+    shut = [k for k in sides if k != BAY_OPEN_SIDE]
+    if any(sides[k] == 'clear' for k in shut):
+        raise RuntimeError('the guard bars no longer close the other side: %s' % sides)
     access = {}
     for part in BOARD_ACCESS:
         n, w = clashes(board_box(part), False, 2.0)
@@ -1858,14 +1880,32 @@ def check_board(body):
             if not is_inside(t, Vector(q)):
                 raise RuntimeError('bay: the %s is not solid at %s' % (nm, [round(c, 1) for c in q]))
         bars[nm] = len(pts)
-    top_of = lambda names, lift: max(board_box(p_, lift)[5] for p_ in BOARD_PARTS + BOARD_ACCESS if p_[0].strip() in names)
+    top_of = lambda names, lift: max(room_box(p_, lift)[5] for p_ in BAY_ROOM if p_[0].strip() in names)
+    spare = {}                                    # room above each part, at rest and raised over its way in: the heights are estimates
+    for part in BOARD_PARTS:
+        for lift, x_end in ((0.0, None), (BOARD_LIFT, A_REAR + 45.0)):
+            x0, x1, y0, y1, _, z1 = board_box(part, lift)
+            xs = [x0 + (x1 - x0) * i / max(1, int(ceil_((x1 - x0) / 5.0))) for i in range(int(ceil_((x1 - x0) / 5.0)) + 1)]
+            if x_end is not None:
+                xs += [x1 + 5.0 * i for i in range(1, int((x_end - x1) / 5.0) + 1)]
+            ys = [y0 + (y1 - y0) * j / max(1, int(ceil_((y1 - y0) / 5.0))) for j in range(int(ceil_((y1 - y0) / 5.0)) + 1)]
+            for x in xs:
+                for y in ys:
+                    if not lift and any((x - hx) ** 2 + (y - hy) ** 2 < BOARD_HOLE_KEEPOUT ** 2 for hx, hy in holes):
+                        continue                  # the pins come up through the holes there
+                    h = t.ray_cast(Vector((x, y, z1)), Vector((0.0, 0.0, 1.0)), 500.0)
+                    if h[0] is not None:
+                        key = ('raised, on the way in' if lift else 'at rest')
+                        if key not in spare or h[3] < spare[key][0]:
+                            spare[key] = (h[3], part[0])
     guard = dict(solid_at_points=bars, open_side=BAY_OPEN_SIDE,
                  side_rail_above_raised_rca_mm=round(BAY_INFO['side_rail_z'][0] - top_of(('RCA input L', 'RCA input R'), BOARD_LIFT), 2),
                  arrows_across_above_raised_heatsink_mm=round(BAY_INFO['arrows_across_z'][0] - top_of(('heatsink',), BOARD_LIFT), 2),
                  spans_across_mm=[round(b - a - BRIDGE_T, 1) for a, b in zip(sorted(BRIDGE_X), sorted(BRIDGE_X)[1:])], **BAY_INFO)
     zs = [board_box(p)[4] for p in BOARD_PARTS]
-    return dict(slide_in=sides, connector_access=access, guard_bars=guard, rest_underside_z=BOARD_Z, lowest_part_z=round(min(zs), 2), lift_mm=BOARD_LIFT,
-                holes=[[round(c, 1) for c in h] for h in holes])
+    return dict(model='TinySine TSA7802B', slide_in=sides, connector_access=access, guard_bars=guard, rest_underside_z=BOARD_Z,
+                lowest_part_z=round(min(zs), 2), lift_mm=BOARD_LIFT, holes=[[round(c, 1) for c in h] for h in holes], hole_supports=supports,
+                spare_above_mm={k: dict(mm=round(v[0], 1), part=v[1]) for k, v in spare.items()})
 
 
 def ceil_(v):
