@@ -30,3 +30,22 @@ def test_each_access_zone_reaches_out_from_the_board():
 def test_place_in_the_bay():
     """the middle of the room found on 2026-12-18 (centre X -16 to -8, Y 232 to 246)"""
     assert (b.U0, b.Y) == (12.0, 239.0)
+
+
+def test_line_in_pads_lie_under_the_jack_and_one_is_near_a_hole():
+    """the jack's five solder pads (measured on the drawing) sit under its box, and the sleeve's front pad lies inside
+    the hole keep-out, where the box check excuses everything: that is why the build checks the pads one by one"""
+    jack = next(p for p in b.PARTS if p[0] == 'line-in jack')
+    assert len(b.PADS) == 5
+    for name, u, v, hu, hv in b.PADS:
+        assert name.startswith('line-in jack') and jack[1] <= u - hu < u + hu <= jack[2] and jack[3] <= v - hv < v + hv <= jack[4], name
+    near = min(((u - hx) ** 2 + (v - hy) ** 2) ** 0.5 - max(hu, hv) for _, u, v, hu, hv in b.PADS for hx, hy in b.HOLES)
+    assert near < 5.0
+
+
+def test_button_port_plug_reachable_from_above():
+    """the external buttons port (datasheet 6.4: Play/Pause, VOL-, VOL+, the same as S1-S3) is the way round
+    buttons that are hard to press with the board in place: its plug needs room from above"""
+    conn = next(p for p in b.PARTS if p[0] == 'BUTTONS connector')
+    zone = next(a for a in b.ACCESS if a[0] == 'BUTTONS plug, from above')
+    assert zone[1:5] == conn[1:5] and zone[5] == conn[6] and zone[6] > zone[5]

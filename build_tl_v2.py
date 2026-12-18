@@ -271,8 +271,9 @@ BOARD_U0, BOARD_Y, BOARD_T = amp.U0, amp.Y, amp.T   # X = u - BOARD_U0, Y = BOAR
 BOARD_Z = 18.0                   # Z of the board's underside at rest
 BOARD_LIFT = 10.0                # raised this much while sliding in, to pass over the pins
 BOARD_HOLES = tuple(amp.HOLES)
-BOARD_HOLE_KEEPOUT = 5.0         # nothing of the board's underside this close to a hole but its own ring pad (Ø7, the neck's size):
-#                                  the nearest pins (the input jack's) lie 4.5 mm off, beside the keels (datasheet p. 10)
+BOARD_HOLE_KEEPOUT = 5.0         # nothing of the board's underside this close to a hole but its own ring pad (Ø7, the neck's size)
+#                                  and one solder pad of the line-in jack, 5.3 mm off, beside the keel: checked pad by pad
+BOARD_PAD_CLEAR = 0.1            # the line-in jack's solder pads (board_tsa7802.PADS, 1.4 mm deep) keep this far from the posts
 BOSS_NECK = 2.0                  # the bosses' last 2 mm under the board are a neck Ø7 (the solder side takes 1.4 mm)
 BOARD_PARTS = amp.PARTS
 BAY_ROOM = [                     # (name, u0, u1, v0, v1, w0, w1): bounding boxes from the STEP model. Not used: the model's
@@ -295,7 +296,7 @@ WINDOW_TOP = 63.0                # windows from the floor up to here
 # over the rear pads (2026-12-12): since version 3 the pads stand further out (POD_X) than the bridges, so
 # their load had to cross bare floor. One more bridge stands over each pad, joined to its neighbour by the same arrows, and
 # under it a rib on the floor runs from the bend's leg to the pad; the rib carries the load, the thin bars above mainly guard.
-# The windows stay open: the board slides in over the rib on +X, the RCA plugs go in over the one on -X.
+# The windows stay open: the board slides in over the rib on +X, the line-in plug goes in over the one on -X.
 PAD_RIB_T, PAD_RIB_TOP = 8.0, 18.5   # built under the TSA7804's RCA plugs (1.2 mm) and its raised lowest part (4.6 mm); checked for the TSA7802B
 # guard bars on the bay (2026-12-10): more protection for the board, with one side left
 # fully open so that it can be put in. First built as level bars: a rail across the four rear posts, a rail
@@ -1827,6 +1828,16 @@ def check_board(body):
         if not ok:
             raise RuntimeError('board: no pin or screw boss under the hole at (%.1f, %.1f)' % (hx, hy))
         supports.append('pin' if hy < BOARD_Y else 'boss with insert')
+    pads = {}
+    for name, pu, pv, hu, hv in amp.PADS:       # solder under the board inside the holes' keep-out, which the box check excuses
+        x0, y0, near = pu - BOARD_U0, BOARD_Y + pv, 99.0
+        for q in (Vector((x0 + hu * (i / 3 - 1), y0 + hv * (j / 2 - 1), BOARD_Z - dz)) for i in range(7) for j in range(5) for dz in (0.05, 0.5, 1.0, 1.4)):
+            if is_inside(t, q):
+                raise RuntimeError('board: the solder of the %s at (%.1f, %.1f, %.1f) is inside the body' % (name, q.x, q.y, q.z))
+            near = min(near, t.find_nearest(q)[3])
+        if near < BOARD_PAD_CLEAR:
+            raise RuntimeError('board: the solder of the %s comes %.2f mm from the body' % (name, near))
+        pads[name] = round(near, 2)
 
     def clashes(box, excuse_holes, step=2.5):
         x0, x1, y0, y1, z0, z1 = box
@@ -1903,7 +1914,7 @@ def check_board(body):
                  arrows_across_above_raised_heatsink_mm=round(BAY_INFO['arrows_across_z'][0] - top_of(('heatsink',), BOARD_LIFT), 2),
                  spans_across_mm=[round(b - a - BRIDGE_T, 1) for a, b in zip(sorted(BRIDGE_X), sorted(BRIDGE_X)[1:])], **BAY_INFO)
     zs = [board_box(p)[4] for p in BOARD_PARTS]
-    return dict(model='TinySine TSA7802B', slide_in=sides, connector_access=access, guard_bars=guard, rest_underside_z=BOARD_Z,
+    return dict(model='TinySine TSA7802B', slide_in=sides, connector_access=access, guard_bars=guard, rest_underside_z=BOARD_Z, pad_clearance_mm=pads,
                 lowest_part_z=round(min(zs), 2), lift_mm=BOARD_LIFT, holes=[[round(c, 1) for c in h] for h in holes], hole_supports=supports,
                 spare_above_mm={k: dict(mm=round(v[0], 1), part=v[1]) for k, v in spare.items()})
 
@@ -2967,6 +2978,7 @@ MAG_ACCESS_CLEAR = 30.0          # air behind each pocket's opening along its ax
 MAG_SEAM_WEB = 2.0               # plastic between a pocket and the ring's seam wall (2026-12-17; the ring lies against that wall)
 GUARD_FACE_GAP = 0.25            # the foot's face stands this far off the waveguide's highest point under it (in the model; the magnet closes it)
 GUARD_LIP_T, GUARD_LIP_D = 2.5, 19.0   # the disc's face behind the foot's face (sets the hold, see above), and the lip's opening (0.5 mm over the disc's edge)
+GUARD_LIP_MIN_OVER = 0.4         # the lip overlaps the disc's edge by at least this much all round (checked)
 GUARD_SEAT_SLOPE = 65.0          # the lip's underside, where the disc's edge rests, is a cone this steep against the pocket's cross-section: in
                                  # print the pocket leans 18 degrees, so it stays 47 degrees from level and needs no support (a flat one did)
 GUARD_PLUG_D, GUARD_PLUG_PLAY = MAG_POCKET_D - 0.2, 0.1   # plug that closes a foot behind its piece: diameter, and axial play to the piece
@@ -3367,9 +3379,14 @@ def build_guard(head):
         prof = [(rim - 3.0, GUARD_LIP_D / 2), (top, GUARD_LIP_D / 2), (top + (rp - GUARD_LIP_D / 2) * ts, rp), (face + 60.0, rp)]
         boolean(guard, sweep_mesh('guardpocket%d' % i, [[tuple(P + n * so + t * (r * cos(2 * pi * k / 96)) + ec * (r * sin(2 * pi * k / 96)))
                                                         for k in range(96)] for so, r in prof]), 'DIFFERENCE')
-    bm = bmesh.new(); bm.from_mesh(guard.data)    # printed front face down: nothing may start in the air, whatever its slope
+    bm = bmesh.new(); bm.from_mesh(guard.data); bm.normal_update()   # printed front face down: no face above the bed hangs flatter
+    flat = [(math.degrees(math.acos(min(1.0, -f.normal.y))), f.calc_center_median()) for f in bm.faces   # than 45 degrees, and nothing
+            if f.normal.y < -math.cos(math.radians(44.5)) and min(v.co.y for v in f.verts) > yf + 0.05]     # starts in the air
     lows = [v.co.copy() for v in bm.verts if v.co.y > yf + 0.05 and v.link_edges and all(e.other_vert(v).co.y > v.co.y + 1e-4 for e in v.link_edges)]
     bm.free()
+    if flat:
+        a, c = min(flat, key=lambda x: x[0])
+        raise RuntimeError('guard: %d faces hang flatter than 45 degrees in print, the flattest %.1f at (%.1f, %.1f, %.1f)' % (len(flat), a, c.x, c.y, c.z))
     if lows:
         raise RuntimeError('guard: %d points start in the air in print, the first %.1f mm above the bed' % (len(lows), min(c.y for c in lows) - yf))
     gt = part_bvh(guard)
@@ -3382,6 +3399,9 @@ def build_guard(head):
             h = gt.ray_cast(edge, -n, 3.0)
             if h[0] is None or abs(h[3] - 1.0 - 0.02 * ts) > 0.05:
                 raise RuntimeError('guard foot %d: no lip in front of the piece\'s edge at %d degrees' % (i, k * 45))
+            inner = P + n * (face + 1.0) + (t * cos(k * pi / 4) + ec * sin(k * pi / 4)) * (MAG_D / 2 - GUARD_LIP_MIN_OVER)
+            if gt.ray_cast(inner, -n, 3.0)[0] is None:
+                raise RuntimeError('guard foot %d: the lip overlaps the disc by less than %.1f mm at %d degrees' % (i, GUARD_LIP_MIN_OVER, k * 45))
     hb, gb = part_bvh(head), part_bvh(guard)
     if hb.overlap(gb):
         raise RuntimeError('guard: it cuts into the head')

@@ -2052,7 +2052,8 @@
    "speaker wires, from the right": "clear",
    "buttons, from above": "clear",
    "USBi plug, from above": "clear",
-   "POT plug, from above": "clear"
+   "POT plug, from above": "clear",
+   "BUTTONS plug, from above": "clear"
   },
   "guard_bars": {
    "solid_at_points": {
@@ -2116,6 +2117,13 @@
    "legs_deg_in_print": 45.0
   },
   "rest_underside_z": 18.0,
+  "pad_clearance_mm": {
+   "line-in jack, sleeve front": 0.33,
+   "line-in jack, sleeve rear": 2.16,
+   "line-in jack, ring 2": 2.95,
+   "line-in jack, ring 1": 2.54,
+   "line-in jack, tip": 3.94
+  },
   "lowest_part_z": 15.1,
   "lift_mm": 10.0,
   "holes": [

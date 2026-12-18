@@ -10,12 +10,12 @@ One board per speaker does everything: Bluetooth receiver, signal processor with
 |---|---|
 | Amplifier | TPA3116D2, 2 × 50 W: one channel for the woofer, one for the tweeter. At 24 V about 30 W per channel into 8 Ω |
 | Signal processor | Analog Devices ADAU1701, 48 kHz, programmed with SigmaStudio (free, Windows) through the USBi programmer |
-| Bluetooth | 5.1 (Qualcomm QCC3031): SBC, AAC, aptX, aptX Low Latency. Two boards pair as left and right (TWS) |
+| Bluetooth | 5.1 (Qualcomm QCC3031): SBC, AAC, aptX, aptX Low Latency. Two boards pair for stereo (TWS) |
 | Inputs | Bluetooth, stereo 3.5 mm jack (line in). TinySine's program plays Bluetooth when it hears it, otherwise the jack. Optional, for purists: [optical, lossless over Wi-Fi](wifi-lossless.md) |
 | Supply | 12–24 V DC, screw terminal or barrel jack (centre pin 2.5 mm, plus in the centre) |
 | Links | [TinySine](https://www.tinysineaudio.com/products/2-x-50w-bluetooth-dsp-audio-amplifier-board-tsa7802bapt-x) · [Audiophonics](https://www.audiophonics.fr/en/amplifier-boards/tinysine-tsa7802b-p-18865.html) · [data sheet](https://www.tinyosshop.com/datasheet/TSA7802bdatasheet.pdf) · [programmer](https://www.audiophonics.fr/en/dsp-av-processors/tinysine-usbi-jtag-dsp-sigma-dsp-programmer-p-14836.html) |
 
-Buy the plain TSA7802B, which pairs as left and right (TWS); Audiophonics also lists a "party mode" version. The board is 105 × 75 mm with holes 95 × 65 mm. Two pins and two screw posts under its holes are printed into the body.
+Buy the plain TSA7802B, which pairs two boards for stereo (TWS); Audiophonics also lists a "party mode" version. The board is 105 × 75 mm with holes 95 × 65 mm. Two pins and two screw posts under its holes are printed into the body.
 
 ## Wiring
 
@@ -25,7 +25,7 @@ Bluetooth ──────►            └─ output 2 ──► 47 µF ─�
 3.5 mm line in ─►
 ```
 
-- **Find out which terminal pair is output 1** before the tweeter is connected: play a test tone with only the woofer connected, once on each pair.
+- **Find out which terminal pair is output 1**, the woofer's, before the tweeter is connected. TinySine's own program plays the same on both pairs, so load program 1 first. Connect only the woofer and play a 100 Hz tone on each pair in turn: the woofer's pair plays it, on the tweeter's pair the filter blocks it.
 - **No output terminal is ground.** The outputs are bridged: never join a minus terminal to ground or to another channel's minus.
 - The **47 µF non-polarised capacitor** in the tweeter's plus lead is a safety net against bass and DC. It costs about 0.5 dB at 3 kHz. Fit it before any measurement and leave it in.
 - When two boards are paired, one plays left and the other right ([below](#4-stereo-pairing-tws)). Whether that signal reaches both inputs of the processor or only one is not documented. Check it on the bench with a left/right test track before you write the programs.
@@ -122,14 +122,14 @@ The board takes SBC, AAC, aptX and aptX Low Latency. Bluetooth always compresses
 
 - **Start with the knob at its lowest.** With the phone at 100 % the speaker can play at full volume at once. Set the [level](#level-no-limiter-needed) first.
 - The knob is a 10 kΩ potentiometer on the board's POT port (5–20 kΩ fit): its ends on pin 1 (3.3 V) and pin 6 (ground), its middle pin on pin 5, the main volume ([data sheet, 6.5](https://www.tinyosshop.com/datasheet/TSA7802bdatasheet.pdf)).
-- **The knob needs a place in your crossover program.** Pin 5 leads to an input of the DSP chip (ADC0). The board's own program ignores it; TinySine's second program for this board, "with external POTs", reads it as the main volume (the data sheet's word) and sets the total volume at the end, after the filters. Add the same to programs 1 and 2: a volume control that reads ADC0, with 0 dB as its highest position. Without it the knob does nothing.
+- **The knob needs a place in your crossover program.** Pin 5 leads to an input of the DSP chip (ADC0). The board's own program ignores it; TinySine's second program for this board, "with external POTs", reads it as the main volume (the data sheet's word) and sets the total volume at the end, after the filters. Add the same to programs 1 and 2: a volume control that reads ADC0, with 0 dB as its highest position, in the same place: one block with two channels at the end, the woofer's path through one and the tweeter's through the other. Without it the knob does nothing.
 - Each speaker has its own knob: set both alike, or the stereo image moves to one side.
 
 **Without a knob:** use the phone's volume or the board's VOL+ / VOL− buttons, and **do not** leave the phone at 100 %. The loss is small. Android normally sends the music at full level and the volume setting separately, if the receiver can handle that.
 
 ### 4. Stereo pairing (TWS)
 
-1. Hold **S1 + S3** for one second on the first board (master), and **S1 + S2** on the second (slave). S2 + S3 ends the pairing; S1 held for 6 seconds forgets it.
+1. Hold **S1 + S3** for one second on the first board (master), and **S1 + S2** on the second (slave). S2 + S3 ends the pairing; S1 held for 6 seconds forgets it. If two fingers do not reach the buttons with the board in place, the BUTTONS port takes three external push buttons for the same keys: Play/Pause (S1), VOL− (S2), VOL+ (S3) ([data sheet, 6.4](https://www.tinyosshop.com/datasheet/TSA7802bdatasheet.pdf)). Its plug is reached from above.
 2. Pair the phone with the **master only**.
 3. This board's data sheet only says that both then play. That one plays left and the other right is from the manual of TinySine's sister board ([TSA7800B](https://www.tinyosshop.com/datasheet/tsa7800bdatasheet.pdf)). Neither says which is which: play a left/right test track and swap the speakers if needed.
 

@@ -34,7 +34,14 @@ OVERHANG = {'line-in jack': 3.0, 'speaker terminals': 1.0, 'power jack': 1.0, 'L
 ACCESS = [('power plug, from behind', -23.0, -10.0, 38.5, 68.5, 0.0, 13.0), ('power terminal wires, from behind', -35.0, -24.0, 38.0, 68.0, 0.0, 10.5),
           ('line-in plug, from the left', -85.5, -55.5, 21.5, 29.5, 0.0, 8.0), ('speaker wires, from the right', 53.5, 83.5, -16.5, 16.0, 0.0, 10.5),
           ('buttons, from above', -46.0, -20.5, -24.5, -18.5, 7.0, 37.0), ('USBi plug, from above', -11.5, 9.5, -37.5, -27.5, 9.0, 39.0),
-          ('POT plug, from above', -31.0, -12.5, -37.5, -29.0, 7.0, 20.0)]
+          ('POT plug, from above', -31.0, -12.5, -37.5, -29.0, 7.0, 20.0), ('BUTTONS plug, from above', -44.5, -31.0, -37.5, -29.0, 7.0, 20.0)]
+
+# the line-in jack's solder pads under the board, measured on the drawing (page 10 at 4x, the middle of each oval pad;
+# the rear-left hole measured within 0.15 mm of HOLES). Pads 2.4 x 1.6: (name, u, v, half u, half v). The sleeve's front
+# pad lies 5.3 mm from the rear-left hole, inside its keep-out, so the build checks each pad against the posts.
+PADS = [('line-in jack, sleeve front', -50.2, 27.8, 1.2, 0.8), ('line-in jack, sleeve rear', -41.8, 26.9, 1.2, 0.8),
+        ('line-in jack, ring 2', -50.2, 22.35, 1.2, 0.8), ('line-in jack, ring 1', -47.3, 22.35, 1.2, 0.8),
+        ('line-in jack, tip', -43.25, 22.35, 1.2, 0.8)]
 
 # its place in the bay (speaker frame: X = u - U0, Y = Y + v): the middle of the room found on 2026-12-18, centre X -16
 # to -8 and Y 232 to 246 all clear. Centred at X 0 the power plug would hit the inner left arch's rear post.

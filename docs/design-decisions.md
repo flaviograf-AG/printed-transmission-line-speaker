@@ -20,6 +20,7 @@
 | **Diamond holes in the ribs** | 181 holes save about 0.45 kg of plastic. Diamonds print without supports |
 | **Liquid gasket instead of a flat one** | Both openings seal in one step, and the faces meet at 0.2 mm |
 | **Cables through pipes in the cap** | The earlier route through the line was out of reach |
+| **TinySine TSA7802B in a bay drawn for the four-channel TSA7804B** | The speaker uses two channels, and the two-channel board costs less. The bay keeps its slice-checked shape; only two pins and two screw posts moved under the smaller board's holes |
 | **One amplifier board per speaker** | No cable between the speakers, and the crossover can be changed by software |
 | **Free-standing, 0.5 m from walls** | One crossover program for one kind of placement |
 | **Waveguide with four petals, edge bent back** | A round edge lies equally far from the driver everywhere, so its echo arrives all at once. The petals' edge lies 160 to 240 mm away, so the echo is spread out, and the bend makes it weaker. In return the head needs 0.37 kg more plastic than with the round edge. Longer petals, 275 mm, would help hardly more and cost another 0.9 kg. The petals sit on the diagonals, where the square bed has room |

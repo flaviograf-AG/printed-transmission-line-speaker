@@ -45,8 +45,9 @@ Everything inside goes in while the rear cap is off. The cap goes on last.
 
 12. **Amplifier board.**
     - Slide it in from the right, raised by 10 mm so that it passes over the rib on the floor and over the pins, power socket to the rear. Lower it onto the two front pins. (Pins hold the front well enough, with two screws at the rear; they save two inserts.) Put a pea of the silicone on each front post first. It keeps the board's front edge from buzzing, and it peels off again.
-    - Two M3 screws from above into the rear posts. Nothing stands straight above them, so the tool goes straight in. Its handle clears the guard bars only from 50 mm above the screw: use a hex key, or a screwdriver with a thin shaft at least 50 mm long.
-    - Under the board there is at least 3.5 mm of room for solder joints, but only 2 mm close round each hole, where the posts carry the board: trim longer leads.
+    - Two M3 × 6 screws from above into the rear posts (not longer: an M3 × 8 reaches the bottom of the insert's hole before the board is tight). Nothing stands straight above them, so the tool goes straight in. Its handle clears the guard bars only from 50 mm above the screw: use a hex key, or a screwdriver with a thin shaft at least 50 mm long.
+    - Under the board there is at least 3.5 mm of room for solder joints, but only 2 mm close round each hole, where the posts carry the board: trim longer leads. The line-in jack's solder joint nearest the rear left post is 0.3 mm from it: cut that lead flush with its solder.
+    - **Above the board,** while it slides in raised, the guard bars leave at least 10 mm over the heights assumed for its parts; at rest, 20 mm. The tightest are the large capacitors at the rear, taken as 20.5 mm above the board's top face (the data sheet gives no part heights). Measure them on your board before you fit it: up to 30 mm they pass.
     - The cables hang free for about 16 cm and reach the speaker terminals through the open right side.
     - Solder the 47 µF capacitor into the tweeter's plus lead near the board and insulate it.
     - Connect the **woofer only**. Insulate the tweeter's ends until the [crossover is programmed](electronics.md).
@@ -89,21 +90,22 @@ The protector is optional. It has one foot on each petal, beside the petal's mid
 
 1. Print [`TL2_MagnetTest.stl`](../print_tl_v2/TL2_MagnetTest.stl) (a piece of the head with one real pocket), [`TL2_Guard.stl`](../print_tl_v2/TL2_Guard.stl) and [`TL2_GuardPlugs.stl`](../print_tl_v2/TL2_GuardPlugs.stl).
 2. Lay the test piece waveguide side down and drop a magnet into the pocket, without glue.
-3. Push a steel disc into one foot of the protector from its open end, on the protector's front, close the foot with a plug, and hold the foot against the test piece from below.
+3. Push a steel disc into one foot of the protector from its open end, on the protector's front, and close the foot with a plug.
+4. Measure the hold with the kitchen scale. Tape the protector, feet up, onto a 2 kg pack (flour, rice) on the scale and set the scale to zero. Set the test piece on that foot, waveguide side down, and let it snap on. Lift it slowly straight up: the display runs below zero, and the lowest reading before the foot lets go is the hold of one foot. **Aim for 0.5 to 1.2 kg.**
 
-| In the head | In the foot | Pull per foot (calculated, not measured) |
+| In the head | In the foot | Hold per foot (calculated, not measured) |
 |---|---|---|
 | neodymium N42 Ø20 × 6 | steel disc Ø20 × 2, resting on the lip 2.5 mm behind the foot's face | about 0.8 kg, at most 1.2 kg: **the choice** |
 | ferrite Ø20 × 5 | the same | about a tenth of that: comes off at a touch |
 
 **Why not stronger.** The protector is pulled off by its middle, so all four feet let go at once. By a beam estimate its arms break at about 12.5 kg pulled at the middle. The four feet together hold about 3.3 kg, 5 kg at most: well under that. Do not use magnets in the feet (about 11 kg for the four, close to it) or a stronger grade than N42.
 
-Too strong: a layer of tape on each foot's face. Too weak: do not print the head yet. How far the disc sits behind the foot's face sets the hold (`GUARD_LIP_T` in [`build_tl_v2.py`](../build_tl_v2.py)): less holds more. Only the protector has to be printed again for that, not the head.
+The calculation takes the pull on thick steel and scales it down by an estimate for the thin disc, so measure it. Over 1.2 kg: a layer of tape on each foot's face. Under 0.5 kg: how far the disc sits behind the foot's face sets the hold (`GUARD_LIP_T` in [`build_tl_v2.py`](../build_tl_v2.py), 2.5 mm): each 0.5 mm less adds about 0.15 kg (calculated). Only the protector has to be printed again for that, not the head. Far too weak even so: do not print the head yet.
 
 **Fitting**
 
 - **Head:** lay the head waveguide side down. Put a little two-part epoxy into each of the four round holes behind the petals and drop a magnet in: it falls about 7 cm to the end. Press it home with a wooden rod.
-- **Feet:** each foot is a tube, open on the protector's front. Push a steel disc in until it rests on the lip at the far end, then press a plug in after it, flush with the front. No glue: glue holds poorly on PETG. The lip takes the magnet's pull; the plug only keeps the disc from falling out while the protector is off. If a plug sits loose, a dab of the silicone holds it and peels off again.
+- **Feet:** each foot is a tube, open on the protector's front. Push a steel disc in until it rests on the lip at the far end, then press a plug in after it. Its end is cut at a slant, like the foot's: turn it until it lies flush all round. No glue: glue holds poorly on PETG. The lip takes the magnet's pull; the plug only keeps the disc from falling out while the protector is off. If a plug sits loose, a dab of the silicone holds it and peels off again.
 - **Setting it on:** the arms do not point straight up and sideways. Seen from the front, the upper arm leans to the right, halfway between 12 and 1 o'clock or a little more (20°). Any of the four arms can be the upper one. Turn it slowly until it snaps into place.
 - **Taking it off:** pull it straight off by its middle. The four feet together hold about 3.3 kg, a quarter of what the arms take.
 

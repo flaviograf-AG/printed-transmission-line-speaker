@@ -1,6 +1,6 @@
 # Printed transmission-line speaker
 
-A do-it-yourself hi-fi loudspeaker, 3D-printed and active. It aims to get as much deep, low-distortion bass as it can out of a small driver, and gives up loudness for it: about 95 dB at most. It is made for careful listening at home, not for parties ([key figures](#key-figures)). It is meant to play FLAC files, not MP3, straight from a phone over Bluetooth with aptX. aptX compresses the music again on the way, but loses little; an MP3 would be compressed twice. For no loss at all there is a [Wi-Fi option](#option-for-purists-lossless-over-wi-fi).
+A do-it-yourself hi-fi loudspeaker, 3D-printed and active. It aims to get as much deep, low-distortion bass as it can out of a small driver, and gives up loudness for it: about 95 dB at most. It is made for careful listening at home, not for parties ([key figures](#key-figures)). It is meant to play FLAC files, not MP3, straight from a phone over Bluetooth with aptX. aptX compresses the music again on the way, but loses little; an MP3 would be compressed twice. To play without Bluetooth's compression there is a [Wi-Fi option](#option-for-purists-lossless-over-wi-fi).
 
 All the sound comes from one point: a 6.5-inch coaxial driver, its tweeter in the middle of the woofer, set in a waveguide with four petals. Behind the driver a bulb with a padded cage opens into a 1.5 m folded pipe that narrows towards a finned mouth at the speaker's base. One board in each speaker is amplifier, crossover and Bluetooth receiver at once: no separate amplifier is needed. The speaker prints in three large parts and a ring round the driver, and bolts together without permanent glue.
 
@@ -219,7 +219,7 @@ Quantities are for **one** speaker. Double them for a pair.
 | | Self-locking nut M5 (DIN 985) | 7 | slots in the rim of the head's collar; no spanner needed |
 | **Rear cap** to **body** | Screw M5 × 30, washer M5, self-locking nut M5 | 7 of each | the same, in the body's collar |
 | **Body**, amplifier bay | Heat-set insert M3, 5.7 mm long | 2 | the two rear posts, holes Ø4.0 × 6 mm |
-| | Screw M3 × 6 to 8 | 2 | from above, through the board; its front edge sits on two printed pins |
+| | Screw M3 × 6 | 2 | from above, through the board; its front edge sits on two printed pins. Not longer: an M3 × 8 reaches the bottom of the insert's hole before the board is tight |
 | **Body** underside | Gel pad, oval 32 × 25 × 2 mm | 4 | pockets in the four feet |
 | **Head** on **body** | Gel pad, oval 32 × 25 × 2 mm, against vibration between the two | 3 | pockets on top of the body: two at the front, one at the rear |
 | **Head**, behind the petals | Magnet Ø20 × 6 mm | 4 | round pockets, glued with epoxy |
@@ -297,7 +297,7 @@ A transmission line with a leak loses bass and hisses. Full guide: **[docs/seali
 |---|---|
 | Amplifier | 2 × 50 W class D (TPA3116D2). One channel drives the woofer, the other the tweeter |
 | Crossover | in the board's signal processor (Analog Devices **ADAU1701**). Crossover filters at 3 kHz, 24 dB per octave |
-| Bluetooth | 5.1 with SBC, AAC, aptX and aptX Low Latency; two boards pair as left and right (TWS) |
+| Bluetooth | 5.1 with SBC, AAC, aptX and aptX Low Latency; two boards pair for stereo (TWS) |
 | Other input | stereo 3.5 mm jack (line in) |
 | Supply | 12–24 V DC; this design assumes 24 V |
 | Size | 105 × 75 mm, holes 95 × 65 mm. The bay was first drawn for the larger four-channel version and keeps that shape; its pins and screw posts sit under this board's holes |
@@ -504,7 +504,7 @@ The difference the waveguide with its petals makes, compared with the same drive
 
 - **Woofer, at your seat (blue):** the waveguide makes it 1.5 to 2.3 dB louder from about 450 Hz to 1.3 kHz. The crossover takes this off again.
 - **Woofer, the dip near 2.3 kHz:** from the front, an older head with a round edge cut 14 dB out of the woofer there (grey). The previous head's petals reduced the dip to 5 dB (dotted). The present head's curve starts right at the cone and leaves about 1 dB, from the front (yellow) and at your seat (blue).
-- **Tweeter:** from the front, the previous head took 2 to 6 dB from it between 2.3 and 3 kHz, most at 2.8 kHz (dotted). The present head takes at most 1.6 dB there. From 3 to 4 kHz the tweeter is 2 to 3 dB weaker at every angle up to 30°.
+- **Tweeter:** from the front, the previous head took 2 to 6 dB from it between 2.3 and 3 kHz, most at 2.8 kHz (dotted). The present head takes at most 1.6 dB there. From 3 to 4 kHz the tweeter is 1.5 to 2.8 dB weaker at every angle up to 30°.
 - **Far to the side (green):** the woofer loses its upper notes.
 - **With the filters**, woofer and tweeter together stay within about 2 dB either way ([chart 5](#chart-5-the-whole-speaker)).
 
@@ -519,7 +519,7 @@ Method, assumptions, weak points and all results: **[docs/calculations.md](docs/
 3. The padding's cutting pattern is worked out from the model and has not been tried.
 4. The peak near 270 Hz and the trough at 1.3–2 kHz are corrected by filling and filters **on paper only**. The waveguide's share is computed, with the driver's sideways spread as SICA measured it, and is uncertain by 1–3 dB around 2–3 kHz. Measure both places and adjust ([first test](docs/first-test.md)).
 5. The delay between woofer and tweeter can only be set by measurement.
-6. The outer size of the board's power jack, which side each board plays in stereo pairing, and the parts' heights on the board (taken from the data sheet's drawing and photos) have to be checked on the real board.
+6. The outer size of the board's power jack, which side each board plays in stereo pairing, and the parts' heights on the board (taken from the data sheet's drawing and photos) have to be checked on the real board: the bay leaves room for parts up to 30 mm above its top face ([step 12](docs/assembly.md#steps)).
 7. The ring and the first part of the waveguide follow the driver's frame and cone, whose numbers were read off a photograph. **Measure your driver and rebuild the model before you print the head or the ring** ([how](docs/assembly.md#measure-the-driver-first)).
 
 If you build one, please open an issue with what you found, above all if something does not fit.

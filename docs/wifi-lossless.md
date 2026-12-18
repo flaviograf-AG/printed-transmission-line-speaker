@@ -84,7 +84,7 @@ The filters of [program 1 and program 2](electronics.md#two-crossover-programs) 
 
 Leave out inputs 0 and 1, the 3.5 mm line-in. TinySine's own program switches to them whenever the digital input is silent, which would bring in the noise of an unused analogue input. These numbers come from the program TinySine offers for this board; [test them with a left/right track](#first-test).
 
-If you want to use the volume knob, add one block to each program: TinySine's program "with external POTs" reads the knob's pin, **ADC0**, the main volume, and passes it to an **external volume control** (`ExtSWGainDB` in the project file). Put it right behind the input, before the filters, with both the woofer's and the tweeter's path behind it.
+If you want to use the volume knob, add one block to each program: TinySine's program "with external POTs" reads the knob's pin, **ADC0**, the main volume, and passes it to an **external volume control** (`ExtSWGainDB` in the project file). Put it where TinySine's program has it: at the end, after the filters, right before the outputs; one block with two channels, the woofer's path through one and the tweeter's through the other.
 
 ## Volume: read this before you switch on
 
